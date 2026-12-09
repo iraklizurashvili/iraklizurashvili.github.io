@@ -21,10 +21,13 @@
   <url><loc>https://iraklizurashvili.github.io/posts/aws-transfer-family/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-storage-options-compared/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-aurora/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-data-firehose/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-efs/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-fsx/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-mq/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/rds-overview/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/s3-overview/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-sns/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/application-load-balancer/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aurora-advanced/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/auto-scaling-groups/</loc></url>
@@ -38,7 +41,6 @@
   <url><loc>https://iraklizurashvili.github.io/posts/cost-optimization/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cross-zone-load-balancing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/dns-fundamentals/</loc></url>
-  <url><loc>https://iraklizurashvili.github.io/posts/decoupling-applications/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/disaster-recovery-strategies/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/dynamodb-and-purpose-built-databases/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ebs-multi-attach/</loc></url>
@@ -68,6 +70,8 @@
   <url><loc>https://iraklizurashvili.github.io/posts/ip-based-routing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/instance-store/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ec2-instance-roles/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-messaging-introduction/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/kinesis-data-streams/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/latency-routing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/launching-applications-quickly/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/multi-az-vs-multi-region/</loc></url>
@@ -104,6 +108,10 @@
   <url><loc>https://iraklizurashvili.github.io/posts/s3-storage-classes/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/s3-versioning/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/sqli-by-hand/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/sqs-fifo-queues/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/sqs-standard-queues/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/sqs-vs-sns-vs-kinesis/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/sqs-auto-scaling/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/scalability-and-high-availability/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/security-groups-and-ports/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/security-services/</loc></url>
@@ -114,8 +122,10 @@
   <url><loc>https://iraklizurashvili.github.io/posts/aws-storage-gateway/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/tls-certificates-and-sni/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/dns-ttl/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/sns-sqs-fan-out/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-snow-family/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/third-party-domains-and-route-53/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/vpc-networking-fundamentals/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/sqs-visibility-timeout-long-polling/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/weighted-routing/</loc></url>
 </urlset>

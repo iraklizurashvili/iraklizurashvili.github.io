@@ -38,7 +38,7 @@
     <p class="crumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> Tracks</p>
     <h1>AWS Certified Solutions Architect – Associate (SAA-C03)</h1>
     <p class="summary">A hands-on course for the SAA-C03 exam. Learn to design secure, resilient, high-performing and cost-optimized architectures the way the exam actually tests it: real scenarios, the keyword triggers that decode each question, and practice questions with worked explanations. Start with the course overview.</p>
-    <p class="course-facts">94 of 230 lessons written &middot; 9 h 49 min of reading &middot; updated <time datetime="2026-12-09">9 December 2026</time></p>
+    <p class="course-facts">105 of 230 lessons written &middot; 10 h 26 min of reading &middot; updated <time datetime="2026-12-09">9 December 2026</time></p>
   </div>
 </header>
 <section class="capture track-capture track-course" aria-label="AWS SAA notes">
@@ -47,9 +47,9 @@
       <span class="dom-bar" aria-hidden="true"><span style="width:15%"></span></span>
       <span class="dom-name">Secure</span>
       <span class="dom-meta">30% of the exam &middot; 9 of 62 lessons</span></li><li class="dom d-res" style="flex-grow:26">
-      <span class="dom-bar" aria-hidden="true"><span style="width:50%"></span></span>
+      <span class="dom-bar" aria-hidden="true"><span style="width:68%"></span></span>
       <span class="dom-name">Resilient</span>
-      <span class="dom-meta">26% of the exam &middot; 31 of 62 lessons</span></li><li class="dom d-perf" style="flex-grow:24">
+      <span class="dom-meta">26% of the exam &middot; 42 of 62 lessons</span></li><li class="dom d-perf" style="flex-grow:24">
       <span class="dom-bar" aria-hidden="true"><span style="width:57%"></span></span>
       <span class="dom-name">High-performing</span>
       <span class="dom-meta">24% of the exam &middot; 47 of 83 lessons</span></li><li class="dom d-cost" style="flex-grow:20">
@@ -740,37 +740,75 @@
   </details></li><li><details class="sec d-res" id="s17" data-sec="17">
     <summary><span class="sec-no">17</span>
       <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Decoupling: SQS, SNS, Kinesis, MQ</span>
-      <span class="sec-bar" aria-hidden="true"><span style="width:8%"></span></span>
-      <span class="sec-meta">1/12 &middot; 6 min</span></summary>
+      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
+      <span class="sec-meta">11/11 &middot; 43 min</span></summary>
     <ol class="module-lessons"><li class="lesson">
-      <a href="../../posts/decoupling-applications/">
-        <span class="lesson-no">&middot;</span>
-        <span class="lesson-main"><span class="lesson-title">Decoupling applications: SQS, SNS, EventBridge and Kinesis</span>
-        <span class="lesson-sum">Why tightly coupled systems fail together, and how messaging services fix it. Learn SQS queues, SNS pub/sub, EventBridge event routing and Kinesis streaming — and the exam signals that pick one over another.</span></span>
-        <span class="lesson-len">overview, 6 min</span>
-      </a></li><li class="lesson is-planned"><div><span class="lesson-no">17.1</span>
-        <span class="lesson-main"><span class="lesson-title">Introduction to messaging</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">17.2</span>
-        <span class="lesson-main"><span class="lesson-title">SQS standard queues</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">17.3</span>
-        <span class="lesson-main"><span class="lesson-title">Visibility timeout and long polling</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">17.4</span>
-        <span class="lesson-main"><span class="lesson-title">SQS FIFO queues</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">17.5</span>
-        <span class="lesson-main"><span class="lesson-title">SQS with Auto Scaling</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">17.6</span>
-        <span class="lesson-main"><span class="lesson-title">SNS</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">17.7</span>
-        <span class="lesson-main"><span class="lesson-title">The SNS + SQS fan-out pattern</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">17.8</span>
-        <span class="lesson-main"><span class="lesson-title">Kinesis Data Streams</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">17.9</span>
-        <span class="lesson-main"><span class="lesson-title">Data Firehose</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">17.10</span>
-        <span class="lesson-main"><span class="lesson-title">SQS vs SNS vs Kinesis</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">17.11</span>
-        <span class="lesson-main"><span class="lesson-title">Amazon MQ</span></span>
-        <span class="lesson-len">not written yet</span></div></li></ol>
+      <a href="../../posts/aws-messaging-introduction/">
+        <span class="lesson-no">17.1</span>
+        <span class="lesson-main"><span class="lesson-title">Introduction to messaging: why decouple, and the three models AWS gives you</span>
+        <span class="lesson-sum">Why tightly coupled services break under load, what synchronous versus asynchronous communication means, and the three messaging models this section covers: queues (SQS), publish/subscribe (SNS) and real-time streams (Kinesis), plus Amazon MQ for existing brokers.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/sqs-standard-queues/">
+        <span class="lesson-no">17.2</span>
+        <span class="lesson-main"><span class="lesson-title">SQS standard queues: unlimited throughput, at-least-once delivery, and what that means for your code</span>
+        <span class="lesson-sum">How an SQS standard queue works from producer to consumer, its limits (retention, 1 MiB messages, unlimited throughput), at-least-once delivery and best-effort ordering, dead-letter queues, delay queues, the extended client for large payloads, and how queues are secured.</span></span>
+        <span class="lesson-len">5 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/sqs-visibility-timeout-long-polling/">
+        <span class="lesson-no">17.3</span>
+        <span class="lesson-main"><span class="lesson-title">Visibility timeout and long polling: the two SQS settings behind most exam questions</span>
+        <span class="lesson-sum">What the visibility timeout does, how a too-short value causes duplicate processing and a too-long one slows retries, ChangeMessageVisibility for long jobs, and why long polling (up to 20 seconds) cuts empty responses, cost and latency compared with short polling.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/sqs-fifo-queues/">
+        <span class="lesson-no">17.4</span>
+        <span class="lesson-main"><span class="lesson-title">SQS FIFO queues: strict order and exactly-once processing, at a throughput cost</span>
+        <span class="lesson-sum">When order and exactly-once processing matter: FIFO queue throughput limits and batching, deduplication by ID or content within five minutes, message group IDs for ordering per entity with parallelism across entities, and high-throughput mode.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/sqs-auto-scaling/">
+        <span class="lesson-no">17.5</span>
+        <span class="lesson-main"><span class="lesson-title">SQS with Auto Scaling: scaling consumers on the backlog, and the queue as a write buffer</span>
+        <span class="lesson-sum">How to scale an Auto Scaling group of consumers on queue depth (ApproximateNumberOfMessagesVisible and backlog per instance), why CPU is the wrong signal, Lambda as a self-scaling consumer, and the classic pattern of SQS buffering writes in front of a database.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-sns/">
+        <span class="lesson-no">17.6</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon SNS: publish once, deliver to every subscriber</span>
+        <span class="lesson-sum">How SNS topics push one message to many subscribers (SQS, Lambda, Firehose, HTTP, email, SMS, mobile push), which AWS services publish to it, filter policies so each subscriber only gets what it wants, FIFO topics, and how topics are secured.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/sns-sqs-fan-out/">
+        <span class="lesson-no">17.7</span>
+        <span class="lesson-main"><span class="lesson-title">The SNS + SQS fan-out pattern: one event, many durable, independent consumers</span>
+        <span class="lesson-sum">Why SNS feeding several SQS queues beats both direct calls and SNS alone: durability, retries, independent scaling and easy additions; the queue access policy it needs, the S3 event notification use case, cross-Region and FIFO fan-out, and raw message delivery.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/kinesis-data-streams/">
+        <span class="lesson-no">17.8</span>
+        <span class="lesson-main"><span class="lesson-title">Kinesis Data Streams: real-time, ordered, replayable streams of data</span>
+        <span class="lesson-sum">How Kinesis Data Streams ingests and stores real-time data in shards, the per-shard limits, partition keys and ordering, retention up to 365 days and replay, provisioned versus on-demand capacity, consumers with shared or enhanced fan-out reads, and when to pick it over SQS.</span></span>
+        <span class="lesson-len">5 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-data-firehose/">
+        <span class="lesson-no">17.9</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon Data Firehose: load streaming data into S3, Redshift, OpenSearch and more with no code</span>
+        <span class="lesson-sum">How Amazon Data Firehose (formerly Kinesis Data Firehose) buffers streaming records and delivers them to S3, Redshift, OpenSearch, Splunk, HTTP endpoints and more, with Lambda transformations, Parquet/ORC conversion, compression and backup of failed records, and how it differs from Kinesis Data Streams.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/sqs-vs-sns-vs-kinesis/">
+        <span class="lesson-no">17.10</span>
+        <span class="lesson-main"><span class="lesson-title">SQS vs SNS vs Kinesis (and EventBridge): choosing the right messaging service</span>
+        <span class="lesson-sum">A side-by-side comparison of SQS, SNS, Kinesis Data Streams and Data Firehose (with EventBridge for context): pull versus push, persistence, ordering, throughput and consumers, a decision path from the question&#x27;s wording, and mixed practice questions.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-mq/">
+        <span class="lesson-no">17.11</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon MQ: managed ActiveMQ and RabbitMQ for apps that already speak broker protocols</span>
+        <span class="lesson-sum">When Amazon MQ beats SQS and SNS: migrating applications that use open messaging protocols (AMQP, MQTT, STOMP, OpenWire, JMS) without rewriting them, the ActiveMQ and RabbitMQ engines, active/standby and cluster deployments for high availability, and its scaling limits.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li></ol>
   </details></li><li><details class="sec d-perf" id="s18" data-sec="18">
     <summary><span class="sec-no">18</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Containers on AWS</span>
