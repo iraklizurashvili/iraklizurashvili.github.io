@@ -119,7 +119,11 @@ instances</strong>, the answer is <strong>EFS</strong>; for a <strong>block devi
 </tr>
 <tr>
 <td>Largest object</td>
-<td><strong>5 TB</strong> is the figure the exam uses (AWS raised the limit in late 2025; check the current docs)</td>
+<td><strong>50 TB</strong> since December 2025 (it was 5 TB, and older practice questions still say 5 TB)</td>
+</tr>
+<tr>
+<td>Single GET download</td>
+<td>up to <strong>5 TB</strong>; read bigger objects in parallel byte ranges</td>
 </tr>
 <tr>
 <td>Multipart upload</td>
@@ -260,7 +264,7 @@ aws<span class="w"> </span>s3api<span class="w"> </span>list-multipart-uploads<s
 <ul>
 <li><strong>Object = key + value + metadata + tags (+ version ID).</strong> No real folders, only <strong>prefixes</strong>.</li>
 <li><strong>Bucket: Regional, name globally unique</strong>, 3-63 lowercase characters.</li>
-<li>Single PUT <strong>5 GB</strong>; <strong>multipart recommended &gt; 100 MB, required &gt; 5 GB</strong>.</li>
+<li>Objects up to <strong>50 TB</strong> (5 TB before December 2025). Single PUT <strong>5 GB</strong>; <strong>multipart recommended &gt; 100 MB, required &gt; 5 GB</strong>.</li>
 <li><strong>Eleven nines durability</strong> in every class; availability differs.</li>
 <li><strong>Strong consistency.</strong> Everything <strong>private by default</strong>.</li>
 <li>Not a file system: POSIX shared → <strong>EFS</strong>, block → <strong>EBS</strong>.</li>
