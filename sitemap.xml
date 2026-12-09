@@ -11,11 +11,18 @@
   <url><loc>https://iraklizurashvili.github.io/posts/htb-lame/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/guardduty-finding-types/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/iam-policy-evaluation/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/wordpress-architecture/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/ecommerce-app-architecture/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/stateless-web-app-architecture/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amis/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-datasync/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-global-accelerator/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/saa-c03-start-here/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-transfer-family/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-storage-options-compared/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-aurora/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-efs/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-fsx/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/rds-overview/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/s3-overview/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/application-load-balancer/</loc></url>
@@ -46,6 +53,7 @@
   <url><loc>https://iraklizurashvili.github.io/posts/efs-vs-ebs/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/elasticache-patterns-and-ports/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/elasticache/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/elastic-beanstalk/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/elastic-load-balancing-overview/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/elastic-network-interfaces/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/encryption-and-kms/</loc></url>
@@ -61,6 +69,7 @@
   <url><loc>https://iraklizurashvili.github.io/posts/instance-store/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ec2-instance-roles/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/latency-routing/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/launching-applications-quickly/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/multi-az-vs-multi-region/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/multi-value-answer-routing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/network-load-balancer/</loc></url>
@@ -102,8 +111,10 @@
   <url><loc>https://iraklizurashvili.github.io/posts/simple-routing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/spot-instances-and-fleets/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/sticky-sessions/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-storage-gateway/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/tls-certificates-and-sni/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/dns-ttl/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-snow-family/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/third-party-domains-and-route-53/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/vpc-networking-fundamentals/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/weighted-routing/</loc></url>

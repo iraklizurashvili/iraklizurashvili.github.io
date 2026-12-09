@@ -38,7 +38,7 @@
     <p class="crumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> Tracks</p>
     <h1>AWS Certified Solutions Architect – Associate (SAA-C03)</h1>
     <p class="summary">A hands-on course for the SAA-C03 exam. Learn to design secure, resilient, high-performing and cost-optimized architectures the way the exam actually tests it: real scenarios, the keyword triggers that decode each question, and practice questions with worked explanations. Start with the course overview.</p>
-    <p class="course-facts">83 of 230 lessons written &middot; 9 h 0 min of reading &middot; updated <time datetime="2026-12-09">9 December 2026</time></p>
+    <p class="course-facts">94 of 230 lessons written &middot; 9 h 49 min of reading &middot; updated <time datetime="2026-12-09">9 December 2026</time></p>
   </div>
 </header>
 <section class="capture track-capture track-course" aria-label="AWS SAA notes">
@@ -47,12 +47,12 @@
       <span class="dom-bar" aria-hidden="true"><span style="width:15%"></span></span>
       <span class="dom-name">Secure</span>
       <span class="dom-meta">30% of the exam &middot; 9 of 62 lessons</span></li><li class="dom d-res" style="flex-grow:26">
-      <span class="dom-bar" aria-hidden="true"><span style="width:42%"></span></span>
+      <span class="dom-bar" aria-hidden="true"><span style="width:50%"></span></span>
       <span class="dom-name">Resilient</span>
-      <span class="dom-meta">26% of the exam &middot; 26 of 62 lessons</span></li><li class="dom d-perf" style="flex-grow:24">
-      <span class="dom-bar" aria-hidden="true"><span style="width:49%"></span></span>
+      <span class="dom-meta">26% of the exam &middot; 31 of 62 lessons</span></li><li class="dom d-perf" style="flex-grow:24">
+      <span class="dom-bar" aria-hidden="true"><span style="width:57%"></span></span>
       <span class="dom-name">High-performing</span>
-      <span class="dom-meta">24% of the exam &middot; 41 of 83 lessons</span></li><li class="dom d-cost" style="flex-grow:20">
+      <span class="dom-meta">24% of the exam &middot; 47 of 83 lessons</span></li><li class="dom d-cost" style="flex-grow:20">
       <span class="dom-bar" aria-hidden="true"><span style="width:47%"></span></span>
       <span class="dom-name">Cost-optimized</span>
       <span class="dom-meta">20% of the exam &middot; 7 of 15 lessons</span></li></ol>
@@ -473,6 +473,42 @@
         <span class="lesson-sum">How DNS works inside a VPC, and how Route 53 Resolver inbound and outbound endpoints with forwarding rules let on-premises networks and AWS resolve each other&#x27;s private names across VPN or Direct Connect.</span></span>
         <span class="lesson-len">6 min</span>
       </a></li></ol>
+  </details></li><li><details class="sec d-res" id="s11" data-sec="11">
+    <summary><span class="sec-no">11</span>
+      <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Classic solutions architectures</span>
+      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
+      <span class="sec-meta">5/5 &middot; 23 min</span></summary>
+    <ol class="module-lessons"><li class="lesson">
+      <a href="../../posts/stateless-web-app-architecture/">
+        <span class="lesson-no">11.1</span>
+        <span class="lesson-main"><span class="lesson-title">A stateless web app, step by step: from one EC2 instance to a multi-AZ, auto-scaled design</span>
+        <span class="lesson-sum">Grow a simple stateless web app the way the exam thinks: one instance with an Elastic IP, vertical scaling, DNS across several instances, then an ALB with health checks, an Auto Scaling group across AZs, and Reserved capacity for the base load, with the trade-off at every step.</span></span>
+        <span class="lesson-len">5 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/ecommerce-app-architecture/">
+        <span class="lesson-no">11.2</span>
+        <span class="lesson-main"><span class="lesson-title">A stateful e-commerce app: shopping carts, sessions, caching and a database that scales</span>
+        <span class="lesson-sum">Design a shop where users have shopping carts and accounts: why sticky sessions and cookies fall short, moving sessions to ElastiCache or DynamoDB, RDS with read replicas, caching reads, Multi-AZ for failover, and chaining security groups through the tiers.</span></span>
+        <span class="lesson-len">5 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/wordpress-architecture/">
+        <span class="lesson-no">11.3</span>
+        <span class="lesson-main"><span class="lesson-title">A scalable WordPress site: Aurora for the database, EFS for the shared uploads</span>
+        <span class="lesson-sum">Scale a WordPress blog across several instances and AZs: move MySQL to Aurora, and solve the uploaded-images problem by replacing per-instance EBS storage with a shared EFS file system (or offloading media to S3 and CloudFront).</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/launching-applications-quickly/">
+        <span class="lesson-no">11.4</span>
+        <span class="lesson-main"><span class="lesson-title">Launching applications quickly: golden AMIs, user data, and restoring from snapshots</span>
+        <span class="lesson-sum">Why a slow instance start hurts Auto Scaling, and how to cut it: golden AMIs with everything pre-installed, user data only for what differs per instance, the hybrid of the two, and restoring databases and volumes from snapshots instead of rebuilding them.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/elastic-beanstalk/">
+        <span class="lesson-no">11.5</span>
+        <span class="lesson-main"><span class="lesson-title">Elastic Beanstalk: upload your code, get the whole ALB + Auto Scaling + database stack</span>
+        <span class="lesson-sum">What Elastic Beanstalk manages for you (EC2, ALB, Auto Scaling, monitoring) and what stays yours, applications, versions and environments, web server versus worker tiers, single-instance versus high-availability environments, and the deployment policies the exam compares.</span></span>
+        <span class="lesson-len">5 min</span>
+      </a></li></ol>
   </details></li><li><details class="sec d-perf" id="s12" data-sec="12">
     <summary><span class="sec-no">12</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Amazon S3: the basics</span>
@@ -658,6 +694,48 @@
         <span class="lesson-main"><span class="lesson-title">AWS Global Accelerator: two static anycast IPs and the AWS backbone for any TCP or UDP app</span>
         <span class="lesson-sum">How Global Accelerator gives an application two static anycast IP addresses, carries traffic over the AWS global network to the nearest healthy Regional endpoint, fails over without DNS caching delays, and how it differs from CloudFront and Route 53 latency routing.</span></span>
         <span class="lesson-len">6 min</span>
+      </a></li></ol>
+  </details></li><li><details class="sec d-perf" id="s16" data-sec="16">
+    <summary><span class="sec-no">16</span>
+      <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>AWS storage extras</span>
+      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
+      <span class="sec-meta">6/6 &middot; 26 min</span></summary>
+    <ol class="module-lessons"><li class="lesson">
+      <a href="../../posts/aws-snow-family/">
+        <span class="lesson-no">16.1</span>
+        <span class="lesson-main"><span class="lesson-title">The Snow Family: moving data on a physical device, and computing at the edge</span>
+        <span class="lesson-sum">When shipping a device beats the network, how a Snowball Edge job works, edge computing on the device, why you cannot import straight into Glacier, and what has changed: Snowcone and Snowmobile are gone and Snowball Edge is closed to new customers, with DataSync and Data Transfer Terminal as the alternatives.</span></span>
+        <span class="lesson-len">5 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-fsx/">
+        <span class="lesson-no">16.2</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon FSx: managed Windows, Lustre, NetApp ONTAP and OpenZFS file systems</span>
+        <span class="lesson-sum">The four FSx file systems and the exam signal for each: FSx for Windows File Server (SMB, Active Directory), FSx for Lustre (HPC, linked to S3, scratch versus persistent), FSx for NetApp ONTAP (multi-protocol, lift-and-shift of NAS) and FSx for OpenZFS (NFS, snapshots and clones).</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-storage-gateway/">
+        <span class="lesson-no">16.3</span>
+        <span class="lesson-main"><span class="lesson-title">Storage Gateway: on-premises file, block and tape storage backed by AWS</span>
+        <span class="lesson-sum">How Storage Gateway lets on-premises servers keep using NFS, SMB, iSCSI and tape-backup protocols while the data lives in AWS: S3 File Gateway, the retired-for-new-customers FSx File Gateway, Volume Gateway cached versus stored volumes, and Tape Gateway.</span></span>
+        <span class="lesson-len">5 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-transfer-family/">
+        <span class="lesson-no">16.4</span>
+        <span class="lesson-main"><span class="lesson-title">AWS Transfer Family: managed SFTP, FTPS, FTP and AS2 into S3 or EFS</span>
+        <span class="lesson-sum">How Transfer Family gives partners and legacy systems a managed SFTP, FTPS, FTP or AS2 endpoint that writes straight to S3 or EFS, the ways users authenticate, public versus VPC endpoints, and when it is the right answer.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-datasync/">
+        <span class="lesson-no">16.5</span>
+        <span class="lesson-main"><span class="lesson-title">AWS DataSync: moving and syncing large amounts of data, online, with permissions intact</span>
+        <span class="lesson-sum">How DataSync migrates and synchronises data from on-premises NFS, SMB, HDFS and object storage (or other clouds) into S3, EFS and FSx, and between AWS storage services, using an agent, scheduled tasks, metadata preservation and bandwidth limits, and how it differs from Storage Gateway, Transfer Family and Snowball.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-storage-options-compared/">
+        <span class="lesson-no">16.6</span>
+        <span class="lesson-main"><span class="lesson-title">All the AWS storage options compared: picking the right one from the question&#x27;s wording</span>
+        <span class="lesson-sum">One lesson to tie Sections 7, 12 to 14 and 16 together: object, block and file storage side by side, the hybrid and transfer services, a decision path from the question&#x27;s keywords, and a mixed set of practice questions.</span></span>
+        <span class="lesson-len">4 min</span>
       </a></li></ol>
   </details></li><li><details class="sec d-res" id="s17" data-sec="17">
     <summary><span class="sec-no">17</span>
@@ -946,7 +1024,7 @@
         <span class="lesson-main"><span class="lesson-title">Practice questions walkthrough</span></span>
         <span class="lesson-len">not written yet</span></div></li></ol>
   </details></li></ol>
-  <details class="sec-later"><summary>Show 10 sections still being written</summary><ol class="sec-stubs"><li class="sec-stub d-sec" id="s4"><span class="sec-no">4</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM and the AWS CLI</span><span class="sec-meta">7 lessons planned</span></li><li class="sec-stub d-res" id="s11"><span class="sec-no">11</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Classic solutions architectures</span><span class="sec-meta">5 lessons planned</span></li><li class="sec-stub d-perf" id="s16"><span class="sec-no">16</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>AWS storage extras</span><span class="sec-meta">6 lessons planned</span></li><li class="sec-stub d-perf" id="s19"><span class="sec-no">19</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Serverless overview</span><span class="sec-meta">12 lessons planned</span></li><li class="sec-stub d-res" id="s20"><span class="sec-no">20</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Serverless solution architectures</span><span class="sec-meta">4 lessons planned</span></li><li class="sec-stub d-perf" id="s22"><span class="sec-no">22</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Data and analytics</span><span class="sec-meta">10 lessons planned</span></li><li class="sec-stub d-perf" id="s23"><span class="sec-no">23</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Machine learning services</span><span class="sec-meta">3 lessons planned</span></li><li class="sec-stub d-sec" id="s24"><span class="sec-no">24</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>Monitoring and audit</span><span class="sec-meta">8 lessons planned</span></li><li class="sec-stub d-res" id="s29"><span class="sec-no">29</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>More solutions architectures</span><span class="sec-meta">5 lessons planned</span></li><li class="sec-stub d-" id="s31"><span class="sec-no">31</span><span class="sec-title">Well-Architected and whitepapers</span><span class="sec-meta">3 lessons planned</span></li></ol></details>
+  <details class="sec-later"><summary>Show 8 sections still being written</summary><ol class="sec-stubs"><li class="sec-stub d-sec" id="s4"><span class="sec-no">4</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM and the AWS CLI</span><span class="sec-meta">7 lessons planned</span></li><li class="sec-stub d-perf" id="s19"><span class="sec-no">19</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Serverless overview</span><span class="sec-meta">12 lessons planned</span></li><li class="sec-stub d-res" id="s20"><span class="sec-no">20</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Serverless solution architectures</span><span class="sec-meta">4 lessons planned</span></li><li class="sec-stub d-perf" id="s22"><span class="sec-no">22</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Data and analytics</span><span class="sec-meta">10 lessons planned</span></li><li class="sec-stub d-perf" id="s23"><span class="sec-no">23</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Machine learning services</span><span class="sec-meta">3 lessons planned</span></li><li class="sec-stub d-sec" id="s24"><span class="sec-no">24</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>Monitoring and audit</span><span class="sec-meta">8 lessons planned</span></li><li class="sec-stub d-res" id="s29"><span class="sec-no">29</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>More solutions architectures</span><span class="sec-meta">5 lessons planned</span></li><li class="sec-stub d-" id="s31"><span class="sec-no">31</span><span class="sec-title">Well-Architected and whitepapers</span><span class="sec-meta">3 lessons planned</span></li></ol></details>
 </div>
   <nav class="other-tracks" aria-label="Other tracks"><p>Other tracks</p><ul><li><a href="../cjca/">CJCA</a></li><li><a href="../labs/">Labs</a></li><li><a href="../cwes/">CWES</a></li></ul></nav>
 </section>
