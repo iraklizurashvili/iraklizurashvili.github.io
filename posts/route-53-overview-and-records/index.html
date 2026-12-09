@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route 53: hosted zones, record types and what it offers | Irakli Zurashvili</title>
+<meta name="description" content="What Amazon Route 53 is, the two kinds of hosted zone (public and private), how a record is built, the record types and routing policies on offer, pricing basics and the 100% availability SLA.">
+<meta name="author" content="Irakli Zurashvili">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Route 53: hosted zones, record types and what it offers">
+<meta property="og:description" content="What Amazon Route 53 is, the two kinds of hosted zone (public and private), how a record is built, the record types and routing policies on offer, pricing basics and the 100% availability SLA.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Irakli Zurashvili">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://iraklizurashvili.github.io/posts/route-53-overview-and-records/"><meta property="og:url" content="https://iraklizurashvili.github.io/posts/route-53-overview-and-records/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=c6940c4a">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="../../">Irakli Zurashvili</a>
+  <nav aria-label="Site">
+    <a href="../../">Notes</a>
+    <a href="../../about/">About</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="post is-lesson" data-course="aws" data-title="Route 53: hosted zones, record types and what it offers" data-label="Section 10, lesson 2 of 15" data-sec="10">
+  <header class="post-head course-head d-res">
+    <div class="post-head-inner">
+      <p class="crumb"><a href="../../tracks/aws/">AWS SAA</a> <span aria-hidden="true">/</span> <a href="../../tracks/aws/#s10">Section 10: Route 53</a></p>
+      <p class="kicker"><span class="dom-chip">Resilient</span><span>Lesson 2 of 15 &middot; 5 min</span></p>
+      <h1>Route 53: hosted zones, record types and what it offers</h1>
+      <p class="summary">What Amazon Route 53 is, the two kinds of hosted zone (public and private), how a record is built, the record types and routing policies on offer, pricing basics and the 100% availability SLA.</p>
+      <nav class="jumps" aria-label="Jump to"><a href="#hands-on-lab-a-public-zone-and-your-first-records">Lab</a><a href="#worked-practice">Practice questions</a><a href="#the-one-screen-takeaway">Takeaway</a></nav>
+    </div>
+  </header>
+  <div class="post-body has-nav">
+    <details class="cn-wrap" open><summary>Course contents</summary><nav class="course-nav" aria-label="Course contents"><a class="course-nav-title" href="../../tracks/aws/">AWS SAA: all sections</a><details class="cn-module d-"><summary><span class="cn-sec">1</span><span class="cn-name">Introduction</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/saa-c03-start-here/" title="AWS Solutions Architect Associate (SAA-C03): start here"><span class="cn-no">·</span> AWS Solutions Architect Associate (SAA-C03): start here</a></li><li class="cn-planned"><span class="cn-no">1.1</span> How this course works and how to study it</li><li class="cn-planned"><span class="cn-no">1.2</span> Creating your AWS account and setting a budget</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">3</span><span class="cn-name">Getting started with AWS</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/multi-az-vs-multi-region/" title="Multi-AZ vs multi-Region: the question the exam asks ten ways"><span class="cn-no">·</span> Multi-AZ vs multi-Region: the question the exam asks ten ways</a></li><li class="cn-planned"><span class="cn-no">3.1</span> Multi-AZ vs multi-Region</li><li class="cn-planned"><span class="cn-no">3.2</span> A tour of the console and the service map</li></ol></details><details class="cn-module d-cost"><summary><span class="cn-sec">5</span><span class="cn-name">EC2 fundamentals</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/ec2-basics-and-user-data/" title="EC2 basics: what you rent, how it starts and what user data does"><span class="cn-no">5.1</span> EC2 basics and user data</a></li><li><a href="../../posts/ec2-instance-types-and-families/" title="EC2 instance types: reading the names and matching families to workloads"><span class="cn-no">5.2</span> Instance types and families</a></li><li><a href="../../posts/security-groups-and-ports/" title="Security groups: the instance firewall, and the ports you must know"><span class="cn-no">5.3</span> Security groups and the ports to know</a></li><li><a href="../../posts/ssh-instance-connect-and-troubleshooting/" title="Getting into an instance: SSH, EC2 Instance Connect and Session Manager"><span class="cn-no">5.4</span> SSH, EC2 Instance Connect and troubleshooting</a></li><li><a href="../../posts/ec2-instance-roles/" title="Instance roles: giving EC2 permissions without storing keys"><span class="cn-no">5.5</span> Instance roles</a></li><li><a href="../../posts/ec2-purchasing-options/" title="EC2 purchasing options: On-Demand, Reserved, Savings Plans, Dedicated and Capacity Reservations"><span class="cn-no">5.6</span> Purchasing options</a></li><li><a href="../../posts/spot-instances-and-fleets/" title="Spot Instances and Spot Fleets: cheap compute you can lose"><span class="cn-no">5.7</span> Spot Instances and Spot Fleets</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">6</span><span class="cn-name">EC2 at Solutions Architect level</span><span class="cn-count">4/4</span></summary><ol><li><a href="../../posts/private-public-and-elastic-ips/" title="Private, public and Elastic IP addresses"><span class="cn-no">6.1</span> Private, public and Elastic IPs</a></li><li><a href="../../posts/ec2-placement-groups/" title="Placement groups: cluster, spread and partition"><span class="cn-no">6.2</span> Placement groups</a></li><li><a href="../../posts/elastic-network-interfaces/" title="Elastic Network Interfaces: the virtual network card"><span class="cn-no">6.3</span> Elastic Network Interfaces</a></li><li><a href="../../posts/ec2-hibernate/" title="EC2 Hibernate: saving memory to disk to resume fast"><span class="cn-no">6.4</span> EC2 Hibernate</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">7</span><span class="cn-name">EC2 instance storage</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/ebs-volumes/" title="EBS volumes: network drives for EC2"><span class="cn-no">7.1</span> EBS volumes</a></li><li><a href="../../posts/ebs-snapshots-and-recycle-bin/" title="EBS snapshots, Fast Snapshot Restore, Archive and the Recycle Bin"><span class="cn-no">7.2</span> EBS snapshots and Recycle Bin</a></li><li><a href="../../posts/amis/" title="AMIs: building, copying and sharing machine images"><span class="cn-no">7.3</span> AMIs</a></li><li><a href="../../posts/instance-store/" title="Instance Store: very fast, very temporary local disks"><span class="cn-no">7.4</span> Instance Store</a></li><li><a href="../../posts/ebs-volume-types/" title="EBS volume types: gp2/gp3, io1/io2, st1 and sc1"><span class="cn-no">7.5</span> EBS volume types</a></li><li><a href="../../posts/ebs-multi-attach/" title="EBS Multi-Attach: one io1/io2 volume on many instances"><span class="cn-no">7.6</span> EBS Multi-Attach</a></li><li><a href="../../posts/ebs-encryption/" title="EBS encryption: KMS keys, snapshots and encrypting existing volumes"><span class="cn-no">7.7</span> EBS encryption</a></li><li><a href="../../posts/amazon-efs/" title="Amazon EFS: a shared, elastic network file system"><span class="cn-no">7.8</span> Amazon EFS</a></li><li><a href="../../posts/efs-vs-ebs/" title="EFS vs EBS (and instance store): choosing the right EC2 storage"><span class="cn-no">7.9</span> EFS vs EBS</a></li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">8</span><span class="cn-name">High availability and scalability: ELB and ASG</span><span class="cn-count">11/11</span></summary><ol><li><a href="../../posts/scalability-and-high-availability/" title="Scalability and high availability, explained properly"><span class="cn-no">8.1</span> Scalability and high availability explained</a></li><li><a href="../../posts/elastic-load-balancing-overview/" title="Elastic Load Balancing: what it is and how the four types differ"><span class="cn-no">8.2</span> Elastic Load Balancing overview</a></li><li><a href="../../posts/application-load-balancer/" title="Application Load Balancer: layer 7 routing, target groups and rules"><span class="cn-no">8.3</span> Application Load Balancer</a></li><li><a href="../../posts/network-load-balancer/" title="Network Load Balancer: layer 4, static IPs and raw performance"><span class="cn-no">8.4</span> Network Load Balancer</a></li><li><a href="../../posts/gateway-load-balancer/" title="Gateway Load Balancer: scaling third-party security appliances"><span class="cn-no">8.5</span> Gateway Load Balancer</a></li><li><a href="../../posts/sticky-sessions/" title="Sticky sessions: pinning a client to one target, and why to avoid it"><span class="cn-no">8.6</span> Sticky sessions</a></li><li><a href="../../posts/cross-zone-load-balancing/" title="Cross-zone load balancing: the arithmetic and the bill"><span class="cn-no">8.7</span> Cross-zone load balancing</a></li><li><a href="../../posts/tls-certificates-and-sni/" title="TLS certificates on the load balancer: termination, ACM and SNI"><span class="cn-no">8.8</span> SSL/TLS certificates and SNI</a></li><li><a href="../../posts/connection-draining/" title="Connection draining (deregistration delay): leaving without dropping users"><span class="cn-no">8.9</span> Connection draining</a></li><li><a href="../../posts/auto-scaling-groups/" title="Auto Scaling groups: launch templates, health, termination and lifecycle"><span class="cn-no">8.10</span> Auto Scaling Groups</a></li><li><a href="../../posts/auto-scaling-policies/" title="Auto Scaling policies: target tracking, step, scheduled, predictive and cooldowns"><span class="cn-no">8.11</span> Auto Scaling policies and cooldowns</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">9</span><span class="cn-name">RDS, Aurora and ElastiCache</span><span class="cn-count">10/10</span></summary><ol><li><a href="../../posts/rds-overview/" title="Amazon RDS: what the managed relational database does for you"><span class="cn-no">9.1</span> RDS overview</a></li><li><a href="../../posts/rds-read-replicas-vs-multi-az/" title="Read replicas vs Multi-AZ: scaling reads vs surviving failure"><span class="cn-no">9.2</span> Read replicas vs Multi-AZ</a></li><li><a href="../../posts/rds-custom/" title="RDS Custom: managed database with OS and database access"><span class="cn-no">9.3</span> RDS Custom</a></li><li><a href="../../posts/amazon-aurora/" title="Amazon Aurora: the cloud-native relational database"><span class="cn-no">9.4</span> Amazon Aurora</a></li><li><a href="../../posts/aurora-advanced/" title="Aurora advanced: Global Database, Serverless v2, cloning, Backtrack and ML"><span class="cn-no">9.5</span> Aurora advanced: Global, Serverless, cloning</a></li><li><a href="../../posts/rds-backups-snapshots-monitoring/" title="RDS and Aurora backups, snapshots, restores and monitoring"><span class="cn-no">9.6</span> Backups, snapshots and monitoring</a></li><li><a href="../../posts/rds-security/" title="RDS security: encryption, network isolation, authentication and auditing"><span class="cn-no">9.7</span> RDS security</a></li><li><a href="../../posts/rds-proxy/" title="RDS Proxy: pooling connections and surviving failovers"><span class="cn-no">9.8</span> RDS Proxy</a></li><li><a href="../../posts/elasticache/" title="ElastiCache: in-memory caching with Redis and Memcached"><span class="cn-no">9.9</span> ElastiCache</a></li><li><a href="../../posts/elasticache-patterns-and-ports/" title="ElastiCache patterns: lazy loading, write-through, sessions, and a port cheat sheet"><span class="cn-no">9.10</span> ElastiCache patterns and the ports to know</a></li></ol></details><details class="cn-module d-res" open><summary><span class="cn-sec">10</span><span class="cn-name">Route 53</span><span class="cn-count">15/15</span></summary><ol><li><a href="../../posts/dns-fundamentals/" title="DNS fundamentals: how a name becomes an address"><span class="cn-no">10.1</span> DNS fundamentals</a></li><li><a href="../../posts/route-53-overview-and-records/" aria-current="page" class="is-current" title="Route 53: hosted zones, record types and what it offers"><span class="cn-no">10.2</span> Route 53 overview and records</a></li><li><a href="../../posts/dns-ttl/" title="TTL: how long DNS answers are cached"><span class="cn-no">10.3</span> TTL</a></li><li><a href="../../posts/cname-vs-alias/" title="CNAME vs Alias: pointing a name at another name"><span class="cn-no">10.4</span> CNAME vs Alias</a></li><li><a href="../../posts/simple-routing/" title="Simple routing policy: one name, one or more values, no logic"><span class="cn-no">10.5</span> Simple routing</a></li><li><a href="../../posts/weighted-routing/" title="Weighted routing: split traffic by percentage"><span class="cn-no">10.6</span> Weighted routing</a></li><li><a href="../../posts/latency-routing/" title="Latency routing: send each user to the fastest Region"><span class="cn-no">10.7</span> Latency routing</a></li><li><a href="../../posts/route-53-health-checks/" title="Route 53 health checks: endpoint, calculated and CloudWatch-based"><span class="cn-no">10.8</span> Health checks</a></li><li><a href="../../posts/failover-routing/" title="Failover routing: active-passive disaster recovery with DNS"><span class="cn-no">10.9</span> Failover routing</a></li><li><a href="../../posts/geolocation-routing/" title="Geolocation routing: answers by the user&#x27;s country or continent"><span class="cn-no">10.10</span> Geolocation routing</a></li><li><a href="../../posts/geoproximity-routing/" title="Geoproximity routing: distance with an adjustable bias"><span class="cn-no">10.11</span> Geoproximity routing</a></li><li><a href="../../posts/ip-based-routing/" title="IP-based routing: answers chosen by the client&#x27;s CIDR"><span class="cn-no">10.12</span> IP-based routing</a></li><li><a href="../../posts/multi-value-answer-routing/" title="Multi-value answer routing: several healthy answers, client-side balancing"><span class="cn-no">10.13</span> Multi-value answer routing</a></li><li><a href="../../posts/third-party-domains-and-route-53/" title="Third-party domains and Route 53: registrar vs DNS host"><span class="cn-no">10.14</span> Third-party domains and Route 53</a></li><li><a href="../../posts/route-53-resolver-hybrid-dns/" title="Route 53 Resolver and hybrid DNS: inbound and outbound endpoints"><span class="cn-no">10.15</span> Resolver and hybrid DNS</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">12</span><span class="cn-name">Amazon S3: the basics</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/s3-overview/" title="Amazon S3 overview: buckets, objects, keys and the numbers to know"><span class="cn-no">12.1</span> S3 overview</a></li><li><a href="../../posts/s3-bucket-policies/" title="S3 security basics: bucket policies, IAM, Block Public Access and object ownership"><span class="cn-no">12.2</span> Bucket policies</a></li><li><a href="../../posts/s3-static-website-hosting/" title="S3 static website hosting: endpoints, index and error documents, and the 403"><span class="cn-no">12.3</span> Static website hosting</a></li><li><a href="../../posts/s3-versioning/" title="S3 versioning: version IDs, delete markers and recovering from mistakes"><span class="cn-no">12.4</span> Versioning</a></li><li><a href="../../posts/s3-replication/" title="S3 replication: CRR, SRR, Batch Replication and what does not get copied"><span class="cn-no">12.5</span> Replication</a></li><li><a href="../../posts/s3-storage-classes/" title="S3 storage classes: Standard, IA, Glacier tiers and Intelligent-Tiering"><span class="cn-no">12.6</span> Storage classes</a></li><li><a href="../../posts/s3-express-one-zone/" title="S3 Express One Zone: directory buckets for single-digit millisecond access"><span class="cn-no">12.7</span> S3 Express One Zone</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">13</span><span class="cn-name">Advanced S3</span><span class="cn-count">6/6</span></summary><ol><li><a href="../../posts/s3-lifecycle-rules/" title="S3 lifecycle rules and Storage Class Analysis: moving and expiring data automatically"><span class="cn-no">13.1</span> Lifecycle rules and S3 Analytics</a></li><li><a href="../../posts/s3-requester-pays/" title="S3 Requester Pays: sharing large datasets without paying for everyone&#x27;s downloads"><span class="cn-no">13.2</span> Requester Pays</a></li><li><a href="../../posts/s3-event-notifications/" title="S3 event notifications: SNS, SQS, Lambda and EventBridge"><span class="cn-no">13.3</span> Event notifications</a></li><li><a href="../../posts/s3-performance/" title="S3 performance: prefixes, multipart, Transfer Acceleration, byte-range fetches and KMS limits"><span class="cn-no">13.4</span> S3 performance</a></li><li><a href="../../posts/s3-batch-operations/" title="S3 Batch Operations: one job across billions of objects"><span class="cn-no">13.5</span> Batch Operations</a></li><li><a href="../../posts/s3-storage-lens/" title="S3 Storage Lens: organisation-wide storage visibility and recommendations"><span class="cn-no">13.6</span> Storage Lens</a></li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">14</span><span class="cn-name">S3 security</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/s3-encryption/" title="S3 encryption: SSE-S3, SSE-KMS, DSSE-KMS, SSE-C, client-side and in transit"><span class="cn-no">14.1</span> S3 encryption</a></li><li><a href="../../posts/s3-cors/" title="S3 CORS: letting a website on one origin load objects from another"><span class="cn-no">14.2</span> CORS</a></li><li><a href="../../posts/s3-mfa-delete/" title="S3 MFA Delete: requiring a second factor to destroy versions"><span class="cn-no">14.3</span> MFA Delete</a></li><li><a href="../../posts/s3-access-logs/" title="S3 server access logs: recording every request, and the logging loop"><span class="cn-no">14.4</span> Access logs</a></li><li><a href="../../posts/s3-presigned-urls/" title="S3 pre-signed URLs: temporary access to private objects"><span class="cn-no">14.5</span> Pre-signed URLs</a></li><li><a href="../../posts/s3-object-lock/" title="Glacier Vault Lock and S3 Object Lock: write once, read many"><span class="cn-no">14.6</span> Vault Lock and Object Lock</a></li><li><a href="../../posts/s3-access-points/" title="S3 Access Points: one policy per team instead of one giant bucket policy"><span class="cn-no">14.7</span> Access Points</a></li><li><a href="../../posts/s3-multi-region-access-points/" title="S3 Multi-Region Access Points: one global endpoint over buckets in several Regions"><span class="cn-no">14.8</span> Multi-Region Access Points</a></li><li><a href="../../posts/s3-object-lambda/" title="S3 Object Lambda: transforming objects on the way out"><span class="cn-no">14.9</span> S3 Object Lambda</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">15</span><span class="cn-name">CloudFront and Global Accelerator</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/caching-and-content-delivery/" title="Caching and content delivery: CloudFront, ElastiCache and Global Accelerator"><span class="cn-no">·</span> Caching and content delivery: CloudFront, ElastiCache and Global Accelerator</a></li><li class="cn-planned"><span class="cn-no">15.1</span> CloudFront overview</li><li class="cn-planned"><span class="cn-no">15.2</span> Origins: S3 and ALB/EC2</li><li class="cn-planned"><span class="cn-no">15.3</span> Geo restriction and price classes</li><li class="cn-planned"><span class="cn-no">15.4</span> Caching and invalidation</li><li class="cn-planned"><span class="cn-no">15.5</span> AWS Global Accelerator</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">17</span><span class="cn-name">Decoupling: SQS, SNS, Kinesis, MQ</span><span class="cn-count">1/12</span></summary><ol><li><a href="../../posts/decoupling-applications/" title="Decoupling applications: SQS, SNS, EventBridge and Kinesis"><span class="cn-no">·</span> Decoupling applications: SQS, SNS, EventBridge and Kinesis</a></li><li class="cn-planned"><span class="cn-no">17.1</span> Introduction to messaging</li><li class="cn-planned"><span class="cn-no">17.2</span> SQS standard queues</li><li class="cn-planned"><span class="cn-no">17.3</span> Visibility timeout and long polling</li><li class="cn-planned"><span class="cn-no">17.4</span> SQS FIFO queues</li><li class="cn-planned"><span class="cn-no">17.5</span> SQS with Auto Scaling</li><li class="cn-planned"><span class="cn-no">17.6</span> SNS</li><li class="cn-planned"><span class="cn-no">17.7</span> The SNS + SQS fan-out pattern</li><li class="cn-planned"><span class="cn-no">17.8</span> Kinesis Data Streams</li><li class="cn-planned"><span class="cn-no">17.9</span> Data Firehose</li><li class="cn-planned"><span class="cn-no">17.10</span> SQS vs SNS vs Kinesis</li><li class="cn-planned"><span class="cn-no">17.11</span> Amazon MQ</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">18</span><span class="cn-name">Containers on AWS</span><span class="cn-count">1/7</span></summary><ol><li><a href="../../posts/serverless-and-containers/" title="Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate"><span class="cn-no">·</span> Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate</a></li><li class="cn-planned"><span class="cn-no">18.1</span> Docker introduction</li><li class="cn-planned"><span class="cn-no">18.2</span> Amazon ECS</li><li class="cn-planned"><span class="cn-no">18.3</span> ECS scaling and architectures</li><li class="cn-planned"><span class="cn-no">18.4</span> Amazon ECR</li><li class="cn-planned"><span class="cn-no">18.5</span> Amazon EKS</li><li class="cn-planned"><span class="cn-no">18.6</span> ECS Anywhere and EKS Anywhere</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">21</span><span class="cn-name">Databases in AWS</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/dynamodb-and-purpose-built-databases/" title="DynamoDB and the purpose-built databases"><span class="cn-no">·</span> DynamoDB and the purpose-built databases</a></li><li class="cn-planned"><span class="cn-no">21.1</span> Choosing the right database</li><li class="cn-planned"><span class="cn-no">21.2</span> DocumentDB</li><li class="cn-planned"><span class="cn-no">21.3</span> Neptune</li><li class="cn-planned"><span class="cn-no">21.4</span> Keyspaces</li><li class="cn-planned"><span class="cn-no">21.5</span> Timestream</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">25</span><span class="cn-name">IAM: advanced</span><span class="cn-count">1/8</span></summary><ol><li><a href="../../posts/iam-policy-evaluation/" title="Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request"><span class="cn-no">·</span> Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a></li><li class="cn-planned"><span class="cn-no">25.1</span> Organizations and SCPs</li><li class="cn-planned"><span class="cn-no">25.2</span> Advanced policies and conditions</li><li class="cn-planned"><span class="cn-no">25.3</span> Resource-based policies vs roles</li><li class="cn-planned"><span class="cn-no">25.4</span> Policy evaluation logic</li><li class="cn-planned"><span class="cn-no">25.5</span> IAM Identity Center</li><li class="cn-planned"><span class="cn-no">25.6</span> Directory Services</li><li class="cn-planned"><span class="cn-no">25.7</span> Control Tower</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">26</span><span class="cn-name">Security and encryption</span><span class="cn-count">3/17</span></summary><ol><li><a href="../../posts/encryption-and-kms/" title="Encryption and KMS: protecting data at rest and in transit"><span class="cn-no">·</span> Encryption and KMS: protecting data at rest and in transit</a></li><li><a href="../../posts/security-services/" title="Security services: WAF, Shield, GuardDuty and the protection toolkit"><span class="cn-no">·</span> Security services: WAF, Shield, GuardDuty and the protection toolkit</a></li><li><a href="../../posts/guardduty-finding-types/" title="Reading a GuardDuty finding from its name alone"><span class="cn-no">·</span> Reading a GuardDuty finding from its name alone</a></li><li class="cn-planned"><span class="cn-no">26.1</span> Encryption 101</li><li class="cn-planned"><span class="cn-no">26.2</span> KMS</li><li class="cn-planned"><span class="cn-no">26.3</span> KMS multi-Region keys</li><li class="cn-planned"><span class="cn-no">26.4</span> Encrypted replication and AMI sharing</li><li class="cn-planned"><span class="cn-no">26.5</span> SSM Parameter Store</li><li class="cn-planned"><span class="cn-no">26.6</span> Secrets Manager</li><li class="cn-planned"><span class="cn-no">26.7</span> Certificate Manager</li><li class="cn-planned"><span class="cn-no">26.8</span> CloudHSM</li><li class="cn-planned"><span class="cn-no">26.9</span> WAF</li><li class="cn-planned"><span class="cn-no">26.10</span> Shield</li><li class="cn-planned"><span class="cn-no">26.11</span> Firewall Manager</li><li class="cn-planned"><span class="cn-no">26.12</span> GuardDuty</li><li class="cn-planned"><span class="cn-no">26.13</span> Inspector</li><li class="cn-planned"><span class="cn-no">26.14</span> Macie</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">27</span><span class="cn-name">Networking: VPC</span><span class="cn-count">2/19</span></summary><ol><li><a href="../../posts/vpc-networking-fundamentals/" title="VPC networking: subnets, routes and the path a packet takes"><span class="cn-no">·</span> VPC networking: subnets, routes and the path a packet takes</a></li><li><a href="../../posts/connecting-networks/" title="Connecting networks: peering, Transit Gateway, VPN and Direct Connect"><span class="cn-no">·</span> Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></li><li class="cn-planned"><span class="cn-no">27.1</span> CIDR and IP addressing</li><li class="cn-planned"><span class="cn-no">27.2</span> The VPC and the default VPC</li><li class="cn-planned"><span class="cn-no">27.3</span> Subnets</li><li class="cn-planned"><span class="cn-no">27.4</span> Internet gateways and route tables</li><li class="cn-planned"><span class="cn-no">27.5</span> Bastion hosts</li><li class="cn-planned"><span class="cn-no">27.6</span> NAT instances and gateways</li><li class="cn-planned"><span class="cn-no">27.7</span> NACLs vs security groups</li><li class="cn-planned"><span class="cn-no">27.8</span> VPC peering</li><li class="cn-planned"><span class="cn-no">27.9</span> VPC endpoints</li><li class="cn-planned"><span class="cn-no">27.10</span> VPC Flow Logs</li><li class="cn-planned"><span class="cn-no">27.11</span> Site-to-Site VPN</li><li class="cn-planned"><span class="cn-no">27.12</span> Direct Connect</li><li class="cn-planned"><span class="cn-no">27.13</span> Transit Gateway</li><li class="cn-planned"><span class="cn-no">27.14</span> Traffic Mirroring</li><li class="cn-planned"><span class="cn-no">27.15</span> IPv6 and the egress-only gateway</li><li class="cn-planned"><span class="cn-no">27.16</span> Network Firewall</li><li class="cn-planned"><span class="cn-no">27.17</span> Networking costs</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">28</span><span class="cn-name">Disaster recovery and migrations</span><span class="cn-count">1/10</span></summary><ol><li><a href="../../posts/disaster-recovery-strategies/" title="Disaster recovery: RPO, RTO and the four strategies"><span class="cn-no">·</span> Disaster recovery: RPO, RTO and the four strategies</a></li><li class="cn-planned"><span class="cn-no">28.1</span> Disaster recovery strategies</li><li class="cn-planned"><span class="cn-no">28.2</span> Elastic Disaster Recovery</li><li class="cn-planned"><span class="cn-no">28.3</span> Database Migration Service</li><li class="cn-planned"><span class="cn-no">28.4</span> RDS and Aurora migrations</li><li class="cn-planned"><span class="cn-no">28.5</span> On-premises strategies</li><li class="cn-planned"><span class="cn-no">28.6</span> AWS Backup</li><li class="cn-planned"><span class="cn-no">28.7</span> Application Migration Service</li><li class="cn-planned"><span class="cn-no">28.8</span> Transferring large datasets</li><li class="cn-planned"><span class="cn-no">28.9</span> VMware Cloud on AWS</li></ol></details><details class="cn-module d-cost"><summary><span class="cn-sec">30</span><span class="cn-name">Other services</span><span class="cn-count">1/9</span></summary><ol><li><a href="../../posts/cost-optimization/" title="Cost optimization: pricing models and the cheapest right answer"><span class="cn-no">·</span> Cost optimization: pricing models and the cheapest right answer</a></li><li class="cn-planned"><span class="cn-no">30.1</span> CloudFormation</li><li class="cn-planned"><span class="cn-no">30.2</span> SES and Pinpoint</li><li class="cn-planned"><span class="cn-no">30.3</span> Systems Manager Session Manager</li><li class="cn-planned"><span class="cn-no">30.4</span> Cost Explorer and Cost Anomaly Detection</li><li class="cn-planned"><span class="cn-no">30.5</span> Outposts</li><li class="cn-planned"><span class="cn-no">30.6</span> Batch</li><li class="cn-planned"><span class="cn-no">30.7</span> AppFlow and Amplify</li><li class="cn-planned"><span class="cn-no">30.8</span> Instance Scheduler</li></ol></details><details class="cn-module d-"><summary><span class="cn-sec">32</span><span class="cn-name">Preparing for the exam</span><span class="cn-count">1/4</span></summary><ol><li><a href="../../posts/exam-day-strategy/" title="Exam-day strategy and the keyword cheat sheet"><span class="cn-no">·</span> Exam-day strategy and the keyword cheat sheet</a></li><li class="cn-planned"><span class="cn-no">32.1</span> How the exam works</li><li class="cn-planned"><span class="cn-no">32.2</span> Exam strategy and the keyword cheat sheet</li><li class="cn-planned"><span class="cn-no">32.3</span> Practice questions walkthrough</li></ol></details></nav></details>
+    
+    <div class="prose">
+<h2 id="what-route-53-is">What Route 53 is</h2>
+<p><strong>Amazon Route 53</strong> is AWS's <strong>highly available, scalable, managed DNS</strong> service. The name comes from
+<strong>port 53</strong>, the DNS port. It does three jobs:</p>
+<ol>
+<li><strong>Domain registration</strong>: buy and renew domain names.</li>
+<li><strong>Authoritative DNS</strong>: host your DNS records and answer queries for them.</li>
+<li><strong>Health checking and traffic routing</strong>: route users by health, latency, location, weight, and fail
+   over automatically.</li>
+</ol>
+<p>Key facts the exam leans on:</p>
+<ul>
+<li>It is the <strong>only AWS service with a 100% availability SLA</strong>.</li>
+<li>It is <strong>global</strong>: you do not pick a Region, because answers come from a worldwide edge network.</li>
+<li>It is <strong>authoritative</strong>, meaning it is the <strong>final source</strong> for the records you put in it.</li>
+<li>It integrates natively with <strong>ELB, CloudFront, S3 website hosting, API Gateway, Global Accelerator, EC2</strong>,
+  and more.</li>
+</ul>
+<h2 id="hosted-zones">Hosted zones</h2>
+<p>A <strong>hosted zone</strong> is a <strong>container for the records of one domain</strong>. It is the unit you create and pay for.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Public hosted zone</strong></th>
+<th><strong>Private hosted zone</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answers queries from</td>
+<td><strong>the whole internet</strong></td>
+<td>only <strong>VPCs you associate</strong> it with</td>
+</tr>
+<tr>
+<td>For</td>
+<td>public websites and APIs</td>
+<td><strong>internal names</strong> (<code>db.corp.internal</code>)</td>
+</tr>
+<tr>
+<td>Example</td>
+<td><code>example.com</code></td>
+<td><code>internal.example.com</code> visible only in your VPC</td>
+</tr>
+<tr>
+<td>Needs</td>
+<td>public domain (registered anywhere)</td>
+<td>VPC with <strong>DNS hostnames and DNS resolution enabled</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>You can have a public and a private zone with the <strong>same name</strong> (split-horizon DNS): internet users see the
+public records, VPC users see the private ones.</p>
+<p>Cost: about <strong>$0.50 per hosted zone per month</strong>, plus a small charge per million queries. Queries to
+<strong>alias records pointing at AWS resources are free</strong>.</p>
+<h2 id="the-anatomy-of-a-record">The anatomy of a record</h2>
+<p>Every record has:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>the domain or subdomain, <code>www.example.com</code></td>
+</tr>
+<tr>
+<td><strong>Type</strong></td>
+<td>A, AAAA, CNAME, MX, TXT…</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>the address or target (an IP, a hostname)</td>
+</tr>
+<tr>
+<td><strong>TTL</strong></td>
+<td>how long resolvers may cache the answer (lesson 10.3)</td>
+</tr>
+<tr>
+<td><strong>Routing policy</strong></td>
+<td>how Route 53 chooses between several records of the same name</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="record-types-in-route-53">Record types in Route 53</h2>
+<p>The <strong>four you must know cold</strong>: <strong>A</strong>, <strong>AAAA</strong>, <strong>CNAME</strong>, <strong>NS</strong>. Plus: <strong>MX</strong> (mail), <strong>TXT</strong>
+(verification/SPF), <strong>SOA</strong>, <strong>PTR</strong>, <strong>SRV</strong>, <strong>CAA</strong>, <strong>DS</strong>, <strong>NAPTR</strong>, <strong>SPF</strong>. And one Route 53
+specialty:</p>
+<ul>
+<li><strong>Alias record</strong>: a Route 53 extension that points a name at an <strong>AWS resource</strong>, behaving like an A/AAAA
+  record (lesson 10.4).</li>
+</ul>
+<h2 id="routing-policies-at-a-glance">Routing policies at a glance</h2>
+<p>Route 53 can return different answers for the <strong>same name</strong> depending on policy:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>One-line purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simple</strong></td>
+<td>one record, no logic (lesson 10.5)</td>
+</tr>
+<tr>
+<td><strong>Weighted</strong></td>
+<td>split traffic by percentage (10.6)</td>
+</tr>
+<tr>
+<td><strong>Latency</strong></td>
+<td>send users to the lowest-latency Region (10.7)</td>
+</tr>
+<tr>
+<td><strong>Failover</strong></td>
+<td>active/passive with health checks (10.9)</td>
+</tr>
+<tr>
+<td><strong>Geolocation</strong></td>
+<td>by the user's country/continent (10.10)</td>
+</tr>
+<tr>
+<td><strong>Geoproximity</strong></td>
+<td>by distance, with adjustable bias (10.11)</td>
+</tr>
+<tr>
+<td><strong>IP-based</strong></td>
+<td>by the client's IP range (10.12)</td>
+</tr>
+<tr>
+<td><strong>Multi-value</strong></td>
+<td>return several healthy records (10.13)</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout callout-tip">
+<p class="callout-title">Keyword trigger</p>
+<p>"<strong>100% availability SLA</strong>" → <strong>Route 53</strong>. "Resolve <strong>private</strong> names inside a VPC" → <strong>private hosted
+zone</strong>. "Host <strong>DNS records</strong> for a domain" → <strong>hosted zone</strong>.</p>
+</aside>
+<h2 id="route-53-and-your-vpc-a-preview">Route 53 and your VPC (a preview)</h2>
+<p>Inside a VPC the <strong>Amazon-provided DNS resolver</strong> (at the VPC base address plus two, <code>x.x.x.2</code>) answers
+queries. For private zones to work, enable <strong><code>enableDnsHostnames</code></strong> and <strong><code>enableDnsSupport</code></strong> on the VPC.
+Hybrid DNS with on-premises networks is handled by <strong>Route 53 Resolver</strong> (lesson 10.15).</p>
+<h2 id="hands-on-lab-a-public-zone-and-your-first-records">Hands-on lab: a public zone and your first records</h2>
+<p>You can do this with a domain you own, or use a throwaway private zone.</p>
+<ol>
+<li><strong>Route 53 → Hosted zones → Create hosted zone.</strong> Name <code>example.com</code> (use your own domain if you have
+   one), <strong>Public hosted zone</strong>. Open it and note the auto-created <strong>NS</strong> and <strong>SOA</strong> records, with four
+   <strong>name servers</strong>.</li>
+<li><strong>Create record</strong>: Name <code>www</code>, <strong>Type A</strong>, value <code>203.0.113.10</code>, TTL <code>300</code>, routing <strong>Simple</strong>.</li>
+<li>Create a <strong>TXT</strong> record <code>verify</code> with value <code>"lab-test"</code> and an <strong>MX</strong> record <code>10 mail.example.com</code>.</li>
+<li>Test <strong>without needing the domain registered</strong>, by asking Route 53's own name server directly. Use one of
+   the four NS names from step 1:</li>
+</ol>
+<div class="hl"><pre><span></span><code>dig<span class="w"> </span>@ns-123.awsdns-45.com<span class="w"> </span>www.example.com<span class="w"> </span>+short
+</code></pre></div>
+
+<ol start="5">
+<li>Use the console's <strong>Test record</strong> button on a record to see the answer Route 53 would return.</li>
+<li><strong>Private zone:</strong> create a second hosted zone <code>lab.internal</code>, <strong>Private</strong>, and associate it with your
+   default VPC. Add an A record <code>db</code> → <code>10.0.1.25</code>. From an EC2 instance in that VPC run <code>dig db.lab.internal
+   +short</code>: it resolves privately.</li>
+<li>Delete the records (except NS/SOA) and both zones, because zones are billed monthly.</li>
+</ol>
+<div class="hl"><pre><span></span><code>aws<span class="w"> </span>route53<span class="w"> </span>create-hosted-zone<span class="w"> </span>--name<span class="w"> </span>example.com<span class="w"> </span>--caller-reference<span class="w"> </span>lab-<span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span>
+aws<span class="w"> </span>route53<span class="w"> </span>change-resource-record-sets<span class="w"> </span>--hosted-zone-id<span class="w"> </span>ZEXAMPLE<span class="w"> </span>--change-batch<span class="w"> </span>file://change.json
+</code></pre></div>
+
+<h2 id="worked-practice">Worked practice</h2>
+<details class="callout callout-note">
+<summary>Q1. Which AWS service offers a 100% availability SLA?</summary>
+<p><strong>Amazon Route 53.</strong></p>
+</details>
+<details class="callout callout-note">
+<summary>Q2. Internal service names must resolve only inside the company&#x27;s VPCs. What is needed?</summary>
+<p><strong>A Route 53 private hosted zone</strong> associated with those VPCs.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q3. What does a hosted zone contain?</summary>
+<p><strong>The DNS records for a domain</strong> (and its NS and SOA records).</p>
+</details>
+<details class="callout callout-note">
+<summary>Q4. Is Route 53 a regional service?</summary>
+<p><strong>No, it is a global service</strong> that answers from edge locations worldwide.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q5. A private hosted zone does not resolve inside a VPC. What VPC settings should be checked?</summary>
+<p><strong><code>enableDnsHostnames</code> and <code>enableDnsSupport</code></strong> must both be enabled.</p>
+</details>
+<h2 id="the-one-screen-takeaway">The one-screen takeaway</h2>
+<ul>
+<li><strong>Route 53 = managed authoritative DNS + domain registration + health checks/routing</strong>, <strong>global</strong>,
+  <strong>100% SLA</strong>.</li>
+<li><strong>Hosted zone</strong> = container for a domain's records: <strong>public</strong> (internet) or <strong>private</strong> (VPC-only).</li>
+<li>Record = <strong>name, type, value, TTL, routing policy</strong>; know <strong>A, AAAA, CNAME, NS</strong>, and the <strong>Alias</strong>
+  extension.</li>
+<li><strong>Alias queries to AWS resources are free</strong>; hosted zones ≈ <strong>$0.50/month</strong>.</li>
+</ul>
+<h2 id="related-lessons">Related lessons</h2>
+<ul>
+<li>Previous: <a href="../../posts/dns-fundamentals/">10.1 DNS fundamentals</a></li>
+<li>Next: <a href="../../posts/dns-ttl/">10.3 TTL</a></li>
+</ul>
+    </div>
+  </div>
+  <footer class="post-foot">
+    <p class="post-date">Published <time datetime="2026-12-09">9 December 2026</time></p>
+    <ul class="tags" aria-label="Tags"><li><a href="../../?filter=tag%20%3D%3D%20%22aws%22">aws</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22saa-c03%22">saa-c03</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22route-53%22">route-53</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22hosted-zone%22">hosted-zone</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22dns-records%22">dns-records</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22public-zone%22">public-zone</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22private-zone%22">private-zone</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22sla%22">sla</a></li></ul>
+    <nav class="pager" aria-label="More write-ups"><a class="prev" href="../dns-fundamentals/"><span>Previous</span>DNS fundamentals: how a name becomes an address</a><a class="next" href="../dns-ttl/"><span>Next</span>TTL: how long DNS answers are cached</a></nav>
+  </footer>
+</article>
+
+</main>
+<footer class="foot">
+  <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
+  <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
+</footer>
+<script src="../../assets/site.js?v=c6940c4a" defer></script>
+</body>
+</html>

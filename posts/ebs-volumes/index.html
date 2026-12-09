@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EBS volumes: network drives for EC2 | Irakli Zurashvili</title>
+<meta name="description" content="What an Elastic Block Store volume is, why it is tied to one AZ, how attach and detach work, Delete on Termination, resizing a live volume, how billing works, and the questions the exam asks about moving data between AZs.">
+<meta name="author" content="Irakli Zurashvili">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="EBS volumes: network drives for EC2">
+<meta property="og:description" content="What an Elastic Block Store volume is, why it is tied to one AZ, how attach and detach work, Delete on Termination, resizing a live volume, how billing works, and the questions the exam asks about moving data between AZs.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Irakli Zurashvili">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://iraklizurashvili.github.io/posts/ebs-volumes/"><meta property="og:url" content="https://iraklizurashvili.github.io/posts/ebs-volumes/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=c6940c4a">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="../../">Irakli Zurashvili</a>
+  <nav aria-label="Site">
+    <a href="../../">Notes</a>
+    <a href="../../about/">About</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="post is-lesson" data-course="aws" data-title="EBS volumes: network drives for EC2" data-label="Section 7, lesson 1 of 9" data-sec="7">
+  <header class="post-head course-head d-perf">
+    <div class="post-head-inner">
+      <p class="crumb"><a href="../../tracks/aws/">AWS SAA</a> <span aria-hidden="true">/</span> <a href="../../tracks/aws/#s7">Section 7: EC2 instance storage</a></p>
+      <p class="kicker"><span class="dom-chip">High-performing</span><span>Lesson 1 of 9 &middot; 6 min</span></p>
+      <h1>EBS volumes: network drives for EC2</h1>
+      <p class="summary">What an Elastic Block Store volume is, why it is tied to one AZ, how attach and detach work, Delete on Termination, resizing a live volume, how billing works, and the questions the exam asks about moving data between AZs.</p>
+      <nav class="jumps" aria-label="Jump to"><a href="#hands-on-lab-attach-use-move-and-resize">Lab</a><a href="#worked-practice">Practice questions</a><a href="#the-one-screen-takeaway">Takeaway</a></nav>
+    </div>
+  </header>
+  <div class="post-body has-nav">
+    <details class="cn-wrap" open><summary>Course contents</summary><nav class="course-nav" aria-label="Course contents"><a class="course-nav-title" href="../../tracks/aws/">AWS SAA: all sections</a><details class="cn-module d-"><summary><span class="cn-sec">1</span><span class="cn-name">Introduction</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/saa-c03-start-here/" title="AWS Solutions Architect Associate (SAA-C03): start here"><span class="cn-no">·</span> AWS Solutions Architect Associate (SAA-C03): start here</a></li><li class="cn-planned"><span class="cn-no">1.1</span> How this course works and how to study it</li><li class="cn-planned"><span class="cn-no">1.2</span> Creating your AWS account and setting a budget</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">3</span><span class="cn-name">Getting started with AWS</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/multi-az-vs-multi-region/" title="Multi-AZ vs multi-Region: the question the exam asks ten ways"><span class="cn-no">·</span> Multi-AZ vs multi-Region: the question the exam asks ten ways</a></li><li class="cn-planned"><span class="cn-no">3.1</span> Multi-AZ vs multi-Region</li><li class="cn-planned"><span class="cn-no">3.2</span> A tour of the console and the service map</li></ol></details><details class="cn-module d-cost"><summary><span class="cn-sec">5</span><span class="cn-name">EC2 fundamentals</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/ec2-basics-and-user-data/" title="EC2 basics: what you rent, how it starts and what user data does"><span class="cn-no">5.1</span> EC2 basics and user data</a></li><li><a href="../../posts/ec2-instance-types-and-families/" title="EC2 instance types: reading the names and matching families to workloads"><span class="cn-no">5.2</span> Instance types and families</a></li><li><a href="../../posts/security-groups-and-ports/" title="Security groups: the instance firewall, and the ports you must know"><span class="cn-no">5.3</span> Security groups and the ports to know</a></li><li><a href="../../posts/ssh-instance-connect-and-troubleshooting/" title="Getting into an instance: SSH, EC2 Instance Connect and Session Manager"><span class="cn-no">5.4</span> SSH, EC2 Instance Connect and troubleshooting</a></li><li><a href="../../posts/ec2-instance-roles/" title="Instance roles: giving EC2 permissions without storing keys"><span class="cn-no">5.5</span> Instance roles</a></li><li><a href="../../posts/ec2-purchasing-options/" title="EC2 purchasing options: On-Demand, Reserved, Savings Plans, Dedicated and Capacity Reservations"><span class="cn-no">5.6</span> Purchasing options</a></li><li><a href="../../posts/spot-instances-and-fleets/" title="Spot Instances and Spot Fleets: cheap compute you can lose"><span class="cn-no">5.7</span> Spot Instances and Spot Fleets</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">6</span><span class="cn-name">EC2 at Solutions Architect level</span><span class="cn-count">4/4</span></summary><ol><li><a href="../../posts/private-public-and-elastic-ips/" title="Private, public and Elastic IP addresses"><span class="cn-no">6.1</span> Private, public and Elastic IPs</a></li><li><a href="../../posts/ec2-placement-groups/" title="Placement groups: cluster, spread and partition"><span class="cn-no">6.2</span> Placement groups</a></li><li><a href="../../posts/elastic-network-interfaces/" title="Elastic Network Interfaces: the virtual network card"><span class="cn-no">6.3</span> Elastic Network Interfaces</a></li><li><a href="../../posts/ec2-hibernate/" title="EC2 Hibernate: saving memory to disk to resume fast"><span class="cn-no">6.4</span> EC2 Hibernate</a></li></ol></details><details class="cn-module d-perf" open><summary><span class="cn-sec">7</span><span class="cn-name">EC2 instance storage</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/ebs-volumes/" aria-current="page" class="is-current" title="EBS volumes: network drives for EC2"><span class="cn-no">7.1</span> EBS volumes</a></li><li><a href="../../posts/ebs-snapshots-and-recycle-bin/" title="EBS snapshots, Fast Snapshot Restore, Archive and the Recycle Bin"><span class="cn-no">7.2</span> EBS snapshots and Recycle Bin</a></li><li><a href="../../posts/amis/" title="AMIs: building, copying and sharing machine images"><span class="cn-no">7.3</span> AMIs</a></li><li><a href="../../posts/instance-store/" title="Instance Store: very fast, very temporary local disks"><span class="cn-no">7.4</span> Instance Store</a></li><li><a href="../../posts/ebs-volume-types/" title="EBS volume types: gp2/gp3, io1/io2, st1 and sc1"><span class="cn-no">7.5</span> EBS volume types</a></li><li><a href="../../posts/ebs-multi-attach/" title="EBS Multi-Attach: one io1/io2 volume on many instances"><span class="cn-no">7.6</span> EBS Multi-Attach</a></li><li><a href="../../posts/ebs-encryption/" title="EBS encryption: KMS keys, snapshots and encrypting existing volumes"><span class="cn-no">7.7</span> EBS encryption</a></li><li><a href="../../posts/amazon-efs/" title="Amazon EFS: a shared, elastic network file system"><span class="cn-no">7.8</span> Amazon EFS</a></li><li><a href="../../posts/efs-vs-ebs/" title="EFS vs EBS (and instance store): choosing the right EC2 storage"><span class="cn-no">7.9</span> EFS vs EBS</a></li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">8</span><span class="cn-name">High availability and scalability: ELB and ASG</span><span class="cn-count">11/11</span></summary><ol><li><a href="../../posts/scalability-and-high-availability/" title="Scalability and high availability, explained properly"><span class="cn-no">8.1</span> Scalability and high availability explained</a></li><li><a href="../../posts/elastic-load-balancing-overview/" title="Elastic Load Balancing: what it is and how the four types differ"><span class="cn-no">8.2</span> Elastic Load Balancing overview</a></li><li><a href="../../posts/application-load-balancer/" title="Application Load Balancer: layer 7 routing, target groups and rules"><span class="cn-no">8.3</span> Application Load Balancer</a></li><li><a href="../../posts/network-load-balancer/" title="Network Load Balancer: layer 4, static IPs and raw performance"><span class="cn-no">8.4</span> Network Load Balancer</a></li><li><a href="../../posts/gateway-load-balancer/" title="Gateway Load Balancer: scaling third-party security appliances"><span class="cn-no">8.5</span> Gateway Load Balancer</a></li><li><a href="../../posts/sticky-sessions/" title="Sticky sessions: pinning a client to one target, and why to avoid it"><span class="cn-no">8.6</span> Sticky sessions</a></li><li><a href="../../posts/cross-zone-load-balancing/" title="Cross-zone load balancing: the arithmetic and the bill"><span class="cn-no">8.7</span> Cross-zone load balancing</a></li><li><a href="../../posts/tls-certificates-and-sni/" title="TLS certificates on the load balancer: termination, ACM and SNI"><span class="cn-no">8.8</span> SSL/TLS certificates and SNI</a></li><li><a href="../../posts/connection-draining/" title="Connection draining (deregistration delay): leaving without dropping users"><span class="cn-no">8.9</span> Connection draining</a></li><li><a href="../../posts/auto-scaling-groups/" title="Auto Scaling groups: launch templates, health, termination and lifecycle"><span class="cn-no">8.10</span> Auto Scaling Groups</a></li><li><a href="../../posts/auto-scaling-policies/" title="Auto Scaling policies: target tracking, step, scheduled, predictive and cooldowns"><span class="cn-no">8.11</span> Auto Scaling policies and cooldowns</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">9</span><span class="cn-name">RDS, Aurora and ElastiCache</span><span class="cn-count">10/10</span></summary><ol><li><a href="../../posts/rds-overview/" title="Amazon RDS: what the managed relational database does for you"><span class="cn-no">9.1</span> RDS overview</a></li><li><a href="../../posts/rds-read-replicas-vs-multi-az/" title="Read replicas vs Multi-AZ: scaling reads vs surviving failure"><span class="cn-no">9.2</span> Read replicas vs Multi-AZ</a></li><li><a href="../../posts/rds-custom/" title="RDS Custom: managed database with OS and database access"><span class="cn-no">9.3</span> RDS Custom</a></li><li><a href="../../posts/amazon-aurora/" title="Amazon Aurora: the cloud-native relational database"><span class="cn-no">9.4</span> Amazon Aurora</a></li><li><a href="../../posts/aurora-advanced/" title="Aurora advanced: Global Database, Serverless v2, cloning, Backtrack and ML"><span class="cn-no">9.5</span> Aurora advanced: Global, Serverless, cloning</a></li><li><a href="../../posts/rds-backups-snapshots-monitoring/" title="RDS and Aurora backups, snapshots, restores and monitoring"><span class="cn-no">9.6</span> Backups, snapshots and monitoring</a></li><li><a href="../../posts/rds-security/" title="RDS security: encryption, network isolation, authentication and auditing"><span class="cn-no">9.7</span> RDS security</a></li><li><a href="../../posts/rds-proxy/" title="RDS Proxy: pooling connections and surviving failovers"><span class="cn-no">9.8</span> RDS Proxy</a></li><li><a href="../../posts/elasticache/" title="ElastiCache: in-memory caching with Redis and Memcached"><span class="cn-no">9.9</span> ElastiCache</a></li><li><a href="../../posts/elasticache-patterns-and-ports/" title="ElastiCache patterns: lazy loading, write-through, sessions, and a port cheat sheet"><span class="cn-no">9.10</span> ElastiCache patterns and the ports to know</a></li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">10</span><span class="cn-name">Route 53</span><span class="cn-count">15/15</span></summary><ol><li><a href="../../posts/dns-fundamentals/" title="DNS fundamentals: how a name becomes an address"><span class="cn-no">10.1</span> DNS fundamentals</a></li><li><a href="../../posts/route-53-overview-and-records/" title="Route 53: hosted zones, record types and what it offers"><span class="cn-no">10.2</span> Route 53 overview and records</a></li><li><a href="../../posts/dns-ttl/" title="TTL: how long DNS answers are cached"><span class="cn-no">10.3</span> TTL</a></li><li><a href="../../posts/cname-vs-alias/" title="CNAME vs Alias: pointing a name at another name"><span class="cn-no">10.4</span> CNAME vs Alias</a></li><li><a href="../../posts/simple-routing/" title="Simple routing policy: one name, one or more values, no logic"><span class="cn-no">10.5</span> Simple routing</a></li><li><a href="../../posts/weighted-routing/" title="Weighted routing: split traffic by percentage"><span class="cn-no">10.6</span> Weighted routing</a></li><li><a href="../../posts/latency-routing/" title="Latency routing: send each user to the fastest Region"><span class="cn-no">10.7</span> Latency routing</a></li><li><a href="../../posts/route-53-health-checks/" title="Route 53 health checks: endpoint, calculated and CloudWatch-based"><span class="cn-no">10.8</span> Health checks</a></li><li><a href="../../posts/failover-routing/" title="Failover routing: active-passive disaster recovery with DNS"><span class="cn-no">10.9</span> Failover routing</a></li><li><a href="../../posts/geolocation-routing/" title="Geolocation routing: answers by the user&#x27;s country or continent"><span class="cn-no">10.10</span> Geolocation routing</a></li><li><a href="../../posts/geoproximity-routing/" title="Geoproximity routing: distance with an adjustable bias"><span class="cn-no">10.11</span> Geoproximity routing</a></li><li><a href="../../posts/ip-based-routing/" title="IP-based routing: answers chosen by the client&#x27;s CIDR"><span class="cn-no">10.12</span> IP-based routing</a></li><li><a href="../../posts/multi-value-answer-routing/" title="Multi-value answer routing: several healthy answers, client-side balancing"><span class="cn-no">10.13</span> Multi-value answer routing</a></li><li><a href="../../posts/third-party-domains-and-route-53/" title="Third-party domains and Route 53: registrar vs DNS host"><span class="cn-no">10.14</span> Third-party domains and Route 53</a></li><li><a href="../../posts/route-53-resolver-hybrid-dns/" title="Route 53 Resolver and hybrid DNS: inbound and outbound endpoints"><span class="cn-no">10.15</span> Resolver and hybrid DNS</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">12</span><span class="cn-name">Amazon S3: the basics</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/s3-overview/" title="Amazon S3 overview: buckets, objects, keys and the numbers to know"><span class="cn-no">12.1</span> S3 overview</a></li><li><a href="../../posts/s3-bucket-policies/" title="S3 security basics: bucket policies, IAM, Block Public Access and object ownership"><span class="cn-no">12.2</span> Bucket policies</a></li><li><a href="../../posts/s3-static-website-hosting/" title="S3 static website hosting: endpoints, index and error documents, and the 403"><span class="cn-no">12.3</span> Static website hosting</a></li><li><a href="../../posts/s3-versioning/" title="S3 versioning: version IDs, delete markers and recovering from mistakes"><span class="cn-no">12.4</span> Versioning</a></li><li><a href="../../posts/s3-replication/" title="S3 replication: CRR, SRR, Batch Replication and what does not get copied"><span class="cn-no">12.5</span> Replication</a></li><li><a href="../../posts/s3-storage-classes/" title="S3 storage classes: Standard, IA, Glacier tiers and Intelligent-Tiering"><span class="cn-no">12.6</span> Storage classes</a></li><li><a href="../../posts/s3-express-one-zone/" title="S3 Express One Zone: directory buckets for single-digit millisecond access"><span class="cn-no">12.7</span> S3 Express One Zone</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">13</span><span class="cn-name">Advanced S3</span><span class="cn-count">6/6</span></summary><ol><li><a href="../../posts/s3-lifecycle-rules/" title="S3 lifecycle rules and Storage Class Analysis: moving and expiring data automatically"><span class="cn-no">13.1</span> Lifecycle rules and S3 Analytics</a></li><li><a href="../../posts/s3-requester-pays/" title="S3 Requester Pays: sharing large datasets without paying for everyone&#x27;s downloads"><span class="cn-no">13.2</span> Requester Pays</a></li><li><a href="../../posts/s3-event-notifications/" title="S3 event notifications: SNS, SQS, Lambda and EventBridge"><span class="cn-no">13.3</span> Event notifications</a></li><li><a href="../../posts/s3-performance/" title="S3 performance: prefixes, multipart, Transfer Acceleration, byte-range fetches and KMS limits"><span class="cn-no">13.4</span> S3 performance</a></li><li><a href="../../posts/s3-batch-operations/" title="S3 Batch Operations: one job across billions of objects"><span class="cn-no">13.5</span> Batch Operations</a></li><li><a href="../../posts/s3-storage-lens/" title="S3 Storage Lens: organisation-wide storage visibility and recommendations"><span class="cn-no">13.6</span> Storage Lens</a></li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">14</span><span class="cn-name">S3 security</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/s3-encryption/" title="S3 encryption: SSE-S3, SSE-KMS, DSSE-KMS, SSE-C, client-side and in transit"><span class="cn-no">14.1</span> S3 encryption</a></li><li><a href="../../posts/s3-cors/" title="S3 CORS: letting a website on one origin load objects from another"><span class="cn-no">14.2</span> CORS</a></li><li><a href="../../posts/s3-mfa-delete/" title="S3 MFA Delete: requiring a second factor to destroy versions"><span class="cn-no">14.3</span> MFA Delete</a></li><li><a href="../../posts/s3-access-logs/" title="S3 server access logs: recording every request, and the logging loop"><span class="cn-no">14.4</span> Access logs</a></li><li><a href="../../posts/s3-presigned-urls/" title="S3 pre-signed URLs: temporary access to private objects"><span class="cn-no">14.5</span> Pre-signed URLs</a></li><li><a href="../../posts/s3-object-lock/" title="Glacier Vault Lock and S3 Object Lock: write once, read many"><span class="cn-no">14.6</span> Vault Lock and Object Lock</a></li><li><a href="../../posts/s3-access-points/" title="S3 Access Points: one policy per team instead of one giant bucket policy"><span class="cn-no">14.7</span> Access Points</a></li><li><a href="../../posts/s3-multi-region-access-points/" title="S3 Multi-Region Access Points: one global endpoint over buckets in several Regions"><span class="cn-no">14.8</span> Multi-Region Access Points</a></li><li><a href="../../posts/s3-object-lambda/" title="S3 Object Lambda: transforming objects on the way out"><span class="cn-no">14.9</span> S3 Object Lambda</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">15</span><span class="cn-name">CloudFront and Global Accelerator</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/caching-and-content-delivery/" title="Caching and content delivery: CloudFront, ElastiCache and Global Accelerator"><span class="cn-no">·</span> Caching and content delivery: CloudFront, ElastiCache and Global Accelerator</a></li><li class="cn-planned"><span class="cn-no">15.1</span> CloudFront overview</li><li class="cn-planned"><span class="cn-no">15.2</span> Origins: S3 and ALB/EC2</li><li class="cn-planned"><span class="cn-no">15.3</span> Geo restriction and price classes</li><li class="cn-planned"><span class="cn-no">15.4</span> Caching and invalidation</li><li class="cn-planned"><span class="cn-no">15.5</span> AWS Global Accelerator</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">17</span><span class="cn-name">Decoupling: SQS, SNS, Kinesis, MQ</span><span class="cn-count">1/12</span></summary><ol><li><a href="../../posts/decoupling-applications/" title="Decoupling applications: SQS, SNS, EventBridge and Kinesis"><span class="cn-no">·</span> Decoupling applications: SQS, SNS, EventBridge and Kinesis</a></li><li class="cn-planned"><span class="cn-no">17.1</span> Introduction to messaging</li><li class="cn-planned"><span class="cn-no">17.2</span> SQS standard queues</li><li class="cn-planned"><span class="cn-no">17.3</span> Visibility timeout and long polling</li><li class="cn-planned"><span class="cn-no">17.4</span> SQS FIFO queues</li><li class="cn-planned"><span class="cn-no">17.5</span> SQS with Auto Scaling</li><li class="cn-planned"><span class="cn-no">17.6</span> SNS</li><li class="cn-planned"><span class="cn-no">17.7</span> The SNS + SQS fan-out pattern</li><li class="cn-planned"><span class="cn-no">17.8</span> Kinesis Data Streams</li><li class="cn-planned"><span class="cn-no">17.9</span> Data Firehose</li><li class="cn-planned"><span class="cn-no">17.10</span> SQS vs SNS vs Kinesis</li><li class="cn-planned"><span class="cn-no">17.11</span> Amazon MQ</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">18</span><span class="cn-name">Containers on AWS</span><span class="cn-count">1/7</span></summary><ol><li><a href="../../posts/serverless-and-containers/" title="Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate"><span class="cn-no">·</span> Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate</a></li><li class="cn-planned"><span class="cn-no">18.1</span> Docker introduction</li><li class="cn-planned"><span class="cn-no">18.2</span> Amazon ECS</li><li class="cn-planned"><span class="cn-no">18.3</span> ECS scaling and architectures</li><li class="cn-planned"><span class="cn-no">18.4</span> Amazon ECR</li><li class="cn-planned"><span class="cn-no">18.5</span> Amazon EKS</li><li class="cn-planned"><span class="cn-no">18.6</span> ECS Anywhere and EKS Anywhere</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">21</span><span class="cn-name">Databases in AWS</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/dynamodb-and-purpose-built-databases/" title="DynamoDB and the purpose-built databases"><span class="cn-no">·</span> DynamoDB and the purpose-built databases</a></li><li class="cn-planned"><span class="cn-no">21.1</span> Choosing the right database</li><li class="cn-planned"><span class="cn-no">21.2</span> DocumentDB</li><li class="cn-planned"><span class="cn-no">21.3</span> Neptune</li><li class="cn-planned"><span class="cn-no">21.4</span> Keyspaces</li><li class="cn-planned"><span class="cn-no">21.5</span> Timestream</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">25</span><span class="cn-name">IAM: advanced</span><span class="cn-count">1/8</span></summary><ol><li><a href="../../posts/iam-policy-evaluation/" title="Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request"><span class="cn-no">·</span> Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a></li><li class="cn-planned"><span class="cn-no">25.1</span> Organizations and SCPs</li><li class="cn-planned"><span class="cn-no">25.2</span> Advanced policies and conditions</li><li class="cn-planned"><span class="cn-no">25.3</span> Resource-based policies vs roles</li><li class="cn-planned"><span class="cn-no">25.4</span> Policy evaluation logic</li><li class="cn-planned"><span class="cn-no">25.5</span> IAM Identity Center</li><li class="cn-planned"><span class="cn-no">25.6</span> Directory Services</li><li class="cn-planned"><span class="cn-no">25.7</span> Control Tower</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">26</span><span class="cn-name">Security and encryption</span><span class="cn-count">3/17</span></summary><ol><li><a href="../../posts/encryption-and-kms/" title="Encryption and KMS: protecting data at rest and in transit"><span class="cn-no">·</span> Encryption and KMS: protecting data at rest and in transit</a></li><li><a href="../../posts/security-services/" title="Security services: WAF, Shield, GuardDuty and the protection toolkit"><span class="cn-no">·</span> Security services: WAF, Shield, GuardDuty and the protection toolkit</a></li><li><a href="../../posts/guardduty-finding-types/" title="Reading a GuardDuty finding from its name alone"><span class="cn-no">·</span> Reading a GuardDuty finding from its name alone</a></li><li class="cn-planned"><span class="cn-no">26.1</span> Encryption 101</li><li class="cn-planned"><span class="cn-no">26.2</span> KMS</li><li class="cn-planned"><span class="cn-no">26.3</span> KMS multi-Region keys</li><li class="cn-planned"><span class="cn-no">26.4</span> Encrypted replication and AMI sharing</li><li class="cn-planned"><span class="cn-no">26.5</span> SSM Parameter Store</li><li class="cn-planned"><span class="cn-no">26.6</span> Secrets Manager</li><li class="cn-planned"><span class="cn-no">26.7</span> Certificate Manager</li><li class="cn-planned"><span class="cn-no">26.8</span> CloudHSM</li><li class="cn-planned"><span class="cn-no">26.9</span> WAF</li><li class="cn-planned"><span class="cn-no">26.10</span> Shield</li><li class="cn-planned"><span class="cn-no">26.11</span> Firewall Manager</li><li class="cn-planned"><span class="cn-no">26.12</span> GuardDuty</li><li class="cn-planned"><span class="cn-no">26.13</span> Inspector</li><li class="cn-planned"><span class="cn-no">26.14</span> Macie</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">27</span><span class="cn-name">Networking: VPC</span><span class="cn-count">2/19</span></summary><ol><li><a href="../../posts/vpc-networking-fundamentals/" title="VPC networking: subnets, routes and the path a packet takes"><span class="cn-no">·</span> VPC networking: subnets, routes and the path a packet takes</a></li><li><a href="../../posts/connecting-networks/" title="Connecting networks: peering, Transit Gateway, VPN and Direct Connect"><span class="cn-no">·</span> Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></li><li class="cn-planned"><span class="cn-no">27.1</span> CIDR and IP addressing</li><li class="cn-planned"><span class="cn-no">27.2</span> The VPC and the default VPC</li><li class="cn-planned"><span class="cn-no">27.3</span> Subnets</li><li class="cn-planned"><span class="cn-no">27.4</span> Internet gateways and route tables</li><li class="cn-planned"><span class="cn-no">27.5</span> Bastion hosts</li><li class="cn-planned"><span class="cn-no">27.6</span> NAT instances and gateways</li><li class="cn-planned"><span class="cn-no">27.7</span> NACLs vs security groups</li><li class="cn-planned"><span class="cn-no">27.8</span> VPC peering</li><li class="cn-planned"><span class="cn-no">27.9</span> VPC endpoints</li><li class="cn-planned"><span class="cn-no">27.10</span> VPC Flow Logs</li><li class="cn-planned"><span class="cn-no">27.11</span> Site-to-Site VPN</li><li class="cn-planned"><span class="cn-no">27.12</span> Direct Connect</li><li class="cn-planned"><span class="cn-no">27.13</span> Transit Gateway</li><li class="cn-planned"><span class="cn-no">27.14</span> Traffic Mirroring</li><li class="cn-planned"><span class="cn-no">27.15</span> IPv6 and the egress-only gateway</li><li class="cn-planned"><span class="cn-no">27.16</span> Network Firewall</li><li class="cn-planned"><span class="cn-no">27.17</span> Networking costs</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">28</span><span class="cn-name">Disaster recovery and migrations</span><span class="cn-count">1/10</span></summary><ol><li><a href="../../posts/disaster-recovery-strategies/" title="Disaster recovery: RPO, RTO and the four strategies"><span class="cn-no">·</span> Disaster recovery: RPO, RTO and the four strategies</a></li><li class="cn-planned"><span class="cn-no">28.1</span> Disaster recovery strategies</li><li class="cn-planned"><span class="cn-no">28.2</span> Elastic Disaster Recovery</li><li class="cn-planned"><span class="cn-no">28.3</span> Database Migration Service</li><li class="cn-planned"><span class="cn-no">28.4</span> RDS and Aurora migrations</li><li class="cn-planned"><span class="cn-no">28.5</span> On-premises strategies</li><li class="cn-planned"><span class="cn-no">28.6</span> AWS Backup</li><li class="cn-planned"><span class="cn-no">28.7</span> Application Migration Service</li><li class="cn-planned"><span class="cn-no">28.8</span> Transferring large datasets</li><li class="cn-planned"><span class="cn-no">28.9</span> VMware Cloud on AWS</li></ol></details><details class="cn-module d-cost"><summary><span class="cn-sec">30</span><span class="cn-name">Other services</span><span class="cn-count">1/9</span></summary><ol><li><a href="../../posts/cost-optimization/" title="Cost optimization: pricing models and the cheapest right answer"><span class="cn-no">·</span> Cost optimization: pricing models and the cheapest right answer</a></li><li class="cn-planned"><span class="cn-no">30.1</span> CloudFormation</li><li class="cn-planned"><span class="cn-no">30.2</span> SES and Pinpoint</li><li class="cn-planned"><span class="cn-no">30.3</span> Systems Manager Session Manager</li><li class="cn-planned"><span class="cn-no">30.4</span> Cost Explorer and Cost Anomaly Detection</li><li class="cn-planned"><span class="cn-no">30.5</span> Outposts</li><li class="cn-planned"><span class="cn-no">30.6</span> Batch</li><li class="cn-planned"><span class="cn-no">30.7</span> AppFlow and Amplify</li><li class="cn-planned"><span class="cn-no">30.8</span> Instance Scheduler</li></ol></details><details class="cn-module d-"><summary><span class="cn-sec">32</span><span class="cn-name">Preparing for the exam</span><span class="cn-count">1/4</span></summary><ol><li><a href="../../posts/exam-day-strategy/" title="Exam-day strategy and the keyword cheat sheet"><span class="cn-no">·</span> Exam-day strategy and the keyword cheat sheet</a></li><li class="cn-planned"><span class="cn-no">32.1</span> How the exam works</li><li class="cn-planned"><span class="cn-no">32.2</span> Exam strategy and the keyword cheat sheet</li><li class="cn-planned"><span class="cn-no">32.3</span> Practice questions walkthrough</li></ol></details></nav></details>
+    
+    <div class="prose">
+<h2 id="what-an-ebs-volume-is">What an EBS volume is</h2>
+<p>An <strong>Amazon Elastic Block Store (EBS)</strong> volume is a <strong>network-attached drive</strong> you plug into an EC2
+instance. It is <strong>block storage</strong>: the instance sees a raw disk (<code>/dev/xvdf</code>, <code>nvme1n1</code>), formats it with
+a file system, and uses it like any local disk.</p>
+<p>The word <em>network</em> matters. The volume is <strong>not inside the physical server</strong>; it talks to the instance
+over AWS's internal network. That has two consequences you should memorise:</p>
+<ol>
+<li><strong>Persistence.</strong> The volume lives independently of the instance. Terminate the instance and the data
+   can survive (when configured to). Detach it and attach it to another instance and the data follows.</li>
+<li><strong>A little latency</strong>, compared with a disk bolted to the server (which is the <em>instance store</em>, lesson
+   7.4).</li>
+</ol>
+<h2 id="the-properties-that-define-ebs">The properties that define EBS</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bound to one AZ</strong></td>
+<td>a volume in <code>eu-west-1a</code> can attach <strong>only</strong> to instances in <code>eu-west-1a</code></td>
+</tr>
+<tr>
+<td><strong>One instance at a time</strong></td>
+<td>normally attached to <strong>one</strong> instance (exception: io1/io2 <strong>Multi-Attach</strong>, lesson 7.6)</td>
+</tr>
+<tr>
+<td><strong>Instances can have many volumes</strong></td>
+<td>attach several to one instance</td>
+</tr>
+<tr>
+<td><strong>Can exist unattached</strong></td>
+<td>a volume does not need to be attached to be kept (you still pay)</td>
+</tr>
+<tr>
+<td><strong>Provisioned capacity</strong></td>
+<td>you choose <strong>size (GiB)</strong> and, for some types, <strong>IOPS and throughput</strong>, and pay for what you provision, <strong>not for what you use</strong></td>
+</tr>
+<tr>
+<td><strong>Resizable while in use</strong></td>
+<td>grow size, change type, adjust IOPS <strong>without detaching</strong> (Elastic Volumes)</td>
+</tr>
+<tr>
+<td><strong>Persistent</strong></td>
+<td>survives stop/start of the instance</td>
+</tr>
+</tbody>
+</table></div>
+<div class="hl"><pre><span></span><code>AZ a                          AZ b
+ EC2 --- EBS vol-1             EC2 --- EBS vol-2
+ EC2 --- EBS vol-3             (vol-1 cannot attach to the EC2 in AZ b)
+</code></pre></div>
+
+<aside class="callout callout-danger">
+<p class="callout-title">The AZ trap</p>
+<p>"Attach this volume to an instance in a <strong>different AZ</strong>": <strong>impossible</strong>. To move data across AZs you
+take a <strong>snapshot</strong> (lesson 7.2), restore it as a <strong>new volume in the target AZ</strong>, then attach it.
+Snapshots are Regional, volumes are not.</p>
+</aside>
+<h2 id="delete-on-termination">Delete on Termination</h2>
+<p>Each attached volume has a <strong>Delete on Termination</strong> flag:</p>
+<ul>
+<li><strong>Root volume</strong>: <strong>enabled</strong> by default. Terminating the instance deletes it.</li>
+<li><strong>Additional volumes</strong>: <strong>disabled</strong> by default. They survive termination, and keep billing.</li>
+</ul>
+<p>You can change the flag, including on a running instance (CLI or console). Use cases:</p>
+<ul>
+<li>Turn it <strong>off on the root volume</strong> to <strong>keep the OS disk</strong> after termination, for forensics or to recover
+  data.</li>
+<li>Turn it <strong>on for scratch volumes</strong> so they do not linger and cost money.</li>
+</ul>
+<aside class="callout callout-tip">
+<p class="callout-title">Keyword trigger</p>
+<p>"Preserve the <strong>root volume</strong> when the instance is terminated" → <strong>disable Delete on Termination</strong> on
+the root volume. "Unattached volumes appearing in the bill" → forgotten volumes with the flag off.</p>
+</aside>
+<h2 id="billing-in-plain-terms">Billing, in plain terms</h2>
+<p>EBS charges for <strong>provisioned GB-months</strong>, plus provisioned IOPS/throughput on some types, plus
+<strong>snapshot storage</strong>. Key points:</p>
+<ul>
+<li>A <strong>stopped</strong> instance still pays for its volumes.</li>
+<li>An <strong>unattached</strong> volume still pays.</li>
+<li>A volume is billed for its <strong>whole size</strong>, even if it is nearly empty.</li>
+</ul>
+<p>Hunting unused volumes (state <code>available</code>) and <strong>right-sizing</strong> are classic cost moves. <strong>Trusted
+Advisor</strong> and <strong>Compute Optimizer</strong> flag idle or over-provisioned volumes.</p>
+<h2 id="resizing-elastic-volumes">Resizing: Elastic Volumes</h2>
+<p>You can, on a live volume, <strong>increase the size</strong>, <strong>change the volume type</strong> (for example gp2 → gp3) and
+<strong>change provisioned IOPS/throughput</strong>, with no downtime. Things to know:</p>
+<ul>
+<li>You can <strong>grow</strong> a volume but <strong>never shrink</strong> it. To shrink, create a smaller volume and copy the data.</li>
+<li>After growing the volume you must <strong>extend the partition and the file system</strong> inside the OS.</li>
+<li>There is a <strong>cool-down of about six hours</strong> before you can modify the same volume again.</li>
+</ul>
+<h2 id="hands-on-lab-attach-use-move-and-resize">Hands-on lab: attach, use, move and resize</h2>
+<ol>
+<li>Launch an Amazon Linux instance. Note its <strong>AZ</strong> (the subnet decides it).</li>
+<li><strong>EC2 → Volumes → Create volume</strong>: gp3, <code>2 GiB</code>, <strong>the same AZ</strong> as the instance.</li>
+<li><strong>Actions → Attach volume</strong> to the instance as <code>/dev/sdf</code>.</li>
+<li>Connect to the instance (lesson 5.4) and prepare the disk:</li>
+</ol>
+<div class="hl"><pre><span></span><code>lsblk<span class="w">                                   </span><span class="c1"># the new disk appears, e.g. nvme1n1, no mount point</span>
+sudo<span class="w"> </span>file<span class="w"> </span>-s<span class="w"> </span>/dev/nvme1n1<span class="w">               </span><span class="c1"># "data" means no file system yet</span>
+sudo<span class="w"> </span>mkfs<span class="w"> </span>-t<span class="w"> </span>xfs<span class="w"> </span>/dev/nvme1n1
+sudo<span class="w"> </span>mkdir<span class="w"> </span>/data<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>mount<span class="w"> </span>/dev/nvme1n1<span class="w"> </span>/data
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"hello ebs"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/data/hello.txt
+df<span class="w"> </span>-h<span class="w"> </span>/data
+</code></pre></div>
+
+<ol start="5">
+<li><strong>Resize:</strong> back in the console, <strong>Actions → Modify volume</strong>, change <code>2</code> to <code>4</code> GiB. On the instance:</li>
+</ol>
+<div class="hl"><pre><span></span><code>sudo<span class="w"> </span>xfs_growfs<span class="w"> </span>-d<span class="w"> </span>/data
+df<span class="w"> </span>-h<span class="w"> </span>/data<span class="w">                             </span><span class="c1"># now ~4 GiB, file still there</span>
+</code></pre></div>
+
+<ol start="6">
+<li><strong>Persistence:</strong> <code>sudo umount /data</code>, then <strong>detach</strong> the volume and <strong>attach it to a second instance in
+   the same AZ</strong>, mount it, and read <code>hello.txt</code>. Now try to attach it to an instance in <strong>another AZ</strong>: the
+   console will not list it.</li>
+<li>Terminate the instance(s) and delete the volume. Check which volumes disappeared, and which stayed.</li>
+</ol>
+<div class="hl"><pre><span></span><code>aws<span class="w"> </span>ec2<span class="w"> </span>create-volume<span class="w"> </span>--availability-zone<span class="w"> </span>eu-west-1a<span class="w"> </span>--size<span class="w"> </span><span class="m">2</span><span class="w"> </span>--volume-type<span class="w"> </span>gp3
+aws<span class="w"> </span>ec2<span class="w"> </span>attach-volume<span class="w"> </span>--volume-id<span class="w"> </span>vol-EXAMPLE<span class="w"> </span>--instance-id<span class="w"> </span>i-EXAMPLE<span class="w"> </span>--device<span class="w"> </span>/dev/sdf
+aws<span class="w"> </span>ec2<span class="w"> </span>modify-volume<span class="w"> </span>--volume-id<span class="w"> </span>vol-EXAMPLE<span class="w"> </span>--size<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+
+<h2 id="worked-practice">Worked practice</h2>
+<details class="callout callout-note">
+<summary>Q1. An EBS volume is in eu-west-1a. A new instance was launched in eu-west-1b and needs this data. How is it done?</summary>
+<p><strong>Snapshot the volume, create a new volume from the snapshot in eu-west-1b, attach it.</strong> Volumes cannot
+cross AZs; snapshots are Regional.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q2. After an instance was terminated, an extra data volume was still there and kept billing. Why?</summary>
+<p><strong>Delete on Termination is disabled by default on non-root volumes.</strong></p>
+</details>
+<details class="callout callout-note">
+<summary>Q3. A team wants to examine the root disk of a compromised instance after it is terminated. What setting prevents the disk from being deleted?</summary>
+<p><strong>Disable Delete on Termination on the root volume</strong> (before terminating).</p>
+</details>
+<details class="callout callout-note">
+<summary>Q4. A volume is nearly full on a production server and downtime is not allowed. What can be done?</summary>
+<p><strong>Increase the volume size with Elastic Volumes</strong> (no detach), then extend the file system.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q5. Can an EBS volume be shrunk in place?</summary>
+<p><strong>No.</strong> Create a smaller volume, copy the data and swap.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q6. Does a stopped instance still incur EBS charges?</summary>
+<p><strong>Yes.</strong> Volumes are billed for provisioned capacity whether attached, in use, or the instance is stopped.</p>
+</details>
+<h2 id="the-one-screen-takeaway">The one-screen takeaway</h2>
+<ul>
+<li>EBS = <strong>network block drive</strong>, <strong>persistent</strong>, <strong>AZ-bound</strong>, attached to <strong>one instance at a time</strong>
+  (Multi-Attach aside).</li>
+<li><strong>Cross-AZ movement = snapshot → new volume</strong>.</li>
+<li>Billed for <strong>provisioned</strong> size (and IOPS/throughput) <strong>even when idle or unattached</strong>.</li>
+<li><strong>Root volume deletes on termination by default; extra volumes do not.</strong></li>
+<li><strong>Elastic Volumes</strong>: grow, change type/IOPS live; <strong>never shrink</strong>; extend the file system yourself.</li>
+</ul>
+<h2 id="related-lessons">Related lessons</h2>
+<ul>
+<li>Previous: <a href="../../posts/ec2-hibernate/">6.4 EC2 Hibernate</a></li>
+<li>Next: <a href="../../posts/ebs-snapshots-and-recycle-bin/">7.2 EBS snapshots and Recycle Bin</a></li>
+<li>Which drive type to pick: <a href="../../posts/ebs-volume-types/">7.5 EBS volume types</a></li>
+</ul>
+    </div>
+  </div>
+  <footer class="post-foot">
+    <p class="post-date">Published <time datetime="2026-12-09">9 December 2026</time></p>
+    <ul class="tags" aria-label="Tags"><li><a href="../../?filter=tag%20%3D%3D%20%22aws%22">aws</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22saa-c03%22">saa-c03</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22ebs%22">ebs</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22block-storage%22">block-storage</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22az%22">az</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22delete-on-termination%22">delete-on-termination</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22elastic-volumes%22">elastic-volumes</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22storage%22">storage</a></li></ul>
+    <nav class="pager" aria-label="More write-ups"><a class="prev" href="../ec2-hibernate/"><span>Previous</span>EC2 Hibernate: saving memory to disk to resume fast</a><a class="next" href="../ebs-snapshots-and-recycle-bin/"><span>Next</span>EBS snapshots, Fast Snapshot Restore, Archive and the Recycle Bin</a></nav>
+  </footer>
+</article>
+
+</main>
+<footer class="foot">
+  <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
+  <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
+</footer>
+<script src="../../assets/site.js?v=c6940c4a" defer></script>
+</body>
+</html>

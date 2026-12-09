@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EBS volume types: gp2/gp3, io1/io2, st1 and sc1 | Irakli Zurashvili</title>
+<meta name="description" content="The six EBS volume types, what IOPS and throughput mean, how gp3 differs from gp2, when io1/io2 and Block Express are needed, why st1 and sc1 cannot be boot volumes, and a decision table for choosing a type.">
+<meta name="author" content="Irakli Zurashvili">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="EBS volume types: gp2/gp3, io1/io2, st1 and sc1">
+<meta property="og:description" content="The six EBS volume types, what IOPS and throughput mean, how gp3 differs from gp2, when io1/io2 and Block Express are needed, why st1 and sc1 cannot be boot volumes, and a decision table for choosing a type.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Irakli Zurashvili">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://iraklizurashvili.github.io/posts/ebs-volume-types/"><meta property="og:url" content="https://iraklizurashvili.github.io/posts/ebs-volume-types/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=c6940c4a">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="../../">Irakli Zurashvili</a>
+  <nav aria-label="Site">
+    <a href="../../">Notes</a>
+    <a href="../../about/">About</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="post is-lesson" data-course="aws" data-title="EBS volume types: gp2/gp3, io1/io2, st1 and sc1" data-label="Section 7, lesson 5 of 9" data-sec="7">
+  <header class="post-head course-head d-perf">
+    <div class="post-head-inner">
+      <p class="crumb"><a href="../../tracks/aws/">AWS SAA</a> <span aria-hidden="true">/</span> <a href="../../tracks/aws/#s7">Section 7: EC2 instance storage</a></p>
+      <p class="kicker"><span class="dom-chip">High-performing</span><span>Lesson 5 of 9 &middot; 6 min</span></p>
+      <h1>EBS volume types: gp2/gp3, io1/io2, st1 and sc1</h1>
+      <p class="summary">The six EBS volume types, what IOPS and throughput mean, how gp3 differs from gp2, when io1/io2 and Block Express are needed, why st1 and sc1 cannot be boot volumes, and a decision table for choosing a type.</p>
+      <nav class="jumps" aria-label="Jump to"><a href="#hands-on-lab-compare-migrate-and-tune">Lab</a><a href="#worked-practice">Practice questions</a><a href="#the-one-screen-takeaway">Takeaway</a></nav>
+    </div>
+  </header>
+  <div class="post-body has-nav">
+    <details class="cn-wrap" open><summary>Course contents</summary><nav class="course-nav" aria-label="Course contents"><a class="course-nav-title" href="../../tracks/aws/">AWS SAA: all sections</a><details class="cn-module d-"><summary><span class="cn-sec">1</span><span class="cn-name">Introduction</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/saa-c03-start-here/" title="AWS Solutions Architect Associate (SAA-C03): start here"><span class="cn-no">·</span> AWS Solutions Architect Associate (SAA-C03): start here</a></li><li class="cn-planned"><span class="cn-no">1.1</span> How this course works and how to study it</li><li class="cn-planned"><span class="cn-no">1.2</span> Creating your AWS account and setting a budget</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">3</span><span class="cn-name">Getting started with AWS</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/multi-az-vs-multi-region/" title="Multi-AZ vs multi-Region: the question the exam asks ten ways"><span class="cn-no">·</span> Multi-AZ vs multi-Region: the question the exam asks ten ways</a></li><li class="cn-planned"><span class="cn-no">3.1</span> Multi-AZ vs multi-Region</li><li class="cn-planned"><span class="cn-no">3.2</span> A tour of the console and the service map</li></ol></details><details class="cn-module d-cost"><summary><span class="cn-sec">5</span><span class="cn-name">EC2 fundamentals</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/ec2-basics-and-user-data/" title="EC2 basics: what you rent, how it starts and what user data does"><span class="cn-no">5.1</span> EC2 basics and user data</a></li><li><a href="../../posts/ec2-instance-types-and-families/" title="EC2 instance types: reading the names and matching families to workloads"><span class="cn-no">5.2</span> Instance types and families</a></li><li><a href="../../posts/security-groups-and-ports/" title="Security groups: the instance firewall, and the ports you must know"><span class="cn-no">5.3</span> Security groups and the ports to know</a></li><li><a href="../../posts/ssh-instance-connect-and-troubleshooting/" title="Getting into an instance: SSH, EC2 Instance Connect and Session Manager"><span class="cn-no">5.4</span> SSH, EC2 Instance Connect and troubleshooting</a></li><li><a href="../../posts/ec2-instance-roles/" title="Instance roles: giving EC2 permissions without storing keys"><span class="cn-no">5.5</span> Instance roles</a></li><li><a href="../../posts/ec2-purchasing-options/" title="EC2 purchasing options: On-Demand, Reserved, Savings Plans, Dedicated and Capacity Reservations"><span class="cn-no">5.6</span> Purchasing options</a></li><li><a href="../../posts/spot-instances-and-fleets/" title="Spot Instances and Spot Fleets: cheap compute you can lose"><span class="cn-no">5.7</span> Spot Instances and Spot Fleets</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">6</span><span class="cn-name">EC2 at Solutions Architect level</span><span class="cn-count">4/4</span></summary><ol><li><a href="../../posts/private-public-and-elastic-ips/" title="Private, public and Elastic IP addresses"><span class="cn-no">6.1</span> Private, public and Elastic IPs</a></li><li><a href="../../posts/ec2-placement-groups/" title="Placement groups: cluster, spread and partition"><span class="cn-no">6.2</span> Placement groups</a></li><li><a href="../../posts/elastic-network-interfaces/" title="Elastic Network Interfaces: the virtual network card"><span class="cn-no">6.3</span> Elastic Network Interfaces</a></li><li><a href="../../posts/ec2-hibernate/" title="EC2 Hibernate: saving memory to disk to resume fast"><span class="cn-no">6.4</span> EC2 Hibernate</a></li></ol></details><details class="cn-module d-perf" open><summary><span class="cn-sec">7</span><span class="cn-name">EC2 instance storage</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/ebs-volumes/" title="EBS volumes: network drives for EC2"><span class="cn-no">7.1</span> EBS volumes</a></li><li><a href="../../posts/ebs-snapshots-and-recycle-bin/" title="EBS snapshots, Fast Snapshot Restore, Archive and the Recycle Bin"><span class="cn-no">7.2</span> EBS snapshots and Recycle Bin</a></li><li><a href="../../posts/amis/" title="AMIs: building, copying and sharing machine images"><span class="cn-no">7.3</span> AMIs</a></li><li><a href="../../posts/instance-store/" title="Instance Store: very fast, very temporary local disks"><span class="cn-no">7.4</span> Instance Store</a></li><li><a href="../../posts/ebs-volume-types/" aria-current="page" class="is-current" title="EBS volume types: gp2/gp3, io1/io2, st1 and sc1"><span class="cn-no">7.5</span> EBS volume types</a></li><li><a href="../../posts/ebs-multi-attach/" title="EBS Multi-Attach: one io1/io2 volume on many instances"><span class="cn-no">7.6</span> EBS Multi-Attach</a></li><li><a href="../../posts/ebs-encryption/" title="EBS encryption: KMS keys, snapshots and encrypting existing volumes"><span class="cn-no">7.7</span> EBS encryption</a></li><li><a href="../../posts/amazon-efs/" title="Amazon EFS: a shared, elastic network file system"><span class="cn-no">7.8</span> Amazon EFS</a></li><li><a href="../../posts/efs-vs-ebs/" title="EFS vs EBS (and instance store): choosing the right EC2 storage"><span class="cn-no">7.9</span> EFS vs EBS</a></li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">8</span><span class="cn-name">High availability and scalability: ELB and ASG</span><span class="cn-count">11/11</span></summary><ol><li><a href="../../posts/scalability-and-high-availability/" title="Scalability and high availability, explained properly"><span class="cn-no">8.1</span> Scalability and high availability explained</a></li><li><a href="../../posts/elastic-load-balancing-overview/" title="Elastic Load Balancing: what it is and how the four types differ"><span class="cn-no">8.2</span> Elastic Load Balancing overview</a></li><li><a href="../../posts/application-load-balancer/" title="Application Load Balancer: layer 7 routing, target groups and rules"><span class="cn-no">8.3</span> Application Load Balancer</a></li><li><a href="../../posts/network-load-balancer/" title="Network Load Balancer: layer 4, static IPs and raw performance"><span class="cn-no">8.4</span> Network Load Balancer</a></li><li><a href="../../posts/gateway-load-balancer/" title="Gateway Load Balancer: scaling third-party security appliances"><span class="cn-no">8.5</span> Gateway Load Balancer</a></li><li><a href="../../posts/sticky-sessions/" title="Sticky sessions: pinning a client to one target, and why to avoid it"><span class="cn-no">8.6</span> Sticky sessions</a></li><li><a href="../../posts/cross-zone-load-balancing/" title="Cross-zone load balancing: the arithmetic and the bill"><span class="cn-no">8.7</span> Cross-zone load balancing</a></li><li><a href="../../posts/tls-certificates-and-sni/" title="TLS certificates on the load balancer: termination, ACM and SNI"><span class="cn-no">8.8</span> SSL/TLS certificates and SNI</a></li><li><a href="../../posts/connection-draining/" title="Connection draining (deregistration delay): leaving without dropping users"><span class="cn-no">8.9</span> Connection draining</a></li><li><a href="../../posts/auto-scaling-groups/" title="Auto Scaling groups: launch templates, health, termination and lifecycle"><span class="cn-no">8.10</span> Auto Scaling Groups</a></li><li><a href="../../posts/auto-scaling-policies/" title="Auto Scaling policies: target tracking, step, scheduled, predictive and cooldowns"><span class="cn-no">8.11</span> Auto Scaling policies and cooldowns</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">9</span><span class="cn-name">RDS, Aurora and ElastiCache</span><span class="cn-count">10/10</span></summary><ol><li><a href="../../posts/rds-overview/" title="Amazon RDS: what the managed relational database does for you"><span class="cn-no">9.1</span> RDS overview</a></li><li><a href="../../posts/rds-read-replicas-vs-multi-az/" title="Read replicas vs Multi-AZ: scaling reads vs surviving failure"><span class="cn-no">9.2</span> Read replicas vs Multi-AZ</a></li><li><a href="../../posts/rds-custom/" title="RDS Custom: managed database with OS and database access"><span class="cn-no">9.3</span> RDS Custom</a></li><li><a href="../../posts/amazon-aurora/" title="Amazon Aurora: the cloud-native relational database"><span class="cn-no">9.4</span> Amazon Aurora</a></li><li><a href="../../posts/aurora-advanced/" title="Aurora advanced: Global Database, Serverless v2, cloning, Backtrack and ML"><span class="cn-no">9.5</span> Aurora advanced: Global, Serverless, cloning</a></li><li><a href="../../posts/rds-backups-snapshots-monitoring/" title="RDS and Aurora backups, snapshots, restores and monitoring"><span class="cn-no">9.6</span> Backups, snapshots and monitoring</a></li><li><a href="../../posts/rds-security/" title="RDS security: encryption, network isolation, authentication and auditing"><span class="cn-no">9.7</span> RDS security</a></li><li><a href="../../posts/rds-proxy/" title="RDS Proxy: pooling connections and surviving failovers"><span class="cn-no">9.8</span> RDS Proxy</a></li><li><a href="../../posts/elasticache/" title="ElastiCache: in-memory caching with Redis and Memcached"><span class="cn-no">9.9</span> ElastiCache</a></li><li><a href="../../posts/elasticache-patterns-and-ports/" title="ElastiCache patterns: lazy loading, write-through, sessions, and a port cheat sheet"><span class="cn-no">9.10</span> ElastiCache patterns and the ports to know</a></li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">10</span><span class="cn-name">Route 53</span><span class="cn-count">15/15</span></summary><ol><li><a href="../../posts/dns-fundamentals/" title="DNS fundamentals: how a name becomes an address"><span class="cn-no">10.1</span> DNS fundamentals</a></li><li><a href="../../posts/route-53-overview-and-records/" title="Route 53: hosted zones, record types and what it offers"><span class="cn-no">10.2</span> Route 53 overview and records</a></li><li><a href="../../posts/dns-ttl/" title="TTL: how long DNS answers are cached"><span class="cn-no">10.3</span> TTL</a></li><li><a href="../../posts/cname-vs-alias/" title="CNAME vs Alias: pointing a name at another name"><span class="cn-no">10.4</span> CNAME vs Alias</a></li><li><a href="../../posts/simple-routing/" title="Simple routing policy: one name, one or more values, no logic"><span class="cn-no">10.5</span> Simple routing</a></li><li><a href="../../posts/weighted-routing/" title="Weighted routing: split traffic by percentage"><span class="cn-no">10.6</span> Weighted routing</a></li><li><a href="../../posts/latency-routing/" title="Latency routing: send each user to the fastest Region"><span class="cn-no">10.7</span> Latency routing</a></li><li><a href="../../posts/route-53-health-checks/" title="Route 53 health checks: endpoint, calculated and CloudWatch-based"><span class="cn-no">10.8</span> Health checks</a></li><li><a href="../../posts/failover-routing/" title="Failover routing: active-passive disaster recovery with DNS"><span class="cn-no">10.9</span> Failover routing</a></li><li><a href="../../posts/geolocation-routing/" title="Geolocation routing: answers by the user&#x27;s country or continent"><span class="cn-no">10.10</span> Geolocation routing</a></li><li><a href="../../posts/geoproximity-routing/" title="Geoproximity routing: distance with an adjustable bias"><span class="cn-no">10.11</span> Geoproximity routing</a></li><li><a href="../../posts/ip-based-routing/" title="IP-based routing: answers chosen by the client&#x27;s CIDR"><span class="cn-no">10.12</span> IP-based routing</a></li><li><a href="../../posts/multi-value-answer-routing/" title="Multi-value answer routing: several healthy answers, client-side balancing"><span class="cn-no">10.13</span> Multi-value answer routing</a></li><li><a href="../../posts/third-party-domains-and-route-53/" title="Third-party domains and Route 53: registrar vs DNS host"><span class="cn-no">10.14</span> Third-party domains and Route 53</a></li><li><a href="../../posts/route-53-resolver-hybrid-dns/" title="Route 53 Resolver and hybrid DNS: inbound and outbound endpoints"><span class="cn-no">10.15</span> Resolver and hybrid DNS</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">12</span><span class="cn-name">Amazon S3: the basics</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/s3-overview/" title="Amazon S3 overview: buckets, objects, keys and the numbers to know"><span class="cn-no">12.1</span> S3 overview</a></li><li><a href="../../posts/s3-bucket-policies/" title="S3 security basics: bucket policies, IAM, Block Public Access and object ownership"><span class="cn-no">12.2</span> Bucket policies</a></li><li><a href="../../posts/s3-static-website-hosting/" title="S3 static website hosting: endpoints, index and error documents, and the 403"><span class="cn-no">12.3</span> Static website hosting</a></li><li><a href="../../posts/s3-versioning/" title="S3 versioning: version IDs, delete markers and recovering from mistakes"><span class="cn-no">12.4</span> Versioning</a></li><li><a href="../../posts/s3-replication/" title="S3 replication: CRR, SRR, Batch Replication and what does not get copied"><span class="cn-no">12.5</span> Replication</a></li><li><a href="../../posts/s3-storage-classes/" title="S3 storage classes: Standard, IA, Glacier tiers and Intelligent-Tiering"><span class="cn-no">12.6</span> Storage classes</a></li><li><a href="../../posts/s3-express-one-zone/" title="S3 Express One Zone: directory buckets for single-digit millisecond access"><span class="cn-no">12.7</span> S3 Express One Zone</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">13</span><span class="cn-name">Advanced S3</span><span class="cn-count">6/6</span></summary><ol><li><a href="../../posts/s3-lifecycle-rules/" title="S3 lifecycle rules and Storage Class Analysis: moving and expiring data automatically"><span class="cn-no">13.1</span> Lifecycle rules and S3 Analytics</a></li><li><a href="../../posts/s3-requester-pays/" title="S3 Requester Pays: sharing large datasets without paying for everyone&#x27;s downloads"><span class="cn-no">13.2</span> Requester Pays</a></li><li><a href="../../posts/s3-event-notifications/" title="S3 event notifications: SNS, SQS, Lambda and EventBridge"><span class="cn-no">13.3</span> Event notifications</a></li><li><a href="../../posts/s3-performance/" title="S3 performance: prefixes, multipart, Transfer Acceleration, byte-range fetches and KMS limits"><span class="cn-no">13.4</span> S3 performance</a></li><li><a href="../../posts/s3-batch-operations/" title="S3 Batch Operations: one job across billions of objects"><span class="cn-no">13.5</span> Batch Operations</a></li><li><a href="../../posts/s3-storage-lens/" title="S3 Storage Lens: organisation-wide storage visibility and recommendations"><span class="cn-no">13.6</span> Storage Lens</a></li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">14</span><span class="cn-name">S3 security</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/s3-encryption/" title="S3 encryption: SSE-S3, SSE-KMS, DSSE-KMS, SSE-C, client-side and in transit"><span class="cn-no">14.1</span> S3 encryption</a></li><li><a href="../../posts/s3-cors/" title="S3 CORS: letting a website on one origin load objects from another"><span class="cn-no">14.2</span> CORS</a></li><li><a href="../../posts/s3-mfa-delete/" title="S3 MFA Delete: requiring a second factor to destroy versions"><span class="cn-no">14.3</span> MFA Delete</a></li><li><a href="../../posts/s3-access-logs/" title="S3 server access logs: recording every request, and the logging loop"><span class="cn-no">14.4</span> Access logs</a></li><li><a href="../../posts/s3-presigned-urls/" title="S3 pre-signed URLs: temporary access to private objects"><span class="cn-no">14.5</span> Pre-signed URLs</a></li><li><a href="../../posts/s3-object-lock/" title="Glacier Vault Lock and S3 Object Lock: write once, read many"><span class="cn-no">14.6</span> Vault Lock and Object Lock</a></li><li><a href="../../posts/s3-access-points/" title="S3 Access Points: one policy per team instead of one giant bucket policy"><span class="cn-no">14.7</span> Access Points</a></li><li><a href="../../posts/s3-multi-region-access-points/" title="S3 Multi-Region Access Points: one global endpoint over buckets in several Regions"><span class="cn-no">14.8</span> Multi-Region Access Points</a></li><li><a href="../../posts/s3-object-lambda/" title="S3 Object Lambda: transforming objects on the way out"><span class="cn-no">14.9</span> S3 Object Lambda</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">15</span><span class="cn-name">CloudFront and Global Accelerator</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/caching-and-content-delivery/" title="Caching and content delivery: CloudFront, ElastiCache and Global Accelerator"><span class="cn-no">·</span> Caching and content delivery: CloudFront, ElastiCache and Global Accelerator</a></li><li class="cn-planned"><span class="cn-no">15.1</span> CloudFront overview</li><li class="cn-planned"><span class="cn-no">15.2</span> Origins: S3 and ALB/EC2</li><li class="cn-planned"><span class="cn-no">15.3</span> Geo restriction and price classes</li><li class="cn-planned"><span class="cn-no">15.4</span> Caching and invalidation</li><li class="cn-planned"><span class="cn-no">15.5</span> AWS Global Accelerator</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">17</span><span class="cn-name">Decoupling: SQS, SNS, Kinesis, MQ</span><span class="cn-count">1/12</span></summary><ol><li><a href="../../posts/decoupling-applications/" title="Decoupling applications: SQS, SNS, EventBridge and Kinesis"><span class="cn-no">·</span> Decoupling applications: SQS, SNS, EventBridge and Kinesis</a></li><li class="cn-planned"><span class="cn-no">17.1</span> Introduction to messaging</li><li class="cn-planned"><span class="cn-no">17.2</span> SQS standard queues</li><li class="cn-planned"><span class="cn-no">17.3</span> Visibility timeout and long polling</li><li class="cn-planned"><span class="cn-no">17.4</span> SQS FIFO queues</li><li class="cn-planned"><span class="cn-no">17.5</span> SQS with Auto Scaling</li><li class="cn-planned"><span class="cn-no">17.6</span> SNS</li><li class="cn-planned"><span class="cn-no">17.7</span> The SNS + SQS fan-out pattern</li><li class="cn-planned"><span class="cn-no">17.8</span> Kinesis Data Streams</li><li class="cn-planned"><span class="cn-no">17.9</span> Data Firehose</li><li class="cn-planned"><span class="cn-no">17.10</span> SQS vs SNS vs Kinesis</li><li class="cn-planned"><span class="cn-no">17.11</span> Amazon MQ</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">18</span><span class="cn-name">Containers on AWS</span><span class="cn-count">1/7</span></summary><ol><li><a href="../../posts/serverless-and-containers/" title="Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate"><span class="cn-no">·</span> Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate</a></li><li class="cn-planned"><span class="cn-no">18.1</span> Docker introduction</li><li class="cn-planned"><span class="cn-no">18.2</span> Amazon ECS</li><li class="cn-planned"><span class="cn-no">18.3</span> ECS scaling and architectures</li><li class="cn-planned"><span class="cn-no">18.4</span> Amazon ECR</li><li class="cn-planned"><span class="cn-no">18.5</span> Amazon EKS</li><li class="cn-planned"><span class="cn-no">18.6</span> ECS Anywhere and EKS Anywhere</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">21</span><span class="cn-name">Databases in AWS</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/dynamodb-and-purpose-built-databases/" title="DynamoDB and the purpose-built databases"><span class="cn-no">·</span> DynamoDB and the purpose-built databases</a></li><li class="cn-planned"><span class="cn-no">21.1</span> Choosing the right database</li><li class="cn-planned"><span class="cn-no">21.2</span> DocumentDB</li><li class="cn-planned"><span class="cn-no">21.3</span> Neptune</li><li class="cn-planned"><span class="cn-no">21.4</span> Keyspaces</li><li class="cn-planned"><span class="cn-no">21.5</span> Timestream</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">25</span><span class="cn-name">IAM: advanced</span><span class="cn-count">1/8</span></summary><ol><li><a href="../../posts/iam-policy-evaluation/" title="Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request"><span class="cn-no">·</span> Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a></li><li class="cn-planned"><span class="cn-no">25.1</span> Organizations and SCPs</li><li class="cn-planned"><span class="cn-no">25.2</span> Advanced policies and conditions</li><li class="cn-planned"><span class="cn-no">25.3</span> Resource-based policies vs roles</li><li class="cn-planned"><span class="cn-no">25.4</span> Policy evaluation logic</li><li class="cn-planned"><span class="cn-no">25.5</span> IAM Identity Center</li><li class="cn-planned"><span class="cn-no">25.6</span> Directory Services</li><li class="cn-planned"><span class="cn-no">25.7</span> Control Tower</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">26</span><span class="cn-name">Security and encryption</span><span class="cn-count">3/17</span></summary><ol><li><a href="../../posts/encryption-and-kms/" title="Encryption and KMS: protecting data at rest and in transit"><span class="cn-no">·</span> Encryption and KMS: protecting data at rest and in transit</a></li><li><a href="../../posts/security-services/" title="Security services: WAF, Shield, GuardDuty and the protection toolkit"><span class="cn-no">·</span> Security services: WAF, Shield, GuardDuty and the protection toolkit</a></li><li><a href="../../posts/guardduty-finding-types/" title="Reading a GuardDuty finding from its name alone"><span class="cn-no">·</span> Reading a GuardDuty finding from its name alone</a></li><li class="cn-planned"><span class="cn-no">26.1</span> Encryption 101</li><li class="cn-planned"><span class="cn-no">26.2</span> KMS</li><li class="cn-planned"><span class="cn-no">26.3</span> KMS multi-Region keys</li><li class="cn-planned"><span class="cn-no">26.4</span> Encrypted replication and AMI sharing</li><li class="cn-planned"><span class="cn-no">26.5</span> SSM Parameter Store</li><li class="cn-planned"><span class="cn-no">26.6</span> Secrets Manager</li><li class="cn-planned"><span class="cn-no">26.7</span> Certificate Manager</li><li class="cn-planned"><span class="cn-no">26.8</span> CloudHSM</li><li class="cn-planned"><span class="cn-no">26.9</span> WAF</li><li class="cn-planned"><span class="cn-no">26.10</span> Shield</li><li class="cn-planned"><span class="cn-no">26.11</span> Firewall Manager</li><li class="cn-planned"><span class="cn-no">26.12</span> GuardDuty</li><li class="cn-planned"><span class="cn-no">26.13</span> Inspector</li><li class="cn-planned"><span class="cn-no">26.14</span> Macie</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">27</span><span class="cn-name">Networking: VPC</span><span class="cn-count">2/19</span></summary><ol><li><a href="../../posts/vpc-networking-fundamentals/" title="VPC networking: subnets, routes and the path a packet takes"><span class="cn-no">·</span> VPC networking: subnets, routes and the path a packet takes</a></li><li><a href="../../posts/connecting-networks/" title="Connecting networks: peering, Transit Gateway, VPN and Direct Connect"><span class="cn-no">·</span> Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></li><li class="cn-planned"><span class="cn-no">27.1</span> CIDR and IP addressing</li><li class="cn-planned"><span class="cn-no">27.2</span> The VPC and the default VPC</li><li class="cn-planned"><span class="cn-no">27.3</span> Subnets</li><li class="cn-planned"><span class="cn-no">27.4</span> Internet gateways and route tables</li><li class="cn-planned"><span class="cn-no">27.5</span> Bastion hosts</li><li class="cn-planned"><span class="cn-no">27.6</span> NAT instances and gateways</li><li class="cn-planned"><span class="cn-no">27.7</span> NACLs vs security groups</li><li class="cn-planned"><span class="cn-no">27.8</span> VPC peering</li><li class="cn-planned"><span class="cn-no">27.9</span> VPC endpoints</li><li class="cn-planned"><span class="cn-no">27.10</span> VPC Flow Logs</li><li class="cn-planned"><span class="cn-no">27.11</span> Site-to-Site VPN</li><li class="cn-planned"><span class="cn-no">27.12</span> Direct Connect</li><li class="cn-planned"><span class="cn-no">27.13</span> Transit Gateway</li><li class="cn-planned"><span class="cn-no">27.14</span> Traffic Mirroring</li><li class="cn-planned"><span class="cn-no">27.15</span> IPv6 and the egress-only gateway</li><li class="cn-planned"><span class="cn-no">27.16</span> Network Firewall</li><li class="cn-planned"><span class="cn-no">27.17</span> Networking costs</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">28</span><span class="cn-name">Disaster recovery and migrations</span><span class="cn-count">1/10</span></summary><ol><li><a href="../../posts/disaster-recovery-strategies/" title="Disaster recovery: RPO, RTO and the four strategies"><span class="cn-no">·</span> Disaster recovery: RPO, RTO and the four strategies</a></li><li class="cn-planned"><span class="cn-no">28.1</span> Disaster recovery strategies</li><li class="cn-planned"><span class="cn-no">28.2</span> Elastic Disaster Recovery</li><li class="cn-planned"><span class="cn-no">28.3</span> Database Migration Service</li><li class="cn-planned"><span class="cn-no">28.4</span> RDS and Aurora migrations</li><li class="cn-planned"><span class="cn-no">28.5</span> On-premises strategies</li><li class="cn-planned"><span class="cn-no">28.6</span> AWS Backup</li><li class="cn-planned"><span class="cn-no">28.7</span> Application Migration Service</li><li class="cn-planned"><span class="cn-no">28.8</span> Transferring large datasets</li><li class="cn-planned"><span class="cn-no">28.9</span> VMware Cloud on AWS</li></ol></details><details class="cn-module d-cost"><summary><span class="cn-sec">30</span><span class="cn-name">Other services</span><span class="cn-count">1/9</span></summary><ol><li><a href="../../posts/cost-optimization/" title="Cost optimization: pricing models and the cheapest right answer"><span class="cn-no">·</span> Cost optimization: pricing models and the cheapest right answer</a></li><li class="cn-planned"><span class="cn-no">30.1</span> CloudFormation</li><li class="cn-planned"><span class="cn-no">30.2</span> SES and Pinpoint</li><li class="cn-planned"><span class="cn-no">30.3</span> Systems Manager Session Manager</li><li class="cn-planned"><span class="cn-no">30.4</span> Cost Explorer and Cost Anomaly Detection</li><li class="cn-planned"><span class="cn-no">30.5</span> Outposts</li><li class="cn-planned"><span class="cn-no">30.6</span> Batch</li><li class="cn-planned"><span class="cn-no">30.7</span> AppFlow and Amplify</li><li class="cn-planned"><span class="cn-no">30.8</span> Instance Scheduler</li></ol></details><details class="cn-module d-"><summary><span class="cn-sec">32</span><span class="cn-name">Preparing for the exam</span><span class="cn-count">1/4</span></summary><ol><li><a href="../../posts/exam-day-strategy/" title="Exam-day strategy and the keyword cheat sheet"><span class="cn-no">·</span> Exam-day strategy and the keyword cheat sheet</a></li><li class="cn-planned"><span class="cn-no">32.1</span> How the exam works</li><li class="cn-planned"><span class="cn-no">32.2</span> Exam strategy and the keyword cheat sheet</li><li class="cn-planned"><span class="cn-no">32.3</span> Practice questions walkthrough</li></ol></details></nav></details>
+    
+    <div class="prose">
+<h2 id="two-numbers-describe-a-disk">Two numbers describe a disk</h2>
+<p>Before picking a volume type you need two measures:</p>
+<ul>
+<li><strong>IOPS</strong> (input/output operations per second): how many <strong>small</strong> reads/writes per second. It matters
+  for <strong>databases</strong> and anything doing lots of random access.</li>
+<li><strong>Throughput</strong> (MB/s): how much <strong>data</strong> flows per second. It matters for <strong>streaming, big sequential
+  reads/writes</strong>, data warehouses and log processing.</li>
+</ul>
+<p>Then a technology split: <strong>SSD</strong> volumes are good at random small I/O (IOPS); <strong>HDD</strong> volumes are cheap
+and good at large sequential I/O (throughput).</p>
+<h2 id="the-six-types">The six types</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Medium</th>
+<th>Use</th>
+<th>Max IOPS</th>
+<th>Max throughput</th>
+<th>Can be a boot volume?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>gp3</strong></td>
+<td>SSD</td>
+<td><strong>general purpose, default</strong></td>
+<td>16,000</td>
+<td>1,000 MB/s</td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td><strong>gp2</strong></td>
+<td>SSD</td>
+<td>general purpose (older)</td>
+<td>16,000</td>
+<td>250 MB/s</td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td><strong>io2 / io2 Block Express</strong></td>
+<td>SSD</td>
+<td><strong>critical, high-IOPS</strong> databases</td>
+<td>64,000 (<strong>256,000</strong> Block Express)</td>
+<td>1,000 MB/s (4,000 Block Express)</td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td><strong>io1</strong></td>
+<td>SSD</td>
+<td>high-IOPS (older)</td>
+<td>64,000</td>
+<td>1,000 MB/s</td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td><strong>st1</strong></td>
+<td>HDD</td>
+<td><strong>throughput-optimised</strong>, big data</td>
+<td>500</td>
+<td>500 MB/s</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td><strong>sc1</strong></td>
+<td>HDD</td>
+<td><strong>cold</strong>, lowest cost</td>
+<td>250</td>
+<td>250 MB/s</td>
+<td><strong>no</strong></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout callout-tip">
+<p class="callout-title">One rule to memorise</p>
+<p><strong>Only gp2, gp3, io1 and io2 can be boot (root) volumes.</strong> <strong>st1 and sc1 cannot.</strong></p>
+</aside>
+<h3 id="general-purpose-ssd-gp3-and-gp2">General purpose SSD: gp3 and gp2</h3>
+<p><strong>gp3</strong> is the modern default. Its big idea: <strong>IOPS and throughput are independent of size.</strong></p>
+<ul>
+<li>Baseline <strong>3,000 IOPS</strong> and <strong>125 MB/s included for any size</strong>, from 1 GiB up to 16 TiB.</li>
+<li>You can <strong>provision up to 16,000 IOPS and 1,000 MB/s</strong> and pay only for the extra.</li>
+<li>About <strong>20% cheaper per GB than gp2</strong>.</li>
+</ul>
+<p><strong>gp2</strong> (the older one) ties performance to size:</p>
+<ul>
+<li><strong>3 IOPS per GiB</strong>, a floor of 100 and a ceiling of 16,000 (reached at about 5,334 GiB).</li>
+<li>It can <strong>burst</strong> to 3,000 IOPS on small volumes using a <strong>credit bucket</strong> of I/O credits. Run out and
+  you fall back to the baseline.</li>
+<li>So to get more IOPS on gp2 you had to <strong>buy more space</strong> you did not need.</li>
+</ul>
+<aside class="callout callout-tip">
+<p class="callout-title">Keyword trigger</p>
+<p>"<strong>Most cost-effective</strong> general-purpose SSD", "decouple performance from capacity" → <strong>gp3</strong>. "Boot
+volume, dev/test, small databases" → <strong>gp3</strong> (or gp2).</p>
+</aside>
+<h3 id="provisioned-iops-ssd-io1-and-io2">Provisioned IOPS SSD: io1 and io2</h3>
+<p>For <strong>I/O-intensive, latency-sensitive</strong> workloads, mainly <strong>databases</strong>, where you must <strong>guarantee</strong> the
+IOPS regardless of size.</p>
+<ul>
+<li>You <strong>provision</strong> IOPS independently (io2 up to 500 IOPS per GiB, io1 up to 50 per GiB).</li>
+<li><strong>io2</strong> has <strong>higher durability (99.999%)</strong> vs 99.8–99.9% for the other types, and the same price per
+  GB as io1, so it replaces io1.</li>
+<li><strong>io2 Block Express</strong> is for the very top: <strong>sub-millisecond latency</strong>, up to <strong>256,000 IOPS</strong>,
+  <strong>4,000 MB/s</strong> and <strong>64 TiB</strong>, available on Nitro <strong>R5b/X2/M7i-type</strong> instances.</li>
+<li>Only io1/io2 support <strong>Multi-Attach</strong> (lesson 7.6).</li>
+</ul>
+<aside class="callout callout-tip">
+<p class="callout-title">Keyword trigger</p>
+<p>"<strong>More than 16,000 IOPS</strong> from one volume", "<strong>sustained high IOPS</strong>, I/O-intensive database",
+"<strong>highest durability</strong>" → <strong>io2 / Block Express</strong>. "Needs <strong>Multi-Attach</strong>" → <strong>io1/io2</strong>.</p>
+</aside>
+<h3 id="hdd-st1-and-sc1">HDD: st1 and sc1</h3>
+<p>Magnetic, cheap, <strong>throughput-oriented</strong>, with <strong>large sequential</strong> access. They have <strong>small IOPS</strong> (500
+and 250) so they are wrong for random-access workloads.</p>
+<ul>
+<li><strong>st1 Throughput Optimised HDD</strong>: <strong>frequently accessed</strong> big data, data warehouses, <strong>log
+  processing</strong>, Kafka, MapReduce. Up to 500 MB/s.</li>
+<li><strong>sc1 Cold HDD</strong>: <strong>lowest cost</strong>, for <strong>infrequently accessed</strong> data where cost matters most.</li>
+<li>Size: <strong>125 GiB to 16 TiB</strong> each.</li>
+<li><strong>Never the root volume.</strong></li>
+</ul>
+<aside class="callout callout-tip">
+<p class="callout-title">Keyword trigger</p>
+<p>"<strong>Streaming workload, large sequential reads</strong>, big data, log processing, throughput" → <strong>st1</strong>.
+"<strong>Lowest cost</strong>, infrequently accessed data, no performance needs" → <strong>sc1</strong>.</p>
+</aside>
+<h2 id="choosing-a-type-a-decision-table">Choosing a type: a decision table</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>The scenario says…</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General workload, boot volume, dev/test</td>
+<td><strong>gp3</strong></td>
+</tr>
+<tr>
+<td>Need up to 16,000 IOPS and steady cost</td>
+<td><strong>gp3 (provision IOPS)</strong></td>
+</tr>
+<tr>
+<td><strong>&gt; 16,000 IOPS</strong>, sustained, critical DB</td>
+<td><strong>io2 (Block Express)</strong></td>
+</tr>
+<tr>
+<td><strong>Multi-Attach</strong></td>
+<td><strong>io1/io2</strong></td>
+</tr>
+<tr>
+<td><strong>Big sequential</strong>, throughput, data warehouse/logs</td>
+<td><strong>st1</strong></td>
+</tr>
+<tr>
+<td>Cheapest storage, rarely accessed</td>
+<td><strong>sc1</strong></td>
+</tr>
+<tr>
+<td><strong>Temporary</strong>, absolutely fastest, rebuildable</td>
+<td><strong>Instance store</strong> (lesson 7.4)</td>
+</tr>
+<tr>
+<td>Shared file system across many instances</td>
+<td><strong>EFS</strong> (lesson 7.8), not EBS</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout callout-danger">
+<p class="callout-title">Common wrong answers</p>
+<ul>
+<li>Choosing <strong>io2</strong> when <strong>gp3</strong> already meets the IOPS: costs more for nothing.</li>
+<li>Choosing <strong>st1/sc1</strong> for a <strong>boot volume</strong> or a <strong>random-IO database</strong>: unsupported or slow.</li>
+<li>Believing <strong>gp2 performance can be set independently of size</strong>: that is <strong>gp3</strong>.</li>
+</ul>
+</aside>
+<h2 id="hands-on-lab-compare-migrate-and-tune">Hands-on lab: compare, migrate and tune</h2>
+<ol>
+<li>Create two 10 GiB volumes: one <strong>gp3</strong>, one <strong>gp2</strong>. Open <strong>Modify volume</strong> on the gp3 and see the <strong>IOPS</strong>
+   and <strong>throughput</strong> fields you can raise independently. Do the same on the gp2: there is no such field.</li>
+<li>Open <strong>Create volume</strong> and choose <strong>io2</strong>: observe the <strong>Provisioned IOPS</strong> field and the IOPS-per-GiB
+   ratio message. Choose <strong>st1</strong>: note the <strong>125 GiB minimum</strong>.</li>
+<li>Try to select an <strong>st1</strong> volume as the <strong>root volume</strong> in the <strong>Launch instance</strong> wizard: it is not
+   offered.</li>
+<li><strong>Migrate in place:</strong> attach the gp2 volume to an instance, then <strong>Modify volume → Volume type: gp3</strong> and
+   apply. The volume changes type with <strong>no downtime</strong>. Check progress in the <code>Volume state</code>.</li>
+<li>Benchmark with <code>fio</code> (as in lesson 7.4) before and after raising gp3 IOPS to see the difference.</li>
+<li>Delete the test volumes.</li>
+</ol>
+<div class="hl"><pre><span></span><code>aws<span class="w"> </span>ec2<span class="w"> </span>create-volume<span class="w"> </span>--availability-zone<span class="w"> </span>eu-west-1a<span class="w"> </span>--size<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--volume-type<span class="w"> </span>gp3<span class="w"> </span>--iops<span class="w"> </span><span class="m">6000</span><span class="w"> </span>--throughput<span class="w"> </span><span class="m">500</span>
+aws<span class="w"> </span>ec2<span class="w"> </span>modify-volume<span class="w"> </span>--volume-id<span class="w"> </span>vol-EXAMPLE<span class="w"> </span>--volume-type<span class="w"> </span>gp3
+</code></pre></div>
+
+<h2 id="worked-practice">Worked practice</h2>
+<details class="callout callout-note">
+<summary>Q1. A team needs the cheapest SSD volume for a general application and wants to adjust IOPS without adding space. What type?</summary>
+<p><strong>gp3.</strong> IOPS and throughput are independent of size.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q2. A transactional database needs a sustained 40,000 IOPS on a single volume with low latency. What type?</summary>
+<p><strong>io2</strong> (provisioned IOPS SSD). gp3 stops at 16,000.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q3. A big-data job streams large sequential files and cost matters; the volume is not a boot volume. What type?</summary>
+<p><strong>st1</strong> (throughput-optimised HDD).</p>
+</details>
+<details class="callout callout-note">
+<summary>Q4. Which volume types can serve as an instance&#x27;s boot volume?</summary>
+<p><strong>gp2, gp3, io1 and io2.</strong> Not st1 or sc1.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q5. Volumes were created as gp2 and the team wants to lower cost and raise IOPS without downtime. What do they do?</summary>
+<p><strong>Modify the volumes to gp3</strong> using Elastic Volumes. No detach or downtime.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q6. An archive volume is read once a quarter and should cost as little as possible. What type?</summary>
+<p><strong>sc1</strong> (cold HDD), or snapshots for pure archival.</p>
+</details>
+<h2 id="the-one-screen-takeaway">The one-screen takeaway</h2>
+<ul>
+<li><strong>gp3</strong> default: 3,000 IOPS / 125 MB/s baseline, up to <strong>16,000 / 1,000</strong>, <strong>independent of size</strong>,
+  cheaper than gp2. <strong>gp2</strong>: 3 IOPS/GiB, burst credits.</li>
+<li><strong>io2 / Block Express</strong>: <strong>&gt; 16,000 IOPS</strong> (up to 64,000 / 256,000), <strong>99.999% durability</strong>, <strong>Multi-
+  Attach</strong> (io1/io2).</li>
+<li><strong>st1</strong> = throughput HDD, <strong>sc1</strong> = cold HDD; <strong>not bootable</strong>; low IOPS.</li>
+<li><strong>Boot volumes: gp2, gp3, io1, io2 only.</strong></li>
+<li>Change type live with <strong>Elastic Volumes</strong>.</li>
+</ul>
+<h2 id="related-lessons">Related lessons</h2>
+<ul>
+<li>Previous: <a href="../../posts/instance-store/">7.4 Instance Store</a></li>
+<li>Next: <a href="../../posts/ebs-multi-attach/">7.6 EBS Multi-Attach</a></li>
+<li>Basics: <a href="../../posts/ebs-volumes/">7.1 EBS volumes</a></li>
+</ul>
+    </div>
+  </div>
+  <footer class="post-foot">
+    <p class="post-date">Published <time datetime="2026-12-09">9 December 2026</time></p>
+    <ul class="tags" aria-label="Tags"><li><a href="../../?filter=tag%20%3D%3D%20%22aws%22">aws</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22saa-c03%22">saa-c03</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22ebs%22">ebs</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22gp3%22">gp3</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22gp2%22">gp2</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22io2%22">io2</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22st1%22">st1</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22sc1%22">sc1</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22iops%22">iops</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22throughput%22">throughput</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22ssd%22">ssd</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22hdd%22">hdd</a></li></ul>
+    <nav class="pager" aria-label="More write-ups"><a class="prev" href="../instance-store/"><span>Previous</span>Instance Store: very fast, very temporary local disks</a><a class="next" href="../ebs-multi-attach/"><span>Next</span>EBS Multi-Attach: one io1/io2 volume on many instances</a></nav>
+  </footer>
+</article>
+
+</main>
+<footer class="foot">
+  <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
+  <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
+</footer>
+<script src="../../assets/site.js?v=c6940c4a" defer></script>
+</body>
+</html>

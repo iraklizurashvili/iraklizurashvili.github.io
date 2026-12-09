@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open, closed, filtered: reading Nmap from the packets up | Irakli Zurashvili</title>
+<meta name="description" content="What Nmap actually sends and receives before it prints open, closed or filtered, using --packet-trace and --reason to watch it happen, and the scan routine I use on every box.">
+<meta name="author" content="Irakli Zurashvili">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Open, closed, filtered: reading Nmap from the packets up">
+<meta property="og:description" content="What Nmap actually sends and receives before it prints open, closed or filtered, using --packet-trace and --reason to watch it happen, and the scan routine I use on every box.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Irakli Zurashvili">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://iraklizurashvili.github.io/posts/nmap-port-states/"><meta property="og:url" content="https://iraklizurashvili.github.io/posts/nmap-port-states/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=c6940c4a">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="../../">Irakli Zurashvili</a>
+  <nav aria-label="Site">
+    <a href="../../">Notes</a>
+    <a href="../../about/">About</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="post is-lesson" data-course="labs" data-title="Open, closed, filtered: reading Nmap from the packets up" data-label="" data-sec="">
+  <header class="post-head course-head d-">
+    <div class="post-head-inner">
+      <p class="crumb"><a href="../../tracks/labs/">Labs</a> <span aria-hidden="true">/</span> <a href="../../?filter=topic%20%3D%3D%20%22nmap%22">Nmap</a></p>
+      <p class="kicker"><span> &middot; 5 min</span></p>
+      <h1>Open, closed, filtered: reading Nmap from the packets up</h1>
+      <p class="summary">What Nmap actually sends and receives before it prints open, closed or filtered, using --packet-trace and --reason to watch it happen, and the scan routine I use on every box.</p>
+      
+    </div>
+  </header>
+  <div class="post-body has-nav">
+    <details class="cn-wrap" open><summary>Course contents</summary><nav class="course-nav" aria-label="Course contents"><a class="course-nav-title" href="../../tracks/labs/">Labs: all sections</a><details class="cn-module d-"><summary><span class="cn-sec">25</span><span class="cn-name">IAM: advanced</span><span class="cn-count">1/1</span></summary><ol><li><a href="../../posts/iam-policy-evaluation/" title="Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request"><span class="cn-no">·</span> Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a></li></ol></details><details class="cn-module d-"><summary><span class="cn-sec">26</span><span class="cn-name">Security &amp; encryption</span><span class="cn-count">1/1</span></summary><ol><li><a href="../../posts/guardduty-finding-types/" title="Reading a GuardDuty finding from its name alone"><span class="cn-no">·</span> Reading a GuardDuty finding from its name alone</a></li></ol></details></nav></details>
+    
+    <div class="prose">
+<h2 id="why-bother">Why bother</h2>
+<p>Nmap prints a port state in one word, but that word comes from a specific reply to a specific packet. If you know what came back, you can tell a closed port from a firewall, notice when a scan is lying to you, and pick the right scan when the default one stalls. This post is my notes on that, cleaned up.</p>
+<h2 id="the-handshake-done-properly">The handshake, done properly</h2>
+<p>A TCP connection opens with three packets:</p>
+<ol>
+<li>Client sends <strong>SYN</strong> ("I'd like to talk, here's my starting sequence number").</li>
+<li>Server replies <strong>SYN-ACK</strong> ("fine, here's mine, and I got yours").</li>
+<li>Client sends <strong>ACK</strong>. The connection is open.</li>
+</ol>
+<p>Closing is a separate exchange: each side sends <strong>FIN</strong> and the other <strong>ACK</strong>s it (often FIN and ACK share a packet). And <strong>RST</strong> is an abrupt "no": the port isn't accepting connections, or the connection is being killed.</p>
+<aside class="callout callout-note">
+<p class="callout-title">A correction to my old notes</p>
+<p>I once wrote down the handshake as FIN, FIN-ACK, ACK. That's the shape of a <em>close</em>, not an open. Getting this straight is what makes the rest of Nmap make sense.</p>
+</aside>
+<h2 id="syn-scan-ss-the-default-when-youre-root">SYN scan (<code>-sS</code>): the default when you're root</h2>
+<p>Nmap sends a SYN and judges by what comes back. It never completes the handshake, which is why it's called a half-open scan.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reply to the SYN</th>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SYN-ACK</td>
+<td><code>open</code></td>
+<td>Something is listening. Nmap answers RST instead of ACK, so no session is created.</td>
+</tr>
+<tr>
+<td>RST (usually RST-ACK)</td>
+<td><code>closed</code></td>
+<td>The host is up and the port is reachable, but nothing listens on it.</td>
+</tr>
+<tr>
+<td>Nothing, even after a retry</td>
+<td><code>filtered</code></td>
+<td>Something dropped the packet. Usually a firewall.</td>
+</tr>
+<tr>
+<td>ICMP unreachable (type 3, code 1, 2, 3, 9, 10 or 13)</td>
+<td><code>filtered</code></td>
+<td>A firewall or router actively rejected it.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>-sS</code> needs raw sockets, so it requires root (or Administrator with Npcap). Without them, Nmap falls back to <code>-sT</code>.</p>
+<h2 id="watching-it-happen">Watching it happen</h2>
+<p>Three flags turn Nmap from a black box into a packet log:</p>
+<ul>
+<li><code>--packet-trace</code> prints every packet sent and received.</li>
+<li><code>--reason</code> adds the reply that decided each state.</li>
+<li><code>-Pn -n --disable-arp-ping</code> skips host discovery, DNS and ARP, so the trace only shows the port probe.</li>
+</ul>
+<div class="hl"><pre><span></span><code>sudo<span class="w"> </span>nmap<span class="w"> </span><span class="m">10</span>.129.0.15<span class="w"> </span>-p<span class="w"> </span><span class="m">21</span>,22,139<span class="w"> </span>--packet-trace<span class="w"> </span>--reason<span class="w"> </span>-Pn<span class="w"> </span>-n<span class="w"> </span>--disable-arp-ping
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code>SENT (0.04s) TCP 10.10.14.8:51334 &gt; 10.129.0.15:22 S ...
+RCVD (0.06s) TCP 10.129.0.15:22 &gt; 10.10.14.8:51334 SA ...
+SENT (0.04s) TCP 10.10.14.8:51334 &gt; 10.129.0.15:21 S ...
+RCVD (0.05s) TCP 10.129.0.15:21 &gt; 10.10.14.8:51334 RA ...
+SENT (0.04s) TCP 10.10.14.8:51334 &gt; 10.129.0.15:139 S ...
+SENT (1.05s) TCP 10.10.14.8:51335 &gt; 10.129.0.15:139 S ...
+
+PORT    STATE    SERVICE     REASON
+21/tcp  closed   ftp         reset ttl 63
+22/tcp  open     ssh         syn-ack ttl 63
+139/tcp filtered netbios-ssn no-response
+</code></pre></div>
+
+<p>Port 22 answered <code>SA</code> (SYN-ACK): open. Port 21 answered <code>RA</code> (RST-ACK): closed. Port 139 never answered, so Nmap sent a second SYN a second later, gave up, and called it filtered. That retry is also why filtered ports make scans slow.</p>
+<h2 id="connect-scan-st">Connect scan (<code>-sT</code>)</h2>
+<p><code>-sT</code> asks the operating system to make a normal connection, so it finishes the full handshake. It's accurate and doesn't need root, but every open port gets a real connection that the target's service can log. It's the least quiet option, and the politest one, because services see an ordinary client rather than half-open junk.</p>
+<h2 id="udp-su-is-a-different-game">UDP (<code>-sU</code>) is a different game</h2>
+<p>UDP has no handshake, so there's no SYN-ACK to wait for. Nmap sends a probe and reads silence as best it can:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reply</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A UDP response</td>
+<td><code>open</code></td>
+</tr>
+<tr>
+<td>ICMP port unreachable (type 3, code 3)</td>
+<td><code>closed</code></td>
+</tr>
+<tr>
+<td>Other ICMP unreachable</td>
+<td><code>filtered</code></td>
+</tr>
+<tr>
+<td>Nothing</td>
+<td><code>open|filtered</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Most UDP services ignore empty probes, so a lot of ports land on <code>open|filtered</code>. Add <code>-sV</code> and Nmap sends protocol-specific probes (a real DNS query, a real SNMP request) that get real answers. UDP scans are slow because of the waiting, so I scan the top ports rather than all of them.</p>
+<h2 id="host-discovery-isnt-always-ping">Host discovery isn't always ping</h2>
+<p>With <code>-sn</code>, Nmap skips the port scan and only asks "is this host up?". Against a remote network it uses ICMP echo plus a few TCP probes. On your <strong>local</strong> subnet, as root, it uses <strong>ARP</strong> instead, because ARP can't be firewalled the way ICMP can. That's why <code>--disable-arp-ping</code> exists: to see the ICMP behaviour on a LAN.</p>
+<div class="hl"><pre><span></span><code>sudo<span class="w"> </span>nmap<span class="w"> </span>-sn<span class="w"> </span><span class="m">10</span>.129.0.0/24<span class="w"> </span>-oA<span class="w"> </span>scans/hosts
+</code></pre></div>
+
+<h2 id="my-routine-on-every-box">My routine on every box</h2>
+<div class="hl"><pre><span></span><code><span class="c1"># 1. every TCP port, fast</span>
+nmap<span class="w"> </span>-p-<span class="w"> </span>--min-rate<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-oA<span class="w"> </span>scans/all<span class="w"> </span><span class="nv">$TARGET</span>
+<span class="c1"># 2. versions and default scripts, only on the open ports</span>
+nmap<span class="w"> </span>-sV<span class="w"> </span>-sC<span class="w"> </span>-p<span class="w"> </span>&lt;open<span class="w"> </span>ports&gt;<span class="w"> </span>-oA<span class="w"> </span>scans/svc<span class="w"> </span><span class="nv">$TARGET</span>
+<span class="c1"># 3. the UDP ports that matter most often</span>
+sudo<span class="w"> </span>nmap<span class="w"> </span>-sU<span class="w"> </span>--top-ports<span class="w"> </span><span class="m">25</span><span class="w"> </span>-oA<span class="w"> </span>scans/udp<span class="w"> </span><span class="nv">$TARGET</span>
+</code></pre></div>
+
+<p><code>-oA</code> writes normal, XML and grepable output at once. I always save scans: when something odd turns up three hours later, the evidence is already on disk.</p>
+<h2 id="quick-reference">Quick reference</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-sS</code> / <code>-sT</code> / <code>-sU</code></td>
+<td>SYN, connect, UDP scan</td>
+</tr>
+<tr>
+<td><code>-sn</code></td>
+<td>host discovery only</td>
+</tr>
+<tr>
+<td><code>-p-</code> / <code>-p 22,80</code> / <code>--top-ports N</code></td>
+<td>all ports / listed ports / most common N</td>
+</tr>
+<tr>
+<td><code>-sV</code> / <code>-sC</code> / <code>-O</code></td>
+<td>versions / default scripts / OS guess</td>
+</tr>
+<tr>
+<td><code>-Pn</code></td>
+<td>treat the host as up, skip discovery</td>
+</tr>
+<tr>
+<td><code>--packet-trace</code> / <code>--reason</code></td>
+<td>show packets / show why each state was chosen</td>
+</tr>
+<tr>
+<td><code>-oA name</code></td>
+<td>save in all three output formats</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+  </div>
+  <footer class="post-foot">
+    <p class="post-date">Published <time datetime="2024-11-20">20 November 2024</time></p>
+    <ul class="tags" aria-label="Tags"><li><a href="../../?filter=tag%20%3D%3D%20%22nmap%22">nmap</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22tcp%22">tcp</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22udp%22">udp</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22networking%22">networking</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22enumeration%22">enumeration</a></li></ul>
+    <nav class="pager" aria-label="More write-ups"><a class="prev" href="../htb-dancing/"><span>Previous</span>HTB Dancing: walking into an SMB share with no password</a><a class="next" href="../htb-lame/"><span>Next</span>HTB Lame: root in one request through Samba&#x27;s username map script</a></nav>
+  </footer>
+</article>
+
+</main>
+<footer class="foot">
+  <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
+  <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
+</footer>
+<script src="../../assets/site.js?v=c6940c4a" defer></script>
+</body>
+</html>

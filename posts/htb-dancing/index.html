@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTB Dancing: walking into an SMB share with no password | Irakli Zurashvili</title>
+<meta name="description" content="A Starting Point box where a custom Windows share accepts a blank password. Enumeration with smbclient, why the admin shares said no and the custom one said yes, and how a defender would fix and spot it.">
+<meta name="author" content="Irakli Zurashvili">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="HTB Dancing: walking into an SMB share with no password">
+<meta property="og:description" content="A Starting Point box where a custom Windows share accepts a blank password. Enumeration with smbclient, why the admin shares said no and the custom one said yes, and how a defender would fix and spot it.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Irakli Zurashvili">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://iraklizurashvili.github.io/posts/htb-dancing/"><meta property="og:url" content="https://iraklizurashvili.github.io/posts/htb-dancing/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=c6940c4a">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="../../">Irakli Zurashvili</a>
+  <nav aria-label="Site">
+    <a href="../../">Notes</a>
+    <a href="../../about/">About</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="post is-lesson" data-course="labs" data-title="HTB Dancing: walking into an SMB share with no password" data-label="" data-sec="">
+  <header class="post-head course-head d-">
+    <div class="post-head-inner">
+      <p class="crumb"><a href="../../tracks/labs/">Labs</a> <span aria-hidden="true">/</span> <a href="../../?filter=topic%20%3D%3D%20%22smb%22">SMB</a></p>
+      <p class="kicker"><span> &middot; 4 min</span></p>
+      <h1>HTB Dancing: walking into an SMB share with no password</h1>
+      <p class="summary">A Starting Point box where a custom Windows share accepts a blank password. Enumeration with smbclient, why the admin shares said no and the custom one said yes, and how a defender would fix and spot it.</p>
+      
+    </div>
+  </header>
+  <div class="post-body has-nav">
+    <details class="cn-wrap" open><summary>Course contents</summary><nav class="course-nav" aria-label="Course contents"><a class="course-nav-title" href="../../tracks/labs/">Labs: all sections</a><details class="cn-module d-"><summary><span class="cn-sec">25</span><span class="cn-name">IAM: advanced</span><span class="cn-count">1/1</span></summary><ol><li><a href="../../posts/iam-policy-evaluation/" title="Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request"><span class="cn-no">·</span> Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a></li></ol></details><details class="cn-module d-"><summary><span class="cn-sec">26</span><span class="cn-name">Security &amp; encryption</span><span class="cn-count">1/1</span></summary><ol><li><a href="../../posts/guardduty-finding-types/" title="Reading a GuardDuty finding from its name alone"><span class="cn-no">·</span> Reading a GuardDuty finding from its name alone</a></li></ol></details></nav></details>
+    
+    <div class="prose">
+<h2 id="overview">Overview</h2>
+<p>Dancing is a Tier 0 machine from HackTheBox's Starting Point track. It's a Windows host, and the whole box is one misconfiguration: a file share that lets anyone in without a password. It's a short box, but the same mistake turns up on real internal networks, and the reasoning matters more than the commands. So this write-up spends most of its time on <em>why</em>.</p>
+<p>The target address is written as <code>$TARGET</code> below.</p>
+<h2 id="enumeration">Enumeration</h2>
+<p>I start every box the same way: all TCP ports first, then versions and default scripts on the ones that answered.</p>
+<div class="hl"><pre><span></span><code>nmap<span class="w"> </span>-p-<span class="w"> </span>--min-rate<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-oA<span class="w"> </span>scans/all<span class="w"> </span><span class="nv">$TARGET</span>
+nmap<span class="w"> </span>-sV<span class="w"> </span>-sC<span class="w"> </span>-p<span class="w"> </span><span class="m">135</span>,139,445<span class="w"> </span>-oA<span class="w"> </span>scans/svc<span class="w"> </span><span class="nv">$TARGET</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code>PORT    STATE SERVICE       VERSION
+135/tcp open  msrpc         Microsoft Windows RPC
+139/tcp open  netbios-ssn   Microsoft Windows netbios-ssn
+445/tcp open  microsoft-ds?
+</code></pre></div>
+
+<p>Three ports, all Windows file-sharing plumbing:</p>
+<ul>
+<li><strong>445</strong> is SMB running directly over TCP. This is what modern Windows uses.</li>
+<li><strong>139</strong> is SMB carried over NetBIOS, the older transport. Windows still listens on both, which is why you nearly always see them together.</li>
+<li><strong>135</strong> is the RPC endpoint mapper. Not useful on its own here.</li>
+</ul>
+<p>When 445 is open, the next question is always the same: what shares exist, and will any of them talk to me without credentials?</p>
+<h2 id="listing-the-shares">Listing the shares</h2>
+<p><code>smbclient</code> is the Samba command-line client, and on Kali it's already installed. On another Debian-based system, <code>sudo apt install smbclient</code>.</p>
+<div class="hl"><pre><span></span><code>smbclient<span class="w"> </span>-L<span class="w"> </span>//<span class="nv">$TARGET</span><span class="w"> </span>-N
+</code></pre></div>
+
+<p><code>-L</code> lists shares, <code>-N</code> means "no password". The server answered with four shares:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Share</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ADMIN$</code></td>
+<td>Hidden admin share pointing at the Windows directory. Created by default.</td>
+</tr>
+<tr>
+<td><code>C$</code></td>
+<td>Hidden admin share for the whole C: drive. Created by default.</td>
+</tr>
+<tr>
+<td><code>IPC$</code></td>
+<td>Inter-process communication over named pipes. Not a folder you browse.</td>
+</tr>
+<tr>
+<td><code>WorkShares</code></td>
+<td>Not a Windows default, so someone made it on purpose.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>$</code> shares are created by Windows itself and are locked to administrators by default. <code>WorkShares</code> is the interesting one, because a person set it up, and people make permission mistakes that Windows defaults don't.</p>
+<h2 id="foothold">Foothold</h2>
+<p>I tried each share with a blank password to confirm the reasoning instead of assuming it:</p>
+<div class="hl"><pre><span></span><code>smbclient<span class="w"> </span>//<span class="nv">$TARGET</span>/ADMIN$<span class="w"> </span>-N<span class="w">    </span><span class="c1"># NT_STATUS_ACCESS_DENIED</span>
+smbclient<span class="w"> </span>//<span class="nv">$TARGET</span>/C$<span class="w"> </span>-N<span class="w">        </span><span class="c1"># NT_STATUS_ACCESS_DENIED</span>
+smbclient<span class="w"> </span>//<span class="nv">$TARGET</span>/WorkShares<span class="w"> </span>-N
+</code></pre></div>
+
+<p>The first two refused, as expected. <code>WorkShares</code> dropped me straight into an <code>smb: \&gt;</code> prompt. The commands inside feel like a stripped-down FTP client: <code>ls</code>, <code>cd</code>, <code>get</code>, <code>put</code>, <code>help</code>.</p>
+<div class="hl"><pre><span></span><code>smb: \&gt; ls
+  Amy.J                               D        0  ...
+  James.P                             D        0  ...
+smb: \&gt; cd Amy.J
+smb: \Amy.J\&gt; get worknotes.txt
+smb: \Amy.J\&gt; cd ..\James.P
+smb: \James.P\&gt; get flag.txt
+</code></pre></div>
+
+<p>Two user folders. Amy's had a short to-do note about setting up other services on the network, the kind of thing worth keeping during a real test, because it hints at what else exists. James's folder held the flag. <code>get</code> copies a file to the folder I launched <code>smbclient</code> from.</p>
+<h2 id="why-it-worked">Why it worked</h2>
+<p>A blank password got through because the share's permissions allowed anonymous or guest access. On Windows this usually comes from one of these:</p>
+<ul>
+<li>The share or its folder grants access to <strong>Everyone</strong> or <strong>Guest</strong>, and the Guest account is enabled.</li>
+<li>"Password protected sharing" is turned off, so anonymous connections are mapped to Guest.</li>
+</ul>
+<p>The default admin shares were safe because Windows locks them down itself. The custom share was exposed because a person configured it. That's the habit this box teaches: <strong>default shares tell you about the OS, custom shares tell you about the admins.</strong></p>
+<h2 id="how-to-fix-and-detect-it">How to fix and detect it</h2>
+<p><strong>Fix</strong></p>
+<ul>
+<li>Remove <code>Everyone</code> and <code>Guest</code> from the share and NTFS permissions. Grant access to a named group instead.</li>
+<li>Keep the Guest account disabled, and leave password-protected sharing on.</li>
+<li>Don't expose 445 beyond the networks that need it. It should never face the internet.</li>
+<li>Require SMB signing, so a stolen or relayed session is harder to abuse.</li>
+</ul>
+<p><strong>Detect</strong> (Windows Security log)</p>
+<ul>
+<li><strong>4624</strong> with logon type 3 (network) for <code>ANONYMOUS LOGON</code> or the Guest account, from an address that isn't a known file client.</li>
+<li><strong>5140</strong>: a network share was accessed. Look for share names that shouldn't get anonymous traffic.</li>
+<li><strong>5145</strong>: detailed file share auditing, showing each file touched. It's noisy, so it's off by default and has to be enabled.</li>
+</ul>
+<aside class="callout callout-tip">
+<p class="callout-title">What I&#x27;d take to a real engagement</p>
+<p><code>smbclient -L //host -N</code> against every host with 445 open takes seconds, and an open custom share often holds scripts, configs or notes with credentials in them. It's one of the first checks I run on an internal network.</p>
+</aside>
+<h2 id="commands-used">Commands used</h2>
+<div class="hl"><pre><span></span><code>nmap<span class="w"> </span>-sV<span class="w"> </span>-sC<span class="w"> </span>-p<span class="w"> </span><span class="m">135</span>,139,445<span class="w"> </span><span class="nv">$TARGET</span>
+smbclient<span class="w"> </span>-L<span class="w"> </span>//<span class="nv">$TARGET</span><span class="w"> </span>-N
+smbclient<span class="w"> </span>//<span class="nv">$TARGET</span>/WorkShares<span class="w"> </span>-N
+</code></pre></div>
+    </div>
+  </div>
+  <footer class="post-foot">
+    <p class="post-date">Published <time datetime="2024-10-29">29 October 2024</time></p>
+    <ul class="tags" aria-label="Tags"><li><a href="../../?filter=tag%20%3D%3D%20%22smb%22">smb</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22windows%22">windows</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22smbclient%22">smbclient</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22enumeration%22">enumeration</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22starting-point%22">starting-point</a></li></ul>
+    <nav class="pager" aria-label="More write-ups"><a class="prev" href="../guardduty-finding-types/"><span>Previous</span>Reading a GuardDuty finding from its name alone</a><a class="next" href="../nmap-port-states/"><span>Next</span>Open, closed, filtered: reading Nmap from the packets up</a></nav>
+  </footer>
+</article>
+
+</main>
+<footer class="foot">
+  <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
+  <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
+</footer>
+<script src="../../assets/site.js?v=c6940c4a" defer></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Load Balancer: layer 4, static IPs and raw performance | Irakli Zurashvili</title>
+<meta name="description" content="The NLB in depth: TCP, UDP and TLS at layer 4, a static IP per AZ, source-IP preservation, target types, health checks, and the situations (static IP, extreme throughput, PrivateLink) where it beats the ALB.">
+<meta name="author" content="Irakli Zurashvili">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Network Load Balancer: layer 4, static IPs and raw performance">
+<meta property="og:description" content="The NLB in depth: TCP, UDP and TLS at layer 4, a static IP per AZ, source-IP preservation, target types, health checks, and the situations (static IP, extreme throughput, PrivateLink) where it beats the ALB.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Irakli Zurashvili">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://iraklizurashvili.github.io/posts/network-load-balancer/"><meta property="og:url" content="https://iraklizurashvili.github.io/posts/network-load-balancer/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=c6940c4a">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="../../">Irakli Zurashvili</a>
+  <nav aria-label="Site">
+    <a href="../../">Notes</a>
+    <a href="../../about/">About</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="post is-lesson" data-course="aws" data-title="Network Load Balancer: layer 4, static IPs and raw performance" data-label="Section 8, lesson 4 of 11" data-sec="8">
+  <header class="post-head course-head d-res">
+    <div class="post-head-inner">
+      <p class="crumb"><a href="../../tracks/aws/">AWS SAA</a> <span aria-hidden="true">/</span> <a href="../../tracks/aws/#s8">Section 8: High availability and scalability: ELB and ASG</a></p>
+      <p class="kicker"><span class="dom-chip">Resilient</span><span>Lesson 4 of 11 &middot; 7 min</span></p>
+      <h1>Network Load Balancer: layer 4, static IPs and raw performance</h1>
+      <p class="summary">The NLB in depth: TCP, UDP and TLS at layer 4, a static IP per AZ, source-IP preservation, target types, health checks, and the situations (static IP, extreme throughput, PrivateLink) where it beats the ALB.</p>
+      <nav class="jumps" aria-label="Jump to"><a href="#hands-on-lab-an-nlb-with-a-static-ip">Lab</a><a href="#worked-practice">Practice questions</a><a href="#the-one-screen-takeaway">Takeaway</a></nav>
+    </div>
+  </header>
+  <div class="post-body has-nav">
+    <details class="cn-wrap" open><summary>Course contents</summary><nav class="course-nav" aria-label="Course contents"><a class="course-nav-title" href="../../tracks/aws/">AWS SAA: all sections</a><details class="cn-module d-"><summary><span class="cn-sec">1</span><span class="cn-name">Introduction</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/saa-c03-start-here/" title="AWS Solutions Architect Associate (SAA-C03): start here"><span class="cn-no">·</span> AWS Solutions Architect Associate (SAA-C03): start here</a></li><li class="cn-planned"><span class="cn-no">1.1</span> How this course works and how to study it</li><li class="cn-planned"><span class="cn-no">1.2</span> Creating your AWS account and setting a budget</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">3</span><span class="cn-name">Getting started with AWS</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/multi-az-vs-multi-region/" title="Multi-AZ vs multi-Region: the question the exam asks ten ways"><span class="cn-no">·</span> Multi-AZ vs multi-Region: the question the exam asks ten ways</a></li><li class="cn-planned"><span class="cn-no">3.1</span> Multi-AZ vs multi-Region</li><li class="cn-planned"><span class="cn-no">3.2</span> A tour of the console and the service map</li></ol></details><details class="cn-module d-cost"><summary><span class="cn-sec">5</span><span class="cn-name">EC2 fundamentals</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/ec2-basics-and-user-data/" title="EC2 basics: what you rent, how it starts and what user data does"><span class="cn-no">5.1</span> EC2 basics and user data</a></li><li><a href="../../posts/ec2-instance-types-and-families/" title="EC2 instance types: reading the names and matching families to workloads"><span class="cn-no">5.2</span> Instance types and families</a></li><li><a href="../../posts/security-groups-and-ports/" title="Security groups: the instance firewall, and the ports you must know"><span class="cn-no">5.3</span> Security groups and the ports to know</a></li><li><a href="../../posts/ssh-instance-connect-and-troubleshooting/" title="Getting into an instance: SSH, EC2 Instance Connect and Session Manager"><span class="cn-no">5.4</span> SSH, EC2 Instance Connect and troubleshooting</a></li><li><a href="../../posts/ec2-instance-roles/" title="Instance roles: giving EC2 permissions without storing keys"><span class="cn-no">5.5</span> Instance roles</a></li><li><a href="../../posts/ec2-purchasing-options/" title="EC2 purchasing options: On-Demand, Reserved, Savings Plans, Dedicated and Capacity Reservations"><span class="cn-no">5.6</span> Purchasing options</a></li><li><a href="../../posts/spot-instances-and-fleets/" title="Spot Instances and Spot Fleets: cheap compute you can lose"><span class="cn-no">5.7</span> Spot Instances and Spot Fleets</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">6</span><span class="cn-name">EC2 at Solutions Architect level</span><span class="cn-count">4/4</span></summary><ol><li><a href="../../posts/private-public-and-elastic-ips/" title="Private, public and Elastic IP addresses"><span class="cn-no">6.1</span> Private, public and Elastic IPs</a></li><li><a href="../../posts/ec2-placement-groups/" title="Placement groups: cluster, spread and partition"><span class="cn-no">6.2</span> Placement groups</a></li><li><a href="../../posts/elastic-network-interfaces/" title="Elastic Network Interfaces: the virtual network card"><span class="cn-no">6.3</span> Elastic Network Interfaces</a></li><li><a href="../../posts/ec2-hibernate/" title="EC2 Hibernate: saving memory to disk to resume fast"><span class="cn-no">6.4</span> EC2 Hibernate</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">7</span><span class="cn-name">EC2 instance storage</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/ebs-volumes/" title="EBS volumes: network drives for EC2"><span class="cn-no">7.1</span> EBS volumes</a></li><li><a href="../../posts/ebs-snapshots-and-recycle-bin/" title="EBS snapshots, Fast Snapshot Restore, Archive and the Recycle Bin"><span class="cn-no">7.2</span> EBS snapshots and Recycle Bin</a></li><li><a href="../../posts/amis/" title="AMIs: building, copying and sharing machine images"><span class="cn-no">7.3</span> AMIs</a></li><li><a href="../../posts/instance-store/" title="Instance Store: very fast, very temporary local disks"><span class="cn-no">7.4</span> Instance Store</a></li><li><a href="../../posts/ebs-volume-types/" title="EBS volume types: gp2/gp3, io1/io2, st1 and sc1"><span class="cn-no">7.5</span> EBS volume types</a></li><li><a href="../../posts/ebs-multi-attach/" title="EBS Multi-Attach: one io1/io2 volume on many instances"><span class="cn-no">7.6</span> EBS Multi-Attach</a></li><li><a href="../../posts/ebs-encryption/" title="EBS encryption: KMS keys, snapshots and encrypting existing volumes"><span class="cn-no">7.7</span> EBS encryption</a></li><li><a href="../../posts/amazon-efs/" title="Amazon EFS: a shared, elastic network file system"><span class="cn-no">7.8</span> Amazon EFS</a></li><li><a href="../../posts/efs-vs-ebs/" title="EFS vs EBS (and instance store): choosing the right EC2 storage"><span class="cn-no">7.9</span> EFS vs EBS</a></li></ol></details><details class="cn-module d-res" open><summary><span class="cn-sec">8</span><span class="cn-name">High availability and scalability: ELB and ASG</span><span class="cn-count">11/11</span></summary><ol><li><a href="../../posts/scalability-and-high-availability/" title="Scalability and high availability, explained properly"><span class="cn-no">8.1</span> Scalability and high availability explained</a></li><li><a href="../../posts/elastic-load-balancing-overview/" title="Elastic Load Balancing: what it is and how the four types differ"><span class="cn-no">8.2</span> Elastic Load Balancing overview</a></li><li><a href="../../posts/application-load-balancer/" title="Application Load Balancer: layer 7 routing, target groups and rules"><span class="cn-no">8.3</span> Application Load Balancer</a></li><li><a href="../../posts/network-load-balancer/" aria-current="page" class="is-current" title="Network Load Balancer: layer 4, static IPs and raw performance"><span class="cn-no">8.4</span> Network Load Balancer</a></li><li><a href="../../posts/gateway-load-balancer/" title="Gateway Load Balancer: scaling third-party security appliances"><span class="cn-no">8.5</span> Gateway Load Balancer</a></li><li><a href="../../posts/sticky-sessions/" title="Sticky sessions: pinning a client to one target, and why to avoid it"><span class="cn-no">8.6</span> Sticky sessions</a></li><li><a href="../../posts/cross-zone-load-balancing/" title="Cross-zone load balancing: the arithmetic and the bill"><span class="cn-no">8.7</span> Cross-zone load balancing</a></li><li><a href="../../posts/tls-certificates-and-sni/" title="TLS certificates on the load balancer: termination, ACM and SNI"><span class="cn-no">8.8</span> SSL/TLS certificates and SNI</a></li><li><a href="../../posts/connection-draining/" title="Connection draining (deregistration delay): leaving without dropping users"><span class="cn-no">8.9</span> Connection draining</a></li><li><a href="../../posts/auto-scaling-groups/" title="Auto Scaling groups: launch templates, health, termination and lifecycle"><span class="cn-no">8.10</span> Auto Scaling Groups</a></li><li><a href="../../posts/auto-scaling-policies/" title="Auto Scaling policies: target tracking, step, scheduled, predictive and cooldowns"><span class="cn-no">8.11</span> Auto Scaling policies and cooldowns</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">9</span><span class="cn-name">RDS, Aurora and ElastiCache</span><span class="cn-count">10/10</span></summary><ol><li><a href="../../posts/rds-overview/" title="Amazon RDS: what the managed relational database does for you"><span class="cn-no">9.1</span> RDS overview</a></li><li><a href="../../posts/rds-read-replicas-vs-multi-az/" title="Read replicas vs Multi-AZ: scaling reads vs surviving failure"><span class="cn-no">9.2</span> Read replicas vs Multi-AZ</a></li><li><a href="../../posts/rds-custom/" title="RDS Custom: managed database with OS and database access"><span class="cn-no">9.3</span> RDS Custom</a></li><li><a href="../../posts/amazon-aurora/" title="Amazon Aurora: the cloud-native relational database"><span class="cn-no">9.4</span> Amazon Aurora</a></li><li><a href="../../posts/aurora-advanced/" title="Aurora advanced: Global Database, Serverless v2, cloning, Backtrack and ML"><span class="cn-no">9.5</span> Aurora advanced: Global, Serverless, cloning</a></li><li><a href="../../posts/rds-backups-snapshots-monitoring/" title="RDS and Aurora backups, snapshots, restores and monitoring"><span class="cn-no">9.6</span> Backups, snapshots and monitoring</a></li><li><a href="../../posts/rds-security/" title="RDS security: encryption, network isolation, authentication and auditing"><span class="cn-no">9.7</span> RDS security</a></li><li><a href="../../posts/rds-proxy/" title="RDS Proxy: pooling connections and surviving failovers"><span class="cn-no">9.8</span> RDS Proxy</a></li><li><a href="../../posts/elasticache/" title="ElastiCache: in-memory caching with Redis and Memcached"><span class="cn-no">9.9</span> ElastiCache</a></li><li><a href="../../posts/elasticache-patterns-and-ports/" title="ElastiCache patterns: lazy loading, write-through, sessions, and a port cheat sheet"><span class="cn-no">9.10</span> ElastiCache patterns and the ports to know</a></li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">10</span><span class="cn-name">Route 53</span><span class="cn-count">15/15</span></summary><ol><li><a href="../../posts/dns-fundamentals/" title="DNS fundamentals: how a name becomes an address"><span class="cn-no">10.1</span> DNS fundamentals</a></li><li><a href="../../posts/route-53-overview-and-records/" title="Route 53: hosted zones, record types and what it offers"><span class="cn-no">10.2</span> Route 53 overview and records</a></li><li><a href="../../posts/dns-ttl/" title="TTL: how long DNS answers are cached"><span class="cn-no">10.3</span> TTL</a></li><li><a href="../../posts/cname-vs-alias/" title="CNAME vs Alias: pointing a name at another name"><span class="cn-no">10.4</span> CNAME vs Alias</a></li><li><a href="../../posts/simple-routing/" title="Simple routing policy: one name, one or more values, no logic"><span class="cn-no">10.5</span> Simple routing</a></li><li><a href="../../posts/weighted-routing/" title="Weighted routing: split traffic by percentage"><span class="cn-no">10.6</span> Weighted routing</a></li><li><a href="../../posts/latency-routing/" title="Latency routing: send each user to the fastest Region"><span class="cn-no">10.7</span> Latency routing</a></li><li><a href="../../posts/route-53-health-checks/" title="Route 53 health checks: endpoint, calculated and CloudWatch-based"><span class="cn-no">10.8</span> Health checks</a></li><li><a href="../../posts/failover-routing/" title="Failover routing: active-passive disaster recovery with DNS"><span class="cn-no">10.9</span> Failover routing</a></li><li><a href="../../posts/geolocation-routing/" title="Geolocation routing: answers by the user&#x27;s country or continent"><span class="cn-no">10.10</span> Geolocation routing</a></li><li><a href="../../posts/geoproximity-routing/" title="Geoproximity routing: distance with an adjustable bias"><span class="cn-no">10.11</span> Geoproximity routing</a></li><li><a href="../../posts/ip-based-routing/" title="IP-based routing: answers chosen by the client&#x27;s CIDR"><span class="cn-no">10.12</span> IP-based routing</a></li><li><a href="../../posts/multi-value-answer-routing/" title="Multi-value answer routing: several healthy answers, client-side balancing"><span class="cn-no">10.13</span> Multi-value answer routing</a></li><li><a href="../../posts/third-party-domains-and-route-53/" title="Third-party domains and Route 53: registrar vs DNS host"><span class="cn-no">10.14</span> Third-party domains and Route 53</a></li><li><a href="../../posts/route-53-resolver-hybrid-dns/" title="Route 53 Resolver and hybrid DNS: inbound and outbound endpoints"><span class="cn-no">10.15</span> Resolver and hybrid DNS</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">12</span><span class="cn-name">Amazon S3: the basics</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/s3-overview/" title="Amazon S3 overview: buckets, objects, keys and the numbers to know"><span class="cn-no">12.1</span> S3 overview</a></li><li><a href="../../posts/s3-bucket-policies/" title="S3 security basics: bucket policies, IAM, Block Public Access and object ownership"><span class="cn-no">12.2</span> Bucket policies</a></li><li><a href="../../posts/s3-static-website-hosting/" title="S3 static website hosting: endpoints, index and error documents, and the 403"><span class="cn-no">12.3</span> Static website hosting</a></li><li><a href="../../posts/s3-versioning/" title="S3 versioning: version IDs, delete markers and recovering from mistakes"><span class="cn-no">12.4</span> Versioning</a></li><li><a href="../../posts/s3-replication/" title="S3 replication: CRR, SRR, Batch Replication and what does not get copied"><span class="cn-no">12.5</span> Replication</a></li><li><a href="../../posts/s3-storage-classes/" title="S3 storage classes: Standard, IA, Glacier tiers and Intelligent-Tiering"><span class="cn-no">12.6</span> Storage classes</a></li><li><a href="../../posts/s3-express-one-zone/" title="S3 Express One Zone: directory buckets for single-digit millisecond access"><span class="cn-no">12.7</span> S3 Express One Zone</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">13</span><span class="cn-name">Advanced S3</span><span class="cn-count">6/6</span></summary><ol><li><a href="../../posts/s3-lifecycle-rules/" title="S3 lifecycle rules and Storage Class Analysis: moving and expiring data automatically"><span class="cn-no">13.1</span> Lifecycle rules and S3 Analytics</a></li><li><a href="../../posts/s3-requester-pays/" title="S3 Requester Pays: sharing large datasets without paying for everyone&#x27;s downloads"><span class="cn-no">13.2</span> Requester Pays</a></li><li><a href="../../posts/s3-event-notifications/" title="S3 event notifications: SNS, SQS, Lambda and EventBridge"><span class="cn-no">13.3</span> Event notifications</a></li><li><a href="../../posts/s3-performance/" title="S3 performance: prefixes, multipart, Transfer Acceleration, byte-range fetches and KMS limits"><span class="cn-no">13.4</span> S3 performance</a></li><li><a href="../../posts/s3-batch-operations/" title="S3 Batch Operations: one job across billions of objects"><span class="cn-no">13.5</span> Batch Operations</a></li><li><a href="../../posts/s3-storage-lens/" title="S3 Storage Lens: organisation-wide storage visibility and recommendations"><span class="cn-no">13.6</span> Storage Lens</a></li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">14</span><span class="cn-name">S3 security</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/s3-encryption/" title="S3 encryption: SSE-S3, SSE-KMS, DSSE-KMS, SSE-C, client-side and in transit"><span class="cn-no">14.1</span> S3 encryption</a></li><li><a href="../../posts/s3-cors/" title="S3 CORS: letting a website on one origin load objects from another"><span class="cn-no">14.2</span> CORS</a></li><li><a href="../../posts/s3-mfa-delete/" title="S3 MFA Delete: requiring a second factor to destroy versions"><span class="cn-no">14.3</span> MFA Delete</a></li><li><a href="../../posts/s3-access-logs/" title="S3 server access logs: recording every request, and the logging loop"><span class="cn-no">14.4</span> Access logs</a></li><li><a href="../../posts/s3-presigned-urls/" title="S3 pre-signed URLs: temporary access to private objects"><span class="cn-no">14.5</span> Pre-signed URLs</a></li><li><a href="../../posts/s3-object-lock/" title="Glacier Vault Lock and S3 Object Lock: write once, read many"><span class="cn-no">14.6</span> Vault Lock and Object Lock</a></li><li><a href="../../posts/s3-access-points/" title="S3 Access Points: one policy per team instead of one giant bucket policy"><span class="cn-no">14.7</span> Access Points</a></li><li><a href="../../posts/s3-multi-region-access-points/" title="S3 Multi-Region Access Points: one global endpoint over buckets in several Regions"><span class="cn-no">14.8</span> Multi-Region Access Points</a></li><li><a href="../../posts/s3-object-lambda/" title="S3 Object Lambda: transforming objects on the way out"><span class="cn-no">14.9</span> S3 Object Lambda</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">15</span><span class="cn-name">CloudFront and Global Accelerator</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/caching-and-content-delivery/" title="Caching and content delivery: CloudFront, ElastiCache and Global Accelerator"><span class="cn-no">·</span> Caching and content delivery: CloudFront, ElastiCache and Global Accelerator</a></li><li class="cn-planned"><span class="cn-no">15.1</span> CloudFront overview</li><li class="cn-planned"><span class="cn-no">15.2</span> Origins: S3 and ALB/EC2</li><li class="cn-planned"><span class="cn-no">15.3</span> Geo restriction and price classes</li><li class="cn-planned"><span class="cn-no">15.4</span> Caching and invalidation</li><li class="cn-planned"><span class="cn-no">15.5</span> AWS Global Accelerator</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">17</span><span class="cn-name">Decoupling: SQS, SNS, Kinesis, MQ</span><span class="cn-count">1/12</span></summary><ol><li><a href="../../posts/decoupling-applications/" title="Decoupling applications: SQS, SNS, EventBridge and Kinesis"><span class="cn-no">·</span> Decoupling applications: SQS, SNS, EventBridge and Kinesis</a></li><li class="cn-planned"><span class="cn-no">17.1</span> Introduction to messaging</li><li class="cn-planned"><span class="cn-no">17.2</span> SQS standard queues</li><li class="cn-planned"><span class="cn-no">17.3</span> Visibility timeout and long polling</li><li class="cn-planned"><span class="cn-no">17.4</span> SQS FIFO queues</li><li class="cn-planned"><span class="cn-no">17.5</span> SQS with Auto Scaling</li><li class="cn-planned"><span class="cn-no">17.6</span> SNS</li><li class="cn-planned"><span class="cn-no">17.7</span> The SNS + SQS fan-out pattern</li><li class="cn-planned"><span class="cn-no">17.8</span> Kinesis Data Streams</li><li class="cn-planned"><span class="cn-no">17.9</span> Data Firehose</li><li class="cn-planned"><span class="cn-no">17.10</span> SQS vs SNS vs Kinesis</li><li class="cn-planned"><span class="cn-no">17.11</span> Amazon MQ</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">18</span><span class="cn-name">Containers on AWS</span><span class="cn-count">1/7</span></summary><ol><li><a href="../../posts/serverless-and-containers/" title="Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate"><span class="cn-no">·</span> Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate</a></li><li class="cn-planned"><span class="cn-no">18.1</span> Docker introduction</li><li class="cn-planned"><span class="cn-no">18.2</span> Amazon ECS</li><li class="cn-planned"><span class="cn-no">18.3</span> ECS scaling and architectures</li><li class="cn-planned"><span class="cn-no">18.4</span> Amazon ECR</li><li class="cn-planned"><span class="cn-no">18.5</span> Amazon EKS</li><li class="cn-planned"><span class="cn-no">18.6</span> ECS Anywhere and EKS Anywhere</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">21</span><span class="cn-name">Databases in AWS</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/dynamodb-and-purpose-built-databases/" title="DynamoDB and the purpose-built databases"><span class="cn-no">·</span> DynamoDB and the purpose-built databases</a></li><li class="cn-planned"><span class="cn-no">21.1</span> Choosing the right database</li><li class="cn-planned"><span class="cn-no">21.2</span> DocumentDB</li><li class="cn-planned"><span class="cn-no">21.3</span> Neptune</li><li class="cn-planned"><span class="cn-no">21.4</span> Keyspaces</li><li class="cn-planned"><span class="cn-no">21.5</span> Timestream</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">25</span><span class="cn-name">IAM: advanced</span><span class="cn-count">1/8</span></summary><ol><li><a href="../../posts/iam-policy-evaluation/" title="Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request"><span class="cn-no">·</span> Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a></li><li class="cn-planned"><span class="cn-no">25.1</span> Organizations and SCPs</li><li class="cn-planned"><span class="cn-no">25.2</span> Advanced policies and conditions</li><li class="cn-planned"><span class="cn-no">25.3</span> Resource-based policies vs roles</li><li class="cn-planned"><span class="cn-no">25.4</span> Policy evaluation logic</li><li class="cn-planned"><span class="cn-no">25.5</span> IAM Identity Center</li><li class="cn-planned"><span class="cn-no">25.6</span> Directory Services</li><li class="cn-planned"><span class="cn-no">25.7</span> Control Tower</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">26</span><span class="cn-name">Security and encryption</span><span class="cn-count">3/17</span></summary><ol><li><a href="../../posts/encryption-and-kms/" title="Encryption and KMS: protecting data at rest and in transit"><span class="cn-no">·</span> Encryption and KMS: protecting data at rest and in transit</a></li><li><a href="../../posts/security-services/" title="Security services: WAF, Shield, GuardDuty and the protection toolkit"><span class="cn-no">·</span> Security services: WAF, Shield, GuardDuty and the protection toolkit</a></li><li><a href="../../posts/guardduty-finding-types/" title="Reading a GuardDuty finding from its name alone"><span class="cn-no">·</span> Reading a GuardDuty finding from its name alone</a></li><li class="cn-planned"><span class="cn-no">26.1</span> Encryption 101</li><li class="cn-planned"><span class="cn-no">26.2</span> KMS</li><li class="cn-planned"><span class="cn-no">26.3</span> KMS multi-Region keys</li><li class="cn-planned"><span class="cn-no">26.4</span> Encrypted replication and AMI sharing</li><li class="cn-planned"><span class="cn-no">26.5</span> SSM Parameter Store</li><li class="cn-planned"><span class="cn-no">26.6</span> Secrets Manager</li><li class="cn-planned"><span class="cn-no">26.7</span> Certificate Manager</li><li class="cn-planned"><span class="cn-no">26.8</span> CloudHSM</li><li class="cn-planned"><span class="cn-no">26.9</span> WAF</li><li class="cn-planned"><span class="cn-no">26.10</span> Shield</li><li class="cn-planned"><span class="cn-no">26.11</span> Firewall Manager</li><li class="cn-planned"><span class="cn-no">26.12</span> GuardDuty</li><li class="cn-planned"><span class="cn-no">26.13</span> Inspector</li><li class="cn-planned"><span class="cn-no">26.14</span> Macie</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">27</span><span class="cn-name">Networking: VPC</span><span class="cn-count">2/19</span></summary><ol><li><a href="../../posts/vpc-networking-fundamentals/" title="VPC networking: subnets, routes and the path a packet takes"><span class="cn-no">·</span> VPC networking: subnets, routes and the path a packet takes</a></li><li><a href="../../posts/connecting-networks/" title="Connecting networks: peering, Transit Gateway, VPN and Direct Connect"><span class="cn-no">·</span> Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></li><li class="cn-planned"><span class="cn-no">27.1</span> CIDR and IP addressing</li><li class="cn-planned"><span class="cn-no">27.2</span> The VPC and the default VPC</li><li class="cn-planned"><span class="cn-no">27.3</span> Subnets</li><li class="cn-planned"><span class="cn-no">27.4</span> Internet gateways and route tables</li><li class="cn-planned"><span class="cn-no">27.5</span> Bastion hosts</li><li class="cn-planned"><span class="cn-no">27.6</span> NAT instances and gateways</li><li class="cn-planned"><span class="cn-no">27.7</span> NACLs vs security groups</li><li class="cn-planned"><span class="cn-no">27.8</span> VPC peering</li><li class="cn-planned"><span class="cn-no">27.9</span> VPC endpoints</li><li class="cn-planned"><span class="cn-no">27.10</span> VPC Flow Logs</li><li class="cn-planned"><span class="cn-no">27.11</span> Site-to-Site VPN</li><li class="cn-planned"><span class="cn-no">27.12</span> Direct Connect</li><li class="cn-planned"><span class="cn-no">27.13</span> Transit Gateway</li><li class="cn-planned"><span class="cn-no">27.14</span> Traffic Mirroring</li><li class="cn-planned"><span class="cn-no">27.15</span> IPv6 and the egress-only gateway</li><li class="cn-planned"><span class="cn-no">27.16</span> Network Firewall</li><li class="cn-planned"><span class="cn-no">27.17</span> Networking costs</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">28</span><span class="cn-name">Disaster recovery and migrations</span><span class="cn-count">1/10</span></summary><ol><li><a href="../../posts/disaster-recovery-strategies/" title="Disaster recovery: RPO, RTO and the four strategies"><span class="cn-no">·</span> Disaster recovery: RPO, RTO and the four strategies</a></li><li class="cn-planned"><span class="cn-no">28.1</span> Disaster recovery strategies</li><li class="cn-planned"><span class="cn-no">28.2</span> Elastic Disaster Recovery</li><li class="cn-planned"><span class="cn-no">28.3</span> Database Migration Service</li><li class="cn-planned"><span class="cn-no">28.4</span> RDS and Aurora migrations</li><li class="cn-planned"><span class="cn-no">28.5</span> On-premises strategies</li><li class="cn-planned"><span class="cn-no">28.6</span> AWS Backup</li><li class="cn-planned"><span class="cn-no">28.7</span> Application Migration Service</li><li class="cn-planned"><span class="cn-no">28.8</span> Transferring large datasets</li><li class="cn-planned"><span class="cn-no">28.9</span> VMware Cloud on AWS</li></ol></details><details class="cn-module d-cost"><summary><span class="cn-sec">30</span><span class="cn-name">Other services</span><span class="cn-count">1/9</span></summary><ol><li><a href="../../posts/cost-optimization/" title="Cost optimization: pricing models and the cheapest right answer"><span class="cn-no">·</span> Cost optimization: pricing models and the cheapest right answer</a></li><li class="cn-planned"><span class="cn-no">30.1</span> CloudFormation</li><li class="cn-planned"><span class="cn-no">30.2</span> SES and Pinpoint</li><li class="cn-planned"><span class="cn-no">30.3</span> Systems Manager Session Manager</li><li class="cn-planned"><span class="cn-no">30.4</span> Cost Explorer and Cost Anomaly Detection</li><li class="cn-planned"><span class="cn-no">30.5</span> Outposts</li><li class="cn-planned"><span class="cn-no">30.6</span> Batch</li><li class="cn-planned"><span class="cn-no">30.7</span> AppFlow and Amplify</li><li class="cn-planned"><span class="cn-no">30.8</span> Instance Scheduler</li></ol></details><details class="cn-module d-"><summary><span class="cn-sec">32</span><span class="cn-name">Preparing for the exam</span><span class="cn-count">1/4</span></summary><ol><li><a href="../../posts/exam-day-strategy/" title="Exam-day strategy and the keyword cheat sheet"><span class="cn-no">·</span> Exam-day strategy and the keyword cheat sheet</a></li><li class="cn-planned"><span class="cn-no">32.1</span> How the exam works</li><li class="cn-planned"><span class="cn-no">32.2</span> Exam strategy and the keyword cheat sheet</li><li class="cn-planned"><span class="cn-no">32.3</span> Practice questions walkthrough</li></ol></details></nav></details>
+    
+    <div class="prose">
+<h2 id="when-the-alb-is-the-wrong-tool">When the ALB is the wrong tool</h2>
+<p>The ALB understands HTTP and pays for that with a little processing on every request. Some workloads
+do not want that: a game server speaking UDP, a database protocol, a financial feed where every
+millisecond counts, or a partner who insists on one fixed IP. For those you use the <strong>Network Load
+Balancer (NLB)</strong>.</p>
+<p>The NLB works at <strong>layer 4</strong> (the transport layer). It sees TCP and UDP connections and forwards
+them. It does not read the HTTP request, so it cannot route by path or host, but it can move enormous
+volumes of traffic with very low latency.</p>
+<h2 id="what-the-nlb-gives-you">What the NLB gives you</h2>
+<ul>
+<li><strong>Protocols:</strong> <strong>TCP</strong>, <strong>UDP</strong>, <strong>TCP_UDP</strong> (both on one port) and <strong>TLS</strong> (TLS terminated at the
+  balancer).</li>
+<li><strong>Performance:</strong> handles <strong>millions of requests per second</strong> and sudden, volatile traffic spikes with
+  <strong>ultra-low latency</strong>.</li>
+<li><strong>One static IP per AZ.</strong> Each AZ the NLB uses gets a fixed address, and you can attach your own
+  <strong>Elastic IP</strong> to it. This is the most-asked NLB fact.</li>
+<li><strong>Source IP preserved.</strong> For <strong>instance</strong> targets the client's real IP reaches your application
+  directly, no <code>X-Forwarded-For</code> needed.</li>
+<li><strong>Security groups.</strong> NLBs now support security groups, so you can restrict who may connect to the
+  balancer itself, as with an ALB. (Older documentation says they do not. If a question predates this
+  and says "NLB has no security group", that was true then.)</li>
+</ul>
+<h2 id="static-ips-and-why-they-matter">Static IPs, and why they matter</h2>
+<div class="hl"><pre><span></span><code>         203.0.113.10 (EIP)           203.0.113.20 (EIP)
+              |                            |
+        [ NLB node, AZ a ]          [ NLB node, AZ b ]
+              \                            /
+               +------ target group ------+
+                    (EC2, IP, ALB targets)
+</code></pre></div>
+
+<p>(Those two addresses come from a reserved documentation range; yours would be real Elastic IPs.)</p>
+<p>A fixed address is valuable when:</p>
+<ul>
+<li>a <strong>partner or customer firewall allow-lists your IPs</strong>;</li>
+<li>you have clients that <strong>hard-code IPs</strong> and cannot use DNS;</li>
+<li>you need a stable origin to point other services at.</li>
+</ul>
+<p>You pick the Elastic IP <strong>when you create</strong> the balancer for each AZ.</p>
+<aside class="callout callout-tip">
+<p class="callout-title">Keyword trigger</p>
+<p>"<strong>Static IP</strong>", "Elastic IP on the load balancer", "allow-list a single IP", "<strong>TCP/UDP</strong>",
+"millions of requests per second", "<strong>ultra-low latency</strong>" → <strong>Network Load Balancer</strong>.</p>
+</aside>
+<h2 id="target-types">Target types</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Target type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Instance</strong></td>
+<td>client IP preserved to the instance</td>
+</tr>
+<tr>
+<td><strong>IP</strong></td>
+<td>private IPs, including on-premises over VPN or Direct Connect; the NLB's own IP is the source</td>
+</tr>
+<tr>
+<td><strong>ALB</strong></td>
+<td>the NLB forwards to an ALB: static IP <strong>and</strong> HTTP routing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Registering <strong>an ALB behind an NLB</strong> is a classic pattern. The NLB provides the fixed IPs, the ALB
+provides the path and host rules. The exam asks for it as "I need static IPs but also layer 7 routing".</p>
+<h2 id="health-checks">Health checks</h2>
+<p>An NLB checks targets with <strong>TCP</strong>, <strong>HTTP</strong> or <strong>HTTPS</strong>. With TCP the check passes if the port accepts
+a connection, which is a weaker signal than an HTTP <code>200</code> from a <code>/health</code> page. If your application can
+accept connections while being broken, prefer an HTTP check so unhealthy targets actually leave
+rotation.</p>
+<h2 id="cross-zone-behaviour">Cross-zone behaviour</h2>
+<p><strong>Cross-zone load balancing is OFF by default on an NLB.</strong> Each NLB node sends traffic only to
+targets in its <strong>own AZ</strong>. If one AZ has far fewer targets, they get overloaded. Turning cross-zone on
+fixes that but you pay for the <strong>inter-AZ data transfer</strong>. The ALB is the opposite: on by default and
+free. Lesson 8.7 works through the numbers.</p>
+<h2 id="nlb-and-privatelink">NLB and PrivateLink</h2>
+<p>The NLB is the front end of an <strong>AWS PrivateLink endpoint service</strong>. If you want to offer your
+application to other VPCs or accounts privately, you put it behind an NLB and publish it as an endpoint
+service; consumers connect through an interface endpoint (see <a href="../../posts/connecting-networks/">Connecting
+networks</a>). An ALB cannot be the direct endpoint service front end; it goes behind an NLB first.</p>
+<h2 id="alb-or-nlb-choosing">ALB or NLB: choosing</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Route by path, host, header</td>
+<td><strong>ALB</strong></td>
+</tr>
+<tr>
+<td>Authentication at the balancer</td>
+<td><strong>ALB</strong></td>
+</tr>
+<tr>
+<td>HTTP/HTTPS web app or API</td>
+<td><strong>ALB</strong></td>
+</tr>
+<tr>
+<td>TCP or UDP protocols</td>
+<td><strong>NLB</strong></td>
+</tr>
+<tr>
+<td>A <strong>static or Elastic IP</strong></td>
+<td><strong>NLB</strong></td>
+</tr>
+<tr>
+<td>Highest throughput, lowest latency</td>
+<td><strong>NLB</strong></td>
+</tr>
+<tr>
+<td>Offer a service via PrivateLink</td>
+<td><strong>NLB</strong></td>
+</tr>
+<tr>
+<td>Static IP <strong>and</strong> path routing</td>
+<td><strong>NLB → ALB</strong></td>
+</tr>
+<tr>
+<td>Preserve client IP without headers</td>
+<td><strong>NLB</strong> (instance targets)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hands-on-lab-an-nlb-with-a-static-ip">Hands-on lab: an NLB with a static IP</h2>
+<ol>
+<li>Launch two instances in two AZs running a simple TCP service. A web server on port 80 is fine since
+   HTTP rides on TCP.</li>
+<li>Create a target group of type <strong>Instances</strong>, protocol <strong>TCP</strong>, port <strong>80</strong>, health check <strong>TCP</strong>.
+   Register both instances.</li>
+<li>In the EC2 console choose <strong>Create load balancer → Network Load Balancer</strong>. Make it <strong>internet-facing</strong>,
+   pick both AZs, and under each AZ's subnet choose <strong>Use an Elastic IP address</strong> (allocate two new ones
+   first from <em>Elastic IPs</em>).</li>
+<li>Add a <strong>TCP:80</strong> listener forwarding to the target group.</li>
+<li>When it turns <strong>Active</strong>, open <code>http://&lt;elastic-ip&gt;/</code> in a browser. You are connecting by IP, not DNS,
+   and it works. Try both IPs.</li>
+<li>On your instances' web server logs, find the request. The source address is <strong>your own public
+   IP</strong>, not the balancer's: source IP is preserved.</li>
+<li>Stop one instance and watch the <strong>target health</strong> change. Then, in the NLB attributes, toggle
+   <strong>cross-zone load balancing</strong> and read the warning about inter-AZ charges.</li>
+<li><strong>Release the Elastic IPs and delete the NLB</strong> afterwards. Unattached Elastic IPs are billed.</li>
+</ol>
+<div class="hl"><pre><span></span><code>aws<span class="w"> </span>elbv2<span class="w"> </span>create-load-balancer<span class="w"> </span>--name<span class="w"> </span>demo-nlb<span class="w"> </span>--type<span class="w"> </span>network<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--subnet-mappings<span class="w"> </span><span class="nv">SubnetId</span><span class="o">=</span>subnet-EXAMPLEa,AllocationId<span class="o">=</span>eipalloc-EXAMPLE1<span class="w"> </span><span class="se">\</span>
+<span class="w">                    </span><span class="nv">SubnetId</span><span class="o">=</span>subnet-EXAMPLEb,AllocationId<span class="o">=</span>eipalloc-EXAMPLE2
+</code></pre></div>
+
+<h2 id="worked-practice">Worked practice</h2>
+<details class="callout callout-note">
+<summary>Q1. A game company runs a UDP-based server fleet and needs a load balancer with extremely low latency and a fixed public IP per AZ. What do they choose?</summary>
+<p><strong>Network Load Balancer.</strong> It supports UDP, preserves low latency at very high throughput, and provides
+a static IP (or Elastic IP) per AZ. An ALB supports neither UDP nor static IPs.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q2. A customer will only connect to your HTTPS API from an allow-listed single IP, but you also want URL-path routing. What architecture satisfies both?</summary>
+<p><strong>An NLB with an Elastic IP whose target is an ALB.</strong> The NLB gives the fixed address; the ALB applies
+the layer 7 rules.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q3. A company wants to expose an internal service privately to hundreds of customer VPCs without VPC peering. Which load balancer sits in front of the service?</summary>
+<p><strong>A Network Load Balancer</strong>, published as a PrivateLink endpoint service.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q4. An NLB with cross-zone disabled has two targets in AZ a and eight in AZ b. The two in AZ a are overwhelmed. What explains this?</summary>
+<p><strong>Each NLB node only sends to targets in its own AZ,</strong> and traffic is split roughly evenly between the
+two AZs, so each of the two targets takes about 25% of the total, while each of the eight takes about
+6%. Enable cross-zone load balancing (accepting inter-AZ data charges) or balance the targets.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q5. An application behind an NLB needs the original client IP address. Do developers have to parse a header?</summary>
+<p><strong>No, for instance targets the client IP is preserved at layer 4.</strong> (Header parsing with
+<code>X-Forwarded-For</code> is the ALB behaviour.)</p>
+</details>
+<h2 id="the-one-screen-takeaway">The one-screen takeaway</h2>
+<ul>
+<li>NLB = <strong>layer 4</strong>: <strong>TCP, UDP, TLS</strong>; millions of rps, ultra-low latency.</li>
+<li><strong>One static IP per AZ</strong>, with optional <strong>Elastic IP</strong>: the answer to "fixed IP" questions.</li>
+<li><strong>Source IP preserved</strong> for instance targets. No path or host routing.</li>
+<li>Targets: <strong>instance, IP, ALB</strong>. <strong>NLB → ALB</strong> gives static IP plus layer 7.</li>
+<li><strong>Cross-zone is off by default</strong> and costs inter-AZ transfer if you enable it.</li>
+<li>NLB fronts <strong>PrivateLink</strong> endpoint services.</li>
+</ul>
+<h2 id="related-lessons">Related lessons</h2>
+<ul>
+<li>Previous: <a href="../../posts/application-load-balancer/">8.3 Application Load Balancer</a></li>
+<li>Next: <a href="../../posts/gateway-load-balancer/">8.5 Gateway Load Balancer</a></li>
+</ul>
+    </div>
+  </div>
+  <footer class="post-foot">
+    <p class="post-date">Published <time datetime="2026-12-09">9 December 2026</time></p>
+    <ul class="tags" aria-label="Tags"><li><a href="../../?filter=tag%20%3D%3D%20%22aws%22">aws</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22saa-c03%22">saa-c03</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22nlb%22">nlb</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22load-balancer%22">load-balancer</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22layer-4%22">layer-4</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22static-ip%22">static-ip</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22tcp%22">tcp</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22udp%22">udp</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22privatelink%22">privatelink</a></li></ul>
+    <nav class="pager" aria-label="More write-ups"><a class="prev" href="../application-load-balancer/"><span>Previous</span>Application Load Balancer: layer 7 routing, target groups and rules</a><a class="next" href="../gateway-load-balancer/"><span>Next</span>Gateway Load Balancer: scaling third-party security appliances</a></nav>
+  </footer>
+</article>
+
+</main>
+<footer class="foot">
+  <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
+  <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
+</footer>
+<script src="../../assets/site.js?v=c6940c4a" defer></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting into an instance: SSH, EC2 Instance Connect and Session Manager | Irakli Zurashvili</title>
+<meta name="description" content="The ways to log in to an EC2 instance, how key pairs work, a checklist for the five classic SSH failures (permissions, timeout, refused, publickey, wrong user), and why Session Manager is the modern answer when inbound ports should stay closed.">
+<meta name="author" content="Irakli Zurashvili">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Getting into an instance: SSH, EC2 Instance Connect and Session Manager">
+<meta property="og:description" content="The ways to log in to an EC2 instance, how key pairs work, a checklist for the five classic SSH failures (permissions, timeout, refused, publickey, wrong user), and why Session Manager is the modern answer when inbound ports should stay closed.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Irakli Zurashvili">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://iraklizurashvili.github.io/posts/ssh-instance-connect-and-troubleshooting/"><meta property="og:url" content="https://iraklizurashvili.github.io/posts/ssh-instance-connect-and-troubleshooting/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=c6940c4a">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="../../">Irakli Zurashvili</a>
+  <nav aria-label="Site">
+    <a href="../../">Notes</a>
+    <a href="../../about/">About</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="post is-lesson" data-course="aws" data-title="Getting into an instance: SSH, EC2 Instance Connect and Session Manager" data-label="Section 5, lesson 4 of 7" data-sec="5">
+  <header class="post-head course-head d-cost">
+    <div class="post-head-inner">
+      <p class="crumb"><a href="../../tracks/aws/">AWS SAA</a> <span aria-hidden="true">/</span> <a href="../../tracks/aws/#s5">Section 5: EC2 fundamentals</a></p>
+      <p class="kicker"><span class="dom-chip">Cost-optimized</span><span>Lesson 4 of 7 &middot; 7 min</span></p>
+      <h1>Getting into an instance: SSH, EC2 Instance Connect and Session Manager</h1>
+      <p class="summary">The ways to log in to an EC2 instance, how key pairs work, a checklist for the five classic SSH failures (permissions, timeout, refused, publickey, wrong user), and why Session Manager is the modern answer when inbound ports should stay closed.</p>
+      <nav class="jumps" aria-label="Jump to"><a href="#worked-practice">Practice questions</a><a href="#the-one-screen-takeaway">Takeaway</a></nav>
+    </div>
+  </header>
+  <div class="post-body has-nav">
+    <details class="cn-wrap" open><summary>Course contents</summary><nav class="course-nav" aria-label="Course contents"><a class="course-nav-title" href="../../tracks/aws/">AWS SAA: all sections</a><details class="cn-module d-"><summary><span class="cn-sec">1</span><span class="cn-name">Introduction</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/saa-c03-start-here/" title="AWS Solutions Architect Associate (SAA-C03): start here"><span class="cn-no">·</span> AWS Solutions Architect Associate (SAA-C03): start here</a></li><li class="cn-planned"><span class="cn-no">1.1</span> How this course works and how to study it</li><li class="cn-planned"><span class="cn-no">1.2</span> Creating your AWS account and setting a budget</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">3</span><span class="cn-name">Getting started with AWS</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/multi-az-vs-multi-region/" title="Multi-AZ vs multi-Region: the question the exam asks ten ways"><span class="cn-no">·</span> Multi-AZ vs multi-Region: the question the exam asks ten ways</a></li><li class="cn-planned"><span class="cn-no">3.1</span> Multi-AZ vs multi-Region</li><li class="cn-planned"><span class="cn-no">3.2</span> A tour of the console and the service map</li></ol></details><details class="cn-module d-cost" open><summary><span class="cn-sec">5</span><span class="cn-name">EC2 fundamentals</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/ec2-basics-and-user-data/" title="EC2 basics: what you rent, how it starts and what user data does"><span class="cn-no">5.1</span> EC2 basics and user data</a></li><li><a href="../../posts/ec2-instance-types-and-families/" title="EC2 instance types: reading the names and matching families to workloads"><span class="cn-no">5.2</span> Instance types and families</a></li><li><a href="../../posts/security-groups-and-ports/" title="Security groups: the instance firewall, and the ports you must know"><span class="cn-no">5.3</span> Security groups and the ports to know</a></li><li><a href="../../posts/ssh-instance-connect-and-troubleshooting/" aria-current="page" class="is-current" title="Getting into an instance: SSH, EC2 Instance Connect and Session Manager"><span class="cn-no">5.4</span> SSH, EC2 Instance Connect and troubleshooting</a></li><li><a href="../../posts/ec2-instance-roles/" title="Instance roles: giving EC2 permissions without storing keys"><span class="cn-no">5.5</span> Instance roles</a></li><li><a href="../../posts/ec2-purchasing-options/" title="EC2 purchasing options: On-Demand, Reserved, Savings Plans, Dedicated and Capacity Reservations"><span class="cn-no">5.6</span> Purchasing options</a></li><li><a href="../../posts/spot-instances-and-fleets/" title="Spot Instances and Spot Fleets: cheap compute you can lose"><span class="cn-no">5.7</span> Spot Instances and Spot Fleets</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">6</span><span class="cn-name">EC2 at Solutions Architect level</span><span class="cn-count">4/4</span></summary><ol><li><a href="../../posts/private-public-and-elastic-ips/" title="Private, public and Elastic IP addresses"><span class="cn-no">6.1</span> Private, public and Elastic IPs</a></li><li><a href="../../posts/ec2-placement-groups/" title="Placement groups: cluster, spread and partition"><span class="cn-no">6.2</span> Placement groups</a></li><li><a href="../../posts/elastic-network-interfaces/" title="Elastic Network Interfaces: the virtual network card"><span class="cn-no">6.3</span> Elastic Network Interfaces</a></li><li><a href="../../posts/ec2-hibernate/" title="EC2 Hibernate: saving memory to disk to resume fast"><span class="cn-no">6.4</span> EC2 Hibernate</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">7</span><span class="cn-name">EC2 instance storage</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/ebs-volumes/" title="EBS volumes: network drives for EC2"><span class="cn-no">7.1</span> EBS volumes</a></li><li><a href="../../posts/ebs-snapshots-and-recycle-bin/" title="EBS snapshots, Fast Snapshot Restore, Archive and the Recycle Bin"><span class="cn-no">7.2</span> EBS snapshots and Recycle Bin</a></li><li><a href="../../posts/amis/" title="AMIs: building, copying and sharing machine images"><span class="cn-no">7.3</span> AMIs</a></li><li><a href="../../posts/instance-store/" title="Instance Store: very fast, very temporary local disks"><span class="cn-no">7.4</span> Instance Store</a></li><li><a href="../../posts/ebs-volume-types/" title="EBS volume types: gp2/gp3, io1/io2, st1 and sc1"><span class="cn-no">7.5</span> EBS volume types</a></li><li><a href="../../posts/ebs-multi-attach/" title="EBS Multi-Attach: one io1/io2 volume on many instances"><span class="cn-no">7.6</span> EBS Multi-Attach</a></li><li><a href="../../posts/ebs-encryption/" title="EBS encryption: KMS keys, snapshots and encrypting existing volumes"><span class="cn-no">7.7</span> EBS encryption</a></li><li><a href="../../posts/amazon-efs/" title="Amazon EFS: a shared, elastic network file system"><span class="cn-no">7.8</span> Amazon EFS</a></li><li><a href="../../posts/efs-vs-ebs/" title="EFS vs EBS (and instance store): choosing the right EC2 storage"><span class="cn-no">7.9</span> EFS vs EBS</a></li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">8</span><span class="cn-name">High availability and scalability: ELB and ASG</span><span class="cn-count">11/11</span></summary><ol><li><a href="../../posts/scalability-and-high-availability/" title="Scalability and high availability, explained properly"><span class="cn-no">8.1</span> Scalability and high availability explained</a></li><li><a href="../../posts/elastic-load-balancing-overview/" title="Elastic Load Balancing: what it is and how the four types differ"><span class="cn-no">8.2</span> Elastic Load Balancing overview</a></li><li><a href="../../posts/application-load-balancer/" title="Application Load Balancer: layer 7 routing, target groups and rules"><span class="cn-no">8.3</span> Application Load Balancer</a></li><li><a href="../../posts/network-load-balancer/" title="Network Load Balancer: layer 4, static IPs and raw performance"><span class="cn-no">8.4</span> Network Load Balancer</a></li><li><a href="../../posts/gateway-load-balancer/" title="Gateway Load Balancer: scaling third-party security appliances"><span class="cn-no">8.5</span> Gateway Load Balancer</a></li><li><a href="../../posts/sticky-sessions/" title="Sticky sessions: pinning a client to one target, and why to avoid it"><span class="cn-no">8.6</span> Sticky sessions</a></li><li><a href="../../posts/cross-zone-load-balancing/" title="Cross-zone load balancing: the arithmetic and the bill"><span class="cn-no">8.7</span> Cross-zone load balancing</a></li><li><a href="../../posts/tls-certificates-and-sni/" title="TLS certificates on the load balancer: termination, ACM and SNI"><span class="cn-no">8.8</span> SSL/TLS certificates and SNI</a></li><li><a href="../../posts/connection-draining/" title="Connection draining (deregistration delay): leaving without dropping users"><span class="cn-no">8.9</span> Connection draining</a></li><li><a href="../../posts/auto-scaling-groups/" title="Auto Scaling groups: launch templates, health, termination and lifecycle"><span class="cn-no">8.10</span> Auto Scaling Groups</a></li><li><a href="../../posts/auto-scaling-policies/" title="Auto Scaling policies: target tracking, step, scheduled, predictive and cooldowns"><span class="cn-no">8.11</span> Auto Scaling policies and cooldowns</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">9</span><span class="cn-name">RDS, Aurora and ElastiCache</span><span class="cn-count">10/10</span></summary><ol><li><a href="../../posts/rds-overview/" title="Amazon RDS: what the managed relational database does for you"><span class="cn-no">9.1</span> RDS overview</a></li><li><a href="../../posts/rds-read-replicas-vs-multi-az/" title="Read replicas vs Multi-AZ: scaling reads vs surviving failure"><span class="cn-no">9.2</span> Read replicas vs Multi-AZ</a></li><li><a href="../../posts/rds-custom/" title="RDS Custom: managed database with OS and database access"><span class="cn-no">9.3</span> RDS Custom</a></li><li><a href="../../posts/amazon-aurora/" title="Amazon Aurora: the cloud-native relational database"><span class="cn-no">9.4</span> Amazon Aurora</a></li><li><a href="../../posts/aurora-advanced/" title="Aurora advanced: Global Database, Serverless v2, cloning, Backtrack and ML"><span class="cn-no">9.5</span> Aurora advanced: Global, Serverless, cloning</a></li><li><a href="../../posts/rds-backups-snapshots-monitoring/" title="RDS and Aurora backups, snapshots, restores and monitoring"><span class="cn-no">9.6</span> Backups, snapshots and monitoring</a></li><li><a href="../../posts/rds-security/" title="RDS security: encryption, network isolation, authentication and auditing"><span class="cn-no">9.7</span> RDS security</a></li><li><a href="../../posts/rds-proxy/" title="RDS Proxy: pooling connections and surviving failovers"><span class="cn-no">9.8</span> RDS Proxy</a></li><li><a href="../../posts/elasticache/" title="ElastiCache: in-memory caching with Redis and Memcached"><span class="cn-no">9.9</span> ElastiCache</a></li><li><a href="../../posts/elasticache-patterns-and-ports/" title="ElastiCache patterns: lazy loading, write-through, sessions, and a port cheat sheet"><span class="cn-no">9.10</span> ElastiCache patterns and the ports to know</a></li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">10</span><span class="cn-name">Route 53</span><span class="cn-count">15/15</span></summary><ol><li><a href="../../posts/dns-fundamentals/" title="DNS fundamentals: how a name becomes an address"><span class="cn-no">10.1</span> DNS fundamentals</a></li><li><a href="../../posts/route-53-overview-and-records/" title="Route 53: hosted zones, record types and what it offers"><span class="cn-no">10.2</span> Route 53 overview and records</a></li><li><a href="../../posts/dns-ttl/" title="TTL: how long DNS answers are cached"><span class="cn-no">10.3</span> TTL</a></li><li><a href="../../posts/cname-vs-alias/" title="CNAME vs Alias: pointing a name at another name"><span class="cn-no">10.4</span> CNAME vs Alias</a></li><li><a href="../../posts/simple-routing/" title="Simple routing policy: one name, one or more values, no logic"><span class="cn-no">10.5</span> Simple routing</a></li><li><a href="../../posts/weighted-routing/" title="Weighted routing: split traffic by percentage"><span class="cn-no">10.6</span> Weighted routing</a></li><li><a href="../../posts/latency-routing/" title="Latency routing: send each user to the fastest Region"><span class="cn-no">10.7</span> Latency routing</a></li><li><a href="../../posts/route-53-health-checks/" title="Route 53 health checks: endpoint, calculated and CloudWatch-based"><span class="cn-no">10.8</span> Health checks</a></li><li><a href="../../posts/failover-routing/" title="Failover routing: active-passive disaster recovery with DNS"><span class="cn-no">10.9</span> Failover routing</a></li><li><a href="../../posts/geolocation-routing/" title="Geolocation routing: answers by the user&#x27;s country or continent"><span class="cn-no">10.10</span> Geolocation routing</a></li><li><a href="../../posts/geoproximity-routing/" title="Geoproximity routing: distance with an adjustable bias"><span class="cn-no">10.11</span> Geoproximity routing</a></li><li><a href="../../posts/ip-based-routing/" title="IP-based routing: answers chosen by the client&#x27;s CIDR"><span class="cn-no">10.12</span> IP-based routing</a></li><li><a href="../../posts/multi-value-answer-routing/" title="Multi-value answer routing: several healthy answers, client-side balancing"><span class="cn-no">10.13</span> Multi-value answer routing</a></li><li><a href="../../posts/third-party-domains-and-route-53/" title="Third-party domains and Route 53: registrar vs DNS host"><span class="cn-no">10.14</span> Third-party domains and Route 53</a></li><li><a href="../../posts/route-53-resolver-hybrid-dns/" title="Route 53 Resolver and hybrid DNS: inbound and outbound endpoints"><span class="cn-no">10.15</span> Resolver and hybrid DNS</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">12</span><span class="cn-name">Amazon S3: the basics</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/s3-overview/" title="Amazon S3 overview: buckets, objects, keys and the numbers to know"><span class="cn-no">12.1</span> S3 overview</a></li><li><a href="../../posts/s3-bucket-policies/" title="S3 security basics: bucket policies, IAM, Block Public Access and object ownership"><span class="cn-no">12.2</span> Bucket policies</a></li><li><a href="../../posts/s3-static-website-hosting/" title="S3 static website hosting: endpoints, index and error documents, and the 403"><span class="cn-no">12.3</span> Static website hosting</a></li><li><a href="../../posts/s3-versioning/" title="S3 versioning: version IDs, delete markers and recovering from mistakes"><span class="cn-no">12.4</span> Versioning</a></li><li><a href="../../posts/s3-replication/" title="S3 replication: CRR, SRR, Batch Replication and what does not get copied"><span class="cn-no">12.5</span> Replication</a></li><li><a href="../../posts/s3-storage-classes/" title="S3 storage classes: Standard, IA, Glacier tiers and Intelligent-Tiering"><span class="cn-no">12.6</span> Storage classes</a></li><li><a href="../../posts/s3-express-one-zone/" title="S3 Express One Zone: directory buckets for single-digit millisecond access"><span class="cn-no">12.7</span> S3 Express One Zone</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">13</span><span class="cn-name">Advanced S3</span><span class="cn-count">6/6</span></summary><ol><li><a href="../../posts/s3-lifecycle-rules/" title="S3 lifecycle rules and Storage Class Analysis: moving and expiring data automatically"><span class="cn-no">13.1</span> Lifecycle rules and S3 Analytics</a></li><li><a href="../../posts/s3-requester-pays/" title="S3 Requester Pays: sharing large datasets without paying for everyone&#x27;s downloads"><span class="cn-no">13.2</span> Requester Pays</a></li><li><a href="../../posts/s3-event-notifications/" title="S3 event notifications: SNS, SQS, Lambda and EventBridge"><span class="cn-no">13.3</span> Event notifications</a></li><li><a href="../../posts/s3-performance/" title="S3 performance: prefixes, multipart, Transfer Acceleration, byte-range fetches and KMS limits"><span class="cn-no">13.4</span> S3 performance</a></li><li><a href="../../posts/s3-batch-operations/" title="S3 Batch Operations: one job across billions of objects"><span class="cn-no">13.5</span> Batch Operations</a></li><li><a href="../../posts/s3-storage-lens/" title="S3 Storage Lens: organisation-wide storage visibility and recommendations"><span class="cn-no">13.6</span> Storage Lens</a></li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">14</span><span class="cn-name">S3 security</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/s3-encryption/" title="S3 encryption: SSE-S3, SSE-KMS, DSSE-KMS, SSE-C, client-side and in transit"><span class="cn-no">14.1</span> S3 encryption</a></li><li><a href="../../posts/s3-cors/" title="S3 CORS: letting a website on one origin load objects from another"><span class="cn-no">14.2</span> CORS</a></li><li><a href="../../posts/s3-mfa-delete/" title="S3 MFA Delete: requiring a second factor to destroy versions"><span class="cn-no">14.3</span> MFA Delete</a></li><li><a href="../../posts/s3-access-logs/" title="S3 server access logs: recording every request, and the logging loop"><span class="cn-no">14.4</span> Access logs</a></li><li><a href="../../posts/s3-presigned-urls/" title="S3 pre-signed URLs: temporary access to private objects"><span class="cn-no">14.5</span> Pre-signed URLs</a></li><li><a href="../../posts/s3-object-lock/" title="Glacier Vault Lock and S3 Object Lock: write once, read many"><span class="cn-no">14.6</span> Vault Lock and Object Lock</a></li><li><a href="../../posts/s3-access-points/" title="S3 Access Points: one policy per team instead of one giant bucket policy"><span class="cn-no">14.7</span> Access Points</a></li><li><a href="../../posts/s3-multi-region-access-points/" title="S3 Multi-Region Access Points: one global endpoint over buckets in several Regions"><span class="cn-no">14.8</span> Multi-Region Access Points</a></li><li><a href="../../posts/s3-object-lambda/" title="S3 Object Lambda: transforming objects on the way out"><span class="cn-no">14.9</span> S3 Object Lambda</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">15</span><span class="cn-name">CloudFront and Global Accelerator</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/caching-and-content-delivery/" title="Caching and content delivery: CloudFront, ElastiCache and Global Accelerator"><span class="cn-no">·</span> Caching and content delivery: CloudFront, ElastiCache and Global Accelerator</a></li><li class="cn-planned"><span class="cn-no">15.1</span> CloudFront overview</li><li class="cn-planned"><span class="cn-no">15.2</span> Origins: S3 and ALB/EC2</li><li class="cn-planned"><span class="cn-no">15.3</span> Geo restriction and price classes</li><li class="cn-planned"><span class="cn-no">15.4</span> Caching and invalidation</li><li class="cn-planned"><span class="cn-no">15.5</span> AWS Global Accelerator</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">17</span><span class="cn-name">Decoupling: SQS, SNS, Kinesis, MQ</span><span class="cn-count">1/12</span></summary><ol><li><a href="../../posts/decoupling-applications/" title="Decoupling applications: SQS, SNS, EventBridge and Kinesis"><span class="cn-no">·</span> Decoupling applications: SQS, SNS, EventBridge and Kinesis</a></li><li class="cn-planned"><span class="cn-no">17.1</span> Introduction to messaging</li><li class="cn-planned"><span class="cn-no">17.2</span> SQS standard queues</li><li class="cn-planned"><span class="cn-no">17.3</span> Visibility timeout and long polling</li><li class="cn-planned"><span class="cn-no">17.4</span> SQS FIFO queues</li><li class="cn-planned"><span class="cn-no">17.5</span> SQS with Auto Scaling</li><li class="cn-planned"><span class="cn-no">17.6</span> SNS</li><li class="cn-planned"><span class="cn-no">17.7</span> The SNS + SQS fan-out pattern</li><li class="cn-planned"><span class="cn-no">17.8</span> Kinesis Data Streams</li><li class="cn-planned"><span class="cn-no">17.9</span> Data Firehose</li><li class="cn-planned"><span class="cn-no">17.10</span> SQS vs SNS vs Kinesis</li><li class="cn-planned"><span class="cn-no">17.11</span> Amazon MQ</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">18</span><span class="cn-name">Containers on AWS</span><span class="cn-count">1/7</span></summary><ol><li><a href="../../posts/serverless-and-containers/" title="Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate"><span class="cn-no">·</span> Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate</a></li><li class="cn-planned"><span class="cn-no">18.1</span> Docker introduction</li><li class="cn-planned"><span class="cn-no">18.2</span> Amazon ECS</li><li class="cn-planned"><span class="cn-no">18.3</span> ECS scaling and architectures</li><li class="cn-planned"><span class="cn-no">18.4</span> Amazon ECR</li><li class="cn-planned"><span class="cn-no">18.5</span> Amazon EKS</li><li class="cn-planned"><span class="cn-no">18.6</span> ECS Anywhere and EKS Anywhere</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">21</span><span class="cn-name">Databases in AWS</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/dynamodb-and-purpose-built-databases/" title="DynamoDB and the purpose-built databases"><span class="cn-no">·</span> DynamoDB and the purpose-built databases</a></li><li class="cn-planned"><span class="cn-no">21.1</span> Choosing the right database</li><li class="cn-planned"><span class="cn-no">21.2</span> DocumentDB</li><li class="cn-planned"><span class="cn-no">21.3</span> Neptune</li><li class="cn-planned"><span class="cn-no">21.4</span> Keyspaces</li><li class="cn-planned"><span class="cn-no">21.5</span> Timestream</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">25</span><span class="cn-name">IAM: advanced</span><span class="cn-count">1/8</span></summary><ol><li><a href="../../posts/iam-policy-evaluation/" title="Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request"><span class="cn-no">·</span> Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a></li><li class="cn-planned"><span class="cn-no">25.1</span> Organizations and SCPs</li><li class="cn-planned"><span class="cn-no">25.2</span> Advanced policies and conditions</li><li class="cn-planned"><span class="cn-no">25.3</span> Resource-based policies vs roles</li><li class="cn-planned"><span class="cn-no">25.4</span> Policy evaluation logic</li><li class="cn-planned"><span class="cn-no">25.5</span> IAM Identity Center</li><li class="cn-planned"><span class="cn-no">25.6</span> Directory Services</li><li class="cn-planned"><span class="cn-no">25.7</span> Control Tower</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">26</span><span class="cn-name">Security and encryption</span><span class="cn-count">3/17</span></summary><ol><li><a href="../../posts/encryption-and-kms/" title="Encryption and KMS: protecting data at rest and in transit"><span class="cn-no">·</span> Encryption and KMS: protecting data at rest and in transit</a></li><li><a href="../../posts/security-services/" title="Security services: WAF, Shield, GuardDuty and the protection toolkit"><span class="cn-no">·</span> Security services: WAF, Shield, GuardDuty and the protection toolkit</a></li><li><a href="../../posts/guardduty-finding-types/" title="Reading a GuardDuty finding from its name alone"><span class="cn-no">·</span> Reading a GuardDuty finding from its name alone</a></li><li class="cn-planned"><span class="cn-no">26.1</span> Encryption 101</li><li class="cn-planned"><span class="cn-no">26.2</span> KMS</li><li class="cn-planned"><span class="cn-no">26.3</span> KMS multi-Region keys</li><li class="cn-planned"><span class="cn-no">26.4</span> Encrypted replication and AMI sharing</li><li class="cn-planned"><span class="cn-no">26.5</span> SSM Parameter Store</li><li class="cn-planned"><span class="cn-no">26.6</span> Secrets Manager</li><li class="cn-planned"><span class="cn-no">26.7</span> Certificate Manager</li><li class="cn-planned"><span class="cn-no">26.8</span> CloudHSM</li><li class="cn-planned"><span class="cn-no">26.9</span> WAF</li><li class="cn-planned"><span class="cn-no">26.10</span> Shield</li><li class="cn-planned"><span class="cn-no">26.11</span> Firewall Manager</li><li class="cn-planned"><span class="cn-no">26.12</span> GuardDuty</li><li class="cn-planned"><span class="cn-no">26.13</span> Inspector</li><li class="cn-planned"><span class="cn-no">26.14</span> Macie</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">27</span><span class="cn-name">Networking: VPC</span><span class="cn-count">2/19</span></summary><ol><li><a href="../../posts/vpc-networking-fundamentals/" title="VPC networking: subnets, routes and the path a packet takes"><span class="cn-no">·</span> VPC networking: subnets, routes and the path a packet takes</a></li><li><a href="../../posts/connecting-networks/" title="Connecting networks: peering, Transit Gateway, VPN and Direct Connect"><span class="cn-no">·</span> Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></li><li class="cn-planned"><span class="cn-no">27.1</span> CIDR and IP addressing</li><li class="cn-planned"><span class="cn-no">27.2</span> The VPC and the default VPC</li><li class="cn-planned"><span class="cn-no">27.3</span> Subnets</li><li class="cn-planned"><span class="cn-no">27.4</span> Internet gateways and route tables</li><li class="cn-planned"><span class="cn-no">27.5</span> Bastion hosts</li><li class="cn-planned"><span class="cn-no">27.6</span> NAT instances and gateways</li><li class="cn-planned"><span class="cn-no">27.7</span> NACLs vs security groups</li><li class="cn-planned"><span class="cn-no">27.8</span> VPC peering</li><li class="cn-planned"><span class="cn-no">27.9</span> VPC endpoints</li><li class="cn-planned"><span class="cn-no">27.10</span> VPC Flow Logs</li><li class="cn-planned"><span class="cn-no">27.11</span> Site-to-Site VPN</li><li class="cn-planned"><span class="cn-no">27.12</span> Direct Connect</li><li class="cn-planned"><span class="cn-no">27.13</span> Transit Gateway</li><li class="cn-planned"><span class="cn-no">27.14</span> Traffic Mirroring</li><li class="cn-planned"><span class="cn-no">27.15</span> IPv6 and the egress-only gateway</li><li class="cn-planned"><span class="cn-no">27.16</span> Network Firewall</li><li class="cn-planned"><span class="cn-no">27.17</span> Networking costs</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">28</span><span class="cn-name">Disaster recovery and migrations</span><span class="cn-count">1/10</span></summary><ol><li><a href="../../posts/disaster-recovery-strategies/" title="Disaster recovery: RPO, RTO and the four strategies"><span class="cn-no">·</span> Disaster recovery: RPO, RTO and the four strategies</a></li><li class="cn-planned"><span class="cn-no">28.1</span> Disaster recovery strategies</li><li class="cn-planned"><span class="cn-no">28.2</span> Elastic Disaster Recovery</li><li class="cn-planned"><span class="cn-no">28.3</span> Database Migration Service</li><li class="cn-planned"><span class="cn-no">28.4</span> RDS and Aurora migrations</li><li class="cn-planned"><span class="cn-no">28.5</span> On-premises strategies</li><li class="cn-planned"><span class="cn-no">28.6</span> AWS Backup</li><li class="cn-planned"><span class="cn-no">28.7</span> Application Migration Service</li><li class="cn-planned"><span class="cn-no">28.8</span> Transferring large datasets</li><li class="cn-planned"><span class="cn-no">28.9</span> VMware Cloud on AWS</li></ol></details><details class="cn-module d-cost"><summary><span class="cn-sec">30</span><span class="cn-name">Other services</span><span class="cn-count">1/9</span></summary><ol><li><a href="../../posts/cost-optimization/" title="Cost optimization: pricing models and the cheapest right answer"><span class="cn-no">·</span> Cost optimization: pricing models and the cheapest right answer</a></li><li class="cn-planned"><span class="cn-no">30.1</span> CloudFormation</li><li class="cn-planned"><span class="cn-no">30.2</span> SES and Pinpoint</li><li class="cn-planned"><span class="cn-no">30.3</span> Systems Manager Session Manager</li><li class="cn-planned"><span class="cn-no">30.4</span> Cost Explorer and Cost Anomaly Detection</li><li class="cn-planned"><span class="cn-no">30.5</span> Outposts</li><li class="cn-planned"><span class="cn-no">30.6</span> Batch</li><li class="cn-planned"><span class="cn-no">30.7</span> AppFlow and Amplify</li><li class="cn-planned"><span class="cn-no">30.8</span> Instance Scheduler</li></ol></details><details class="cn-module d-"><summary><span class="cn-sec">32</span><span class="cn-name">Preparing for the exam</span><span class="cn-count">1/4</span></summary><ol><li><a href="../../posts/exam-day-strategy/" title="Exam-day strategy and the keyword cheat sheet"><span class="cn-no">·</span> Exam-day strategy and the keyword cheat sheet</a></li><li class="cn-planned"><span class="cn-no">32.1</span> How the exam works</li><li class="cn-planned"><span class="cn-no">32.2</span> Exam strategy and the keyword cheat sheet</li><li class="cn-planned"><span class="cn-no">32.3</span> Practice questions walkthrough</li></ol></details></nav></details>
+    
+    <div class="prose">
+<h2 id="three-ways-in">Three ways in</h2>
+<p>You will often need a shell on an instance. AWS gives you three routes, and the exam asks which fits.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Needs inbound port 22?</th>
+<th>Needs a key file?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SSH</strong> from your own terminal</td>
+<td><strong>yes</strong></td>
+<td><strong>yes</strong></td>
+<td>the classic way, works everywhere</td>
+</tr>
+<tr>
+<td><strong>EC2 Instance Connect</strong></td>
+<td><strong>yes</strong> (from AWS's range)</td>
+<td><strong>no</strong> (temporary key)</td>
+<td>browser or CLI shell, no key to manage</td>
+</tr>
+<tr>
+<td><strong>Session Manager</strong> (Systems Manager)</td>
+<td><strong>no</strong></td>
+<td><strong>no</strong></td>
+<td>needs the SSM agent and an IAM role; logs sessions</td>
+</tr>
+</tbody>
+</table></div>
+<p>For <strong>Windows</strong> instances the equivalent of SSH is <strong>RDP on port 3389</strong>, with the administrator password
+decrypted using the key pair.</p>
+<h2 id="ssh-and-key-pairs">SSH and key pairs</h2>
+<p><strong>SSH</strong> (Secure Shell, port 22) gives a remote command line on a Linux instance, using <strong>public-key
+cryptography</strong>:</p>
+<ul>
+<li>A <strong>key pair</strong> has a <strong>public key</strong> (AWS places it on the instance) and a <strong>private key</strong> (you keep it,
+  in a <code>.pem</code> file). Whoever holds the private key can log in.</li>
+<li>You can create a key pair in EC2 (RSA or ED25519) or import your own. AWS shows the private key
+  <strong>once</strong>; lose it and you cannot recover it.</li>
+<li>The <strong>default username</strong> depends on the image: <code>ec2-user</code> for Amazon Linux, <code>ubuntu</code> for Ubuntu,
+  <code>admin</code> for Debian, and so on.</li>
+</ul>
+<div class="hl"><pre><span></span><code>chmod<span class="w"> </span><span class="m">400</span><span class="w"> </span>my-key.pem<span class="w">                                  </span><span class="c1"># private key must not be readable by others</span>
+ssh<span class="w"> </span>-i<span class="w"> </span>my-key.pem<span class="w"> </span>ec2-user@&lt;public-ip-or-dns&gt;
+</code></pre></div>
+
+<p>Modern Windows 10 and 11, macOS and Linux all ship an OpenSSH client. <strong>PuTTY</strong> (with a <code>.ppk</code> key) is
+only needed for older Windows versions.</p>
+<h2 id="the-five-classic-ssh-failures">The five classic SSH failures</h2>
+<p>This table solves a surprising number of exam scenarios and real incidents.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Error message</th>
+<th>What it means</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>WARNING: UNPROTECTED PRIVATE KEY FILE</code></strong></td>
+<td>the key file's permissions are too open</td>
+<td><code>chmod 400 my-key.pem</code></td>
+</tr>
+<tr>
+<td><strong>Connection timed out</strong></td>
+<td>packets are not arriving</td>
+<td>security group lacks <strong>inbound 22 from your IP</strong>; or NACL/route; or no public IP / not in a public subnet</td>
+</tr>
+<tr>
+<td><strong>Connection refused</strong></td>
+<td>reached the instance, no SSH daemon listening</td>
+<td>the SSH service is not running; check the instance state and console output</td>
+</tr>
+<tr>
+<td><strong><code>Permission denied (publickey)</code></strong></td>
+<td>wrong key <strong>or wrong username</strong></td>
+<td>use the right <code>.pem</code> and the right user (<code>ec2-user</code>, <code>ubuntu</code>…)</td>
+</tr>
+<tr>
+<td><strong>Works at the office, not from home</strong></td>
+<td>your public IP <strong>changed</strong></td>
+<td>update the security group's source address</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout callout-danger">
+<p class="callout-title">The timeout reasoning chain</p>
+<p>If SSH <strong>times out</strong>, check in order: (1) security group allows <strong>22</strong> from your address, (2) the subnet
+has a route to an <strong>internet gateway</strong>, (3) the instance has a <strong>public IP</strong>, (4) the <strong>network ACL</strong>
+allows it, (5) any host firewall. A timeout is <strong>never</strong> a key problem. Key problems fail <em>after</em> the
+connection is made, with "permission denied".</p>
+</aside>
+<h2 id="ec2-instance-connect">EC2 Instance Connect</h2>
+<p><strong>EC2 Instance Connect</strong> lets you open a shell from the <strong>console in your browser</strong> (or with the CLI) with
+no key file. Behind the scenes it <strong>pushes a temporary public key</strong> to the instance, valid for 60
+seconds, and uses it for that session.</p>
+<p>Important details:</p>
+<ul>
+<li>You still need <strong>inbound port 22 open</strong>, specifically from the <strong>AWS service IP range for Instance
+  Connect</strong> in that Region, if you use the browser option.</li>
+<li>It works on <strong>Amazon Linux 2 and later</strong> and Ubuntu (with the <code>ec2-instance-connect</code> package).</li>
+<li>Access is controlled with <strong>IAM permissions</strong> (<code>ec2-instance-connect:SendSSHPublicKey</code>), so you manage
+  who may log in centrally rather than distributing key files.</li>
+</ul>
+<aside class="callout callout-tip">
+<p class="callout-title">Keyword trigger</p>
+<p>"Connect to an instance <strong>from the browser without managing SSH keys</strong>" → <strong>EC2 Instance Connect</strong>.</p>
+</aside>
+<h2 id="session-manager-no-inbound-ports-at-all">Session Manager: no inbound ports at all</h2>
+<p><strong>AWS Systems Manager Session Manager</strong> opens a shell over an <strong>outbound</strong> HTTPS connection from the
+instance's <strong>SSM agent</strong> to Systems Manager. Nothing connects <em>in</em>. Requirements:</p>
+<ol>
+<li>The <strong>SSM Agent</strong> is running (installed on Amazon Linux and many AMIs by default).</li>
+<li>The instance has an <strong>IAM instance profile</strong> with the <code>AmazonSSMManagedInstanceCore</code> permissions
+   (lesson 5.5).</li>
+<li>The instance can reach the Systems Manager endpoints (internet via NAT, or <strong>VPC interface
+   endpoints</strong> in a private subnet).</li>
+</ol>
+<p>Benefits the exam likes: <strong>no inbound ports</strong> in the security group, <strong>no key pairs</strong>, <strong>no bastion
+host</strong>, <strong>IAM-controlled access</strong>, and <strong>session logging</strong> to <strong>CloudWatch Logs or S3</strong> plus CloudTrail
+for audit.</p>
+<aside class="callout callout-tip">
+<p class="callout-title">Keyword trigger</p>
+<p>"Access instances in a <strong>private subnet</strong>, <strong>no inbound ports</strong>, <strong>no bastion</strong>, <strong>audit</strong> every
+session" → <strong>Session Manager</strong>. This answer has largely replaced bastion hosts (lesson 27.5).</p>
+</aside>
+<h2 id="lab-log-in-three-ways">Lab: log in three ways</h2>
+<ol>
+<li>Launch an Amazon Linux instance with a public IP, a <strong>new key pair</strong> (download the <code>.pem</code>), and a
+   security group that allows <strong>SSH 22 from My IP</strong>.</li>
+<li><strong>SSH:</strong></li>
+</ol>
+<div class="hl"><pre><span></span><code>chmod<span class="w"> </span><span class="m">400</span><span class="w"> </span>lab-key.pem
+ssh<span class="w"> </span>-i<span class="w"> </span>lab-key.pem<span class="w"> </span>ec2-user@PUBLIC_DNS
+</code></pre></div>
+
+<ol start="3">
+<li>Break it deliberately and read the errors: <code>chmod 777 lab-key.pem</code> (unprotected key), then restore
+   <code>400</code>; use the username <code>root</code> (permission denied); delete the SSH rule in the security group
+   (timeout); re-add it.</li>
+<li><strong>EC2 Instance Connect:</strong> select the instance → <strong>Connect → EC2 Instance Connect → Connect</strong>. A
+   browser terminal opens with no key.</li>
+<li><strong>Session Manager:</strong> attach an IAM role with the <code>AmazonSSMManagedInstanceCore</code> policy to the instance
+   (lesson 5.5), wait a few minutes, then <strong>Connect → Session Manager</strong>. Now <strong>remove the SSH rule from
+   the security group completely</strong>: Session Manager still works, because it uses no inbound port.</li>
+<li>Terminate the instance and delete the key pair from the console (the <code>.pem</code> file you keep is your own
+   responsibility).</li>
+</ol>
+<h2 id="worked-practice">Worked practice</h2>
+<details class="callout callout-note">
+<summary>Q1. A user gets &quot;Permission denied (publickey)&quot; when connecting to an Ubuntu instance with `ssh -i key.pem ec2-user@host`. What is the likely problem?</summary>
+<p><strong>The wrong username.</strong> Ubuntu images use <code>ubuntu</code>, not <code>ec2-user</code>. The key is accepted only for the
+right user.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q2. SSH to an instance in a public subnet hangs and times out. The key file is correct. What should be checked first?</summary>
+<p><strong>The security group inbound rule for port 22 from the user's current IP,</strong> then the route to the
+internet gateway, the public IP and the network ACL.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q3. A security policy forbids opening any inbound ports to instances and requires every administrator session to be logged. What should be used?</summary>
+<p><strong>AWS Systems Manager Session Manager,</strong> with sessions logged to CloudWatch Logs or S3.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q4. A developer sees &quot;UNPROTECTED PRIVATE KEY FILE&quot; when running SSH. What is the fix?</summary>
+<p><strong>Restrict permissions with <code>chmod 400</code> on the <code>.pem</code> file.</strong></p>
+</details>
+<details class="callout callout-note">
+<summary>Q5. A team wants staff to open a shell from the console without distributing key files, and control access with IAM. Which service?</summary>
+<p><strong>EC2 Instance Connect.</strong> It pushes a temporary key and uses IAM permissions to authorise it.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q6. After the office ISP changes its address, administrators can no longer SSH in, though nothing else changed. Why?</summary>
+<p><strong>The security group allows only the old public IP.</strong> Update the source CIDR, or move to Session Manager.</p>
+</details>
+<h2 id="the-one-screen-takeaway">The one-screen takeaway</h2>
+<ul>
+<li><strong>SSH (22)</strong> needs an open port and a key; <strong>EC2 Instance Connect</strong> needs port 22 but no key file;
+  <strong>Session Manager</strong> needs <strong>no inbound port</strong> and no key (SSM agent + IAM role).</li>
+<li>Key file: <code>chmod 400</code>; right <strong>username</strong> per AMI; the private key is shown once.</li>
+<li><strong>Timeout = network/firewall. Refused = no daemon. Permission denied = key or user.</strong></li>
+<li><strong>Windows</strong> = <strong>RDP 3389</strong>.</li>
+<li>Prefer <strong>Session Manager</strong> for private subnets, audit, and no bastion.</li>
+</ul>
+<h2 id="related-lessons">Related lessons</h2>
+<ul>
+<li>Previous: <a href="../../posts/security-groups-and-ports/">5.3 Security groups and the ports to know</a></li>
+<li>Next: <a href="../../posts/ec2-instance-roles/">5.5 Instance roles</a></li>
+</ul>
+    </div>
+  </div>
+  <footer class="post-foot">
+    <p class="post-date">Published <time datetime="2026-12-09">9 December 2026</time></p>
+    <ul class="tags" aria-label="Tags"><li><a href="../../?filter=tag%20%3D%3D%20%22aws%22">aws</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22saa-c03%22">saa-c03</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22ssh%22">ssh</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22ec2-instance-connect%22">ec2-instance-connect</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22session-manager%22">session-manager</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22key-pairs%22">key-pairs</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22troubleshooting%22">troubleshooting</a></li></ul>
+    <nav class="pager" aria-label="More write-ups"><a class="prev" href="../security-groups-and-ports/"><span>Previous</span>Security groups: the instance firewall, and the ports you must know</a><a class="next" href="../ec2-instance-roles/"><span>Next</span>Instance roles: giving EC2 permissions without storing keys</a></nav>
+  </footer>
+</article>
+
+</main>
+<footer class="foot">
+  <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
+  <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
+</footer>
+<script src="../../assets/site.js?v=c6940c4a" defer></script>
+</body>
+</html>

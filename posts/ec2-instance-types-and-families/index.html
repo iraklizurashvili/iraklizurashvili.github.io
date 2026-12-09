@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EC2 instance types: reading the names and matching families to workloads | Irakli Zurashvili</title>
+<meta name="description" content="How to decode an instance name like m5.2xlarge, the five families and what each is for, burstable T instances and CPU credits, Graviton and the letter suffixes, and a quick method to pick a type from a scenario.">
+<meta name="author" content="Irakli Zurashvili">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="EC2 instance types: reading the names and matching families to workloads">
+<meta property="og:description" content="How to decode an instance name like m5.2xlarge, the five families and what each is for, burstable T instances and CPU credits, Graviton and the letter suffixes, and a quick method to pick a type from a scenario.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Irakli Zurashvili">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://iraklizurashvili.github.io/posts/ec2-instance-types-and-families/"><meta property="og:url" content="https://iraklizurashvili.github.io/posts/ec2-instance-types-and-families/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=c6940c4a">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="../../">Irakli Zurashvili</a>
+  <nav aria-label="Site">
+    <a href="../../">Notes</a>
+    <a href="../../about/">About</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</header>
+<main id="main">
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="post is-lesson" data-course="aws" data-title="EC2 instance types: reading the names and matching families to workloads" data-label="Section 5, lesson 2 of 7" data-sec="5">
+  <header class="post-head course-head d-cost">
+    <div class="post-head-inner">
+      <p class="crumb"><a href="../../tracks/aws/">AWS SAA</a> <span aria-hidden="true">/</span> <a href="../../tracks/aws/#s5">Section 5: EC2 fundamentals</a></p>
+      <p class="kicker"><span class="dom-chip">Cost-optimized</span><span>Lesson 2 of 7 &middot; 7 min</span></p>
+      <h1>EC2 instance types: reading the names and matching families to workloads</h1>
+      <p class="summary">How to decode an instance name like m5.2xlarge, the five families and what each is for, burstable T instances and CPU credits, Graviton and the letter suffixes, and a quick method to pick a type from a scenario.</p>
+      <nav class="jumps" aria-label="Jump to"><a href="#hands-on-lab-compare-types">Lab</a><a href="#worked-practice">Practice questions</a><a href="#the-one-screen-takeaway">Takeaway</a></nav>
+    </div>
+  </header>
+  <div class="post-body has-nav">
+    <details class="cn-wrap" open><summary>Course contents</summary><nav class="course-nav" aria-label="Course contents"><a class="course-nav-title" href="../../tracks/aws/">AWS SAA: all sections</a><details class="cn-module d-"><summary><span class="cn-sec">1</span><span class="cn-name">Introduction</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/saa-c03-start-here/" title="AWS Solutions Architect Associate (SAA-C03): start here"><span class="cn-no">·</span> AWS Solutions Architect Associate (SAA-C03): start here</a></li><li class="cn-planned"><span class="cn-no">1.1</span> How this course works and how to study it</li><li class="cn-planned"><span class="cn-no">1.2</span> Creating your AWS account and setting a budget</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">3</span><span class="cn-name">Getting started with AWS</span><span class="cn-count">1/3</span></summary><ol><li><a href="../../posts/multi-az-vs-multi-region/" title="Multi-AZ vs multi-Region: the question the exam asks ten ways"><span class="cn-no">·</span> Multi-AZ vs multi-Region: the question the exam asks ten ways</a></li><li class="cn-planned"><span class="cn-no">3.1</span> Multi-AZ vs multi-Region</li><li class="cn-planned"><span class="cn-no">3.2</span> A tour of the console and the service map</li></ol></details><details class="cn-module d-cost" open><summary><span class="cn-sec">5</span><span class="cn-name">EC2 fundamentals</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/ec2-basics-and-user-data/" title="EC2 basics: what you rent, how it starts and what user data does"><span class="cn-no">5.1</span> EC2 basics and user data</a></li><li><a href="../../posts/ec2-instance-types-and-families/" aria-current="page" class="is-current" title="EC2 instance types: reading the names and matching families to workloads"><span class="cn-no">5.2</span> Instance types and families</a></li><li><a href="../../posts/security-groups-and-ports/" title="Security groups: the instance firewall, and the ports you must know"><span class="cn-no">5.3</span> Security groups and the ports to know</a></li><li><a href="../../posts/ssh-instance-connect-and-troubleshooting/" title="Getting into an instance: SSH, EC2 Instance Connect and Session Manager"><span class="cn-no">5.4</span> SSH, EC2 Instance Connect and troubleshooting</a></li><li><a href="../../posts/ec2-instance-roles/" title="Instance roles: giving EC2 permissions without storing keys"><span class="cn-no">5.5</span> Instance roles</a></li><li><a href="../../posts/ec2-purchasing-options/" title="EC2 purchasing options: On-Demand, Reserved, Savings Plans, Dedicated and Capacity Reservations"><span class="cn-no">5.6</span> Purchasing options</a></li><li><a href="../../posts/spot-instances-and-fleets/" title="Spot Instances and Spot Fleets: cheap compute you can lose"><span class="cn-no">5.7</span> Spot Instances and Spot Fleets</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">6</span><span class="cn-name">EC2 at Solutions Architect level</span><span class="cn-count">4/4</span></summary><ol><li><a href="../../posts/private-public-and-elastic-ips/" title="Private, public and Elastic IP addresses"><span class="cn-no">6.1</span> Private, public and Elastic IPs</a></li><li><a href="../../posts/ec2-placement-groups/" title="Placement groups: cluster, spread and partition"><span class="cn-no">6.2</span> Placement groups</a></li><li><a href="../../posts/elastic-network-interfaces/" title="Elastic Network Interfaces: the virtual network card"><span class="cn-no">6.3</span> Elastic Network Interfaces</a></li><li><a href="../../posts/ec2-hibernate/" title="EC2 Hibernate: saving memory to disk to resume fast"><span class="cn-no">6.4</span> EC2 Hibernate</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">7</span><span class="cn-name">EC2 instance storage</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/ebs-volumes/" title="EBS volumes: network drives for EC2"><span class="cn-no">7.1</span> EBS volumes</a></li><li><a href="../../posts/ebs-snapshots-and-recycle-bin/" title="EBS snapshots, Fast Snapshot Restore, Archive and the Recycle Bin"><span class="cn-no">7.2</span> EBS snapshots and Recycle Bin</a></li><li><a href="../../posts/amis/" title="AMIs: building, copying and sharing machine images"><span class="cn-no">7.3</span> AMIs</a></li><li><a href="../../posts/instance-store/" title="Instance Store: very fast, very temporary local disks"><span class="cn-no">7.4</span> Instance Store</a></li><li><a href="../../posts/ebs-volume-types/" title="EBS volume types: gp2/gp3, io1/io2, st1 and sc1"><span class="cn-no">7.5</span> EBS volume types</a></li><li><a href="../../posts/ebs-multi-attach/" title="EBS Multi-Attach: one io1/io2 volume on many instances"><span class="cn-no">7.6</span> EBS Multi-Attach</a></li><li><a href="../../posts/ebs-encryption/" title="EBS encryption: KMS keys, snapshots and encrypting existing volumes"><span class="cn-no">7.7</span> EBS encryption</a></li><li><a href="../../posts/amazon-efs/" title="Amazon EFS: a shared, elastic network file system"><span class="cn-no">7.8</span> Amazon EFS</a></li><li><a href="../../posts/efs-vs-ebs/" title="EFS vs EBS (and instance store): choosing the right EC2 storage"><span class="cn-no">7.9</span> EFS vs EBS</a></li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">8</span><span class="cn-name">High availability and scalability: ELB and ASG</span><span class="cn-count">11/11</span></summary><ol><li><a href="../../posts/scalability-and-high-availability/" title="Scalability and high availability, explained properly"><span class="cn-no">8.1</span> Scalability and high availability explained</a></li><li><a href="../../posts/elastic-load-balancing-overview/" title="Elastic Load Balancing: what it is and how the four types differ"><span class="cn-no">8.2</span> Elastic Load Balancing overview</a></li><li><a href="../../posts/application-load-balancer/" title="Application Load Balancer: layer 7 routing, target groups and rules"><span class="cn-no">8.3</span> Application Load Balancer</a></li><li><a href="../../posts/network-load-balancer/" title="Network Load Balancer: layer 4, static IPs and raw performance"><span class="cn-no">8.4</span> Network Load Balancer</a></li><li><a href="../../posts/gateway-load-balancer/" title="Gateway Load Balancer: scaling third-party security appliances"><span class="cn-no">8.5</span> Gateway Load Balancer</a></li><li><a href="../../posts/sticky-sessions/" title="Sticky sessions: pinning a client to one target, and why to avoid it"><span class="cn-no">8.6</span> Sticky sessions</a></li><li><a href="../../posts/cross-zone-load-balancing/" title="Cross-zone load balancing: the arithmetic and the bill"><span class="cn-no">8.7</span> Cross-zone load balancing</a></li><li><a href="../../posts/tls-certificates-and-sni/" title="TLS certificates on the load balancer: termination, ACM and SNI"><span class="cn-no">8.8</span> SSL/TLS certificates and SNI</a></li><li><a href="../../posts/connection-draining/" title="Connection draining (deregistration delay): leaving without dropping users"><span class="cn-no">8.9</span> Connection draining</a></li><li><a href="../../posts/auto-scaling-groups/" title="Auto Scaling groups: launch templates, health, termination and lifecycle"><span class="cn-no">8.10</span> Auto Scaling Groups</a></li><li><a href="../../posts/auto-scaling-policies/" title="Auto Scaling policies: target tracking, step, scheduled, predictive and cooldowns"><span class="cn-no">8.11</span> Auto Scaling policies and cooldowns</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">9</span><span class="cn-name">RDS, Aurora and ElastiCache</span><span class="cn-count">10/10</span></summary><ol><li><a href="../../posts/rds-overview/" title="Amazon RDS: what the managed relational database does for you"><span class="cn-no">9.1</span> RDS overview</a></li><li><a href="../../posts/rds-read-replicas-vs-multi-az/" title="Read replicas vs Multi-AZ: scaling reads vs surviving failure"><span class="cn-no">9.2</span> Read replicas vs Multi-AZ</a></li><li><a href="../../posts/rds-custom/" title="RDS Custom: managed database with OS and database access"><span class="cn-no">9.3</span> RDS Custom</a></li><li><a href="../../posts/amazon-aurora/" title="Amazon Aurora: the cloud-native relational database"><span class="cn-no">9.4</span> Amazon Aurora</a></li><li><a href="../../posts/aurora-advanced/" title="Aurora advanced: Global Database, Serverless v2, cloning, Backtrack and ML"><span class="cn-no">9.5</span> Aurora advanced: Global, Serverless, cloning</a></li><li><a href="../../posts/rds-backups-snapshots-monitoring/" title="RDS and Aurora backups, snapshots, restores and monitoring"><span class="cn-no">9.6</span> Backups, snapshots and monitoring</a></li><li><a href="../../posts/rds-security/" title="RDS security: encryption, network isolation, authentication and auditing"><span class="cn-no">9.7</span> RDS security</a></li><li><a href="../../posts/rds-proxy/" title="RDS Proxy: pooling connections and surviving failovers"><span class="cn-no">9.8</span> RDS Proxy</a></li><li><a href="../../posts/elasticache/" title="ElastiCache: in-memory caching with Redis and Memcached"><span class="cn-no">9.9</span> ElastiCache</a></li><li><a href="../../posts/elasticache-patterns-and-ports/" title="ElastiCache patterns: lazy loading, write-through, sessions, and a port cheat sheet"><span class="cn-no">9.10</span> ElastiCache patterns and the ports to know</a></li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">10</span><span class="cn-name">Route 53</span><span class="cn-count">15/15</span></summary><ol><li><a href="../../posts/dns-fundamentals/" title="DNS fundamentals: how a name becomes an address"><span class="cn-no">10.1</span> DNS fundamentals</a></li><li><a href="../../posts/route-53-overview-and-records/" title="Route 53: hosted zones, record types and what it offers"><span class="cn-no">10.2</span> Route 53 overview and records</a></li><li><a href="../../posts/dns-ttl/" title="TTL: how long DNS answers are cached"><span class="cn-no">10.3</span> TTL</a></li><li><a href="../../posts/cname-vs-alias/" title="CNAME vs Alias: pointing a name at another name"><span class="cn-no">10.4</span> CNAME vs Alias</a></li><li><a href="../../posts/simple-routing/" title="Simple routing policy: one name, one or more values, no logic"><span class="cn-no">10.5</span> Simple routing</a></li><li><a href="../../posts/weighted-routing/" title="Weighted routing: split traffic by percentage"><span class="cn-no">10.6</span> Weighted routing</a></li><li><a href="../../posts/latency-routing/" title="Latency routing: send each user to the fastest Region"><span class="cn-no">10.7</span> Latency routing</a></li><li><a href="../../posts/route-53-health-checks/" title="Route 53 health checks: endpoint, calculated and CloudWatch-based"><span class="cn-no">10.8</span> Health checks</a></li><li><a href="../../posts/failover-routing/" title="Failover routing: active-passive disaster recovery with DNS"><span class="cn-no">10.9</span> Failover routing</a></li><li><a href="../../posts/geolocation-routing/" title="Geolocation routing: answers by the user&#x27;s country or continent"><span class="cn-no">10.10</span> Geolocation routing</a></li><li><a href="../../posts/geoproximity-routing/" title="Geoproximity routing: distance with an adjustable bias"><span class="cn-no">10.11</span> Geoproximity routing</a></li><li><a href="../../posts/ip-based-routing/" title="IP-based routing: answers chosen by the client&#x27;s CIDR"><span class="cn-no">10.12</span> IP-based routing</a></li><li><a href="../../posts/multi-value-answer-routing/" title="Multi-value answer routing: several healthy answers, client-side balancing"><span class="cn-no">10.13</span> Multi-value answer routing</a></li><li><a href="../../posts/third-party-domains-and-route-53/" title="Third-party domains and Route 53: registrar vs DNS host"><span class="cn-no">10.14</span> Third-party domains and Route 53</a></li><li><a href="../../posts/route-53-resolver-hybrid-dns/" title="Route 53 Resolver and hybrid DNS: inbound and outbound endpoints"><span class="cn-no">10.15</span> Resolver and hybrid DNS</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">12</span><span class="cn-name">Amazon S3: the basics</span><span class="cn-count">7/7</span></summary><ol><li><a href="../../posts/s3-overview/" title="Amazon S3 overview: buckets, objects, keys and the numbers to know"><span class="cn-no">12.1</span> S3 overview</a></li><li><a href="../../posts/s3-bucket-policies/" title="S3 security basics: bucket policies, IAM, Block Public Access and object ownership"><span class="cn-no">12.2</span> Bucket policies</a></li><li><a href="../../posts/s3-static-website-hosting/" title="S3 static website hosting: endpoints, index and error documents, and the 403"><span class="cn-no">12.3</span> Static website hosting</a></li><li><a href="../../posts/s3-versioning/" title="S3 versioning: version IDs, delete markers and recovering from mistakes"><span class="cn-no">12.4</span> Versioning</a></li><li><a href="../../posts/s3-replication/" title="S3 replication: CRR, SRR, Batch Replication and what does not get copied"><span class="cn-no">12.5</span> Replication</a></li><li><a href="../../posts/s3-storage-classes/" title="S3 storage classes: Standard, IA, Glacier tiers and Intelligent-Tiering"><span class="cn-no">12.6</span> Storage classes</a></li><li><a href="../../posts/s3-express-one-zone/" title="S3 Express One Zone: directory buckets for single-digit millisecond access"><span class="cn-no">12.7</span> S3 Express One Zone</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">13</span><span class="cn-name">Advanced S3</span><span class="cn-count">6/6</span></summary><ol><li><a href="../../posts/s3-lifecycle-rules/" title="S3 lifecycle rules and Storage Class Analysis: moving and expiring data automatically"><span class="cn-no">13.1</span> Lifecycle rules and S3 Analytics</a></li><li><a href="../../posts/s3-requester-pays/" title="S3 Requester Pays: sharing large datasets without paying for everyone&#x27;s downloads"><span class="cn-no">13.2</span> Requester Pays</a></li><li><a href="../../posts/s3-event-notifications/" title="S3 event notifications: SNS, SQS, Lambda and EventBridge"><span class="cn-no">13.3</span> Event notifications</a></li><li><a href="../../posts/s3-performance/" title="S3 performance: prefixes, multipart, Transfer Acceleration, byte-range fetches and KMS limits"><span class="cn-no">13.4</span> S3 performance</a></li><li><a href="../../posts/s3-batch-operations/" title="S3 Batch Operations: one job across billions of objects"><span class="cn-no">13.5</span> Batch Operations</a></li><li><a href="../../posts/s3-storage-lens/" title="S3 Storage Lens: organisation-wide storage visibility and recommendations"><span class="cn-no">13.6</span> Storage Lens</a></li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">14</span><span class="cn-name">S3 security</span><span class="cn-count">9/9</span></summary><ol><li><a href="../../posts/s3-encryption/" title="S3 encryption: SSE-S3, SSE-KMS, DSSE-KMS, SSE-C, client-side and in transit"><span class="cn-no">14.1</span> S3 encryption</a></li><li><a href="../../posts/s3-cors/" title="S3 CORS: letting a website on one origin load objects from another"><span class="cn-no">14.2</span> CORS</a></li><li><a href="../../posts/s3-mfa-delete/" title="S3 MFA Delete: requiring a second factor to destroy versions"><span class="cn-no">14.3</span> MFA Delete</a></li><li><a href="../../posts/s3-access-logs/" title="S3 server access logs: recording every request, and the logging loop"><span class="cn-no">14.4</span> Access logs</a></li><li><a href="../../posts/s3-presigned-urls/" title="S3 pre-signed URLs: temporary access to private objects"><span class="cn-no">14.5</span> Pre-signed URLs</a></li><li><a href="../../posts/s3-object-lock/" title="Glacier Vault Lock and S3 Object Lock: write once, read many"><span class="cn-no">14.6</span> Vault Lock and Object Lock</a></li><li><a href="../../posts/s3-access-points/" title="S3 Access Points: one policy per team instead of one giant bucket policy"><span class="cn-no">14.7</span> Access Points</a></li><li><a href="../../posts/s3-multi-region-access-points/" title="S3 Multi-Region Access Points: one global endpoint over buckets in several Regions"><span class="cn-no">14.8</span> Multi-Region Access Points</a></li><li><a href="../../posts/s3-object-lambda/" title="S3 Object Lambda: transforming objects on the way out"><span class="cn-no">14.9</span> S3 Object Lambda</a></li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">15</span><span class="cn-name">CloudFront and Global Accelerator</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/caching-and-content-delivery/" title="Caching and content delivery: CloudFront, ElastiCache and Global Accelerator"><span class="cn-no">·</span> Caching and content delivery: CloudFront, ElastiCache and Global Accelerator</a></li><li class="cn-planned"><span class="cn-no">15.1</span> CloudFront overview</li><li class="cn-planned"><span class="cn-no">15.2</span> Origins: S3 and ALB/EC2</li><li class="cn-planned"><span class="cn-no">15.3</span> Geo restriction and price classes</li><li class="cn-planned"><span class="cn-no">15.4</span> Caching and invalidation</li><li class="cn-planned"><span class="cn-no">15.5</span> AWS Global Accelerator</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">17</span><span class="cn-name">Decoupling: SQS, SNS, Kinesis, MQ</span><span class="cn-count">1/12</span></summary><ol><li><a href="../../posts/decoupling-applications/" title="Decoupling applications: SQS, SNS, EventBridge and Kinesis"><span class="cn-no">·</span> Decoupling applications: SQS, SNS, EventBridge and Kinesis</a></li><li class="cn-planned"><span class="cn-no">17.1</span> Introduction to messaging</li><li class="cn-planned"><span class="cn-no">17.2</span> SQS standard queues</li><li class="cn-planned"><span class="cn-no">17.3</span> Visibility timeout and long polling</li><li class="cn-planned"><span class="cn-no">17.4</span> SQS FIFO queues</li><li class="cn-planned"><span class="cn-no">17.5</span> SQS with Auto Scaling</li><li class="cn-planned"><span class="cn-no">17.6</span> SNS</li><li class="cn-planned"><span class="cn-no">17.7</span> The SNS + SQS fan-out pattern</li><li class="cn-planned"><span class="cn-no">17.8</span> Kinesis Data Streams</li><li class="cn-planned"><span class="cn-no">17.9</span> Data Firehose</li><li class="cn-planned"><span class="cn-no">17.10</span> SQS vs SNS vs Kinesis</li><li class="cn-planned"><span class="cn-no">17.11</span> Amazon MQ</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">18</span><span class="cn-name">Containers on AWS</span><span class="cn-count">1/7</span></summary><ol><li><a href="../../posts/serverless-and-containers/" title="Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate"><span class="cn-no">·</span> Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate</a></li><li class="cn-planned"><span class="cn-no">18.1</span> Docker introduction</li><li class="cn-planned"><span class="cn-no">18.2</span> Amazon ECS</li><li class="cn-planned"><span class="cn-no">18.3</span> ECS scaling and architectures</li><li class="cn-planned"><span class="cn-no">18.4</span> Amazon ECR</li><li class="cn-planned"><span class="cn-no">18.5</span> Amazon EKS</li><li class="cn-planned"><span class="cn-no">18.6</span> ECS Anywhere and EKS Anywhere</li></ol></details><details class="cn-module d-perf"><summary><span class="cn-sec">21</span><span class="cn-name">Databases in AWS</span><span class="cn-count">1/6</span></summary><ol><li><a href="../../posts/dynamodb-and-purpose-built-databases/" title="DynamoDB and the purpose-built databases"><span class="cn-no">·</span> DynamoDB and the purpose-built databases</a></li><li class="cn-planned"><span class="cn-no">21.1</span> Choosing the right database</li><li class="cn-planned"><span class="cn-no">21.2</span> DocumentDB</li><li class="cn-planned"><span class="cn-no">21.3</span> Neptune</li><li class="cn-planned"><span class="cn-no">21.4</span> Keyspaces</li><li class="cn-planned"><span class="cn-no">21.5</span> Timestream</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">25</span><span class="cn-name">IAM: advanced</span><span class="cn-count">1/8</span></summary><ol><li><a href="../../posts/iam-policy-evaluation/" title="Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request"><span class="cn-no">·</span> Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a></li><li class="cn-planned"><span class="cn-no">25.1</span> Organizations and SCPs</li><li class="cn-planned"><span class="cn-no">25.2</span> Advanced policies and conditions</li><li class="cn-planned"><span class="cn-no">25.3</span> Resource-based policies vs roles</li><li class="cn-planned"><span class="cn-no">25.4</span> Policy evaluation logic</li><li class="cn-planned"><span class="cn-no">25.5</span> IAM Identity Center</li><li class="cn-planned"><span class="cn-no">25.6</span> Directory Services</li><li class="cn-planned"><span class="cn-no">25.7</span> Control Tower</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">26</span><span class="cn-name">Security and encryption</span><span class="cn-count">3/17</span></summary><ol><li><a href="../../posts/encryption-and-kms/" title="Encryption and KMS: protecting data at rest and in transit"><span class="cn-no">·</span> Encryption and KMS: protecting data at rest and in transit</a></li><li><a href="../../posts/security-services/" title="Security services: WAF, Shield, GuardDuty and the protection toolkit"><span class="cn-no">·</span> Security services: WAF, Shield, GuardDuty and the protection toolkit</a></li><li><a href="../../posts/guardduty-finding-types/" title="Reading a GuardDuty finding from its name alone"><span class="cn-no">·</span> Reading a GuardDuty finding from its name alone</a></li><li class="cn-planned"><span class="cn-no">26.1</span> Encryption 101</li><li class="cn-planned"><span class="cn-no">26.2</span> KMS</li><li class="cn-planned"><span class="cn-no">26.3</span> KMS multi-Region keys</li><li class="cn-planned"><span class="cn-no">26.4</span> Encrypted replication and AMI sharing</li><li class="cn-planned"><span class="cn-no">26.5</span> SSM Parameter Store</li><li class="cn-planned"><span class="cn-no">26.6</span> Secrets Manager</li><li class="cn-planned"><span class="cn-no">26.7</span> Certificate Manager</li><li class="cn-planned"><span class="cn-no">26.8</span> CloudHSM</li><li class="cn-planned"><span class="cn-no">26.9</span> WAF</li><li class="cn-planned"><span class="cn-no">26.10</span> Shield</li><li class="cn-planned"><span class="cn-no">26.11</span> Firewall Manager</li><li class="cn-planned"><span class="cn-no">26.12</span> GuardDuty</li><li class="cn-planned"><span class="cn-no">26.13</span> Inspector</li><li class="cn-planned"><span class="cn-no">26.14</span> Macie</li></ol></details><details class="cn-module d-sec"><summary><span class="cn-sec">27</span><span class="cn-name">Networking: VPC</span><span class="cn-count">2/19</span></summary><ol><li><a href="../../posts/vpc-networking-fundamentals/" title="VPC networking: subnets, routes and the path a packet takes"><span class="cn-no">·</span> VPC networking: subnets, routes and the path a packet takes</a></li><li><a href="../../posts/connecting-networks/" title="Connecting networks: peering, Transit Gateway, VPN and Direct Connect"><span class="cn-no">·</span> Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></li><li class="cn-planned"><span class="cn-no">27.1</span> CIDR and IP addressing</li><li class="cn-planned"><span class="cn-no">27.2</span> The VPC and the default VPC</li><li class="cn-planned"><span class="cn-no">27.3</span> Subnets</li><li class="cn-planned"><span class="cn-no">27.4</span> Internet gateways and route tables</li><li class="cn-planned"><span class="cn-no">27.5</span> Bastion hosts</li><li class="cn-planned"><span class="cn-no">27.6</span> NAT instances and gateways</li><li class="cn-planned"><span class="cn-no">27.7</span> NACLs vs security groups</li><li class="cn-planned"><span class="cn-no">27.8</span> VPC peering</li><li class="cn-planned"><span class="cn-no">27.9</span> VPC endpoints</li><li class="cn-planned"><span class="cn-no">27.10</span> VPC Flow Logs</li><li class="cn-planned"><span class="cn-no">27.11</span> Site-to-Site VPN</li><li class="cn-planned"><span class="cn-no">27.12</span> Direct Connect</li><li class="cn-planned"><span class="cn-no">27.13</span> Transit Gateway</li><li class="cn-planned"><span class="cn-no">27.14</span> Traffic Mirroring</li><li class="cn-planned"><span class="cn-no">27.15</span> IPv6 and the egress-only gateway</li><li class="cn-planned"><span class="cn-no">27.16</span> Network Firewall</li><li class="cn-planned"><span class="cn-no">27.17</span> Networking costs</li></ol></details><details class="cn-module d-res"><summary><span class="cn-sec">28</span><span class="cn-name">Disaster recovery and migrations</span><span class="cn-count">1/10</span></summary><ol><li><a href="../../posts/disaster-recovery-strategies/" title="Disaster recovery: RPO, RTO and the four strategies"><span class="cn-no">·</span> Disaster recovery: RPO, RTO and the four strategies</a></li><li class="cn-planned"><span class="cn-no">28.1</span> Disaster recovery strategies</li><li class="cn-planned"><span class="cn-no">28.2</span> Elastic Disaster Recovery</li><li class="cn-planned"><span class="cn-no">28.3</span> Database Migration Service</li><li class="cn-planned"><span class="cn-no">28.4</span> RDS and Aurora migrations</li><li class="cn-planned"><span class="cn-no">28.5</span> On-premises strategies</li><li class="cn-planned"><span class="cn-no">28.6</span> AWS Backup</li><li class="cn-planned"><span class="cn-no">28.7</span> Application Migration Service</li><li class="cn-planned"><span class="cn-no">28.8</span> Transferring large datasets</li><li class="cn-planned"><span class="cn-no">28.9</span> VMware Cloud on AWS</li></ol></details><details class="cn-module d-cost"><summary><span class="cn-sec">30</span><span class="cn-name">Other services</span><span class="cn-count">1/9</span></summary><ol><li><a href="../../posts/cost-optimization/" title="Cost optimization: pricing models and the cheapest right answer"><span class="cn-no">·</span> Cost optimization: pricing models and the cheapest right answer</a></li><li class="cn-planned"><span class="cn-no">30.1</span> CloudFormation</li><li class="cn-planned"><span class="cn-no">30.2</span> SES and Pinpoint</li><li class="cn-planned"><span class="cn-no">30.3</span> Systems Manager Session Manager</li><li class="cn-planned"><span class="cn-no">30.4</span> Cost Explorer and Cost Anomaly Detection</li><li class="cn-planned"><span class="cn-no">30.5</span> Outposts</li><li class="cn-planned"><span class="cn-no">30.6</span> Batch</li><li class="cn-planned"><span class="cn-no">30.7</span> AppFlow and Amplify</li><li class="cn-planned"><span class="cn-no">30.8</span> Instance Scheduler</li></ol></details><details class="cn-module d-"><summary><span class="cn-sec">32</span><span class="cn-name">Preparing for the exam</span><span class="cn-count">1/4</span></summary><ol><li><a href="../../posts/exam-day-strategy/" title="Exam-day strategy and the keyword cheat sheet"><span class="cn-no">·</span> Exam-day strategy and the keyword cheat sheet</a></li><li class="cn-planned"><span class="cn-no">32.1</span> How the exam works</li><li class="cn-planned"><span class="cn-no">32.2</span> Exam strategy and the keyword cheat sheet</li><li class="cn-planned"><span class="cn-no">32.3</span> Practice questions walkthrough</li></ol></details></nav></details>
+    
+    <div class="prose">
+<h2 id="there-are-hundreds-of-instance-types-and-four-rules">There are hundreds of instance types, and four rules</h2>
+<p>AWS offers hundreds of instance types. You do not memorise them. You learn to <strong>read the name</strong>, know
+the <strong>five families</strong>, and match a workload's bottleneck (CPU, memory, storage, GPU) to the right one.
+The exam never expects an exact size, but it does expect the right <em>family</em>.</p>
+<h2 id="decoding-a-name">Decoding a name</h2>
+<div class="hl"><pre><span></span><code>m5.2xlarge
+│││ └───── size:        nano micro small medium large xlarge 2xlarge 4xlarge ...
+││└─────── generation:  5 (higher is newer, usually cheaper per unit of work)
+│└──────── (optional suffix letters, see below)
+└───────── family:      m = general purpose
+</code></pre></div>
+
+<ul>
+<li><strong>Family letter</strong>: the purpose (below).</li>
+<li><strong>Generation number</strong>: newer generation, better price/performance. <code>m6i</code> beats <code>m5</code> which beats <code>m4</code>.</li>
+<li><strong>Size</strong>: each step up roughly <strong>doubles</strong> vCPU and memory. <code>xlarge</code> has twice the capacity of
+  <code>large</code>; <code>2xlarge</code> is twice <code>xlarge</code>.</li>
+<li><strong>Suffix letters</strong> add attributes:</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Suffix</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code></td>
+<td><strong>AMD</strong> processors</td>
+<td><code>m5a</code></td>
+</tr>
+<tr>
+<td><code>g</code></td>
+<td><strong>AWS Graviton</strong> (Arm) processors</td>
+<td><code>m6g</code>, <code>c7g</code></td>
+</tr>
+<tr>
+<td><code>i</code></td>
+<td><strong>Intel</strong> processors</td>
+<td><code>m6i</code></td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td><strong>local NVMe</strong> instance-store disks</td>
+<td><code>m5d</code></td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td><strong>network optimised</strong> (higher bandwidth)</td>
+<td><code>c5n</code></td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td><strong>extra</strong> memory or storage</td>
+<td><code>r5e</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-five-families">The five families</h2>
+<h3 id="general-purpose-t-m-and-mac">General purpose: T, M (and Mac)</h3>
+<p>A <strong>balanced</strong> mix of CPU, memory and network. The default for web servers, small and medium databases,
+code repositories and development environments. If you do not know what you have, you start here.</p>
+<h3 id="compute-optimised-c">Compute optimised: C</h3>
+<p>A <strong>high CPU-to-memory ratio</strong>. For compute-bound work: batch processing, media transcoding, scientific
+modelling, machine-learning <em>inference</em>, gaming servers, high-performance web servers, ad serving.</p>
+<h3 id="memory-optimised-r-x-z-high-memory">Memory optimised: R, X, z, High Memory</h3>
+<p>A <strong>high memory-to-CPU ratio</strong>. For work that keeps big datasets in RAM: <strong>in-memory databases and
+caches</strong>, real-time big-data analytics, high-performance relational databases, SAP HANA-type workloads.</p>
+<h3 id="storage-optimised-i-d-h">Storage optimised: I, D, H</h3>
+<p>Fast <strong>local</strong> disk (NVMe instance store) or dense storage: very high sequential and random I/O. For
+<strong>NoSQL databases</strong>, data warehousing, distributed file systems, transactional workloads that need
+millions of IOPS.</p>
+<h3 id="accelerated-computing-p-g-inf-trn-f">Accelerated computing: P, G, Inf, Trn, F</h3>
+<p>Hardware accelerators: <strong>GPUs</strong> (P, G), AWS-designed machine-learning chips (<strong>Inferentia</strong> <code>Inf</code>,
+<strong>Trainium</strong> <code>Trn</code>), <strong>FPGAs</strong> (F). For <strong>machine-learning training</strong>, graphics rendering, video
+encoding, genomics, HPC.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Letters</th>
+<th>Bottleneck it relieves</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General purpose</td>
+<td>T, M</td>
+<td>none (balanced)</td>
+<td>web, app servers, dev/test</td>
+</tr>
+<tr>
+<td>Compute optimised</td>
+<td>C</td>
+<td>CPU</td>
+<td>batch, encoding, ML inference</td>
+</tr>
+<tr>
+<td>Memory optimised</td>
+<td>R, X, z</td>
+<td>RAM</td>
+<td>in-memory DB, caches, big analytics</td>
+</tr>
+<tr>
+<td>Storage optimised</td>
+<td>I, D, H</td>
+<td>disk I/O</td>
+<td>NoSQL, warehouses, high IOPS</td>
+</tr>
+<tr>
+<td>Accelerated</td>
+<td>P, G, Inf, Trn, F</td>
+<td>parallel compute</td>
+<td>ML training, graphics</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout callout-tip">
+<p class="callout-title">Keyword trigger</p>
+<p>"<strong>In-memory database / cache</strong>, large dataset in RAM" → <strong>memory optimised (R/X)</strong>. "<strong>CPU-bound</strong>,
+batch, video encoding" → <strong>compute optimised (C)</strong>. "<strong>Very high IOPS</strong>, NoSQL, local NVMe" →
+<strong>storage optimised (I)</strong>. "<strong>GPU</strong>, machine-learning training" → <strong>accelerated (P/G)</strong>.
+"Balanced, web server" → <strong>general purpose (M/T)</strong>.</p>
+</aside>
+<h2 id="burstable-instances-t-series-and-cpu-credits">Burstable instances: T-series and CPU credits</h2>
+<p><code>t3</code>, <code>t3a</code>, <code>t4g</code> instances give you a <strong>baseline</strong> level of CPU and let you <strong>burst</strong> above it.</p>
+<ul>
+<li>You <strong>earn CPU credits</strong> while below the baseline and <strong>spend them</strong> when you burst.</li>
+<li>Run out of credits in <strong>standard</strong> mode and the CPU is throttled back to baseline.</li>
+<li><strong>Unlimited</strong> mode lets you keep bursting and be <strong>charged for the surplus</strong>.</li>
+</ul>
+<p>Perfect for workloads that are idle most of the time with short spikes: small websites, dev servers,
+microservices, build servers. A <strong>bad fit</strong> for a sustained, high CPU workload, where a <code>t</code> instance
+either throttles or costs more than an <code>m</code> or <code>c</code>. The CloudWatch metric <strong><code>CPUCreditBalance</code></strong> tells you
+how many credits remain.</p>
+<aside class="callout callout-danger">
+<p class="callout-title">Exam trap</p>
+<p>"The application is fine for weeks then becomes slow every time it runs a long job on a T instance."
+It exhausted its <strong>CPU credits</strong> and was throttled. Move the sustained load to a fixed-performance
+family (M or C), or switch the T instance to <strong>unlimited</strong> mode.</p>
+</aside>
+<h2 id="graviton-and-the-processor-choice">Graviton and the processor choice</h2>
+<p><strong>AWS Graviton</strong> processors are Arm-based chips AWS designs itself. Instances ending in <code>g</code> (<code>m7g</code>,
+<code>c7g</code>, <code>r7g</code>, <code>t4g</code>) typically give <strong>better price/performance</strong> than comparable x86 instances (often
+quoted as up to 40% better). The catch: the software must run on <strong>Arm64</strong>. Linux software mostly does;
+a Windows server or a binary built only for x86 does not.</p>
+<aside class="callout callout-tip">
+<p class="callout-title">Keyword trigger</p>
+<p>"Best <strong>price/performance</strong> for Linux workloads, can recompile for Arm" → <strong>Graviton (<code>g</code>)</strong>
+instances. "Existing <strong>x86-only</strong> binaries" → Intel or AMD types.</p>
+</aside>
+<h2 id="under-the-hood-the-nitro-system">Under the hood: the Nitro System</h2>
+<p>Modern instances run on the <strong>Nitro System</strong>, which offloads networking, storage and security to
+dedicated hardware. Practical effects you may be asked about: nearly all the host's CPU and memory reach
+your instance, very fast EBS and networking, <strong>Elastic Network Adapter (ENA)</strong> enhanced networking, and
+the ability to offer <strong>bare-metal</strong> instance types (<code>.metal</code>) that give direct hardware access, for
+workloads needing special licensing, GPUs or custom hypervisors.</p>
+<h2 id="picking-a-type-a-method">Picking a type: a method</h2>
+<ol>
+<li><strong>Find the bottleneck.</strong> Is the work waiting on CPU, memory, disk or the network?</li>
+<li><strong>Pick the family</strong> from the table above.</li>
+<li><strong>Pick the newest generation</strong> unless a licence or the software forbids it.</li>
+<li><strong>Consider Graviton</strong> if the software runs on Arm.</li>
+<li><strong>Start smaller, measure with CloudWatch,</strong> and resize. Instance sizes are changeable (stop,
+   change type, start), and AWS <strong>Compute Optimizer</strong> recommends right-sizing from real usage.</li>
+</ol>
+<h2 id="hands-on-lab-compare-types">Hands-on lab: compare types</h2>
+<ol>
+<li>In the EC2 console choose <strong>Instance types</strong> (left menu). Filter by <code>vCPUs = 4</code> and compare the
+   <strong>memory</strong> of <code>c</code>, <code>m</code> and <code>r</code> families. The ratio differences explain the families.</li>
+<li>Launch a <code>t3.micro</code>, then in <strong>Monitoring</strong> find <strong>CPU credit balance</strong> and <strong>CPU credit usage</strong>.</li>
+<li>From the CLI, list a few types and their specs:</li>
+</ol>
+<div class="hl"><pre><span></span><code>aws<span class="w"> </span>ec2<span class="w"> </span>describe-instance-types<span class="w"> </span>--instance-types<span class="w"> </span>t3.micro<span class="w"> </span>m5.large<span class="w"> </span>c5.large<span class="w"> </span>r5.large<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--query<span class="w"> </span><span class="s2">"InstanceTypes[].[InstanceType,VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>table
+</code></pre></div>
+
+<ol start="4">
+<li>With the instance <strong>stopped</strong>, open <strong>Actions → Instance settings → Change instance type</strong> and change
+   <code>t3.micro</code> to <code>t3.small</code>. Start it. You have vertically scaled (lesson 8.1), with a short outage.</li>
+<li>Terminate the instance afterwards.</li>
+</ol>
+<h2 id="worked-practice">Worked practice</h2>
+<details class="callout callout-note">
+<summary>Q1. A company runs a high-performance in-memory cache holding hundreds of gigabytes. Which instance family fits?</summary>
+<p><strong>Memory optimised (R or X).</strong> They give the highest memory-to-CPU ratio.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q2. A video-encoding fleet is CPU-bound and cost-sensitive. Which family?</summary>
+<p><strong>Compute optimised (C).</strong> Look at Graviton (<code>c7g</code>) if the encoder runs on Arm.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q3. A small internal website is idle most of the day with occasional spikes. What is the cheapest sensible type, and what must you monitor?</summary>
+<p><strong>A burstable T instance (for example <code>t3.small</code>),</strong> monitoring <strong><code>CPUCreditBalance</code></strong> so it does not
+run out of credits.</p>
+</details>
+<details class="callout callout-note">
+<summary>Q4. A database needs millions of random IOPS from local disks. What family?</summary>
+<p><strong>Storage optimised (I-series)</strong> with NVMe instance store. (The data must be replicated elsewhere, as
+instance store is ephemeral: lesson 7.4.)</p>
+</details>
+<details class="callout callout-note">
+<summary>Q5. What does the `g` in `c7g.large` indicate, and what is the risk in adopting it?</summary>
+<p><strong>It is a Graviton (Arm) processor.</strong> The risk is software compatibility: the application must run on
+Arm64.</p>
+</details>
+<h2 id="the-one-screen-takeaway">The one-screen takeaway</h2>
+<ul>
+<li>Name = <strong>family + generation + size</strong> (+ suffix): <code>m5.2xlarge</code>. Each size step ≈ <strong>2×</strong> capacity.</li>
+<li>Families: <strong>General (T, M)</strong>, <strong>Compute (C)</strong>, <strong>Memory (R, X, z)</strong>, <strong>Storage (I, D, H)</strong>,
+  <strong>Accelerated (P, G, Inf, Trn, F)</strong>.</li>
+<li><strong>T instances burst on CPU credits</strong>; sustained load wants M or C.</li>
+<li><strong><code>g</code> = Graviton/Arm</strong>: best price/performance if software supports it. <strong><code>d</code> = local NVMe</strong>,
+  <strong><code>n</code> = more network</strong>, <strong><code>a</code> = AMD</strong>, <strong><code>i</code> = Intel</strong>.</li>
+<li><strong>Nitro</strong> is why modern instances are fast; <strong><code>.metal</code></strong> gives bare hardware.</li>
+</ul>
+<h2 id="related-lessons">Related lessons</h2>
+<ul>
+<li>Previous: <a href="../../posts/ec2-basics-and-user-data/">5.1 EC2 basics and user data</a></li>
+<li>Next: <a href="../../posts/security-groups-and-ports/">5.3 Security groups and the ports to know</a></li>
+<li>Pricing for these types: <a href="../../posts/ec2-purchasing-options/">5.6 Purchasing options</a></li>
+</ul>
+    </div>
+  </div>
+  <footer class="post-foot">
+    <p class="post-date">Published <time datetime="2026-12-09">9 December 2026</time></p>
+    <ul class="tags" aria-label="Tags"><li><a href="../../?filter=tag%20%3D%3D%20%22aws%22">aws</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22saa-c03%22">saa-c03</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22ec2%22">ec2</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22instance-types%22">instance-types</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22graviton%22">graviton</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22burstable%22">burstable</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22nitro%22">nitro</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22workloads%22">workloads</a></li></ul>
+    <nav class="pager" aria-label="More write-ups"><a class="prev" href="../ec2-basics-and-user-data/"><span>Previous</span>EC2 basics: what you rent, how it starts and what user data does</a><a class="next" href="../security-groups-and-ports/"><span>Next</span>Security groups: the instance firewall, and the ports you must know</a></nav>
+  </footer>
+</article>
+
+</main>
+<footer class="foot">
+  <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
+  <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
+</footer>
+<script src="../../assets/site.js?v=c6940c4a" defer></script>
+</body>
+</html>
