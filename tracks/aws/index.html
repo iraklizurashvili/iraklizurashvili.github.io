@@ -38,7 +38,7 @@
     <p class="crumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> Tracks</p>
     <h1>AWS Certified Solutions Architect – Associate (SAA-C03)</h1>
     <p class="summary">A hands-on course for the SAA-C03 exam. Learn to design secure, resilient, high-performing and cost-optimized architectures the way the exam actually tests it: real scenarios, the keyword triggers that decode each question, and practice questions with worked explanations. Start with the course overview.</p>
-    <p class="course-facts">105 of 230 lessons written &middot; 10 h 26 min of reading &middot; updated <time datetime="2026-12-09">9 December 2026</time></p>
+    <p class="course-facts">111 of 230 lessons written &middot; 10 h 47 min of reading &middot; updated <time datetime="2026-12-09">9 December 2026</time></p>
   </div>
 </header>
 <section class="capture track-capture track-course" aria-label="AWS SAA notes">
@@ -50,9 +50,9 @@
       <span class="dom-bar" aria-hidden="true"><span style="width:68%"></span></span>
       <span class="dom-name">Resilient</span>
       <span class="dom-meta">26% of the exam &middot; 42 of 62 lessons</span></li><li class="dom d-perf" style="flex-grow:24">
-      <span class="dom-bar" aria-hidden="true"><span style="width:57%"></span></span>
+      <span class="dom-bar" aria-hidden="true"><span style="width:64%"></span></span>
       <span class="dom-name">High-performing</span>
-      <span class="dom-meta">24% of the exam &middot; 47 of 83 lessons</span></li><li class="dom d-cost" style="flex-grow:20">
+      <span class="dom-meta">24% of the exam &middot; 53 of 83 lessons</span></li><li class="dom d-cost" style="flex-grow:20">
       <span class="dom-bar" aria-hidden="true"><span style="width:47%"></span></span>
       <span class="dom-name">Cost-optimized</span>
       <span class="dom-meta">20% of the exam &middot; 7 of 15 lessons</span></li></ol>
@@ -812,27 +812,51 @@
   </details></li><li><details class="sec d-perf" id="s18" data-sec="18">
     <summary><span class="sec-no">18</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Containers on AWS</span>
-      <span class="sec-bar" aria-hidden="true"><span style="width:14%"></span></span>
-      <span class="sec-meta">1/7 &middot; 6 min</span></summary>
+      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
+      <span class="sec-meta">7/7 &middot; 27 min</span></summary>
     <ol class="module-lessons"><li class="lesson">
       <a href="../../posts/serverless-and-containers/">
         <span class="lesson-no">&middot;</span>
         <span class="lesson-main"><span class="lesson-title">Serverless and containers: Lambda, API Gateway, ECS, EKS and Fargate</span>
         <span class="lesson-sum">Compute without managing servers. Learn Lambda and the serverless event model, API Gateway, the container trio (ECS, EKS, Fargate), and the exam&#x27;s recurring &#x27;which compute should I pick&#x27; decision between EC2, containers and functions.</span></span>
         <span class="lesson-len">overview, 6 min</span>
-      </a></li><li class="lesson is-planned"><div><span class="lesson-no">18.1</span>
-        <span class="lesson-main"><span class="lesson-title">Docker introduction</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">18.2</span>
-        <span class="lesson-main"><span class="lesson-title">Amazon ECS</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">18.3</span>
-        <span class="lesson-main"><span class="lesson-title">ECS scaling and architectures</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">18.4</span>
-        <span class="lesson-main"><span class="lesson-title">Amazon ECR</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">18.5</span>
-        <span class="lesson-main"><span class="lesson-title">Amazon EKS</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">18.6</span>
-        <span class="lesson-main"><span class="lesson-title">ECS Anywhere and EKS Anywhere</span></span>
-        <span class="lesson-len">not written yet</span></div></li></ol>
+      </a></li><li class="lesson">
+      <a href="../../posts/docker-introduction/">
+        <span class="lesson-no">18.1</span>
+        <span class="lesson-main"><span class="lesson-title">Docker introduction: images, containers and registries, and why they matter on AWS</span>
+        <span class="lesson-sum">What a container is and how it differs from a virtual machine, how Dockerfiles, images, containers and registries fit together, and a map of the AWS container services this section covers: ECS, Fargate, ECR, EKS and the Anywhere options.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-ecs/">
+        <span class="lesson-no">18.2</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon ECS: clusters, tasks and services on EC2 or Fargate</span>
+        <span class="lesson-sum">How ECS runs containers: clusters, task definitions, tasks and services, the EC2 and Fargate launch types, the two IAM roles (instance profile and task role), load balancing with ALB and NLB, and persistent storage with EFS.</span></span>
+        <span class="lesson-len">5 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/ecs-scaling-architectures/">
+        <span class="lesson-no">18.3</span>
+        <span class="lesson-main"><span class="lesson-title">ECS scaling and architectures: service auto scaling, capacity providers, and event-driven tasks</span>
+        <span class="lesson-sum">Scaling ECS at two levels (the number of tasks with Application Auto Scaling, and the EC2 capacity underneath with capacity providers), Fargate Spot, and the event-driven patterns the exam likes: S3 or EventBridge starting tasks, scheduled tasks, and SQS-driven services.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-ecr/">
+        <span class="lesson-no">18.4</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon ECR: a private container registry with scanning, lifecycle rules and replication</span>
+        <span class="lesson-sum">How ECR stores private and public container images, who can push and pull (IAM and repository policies), vulnerability scanning with basic and enhanced (Amazon Inspector) modes, tag immutability, lifecycle policies to cut storage cost, and cross-Region and cross-account replication.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-eks/">
+        <span class="lesson-no">18.5</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon EKS: managed Kubernetes, node options and storage</span>
+        <span class="lesson-sum">When to choose EKS over ECS, what AWS manages (the Kubernetes control plane) and what you choose (managed node groups, self-managed nodes, Fargate or Auto Mode), how pods get load balancers and storage through CSI drivers (EBS, EFS, FSx), and why Kubernetes portability matters on the exam.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/ecs-anywhere-eks-anywhere/">
+        <span class="lesson-no">18.6</span>
+        <span class="lesson-main"><span class="lesson-title">ECS Anywhere and EKS Anywhere: AWS container tooling on your own servers</span>
+        <span class="lesson-sum">How ECS Anywhere registers on-premises servers as ECS capacity managed from the AWS control plane, how EKS Anywhere runs Kubernetes clusters fully on your own infrastructure (even disconnected) using EKS Distro, how they differ from Outposts, and when the exam wants each.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li></ol>
   </details></li><li><details class="sec d-perf" id="s21" data-sec="21">
     <summary><span class="sec-no">21</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Databases in AWS</span>

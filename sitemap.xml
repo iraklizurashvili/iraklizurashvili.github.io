@@ -22,7 +22,10 @@
   <url><loc>https://iraklizurashvili.github.io/posts/aws-storage-options-compared/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-aurora/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-data-firehose/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-ecr/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-ecs/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-efs/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-eks/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-fsx/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-mq/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/rds-overview/</loc></url>
@@ -42,6 +45,7 @@
   <url><loc>https://iraklizurashvili.github.io/posts/cross-zone-load-balancing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/dns-fundamentals/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/disaster-recovery-strategies/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/docker-introduction/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/dynamodb-and-purpose-built-databases/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ebs-multi-attach/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ebs-encryption/</loc></url>
@@ -52,6 +56,8 @@
   <url><loc>https://iraklizurashvili.github.io/posts/ec2-basics-and-user-data/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ec2-instance-types-and-families/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ec2-purchasing-options/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/ecs-anywhere-eks-anywhere/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/ecs-scaling-architectures/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/efs-vs-ebs/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/elasticache-patterns-and-ports/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/elasticache/</loc></url>
