@@ -38,7 +38,7 @@
     <p class="crumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> Tracks</p>
     <h1>AWS Certified Solutions Architect – Associate (SAA-C03)</h1>
     <p class="summary">A hands-on course for the SAA-C03 exam. Learn to design secure, resilient, high-performing and cost-optimized architectures the way the exam actually tests it: real scenarios, the keyword triggers that decode each question, and practice questions with worked explanations. Start with the course overview.</p>
-    <p class="course-facts">78 of 230 lessons written &middot; 8 h 35 min of reading &middot; updated <time datetime="2026-12-09">9 December 2026</time></p>
+    <p class="course-facts">83 of 230 lessons written &middot; 9 h 0 min of reading &middot; updated <time datetime="2026-12-09">9 December 2026</time></p>
   </div>
 </header>
 <section class="capture track-capture track-course" aria-label="AWS SAA notes">
@@ -50,9 +50,9 @@
       <span class="dom-bar" aria-hidden="true"><span style="width:42%"></span></span>
       <span class="dom-name">Resilient</span>
       <span class="dom-meta">26% of the exam &middot; 26 of 62 lessons</span></li><li class="dom d-perf" style="flex-grow:24">
-      <span class="dom-bar" aria-hidden="true"><span style="width:43%"></span></span>
+      <span class="dom-bar" aria-hidden="true"><span style="width:49%"></span></span>
       <span class="dom-name">High-performing</span>
-      <span class="dom-meta">24% of the exam &middot; 36 of 83 lessons</span></li><li class="dom d-cost" style="flex-grow:20">
+      <span class="dom-meta">24% of the exam &middot; 41 of 83 lessons</span></li><li class="dom d-cost" style="flex-grow:20">
       <span class="dom-bar" aria-hidden="true"><span style="width:47%"></span></span>
       <span class="dom-name">Cost-optimized</span>
       <span class="dom-meta">20% of the exam &middot; 7 of 15 lessons</span></li></ol>
@@ -626,25 +626,39 @@
   </details></li><li><details class="sec d-perf" id="s15" data-sec="15">
     <summary><span class="sec-no">15</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>CloudFront and Global Accelerator</span>
-      <span class="sec-bar" aria-hidden="true"><span style="width:17%"></span></span>
-      <span class="sec-meta">1/6 &middot; 5 min</span></summary>
+      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
+      <span class="sec-meta">5/5 &middot; 30 min</span></summary>
     <ol class="module-lessons"><li class="lesson">
-      <a href="../../posts/caching-and-content-delivery/">
-        <span class="lesson-no">&middot;</span>
-        <span class="lesson-main"><span class="lesson-title">Caching and content delivery: CloudFront, ElastiCache and Global Accelerator</span>
-        <span class="lesson-sum">Make applications fast for users anywhere. Learn the caching layers — CloudFront at the edge, ElastiCache in front of databases — plus Global Accelerator, and the exam signals that tell them apart.</span></span>
-        <span class="lesson-len">overview, 5 min</span>
-      </a></li><li class="lesson is-planned"><div><span class="lesson-no">15.1</span>
-        <span class="lesson-main"><span class="lesson-title">CloudFront overview</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">15.2</span>
-        <span class="lesson-main"><span class="lesson-title">Origins: S3 and ALB/EC2</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">15.3</span>
-        <span class="lesson-main"><span class="lesson-title">Geo restriction and price classes</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">15.4</span>
-        <span class="lesson-main"><span class="lesson-title">Caching and invalidation</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">15.5</span>
-        <span class="lesson-main"><span class="lesson-title">AWS Global Accelerator</span></span>
-        <span class="lesson-len">not written yet</span></div></li></ol>
+      <a href="../../posts/cloudfront-overview/">
+        <span class="lesson-no">15.1</span>
+        <span class="lesson-main"><span class="lesson-title">CloudFront overview: a cache in front of everything, close to every user</span>
+        <span class="lesson-sum">What CloudFront is (a global CDN of edge locations and regional edge caches), how a request flows from viewer to edge to origin, what it gives you besides speed (HTTPS, Shield, WAF), and how it differs from S3 Cross-Region Replication.</span></span>
+        <span class="lesson-len">6 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/cloudfront-origins/">
+        <span class="lesson-no">15.2</span>
+        <span class="lesson-main"><span class="lesson-title">CloudFront origins: S3 with Origin Access Control, ALB and EC2, VPC origins and failover</span>
+        <span class="lesson-sum">The origins CloudFront can fetch from: a private S3 bucket locked with Origin Access Control, an S3 website endpoint, a public ALB or EC2 instance restricted to CloudFront&#x27;s prefix list, private resources through VPC origins, and origin groups for automatic failover.</span></span>
+        <span class="lesson-len">6 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/cloudfront-geo-restriction-price-classes/">
+        <span class="lesson-no">15.3</span>
+        <span class="lesson-main"><span class="lesson-title">Geo restriction, price classes and signed URLs: deciding who gets content, and where it is served from</span>
+        <span class="lesson-sum">Blocking or allowing countries with CloudFront geo restriction, cutting cost with price classes, and restricting premium content to paying users with CloudFront signed URLs and signed cookies, including how they differ from S3 pre-signed URLs.</span></span>
+        <span class="lesson-len">6 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/cloudfront-caching-invalidation/">
+        <span class="lesson-no">15.4</span>
+        <span class="lesson-main"><span class="lesson-title">CloudFront caching and invalidation: cache keys, TTLs, policies, and getting new content out</span>
+        <span class="lesson-sum">How CloudFront decides what counts as the same object (the cache key), how long it keeps it (TTLs and Cache-Control), cache policies versus origin request policies, raising the cache hit ratio, and pushing out updates with invalidations or versioned file names.</span></span>
+        <span class="lesson-len">6 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-global-accelerator/">
+        <span class="lesson-no">15.5</span>
+        <span class="lesson-main"><span class="lesson-title">AWS Global Accelerator: two static anycast IPs and the AWS backbone for any TCP or UDP app</span>
+        <span class="lesson-sum">How Global Accelerator gives an application two static anycast IP addresses, carries traffic over the AWS global network to the nearest healthy Regional endpoint, fails over without DNS caching delays, and how it differs from CloudFront and Route 53 latency routing.</span></span>
+        <span class="lesson-len">6 min</span>
+      </a></li></ol>
   </details></li><li><details class="sec d-res" id="s17" data-sec="17">
     <summary><span class="sec-no">17</span>
       <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Decoupling: SQS, SNS, Kinesis, MQ</span>

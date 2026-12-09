@@ -12,6 +12,7 @@
   <url><loc>https://iraklizurashvili.github.io/posts/guardduty-finding-types/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/iam-policy-evaluation/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amis/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-global-accelerator/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/saa-c03-start-here/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-aurora/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-efs/</loc></url>
@@ -22,7 +23,9 @@
   <url><loc>https://iraklizurashvili.github.io/posts/auto-scaling-groups/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/auto-scaling-policies/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cname-vs-alias/</loc></url>
-  <url><loc>https://iraklizurashvili.github.io/posts/caching-and-content-delivery/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/cloudfront-caching-invalidation/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/cloudfront-origins/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/cloudfront-overview/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/connecting-networks/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/connection-draining/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cost-optimization/</loc></url>
@@ -49,6 +52,7 @@
   <url><loc>https://iraklizurashvili.github.io/posts/exam-day-strategy/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/failover-routing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/gateway-load-balancer/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/cloudfront-geo-restriction-price-classes/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/geolocation-routing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/geoproximity-routing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ssh-instance-connect-and-troubleshooting/</loc></url>
