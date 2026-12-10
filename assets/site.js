@@ -230,6 +230,87 @@
     }
   }
 
+  // ------------------------------------------- practice questions: one card at a time
+  // Without JavaScript the page is a plain list with folded answers; this turns it into a deck.
+  const quiz = document.querySelector("[data-quiz]");
+  if (quiz) {
+    const key = `quiz:${quiz.dataset.quiz}`;
+    const known = store.get(key) || {};
+    const all = [...quiz.querySelectorAll(".quiz-item")];
+    const $ = (s) => quiz.querySelector(s);
+    const secSel = $(".quiz-sec"), hide = $(".quiz-hide"), nav = $(".quiz-nav");
+    let deck = [], at = 0;
+
+    all.forEach((li) => {
+      const grade = document.createElement("div");
+      grade.className = "quiz-grade";
+      grade.hidden = true;
+      grade.innerHTML = '<button type="button" data-g="1">I knew it</button><button type="button" data-g="0">Review again</button>';
+      li.append(grade);
+      li.querySelector("details").addEventListener("toggle", (ev) => { grade.hidden = !ev.target.open; });
+      grade.addEventListener("click", (ev) => {
+        const g = ev.target.closest("[data-g]");
+        if (!g) return;
+        if (g.dataset.g === "1") known[li.dataset.id] = 1; else delete known[li.dataset.id];
+        store.set(key, known);
+        mark(li);
+        progress();
+        if (at < deck.length - 1) { at++; show(); }
+      });
+      mark(li);
+    });
+
+    function mark(li) { li.classList.toggle("is-known", !!known[li.dataset.id]); }
+    function progress() {
+      const pool = all.filter((li) => !secSel.value || li.dataset.sec === secSel.value);
+      const k = pool.filter((li) => known[li.dataset.id]).length;
+      $(".quiz-progress").textContent = `You know ${k} of ${pool.length} questions${secSel.value ? " in this section" : ""}.`;
+    }
+    function rebuild(shuffle) {
+      deck = all.filter((li) => (!secSel.value || li.dataset.sec === secSel.value) && !(hide.checked && known[li.dataset.id]));
+      if (shuffle) {
+        for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+      }
+      at = 0;
+      progress();
+      show();
+    }
+    function show() {
+      all.forEach((li) => { li.hidden = true; });
+      const li = deck[at];
+      $(".quiz-pos").textContent = deck.length ? `Question ${at + 1} of ${deck.length}` : "";
+      $(".quiz-prev").disabled = at === 0;
+      $(".quiz-next").disabled = at >= deck.length - 1;
+      if (!li) {
+        $(".quiz-progress").textContent = "No questions left here: you know them all. Untick “Skip questions I know” to go through them again.";
+        return;
+      }
+      li.hidden = false;
+      li.querySelector("details").open = false;
+    }
+
+    quiz.classList.add("is-deck");
+    nav.hidden = false;
+    secSel.addEventListener("change", () => rebuild(false));
+    hide.addEventListener("change", () => rebuild(false));
+    $(".quiz-shuffle").addEventListener("click", () => rebuild(true));
+    $(".quiz-reset").addEventListener("click", () => {
+      if (!confirm("Clear every “I knew it” mark on this page?")) return;
+      Object.keys(known).forEach((k) => delete known[k]);
+      store.set(key, known);
+      all.forEach(mark);
+      rebuild(false);
+    });
+    $(".quiz-prev").addEventListener("click", () => { if (at > 0) { at--; show(); } });
+    $(".quiz-next").addEventListener("click", () => { if (at < deck.length - 1) { at++; show(); } });
+    addEventListener("keydown", (ev) => {
+      if (ev.target.closest("input, select, textarea")) return;
+      if (ev.key === "ArrowRight") $(".quiz-next").click();
+      if (ev.key === "ArrowLeft") $(".quiz-prev").click();
+    });
+    rebuild(false);
+  }
+
   // open a section linked by #sN
   const openHash = () => {
     const t = location.hash && document.getElementById(location.hash.slice(1));

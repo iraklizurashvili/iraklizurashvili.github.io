@@ -474,6 +474,35 @@ a.cc-title { text-decoration: none; }
 a.cc-title:hover { color: var(--link); }
 .cc:not(.cc-continue) .cc-title { color: var(--d); }
 .cc-meta { margin: 0; font-size: .9rem; color: var(--muted); }
+.cc-practice { border-style: dashed; }
+
+/* practice questions */
+.quiz { max-width: 46rem; }
+.quiz [hidden] { display: none !important; }
+.quiz-controls { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin: 1.5rem 0 .5rem; }
+.quiz-controls select { font: inherit; padding: .3rem .4rem; max-width: 100%; }
+.quiz-controls button, .quiz-nav button, .quiz-grade button {
+  font: inherit; padding: .4rem .9rem; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--panel); color: var(--ink); cursor: pointer; }
+.quiz-controls button:hover, .quiz-nav button:hover:not(:disabled), .quiz-grade button:hover { border-color: var(--select); }
+.quiz-nav button:disabled { opacity: .45; cursor: default; }
+.quiz-check { display: inline-flex; gap: .4rem; align-items: center; }
+.quiz-progress { margin: .25rem 0 1rem; color: var(--muted); font-size: .95rem; }
+.quiz-list { list-style: none; margin: 0; padding: 0; }
+.quiz-item { border: 1px solid var(--rule); border-left: 4px solid var(--d, var(--rule)); border-radius: 8px;
+  background: var(--panel); padding: 1rem 1.2rem; margin: 0 0 1rem; }
+.quiz-item.is-known { border-left-style: double; }
+.quiz-item.is-known .quiz-meta::after { content: " \00b7  marked as known"; }
+.quiz-meta { margin: 0 0 .5rem; font-size: .88rem; color: var(--muted); }
+.quiz-q { margin: 0 0 .9rem; font-size: 1.12rem; font-weight: 600; line-height: 1.45; }
+.quiz-a summary { cursor: pointer; color: var(--link); font-weight: 600; }
+.quiz-a p { margin: .6rem 0 0; line-height: 1.55; }
+.quiz-grade { display: flex; gap: .6rem; margin-top: 1rem; }
+.quiz-grade button[data-g="1"] { border-color: var(--select); }
+.quiz-nav { display: flex; gap: 1rem; align-items: center; justify-content: space-between; margin: .5rem 0 2rem; }
+.quiz-pos { color: var(--muted); font-size: .95rem; }
+.is-deck .quiz-item { min-height: 12rem; }
+@media print { .quiz-controls, .quiz-nav, .quiz-grade { display: none !important; } .quiz .quiz-item[hidden] { display: block !important; } }
 
 .course-sub { font-size: 1.1rem; font-weight: 800; margin: 0 0 .5rem; }
 .secs, .sec-stubs { list-style: none; margin: 0; padding: 0; }

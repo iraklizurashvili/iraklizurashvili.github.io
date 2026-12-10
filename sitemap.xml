@@ -6,6 +6,7 @@
   <url><loc>https://iraklizurashvili.github.io/tracks/aws/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/tracks/labs/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/tracks/cwes/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/tracks/aws/practice/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/htb-dancing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/nmap-port-states/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/htb-lame/</loc></url>
@@ -121,7 +122,6 @@
   <url><loc>https://iraklizurashvili.github.io/posts/scalability-and-high-availability/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/security-groups-and-ports/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/security-services/</loc></url>
-  <url><loc>https://iraklizurashvili.github.io/posts/serverless-and-containers/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/simple-routing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/spot-instances-and-fleets/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/sticky-sessions/</loc></url>
@@ -134,4 +134,16 @@
   <url><loc>https://iraklizurashvili.github.io/posts/vpc-networking-fundamentals/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/sqs-visibility-timeout-long-polling/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/weighted-routing/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-lambda/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-step-functions/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-api-gateway/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-cognito/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-dynamodb/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/dynamodb-advanced-features/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/lambda-snapstart/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/lambda-concurrency/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/lambda-in-a-vpc/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/lambda-limits/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/lambda-edge-cloudfront-functions/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/serverless-introduction/</loc></url>
 </urlset>
