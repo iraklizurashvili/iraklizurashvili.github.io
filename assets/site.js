@@ -311,6 +311,33 @@
     rebuild(false);
   }
 
+  // ------------------------------------------- cheat sheet / traps: search as you type
+  const ref = document.querySelector("[data-ref]");
+  if (ref) {
+    const input = ref.querySelector(".ref-q");
+    const items = [...ref.querySelectorAll(".ref-item")];
+    const secs = [...ref.querySelectorAll(".ref-sec")];
+    const count = ref.querySelector(".ref-count");
+    const none = ref.querySelector(".ref-none");
+    const run = () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      items.forEach((li) => {
+        const hit = words.every((w) => li.dataset.text.includes(w));
+        li.hidden = !hit;
+        if (hit) shown++;
+      });
+      secs.forEach((s) => { s.hidden = !s.querySelector(".ref-item:not([hidden])"); });
+      count.textContent = words.length ? `${shown} of ${items.length} match` : `${items.length} entries`;
+      none.hidden = shown > 0;
+      if (words.length) history.replaceState(null, "", `?q=${encodeURIComponent(input.value)}`);
+      else history.replaceState(null, "", location.pathname);
+    };
+    input.value = new URLSearchParams(location.search).get("q") || "";
+    input.addEventListener("input", run);
+    run();
+  }
+
   // open a section linked by #sN
   const openHash = () => {
     const t = location.hash && document.getElementById(location.hash.slice(1));

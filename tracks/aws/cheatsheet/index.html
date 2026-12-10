@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
+<meta name="description" content="196 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="author" content="Irakli Zurashvili">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03)">
+<meta property="og:description" content="196 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Irakli Zurashvili">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://iraklizurashvili.github.io/tracks/aws/cheatsheet/"><meta property="og:url" content="https://iraklizurashvili.github.io/tracks/aws/cheatsheet/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../../../assets/style.css?v=2e749f36">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../../feed.xml">
+
+</head>
+<body class="page-track">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="../../../">Irakli Zurashvili</a>
+  <nav aria-label="Site">
+    <a href="../../../">Notes</a>
+    <a href="../../../about/">About</a>
+    <a href="../../../feed.xml">RSS</a>
+  </nav>
+</header>
+<main id="main">
+
+<header class="post-head course-head">
+  <div class="post-head-inner">
+    <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Keyword cheat sheet</p>
+    <h1>Keyword cheat sheet</h1>
+    <p class="summary">Every “keyword trigger” from the lessons: the wording in a question and the service or feature it points to. Read it section by section, or search for a service or a phrase.</p>
+    <p class="course-facts">196 entries from 22 sections &middot; also see the
+      <a href="../traps/">exam traps</a> and the <a href="../practice/">practice questions</a></p>
+  </div>
+</header>
+<section class="capture ref" data-ref aria-label="Keyword cheat sheet">
+  <div class="ref-controls">
+    <label for="ref-q">Search</label>
+    <input id="ref-q" class="ref-q" type="search" placeholder="e.g. NAT gateway, cold start, 15 minutes" autocomplete="off">
+    <p class="ref-count" aria-live="polite"></p>
+  </div>
+  <section class="ref-sec d-" aria-labelledby="ref-s1">
+  <h2 id="ref-s1"><span class="sec-no">1</span> Introduction</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="the one habit that raises your score aws solutions architect associate (saa-c03): start here every saa question is secretly asking &quot;which of these four pillars matters most *here*?&quot; — **secure, resilient, high-performing, or cost-optimized.** the scenario always signals which one. train yourself to spot the signal and half the work is done.">
+  <p class="ref-title">The one habit that raises your score</p>
+  <p>Every SAA question is secretly asking &quot;which of these four pillars matters most *here*?&quot; — <strong>secure, resilient, high-performing, or cost-optimized.</strong> The scenario always signals which one. Train yourself to spot the signal and half the work is done.</p>
+  <p class="ref-src"><a href="../../../posts/saa-c03-start-here/">Overview: AWS Solutions Architect Associate (SAA-C03): start here</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s3">
+  <h2 id="ref-s3"><span class="sec-no">3</span> <span class="visually-hidden">Resilient domain. </span>Getting started with AWS</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger multi-az vs multi-region: the question the exam asks ten ways **&quot;highly available&quot;, &quot;withstand the loss of an az&quot;, &quot;no single point of failure&quot;, &quot;automatic failover&quot;** → a **multi-az** design. if the question stays inside one region, you almost never need multi-region, and the multi-region option is there to waste your time and money.">
+  
+  <p><strong>&quot;Highly available&quot;, &quot;withstand the loss of an AZ&quot;, &quot;no single point of failure&quot;, &quot;automatic failover&quot;</strong> → a <strong>multi-AZ</strong> design. If the question stays inside one Region, you almost never need multi-Region, and the multi-Region option is there to waste your time and money.</p>
+  <p class="ref-src"><a href="../../../posts/multi-az-vs-multi-region/">Overview: Multi-AZ vs multi-Region: the question the exam asks ten ways</a></p>
+</li><li class="ref-item" data-text="keyword trigger multi-az vs multi-region: the question the exam asks ten ways **&quot;disaster recovery&quot;, &quot;survive a region-wide outage&quot;, &quot;global users / lowest latency worldwide&quot;, &quot;data must remain in &lt;country&gt;&quot;** → **multi-region** (or an edge service like cloudfront for the latency flavour).">
+  
+  <p><strong>&quot;Disaster recovery&quot;, &quot;survive a Region-wide outage&quot;, &quot;global users / lowest latency worldwide&quot;, &quot;data must remain in &lt;country&gt;&quot;</strong> → <strong>multi-Region</strong> (or an edge service like CloudFront for the latency flavour).</p>
+  <p class="ref-src"><a href="../../../posts/multi-az-vs-multi-region/">Overview: Multi-AZ vs multi-Region: the question the exam asks ten ways</a></p>
+</li></ol>
+</section><section class="ref-sec d-cost" aria-labelledby="ref-s5">
+  <h2 id="ref-s5"><span class="sec-no">5</span> <span class="visually-hidden">Cost-optimized domain. </span>EC2 fundamentals</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger ec2 basics: what you rent, how it starts and what user data does &quot;**run a script when the instance first launches**&quot;, &quot;bootstrap&quot;, &quot;install software automatically at launch&quot; → **ec2 user data**. &quot;faster launches / many identical servers&quot; → build a **custom ami** rather than a longer user-data script.">
+  
+  <p>&quot;<strong>Run a script when the instance first launches</strong>&quot;, &quot;bootstrap&quot;, &quot;install software automatically at launch&quot; → <strong>EC2 user data</strong>. &quot;Faster launches / many identical servers&quot; → build a <strong>custom AMI</strong> rather than a longer user-data script.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-basics-and-user-data/">Lesson 5.1: EC2 basics: what you rent, how it starts and what user data does</a></p>
+</li><li class="ref-item" data-text="keyword trigger ec2 basics: what you rent, how it starts and what user data does &quot;retrieve the instance&#x27;s own **ip, id or az** from within the instance&quot; → **instance metadata** at `169.254.169.254`. &quot;prevent credential theft via ssrf&quot; → **require imdsv2**.">
+  
+  <p>&quot;Retrieve the instance&#x27;s own <strong>IP, ID or AZ</strong> from within the instance&quot; → <strong>instance metadata</strong> at <code>169.254.169.254</code>. &quot;Prevent credential theft via SSRF&quot; → <strong>require IMDSv2</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-basics-and-user-data/">Lesson 5.1: EC2 basics: what you rent, how it starts and what user data does</a></p>
+</li><li class="ref-item" data-text="keyword trigger ec2 instance types: reading the names and matching families to workloads &quot;**in-memory database / cache**, large dataset in ram&quot; → **memory optimised (r/x)**. &quot;**cpu-bound**, batch, video encoding&quot; → **compute optimised (c)**. &quot;**very high iops**, nosql, local nvme&quot; → **storage optimised (i)**. &quot;**gpu**, machine-learning training&quot; → **accelerated (p/g)**. &quot;balanced, web server&quot; → **general purpose (m/t)**.">
+  
+  <p>&quot;<strong>In-memory database / cache</strong>, large dataset in RAM&quot; → <strong>memory optimised (R/X)</strong>. &quot;<strong>CPU-bound</strong>, batch, video encoding&quot; → <strong>compute optimised (C)</strong>. &quot;<strong>Very high IOPS</strong>, NoSQL, local NVMe&quot; → <strong>storage optimised (I)</strong>. &quot;<strong>GPU</strong>, machine-learning training&quot; → <strong>accelerated (P/G)</strong>. &quot;Balanced, web server&quot; → <strong>general purpose (M/T)</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-instance-types-and-families/">Lesson 5.2: EC2 instance types: reading the names and matching families to workloads</a></p>
+</li><li class="ref-item" data-text="keyword trigger ec2 instance types: reading the names and matching families to workloads &quot;best **price/performance** for linux workloads, can recompile for arm&quot; → **graviton (`g`)** instances. &quot;existing **x86-only** binaries&quot; → intel or amd types.">
+  
+  <p>&quot;Best <strong>price/performance</strong> for Linux workloads, can recompile for Arm&quot; → <strong>Graviton (<code>g</code>)</strong> instances. &quot;Existing <strong>x86-only</strong> binaries&quot; → Intel or AMD types.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-instance-types-and-families/">Lesson 5.2: EC2 instance types: reading the names and matching families to workloads</a></p>
+</li><li class="ref-item" data-text="keyword trigger security groups: the instance firewall, and the ports you must know &quot;**block** a specific ip address&quot; → a security group **cannot** deny; use a **network acl**. &quot;return traffic automatically allowed&quot; → **stateful** security group.">
+  
+  <p>&quot;<strong>Block</strong> a specific IP address&quot; → a security group <strong>cannot</strong> deny; use a <strong>network ACL</strong>. &quot;Return traffic automatically allowed&quot; → <strong>stateful</strong> security group.</p>
+  <p class="ref-src"><a href="../../../posts/security-groups-and-ports/">Lesson 5.3: Security groups: the instance firewall, and the ports you must know</a></p>
+</li><li class="ref-item" data-text="keyword trigger security groups: the instance firewall, and the ports you must know &quot;allow instances in tier a to reach tier b, **without hard-coding ip addresses**&quot; → **security group rule with the other group as the source**.">
+  
+  <p>&quot;Allow instances in tier A to reach tier B, <strong>without hard-coding IP addresses</strong>&quot; → <strong>security group rule with the other group as the source</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/security-groups-and-ports/">Lesson 5.3: Security groups: the instance firewall, and the ports you must know</a></p>
+</li><li class="ref-item" data-text="keyword trigger security groups: the instance firewall, and the ports you must know &quot;windows instance, remote administration&quot; → **3389 (rdp)**. &quot;linux admin access&quot; → **22 (ssh)**. &quot;web server must be reachable by anyone&quot; → **80 and 443 from `0.0.0.0/0`**.">
+  
+  <p>&quot;Windows instance, remote administration&quot; → <strong>3389 (RDP)</strong>. &quot;Linux admin access&quot; → <strong>22 (SSH)</strong>. &quot;Web server must be reachable by anyone&quot; → <strong>80 and 443 from <code>0.0.0.0/0</code></strong>.</p>
+  <p class="ref-src"><a href="../../../posts/security-groups-and-ports/">Lesson 5.3: Security groups: the instance firewall, and the ports you must know</a></p>
+</li><li class="ref-item" data-text="keyword trigger getting into an instance: ssh, ec2 instance connect and session manager &quot;connect to an instance **from the browser without managing ssh keys**&quot; → **ec2 instance connect**.">
+  
+  <p>&quot;Connect to an instance <strong>from the browser without managing SSH keys</strong>&quot; → <strong>EC2 Instance Connect</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ssh-instance-connect-and-troubleshooting/">Lesson 5.4: Getting into an instance: SSH, EC2 Instance Connect and Session Manager</a></p>
+</li><li class="ref-item" data-text="keyword trigger getting into an instance: ssh, ec2 instance connect and session manager &quot;access instances in a **private subnet**, **no inbound ports**, **no bastion**, **audit** every session&quot; → **session manager**. this answer has largely replaced bastion hosts (lesson 27.5).">
+  
+  <p>&quot;Access instances in a <strong>private subnet</strong>, <strong>no inbound ports</strong>, <strong>no bastion</strong>, <strong>audit</strong> every session&quot; → <strong>Session Manager</strong>. This answer has largely replaced bastion hosts (lesson 27.5).</p>
+  <p class="ref-src"><a href="../../../posts/ssh-instance-connect-and-troubleshooting/">Lesson 5.4: Getting into an instance: SSH, EC2 Instance Connect and Session Manager</a></p>
+</li><li class="ref-item" data-text="keyword trigger instance roles: giving ec2 permissions without storing keys &quot;an application on ec2 needs to access an aws service **securely**, no long-term credentials in the code or on disk&quot; → **an iam role attached to the instance (instance profile)**. if an answer says &quot;store an access key on the instance&quot; it is wrong.">
+  
+  <p>&quot;An application on EC2 needs to access an AWS service <strong>securely</strong>, no long-term credentials in the code or on disk&quot; → <strong>an IAM role attached to the instance (instance profile)</strong>. If an answer says &quot;store an access key on the instance&quot; it is wrong.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-instance-roles/">Lesson 5.5: Instance roles: giving EC2 permissions without storing keys</a></p>
+</li><li class="ref-item" data-text="keyword trigger ec2 purchasing options: on-demand, reserved, savings plans, dedicated and capacity reservations &quot;**steady-state, predictable** workload for **1 or 3 years**, lowest cost&quot; → **reserved instances** (or a savings plan). &quot;may need to change the instance family during the term&quot; → **convertible ri**.">
+  
+  <p>&quot;<strong>Steady-state, predictable</strong> workload for <strong>1 or 3 years</strong>, lowest cost&quot; → <strong>Reserved Instances</strong> (or a Savings Plan). &quot;May need to change the instance family during the term&quot; → <strong>Convertible RI</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-purchasing-options/">Lesson 5.6: EC2 purchasing options: On-Demand, Reserved, Savings Plans, Dedicated and Capacity Reservations</a></p>
+</li><li class="ref-item" data-text="keyword trigger ec2 purchasing options: on-demand, reserved, savings plans, dedicated and capacity reservations &quot;commit to consistent usage but **keep flexibility** across instance types, regions, or to include **fargate/lambda**&quot; → **compute savings plan**. &quot;same instance family in one region, deepest discount&quot; → **ec2 instance savings plan**.">
+  
+  <p>&quot;Commit to consistent usage but <strong>keep flexibility</strong> across instance types, Regions, or to include <strong>Fargate/Lambda</strong>&quot; → <strong>Compute Savings Plan</strong>. &quot;Same instance family in one Region, deepest discount&quot; → <strong>EC2 Instance Savings Plan</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-purchasing-options/">Lesson 5.6: EC2 purchasing options: On-Demand, Reserved, Savings Plans, Dedicated and Capacity Reservations</a></p>
+</li><li class="ref-item" data-text="keyword trigger ec2 purchasing options: on-demand, reserved, savings plans, dedicated and capacity reservations &quot;**licence tied to physical cores/sockets**, bring your own software licence, **host affinity**, server- bound licences&quot; → **dedicated host**. &quot;hardware must **not be shared with other aws accounts** but i do not need host-level visibility&quot; → **dedicated instance**.">
+  
+  <p>&quot;<strong>Licence tied to physical cores/sockets</strong>, bring your own software licence, <strong>host affinity</strong>, server- bound licences&quot; → <strong>Dedicated Host</strong>. &quot;Hardware must <strong>not be shared with other AWS accounts</strong> but I do not need host-level visibility&quot; → <strong>Dedicated Instance</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-purchasing-options/">Lesson 5.6: EC2 purchasing options: On-Demand, Reserved, Savings Plans, Dedicated and Capacity Reservations</a></p>
+</li><li class="ref-item" data-text="keyword trigger spot instances and spot fleets: cheap compute you can lose &quot;**fault-tolerant**, can be interrupted, **lowest possible cost**, batch/stateless&quot; → **spot instances**. &quot;spot fleet to reach a target capacity at minimum cost using several instance types&quot; → **spot fleet** with **`pricecapacityoptimized`**. &quot;critical database&quot; → **not** spot.">
+  
+  <p>&quot;<strong>Fault-tolerant</strong>, can be interrupted, <strong>lowest possible cost</strong>, batch/stateless&quot; → <strong>Spot Instances</strong>. &quot;Spot Fleet to reach a target capacity at minimum cost using several instance types&quot; → <strong>Spot Fleet</strong> with <strong><code>priceCapacityOptimized</code></strong>. &quot;Critical database&quot; → <strong>not</strong> Spot.</p>
+  <p class="ref-src"><a href="../../../posts/spot-instances-and-fleets/">Lesson 5.7: Spot Instances and Spot Fleets: cheap compute you can lose</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s6">
+  <h2 id="ref-s6"><span class="sec-no">6</span> <span class="visually-hidden">High-performing domain. </span>EC2 at Solutions Architect level</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger private, public and elastic ip addresses &quot;public ip **changes** after the instance is stopped and started&quot; → expected for auto-assigned public ips; fix with an **elastic ip** or, better, a **dns name**. &quot;retain the same address&quot; → **elastic ip**.">
+  
+  <p>&quot;Public IP <strong>changes</strong> after the instance is stopped and started&quot; → expected for auto-assigned public IPs; fix with an <strong>Elastic IP</strong> or, better, a <strong>DNS name</strong>. &quot;Retain the same address&quot; → <strong>Elastic IP</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/private-public-and-elastic-ips/">Lesson 6.1: Private, public and Elastic IP addresses</a></p>
+</li><li class="ref-item" data-text="keyword trigger placement groups: cluster, spread and partition &quot;**low-latency, high network throughput** between instances&quot;, &quot;**hpc**&quot;, &quot;tightly coupled&quot;, &quot;finish a big-data job fast&quot; → **cluster** placement group.">
+  
+  <p>&quot;<strong>Low-latency, high network throughput</strong> between instances&quot;, &quot;<strong>HPC</strong>&quot;, &quot;tightly coupled&quot;, &quot;finish a big-data job fast&quot; → <strong>Cluster</strong> placement group.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-placement-groups/">Lesson 6.2: Placement groups: cluster, spread and partition</a></p>
+</li><li class="ref-item" data-text="keyword trigger placement groups: cluster, spread and partition &quot;critical instances must be placed on **different hardware** to reduce correlated failure&quot;, &quot;**maximum 7 instances per az**&quot; → **spread** placement group.">
+  
+  <p>&quot;Critical instances must be placed on <strong>different hardware</strong> to reduce correlated failure&quot;, &quot;<strong>maximum 7 instances per AZ</strong>&quot; → <strong>Spread</strong> placement group.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-placement-groups/">Lesson 6.2: Placement groups: cluster, spread and partition</a></p>
+</li><li class="ref-item" data-text="keyword trigger placement groups: cluster, spread and partition &quot;large distributed, **rack-aware** workloads: **hdfs, cassandra, kafka**&quot;, &quot;partitions&quot;, &quot;up to 7 partitions per az&quot; → **partition** placement group.">
+  
+  <p>&quot;Large distributed, <strong>rack-aware</strong> workloads: <strong>HDFS, Cassandra, Kafka</strong>&quot;, &quot;partitions&quot;, &quot;up to 7 partitions per AZ&quot; → <strong>Partition</strong> placement group.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-placement-groups/">Lesson 6.2: Placement groups: cluster, spread and partition</a></p>
+</li><li class="ref-item" data-text="keyword trigger elastic network interfaces: the virtual network card &quot;quickly **move a fixed private ip / elastic ip** to a standby instance&quot;, &quot;keep the **same mac address** for licensing&quot;, &quot;instance with **two network interfaces** in different subnets&quot; → **elastic network interface**.">
+  
+  <p>&quot;Quickly <strong>move a fixed private IP / Elastic IP</strong> to a standby instance&quot;, &quot;keep the <strong>same MAC address</strong> for licensing&quot;, &quot;instance with <strong>two network interfaces</strong> in different subnets&quot; → <strong>Elastic Network Interface</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/elastic-network-interfaces/">Lesson 6.3: Elastic Network Interfaces: the virtual network card</a></p>
+</li><li class="ref-item" data-text="keyword trigger elastic network interfaces: the virtual network card &quot;**hpc / mpi / tightly coupled**, os-bypass, lowest-latency inter-node communication&quot; → **elastic fabric adapter (efa)**. &quot;higher bandwidth, lower latency, higher pps on ec2&quot; → **enhanced networking (ena)**.">
+  
+  <p>&quot;<strong>HPC / MPI / tightly coupled</strong>, OS-bypass, lowest-latency inter-node communication&quot; → <strong>Elastic Fabric Adapter (EFA)</strong>. &quot;Higher bandwidth, lower latency, higher PPS on EC2&quot; → <strong>enhanced networking (ENA)</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/elastic-network-interfaces/">Lesson 6.3: Elastic Network Interfaces: the virtual network card</a></p>
+</li><li class="ref-item" data-text="keyword trigger ec2 hibernate: saving memory to disk to resume fast &quot;**preserve the in-memory (ram) state** across a stop&quot;, &quot;**faster boot** of an instance with a long start-up&quot;, &quot;resume long-running processes where they left off&quot; → **ec2 hibernate**. &quot;ram is saved to an **encrypted ebs root volume**&quot; confirms it.">
+  
+  <p>&quot;<strong>Preserve the in-memory (RAM) state</strong> across a stop&quot;, &quot;<strong>faster boot</strong> of an instance with a long start-up&quot;, &quot;resume long-running processes where they left off&quot; → <strong>EC2 Hibernate</strong>. &quot;RAM is saved to an <strong>encrypted EBS root volume</strong>&quot; confirms it.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-hibernate/">Lesson 6.4: EC2 Hibernate: saving memory to disk to resume fast</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s7">
+  <h2 id="ref-s7"><span class="sec-no">7</span> <span class="visually-hidden">High-performing domain. </span>EC2 instance storage</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger ebs volumes: network drives for ec2 &quot;preserve the **root volume** when the instance is terminated&quot; → **disable delete on termination** on the root volume. &quot;unattached volumes appearing in the bill&quot; → forgotten volumes with the flag off.">
+  
+  <p>&quot;Preserve the <strong>root volume</strong> when the instance is terminated&quot; → <strong>disable Delete on Termination</strong> on the root volume. &quot;Unattached volumes appearing in the bill&quot; → forgotten volumes with the flag off.</p>
+  <p class="ref-src"><a href="../../../posts/ebs-volumes/">Lesson 7.1: EBS volumes: network drives for EC2</a></p>
+</li><li class="ref-item" data-text="keyword trigger ebs snapshots, fast snapshot restore, archive and the recycle bin &quot;protect against **accidental deletion** of snapshots/amis; be able to **recover** them for 1 day to a year&quot; → **recycle bin with a retention rule**.">
+  
+  <p>&quot;Protect against <strong>accidental deletion</strong> of snapshots/AMIs; be able to <strong>recover</strong> them for 1 day to a year&quot; → <strong>Recycle Bin with a retention rule</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ebs-snapshots-and-recycle-bin/">Lesson 7.2: EBS snapshots, Fast Snapshot Restore, Archive and the Recycle Bin</a></p>
+</li><li class="ref-item" data-text="keyword trigger ebs snapshots, fast snapshot restore, archive and the recycle bin &quot;restored volumes must have **full performance immediately**, no first-read latency&quot; → **fast snapshot restore**.">
+  
+  <p>&quot;Restored volumes must have <strong>full performance immediately</strong>, no first-read latency&quot; → <strong>Fast Snapshot Restore</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ebs-snapshots-and-recycle-bin/">Lesson 7.2: EBS snapshots, Fast Snapshot Restore, Archive and the Recycle Bin</a></p>
+</li><li class="ref-item" data-text="keyword trigger amis: building, copying and sharing machine images &quot;instances take too long to start because they install software at boot&quot; → **a custom ami** with the software preinstalled. &quot;all servers must start from a hardened standard image&quot; → **golden ami**.">
+  
+  <p>&quot;Instances take too long to start because they install software at boot&quot; → <strong>a custom AMI</strong> with the software preinstalled. &quot;All servers must start from a hardened standard image&quot; → <strong>golden AMI</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amis/">Lesson 7.3: AMIs: building, copying and sharing machine images</a></p>
+</li><li class="ref-item" data-text="keyword trigger amis: building, copying and sharing machine images &quot;**automate** building, testing and distributing **up-to-date amis** across regions on a schedule&quot; → **ec2 image builder**.">
+  
+  <p>&quot;<strong>Automate</strong> building, testing and distributing <strong>up-to-date AMIs</strong> across Regions on a schedule&quot; → <strong>EC2 Image Builder</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amis/">Lesson 7.3: AMIs: building, copying and sharing machine images</a></p>
+</li><li class="ref-item" data-text="keyword trigger instance store: very fast, very temporary local disks &quot;**temporary** data, **buffer, cache, scratch**, highest possible disk performance, data can be recreated&quot; → **instance store**. &quot;**must persist** after stop/terminate&quot; → **never** instance store; use **ebs or efs**.">
+  
+  <p>&quot;<strong>Temporary</strong> data, <strong>buffer, cache, scratch</strong>, highest possible disk performance, data can be recreated&quot; → <strong>instance store</strong>. &quot;<strong>Must persist</strong> after stop/terminate&quot; → <strong>never</strong> instance store; use <strong>EBS or EFS</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/instance-store/">Lesson 7.4: Instance Store: very fast, very temporary local disks</a></p>
+</li><li class="ref-item" data-text="one rule to memorise ebs volume types: gp2/gp3, io1/io2, st1 and sc1 **only gp2, gp3, io1 and io2 can be boot (root) volumes.** **st1 and sc1 cannot.**">
+  <p class="ref-title">One rule to memorise</p>
+  <p><strong>Only gp2, gp3, io1 and io2 can be boot (root) volumes.</strong> <strong>st1 and sc1 cannot.</strong></p>
+  <p class="ref-src"><a href="../../../posts/ebs-volume-types/">Lesson 7.5: EBS volume types: gp2/gp3, io1/io2, st1 and sc1</a></p>
+</li><li class="ref-item" data-text="keyword trigger ebs volume types: gp2/gp3, io1/io2, st1 and sc1 &quot;**most cost-effective** general-purpose ssd&quot;, &quot;decouple performance from capacity&quot; → **gp3**. &quot;boot volume, dev/test, small databases&quot; → **gp3** (or gp2).">
+  
+  <p>&quot;<strong>Most cost-effective</strong> general-purpose SSD&quot;, &quot;decouple performance from capacity&quot; → <strong>gp3</strong>. &quot;Boot volume, dev/test, small databases&quot; → <strong>gp3</strong> (or gp2).</p>
+  <p class="ref-src"><a href="../../../posts/ebs-volume-types/">Lesson 7.5: EBS volume types: gp2/gp3, io1/io2, st1 and sc1</a></p>
+</li><li class="ref-item" data-text="keyword trigger ebs volume types: gp2/gp3, io1/io2, st1 and sc1 &quot;**more than 16,000 iops** from one volume&quot;, &quot;**sustained high iops**, i/o-intensive database&quot;, &quot;**highest durability**&quot; → **io2 / block express**. &quot;needs **multi-attach**&quot; → **io1/io2**.">
+  
+  <p>&quot;<strong>More than 16,000 IOPS</strong> from one volume&quot;, &quot;<strong>sustained high IOPS</strong>, I/O-intensive database&quot;, &quot;<strong>highest durability</strong>&quot; → <strong>io2 / Block Express</strong>. &quot;Needs <strong>Multi-Attach</strong>&quot; → <strong>io1/io2</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ebs-volume-types/">Lesson 7.5: EBS volume types: gp2/gp3, io1/io2, st1 and sc1</a></p>
+</li><li class="ref-item" data-text="keyword trigger ebs volume types: gp2/gp3, io1/io2, st1 and sc1 &quot;**streaming workload, large sequential reads**, big data, log processing, throughput&quot; → **st1**. &quot;**lowest cost**, infrequently accessed data, no performance needs&quot; → **sc1**.">
+  
+  <p>&quot;<strong>Streaming workload, large sequential reads</strong>, big data, log processing, throughput&quot; → <strong>st1</strong>. &quot;<strong>Lowest cost</strong>, infrequently accessed data, no performance needs&quot; → <strong>sc1</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ebs-volume-types/">Lesson 7.5: EBS volume types: gp2/gp3, io1/io2, st1 and sc1</a></p>
+</li><li class="ref-item" data-text="keyword trigger ebs multi-attach: one io1/io2 volume on many instances &quot;**clustered application**, **concurrent writes** to the **same volume**, **same az**, **nitro**, **up to 16 instances**&quot; → **ebs multi-attach on io1/io2**. &quot;many instances across **multiple azs** need a file system&quot; → **efs**, **not** multi-attach.">
+  
+  <p>&quot;<strong>Clustered application</strong>, <strong>concurrent writes</strong> to the <strong>same volume</strong>, <strong>same AZ</strong>, <strong>Nitro</strong>, <strong>up to 16 instances</strong>&quot; → <strong>EBS Multi-Attach on io1/io2</strong>. &quot;Many instances across <strong>multiple AZs</strong> need a file system&quot; → <strong>EFS</strong>, <strong>not</strong> Multi-Attach.</p>
+  <p class="ref-src"><a href="../../../posts/ebs-multi-attach/">Lesson 7.6: EBS Multi-Attach: one io1/io2 volume on many instances</a></p>
+</li><li class="ref-item" data-text="keyword trigger ebs encryption: kms keys, snapshots and encrypting existing volumes &quot;encrypt the data on an **existing unencrypted** volume&quot; → **snapshot → copy with encryption → new volume**. &quot;encrypt a volume&#x27;s data at rest, **transparently**, with **minimal latency**&quot; → **ebs encryption**.">
+  
+  <p>&quot;Encrypt the data on an <strong>existing unencrypted</strong> volume&quot; → <strong>snapshot → copy with encryption → new volume</strong>. &quot;Encrypt a volume&#x27;s data at rest, <strong>transparently</strong>, with <strong>minimal latency</strong>&quot; → <strong>EBS encryption</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ebs-encryption/">Lesson 7.7: EBS encryption: KMS keys, snapshots and encrypting existing volumes</a></p>
+</li><li class="ref-item" data-text="keyword trigger ebs encryption: kms keys, snapshots and encrypting existing volumes &quot;ensure **all new** ebs volumes are encrypted **without** relying on users&quot; → **enable ebs encryption by default** in the region (and optionally scp/config for enforcement).">
+  
+  <p>&quot;Ensure <strong>all new</strong> EBS volumes are encrypted <strong>without</strong> relying on users&quot; → <strong>enable EBS encryption by default</strong> in the Region (and optionally SCP/Config for enforcement).</p>
+  <p class="ref-src"><a href="../../../posts/ebs-encryption/">Lesson 7.7: EBS encryption: KMS keys, snapshots and encrypting existing volumes</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon efs: a shared, elastic network file system &quot;**shared** file system across **many instances / azs**&quot;, &quot;**nfs**&quot;, &quot;**linux**&quot;, &quot;elastic, **no capacity provisioning**&quot;, &quot;posix&quot; → **amazon efs**.">
+  
+  <p>&quot;<strong>Shared</strong> file system across <strong>many instances / AZs</strong>&quot;, &quot;<strong>NFS</strong>&quot;, &quot;<strong>Linux</strong>&quot;, &quot;elastic, <strong>no capacity provisioning</strong>&quot;, &quot;POSIX&quot; → <strong>Amazon EFS</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-efs/">Lesson 7.8: Amazon EFS: a shared, elastic network file system</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon efs: a shared, elastic network file system &quot;reduce efs cost for files **not accessed for 30 days**&quot; → **lifecycle policy to standard-ia/archive**. &quot;**dev/test**, can tolerate a single az, lowest cost&quot; → **efs one zone**.">
+  
+  <p>&quot;Reduce EFS cost for files <strong>not accessed for 30 days</strong>&quot; → <strong>lifecycle policy to Standard-IA/Archive</strong>. &quot;<strong>Dev/test</strong>, can tolerate a single AZ, lowest cost&quot; → <strong>EFS One Zone</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-efs/">Lesson 7.8: Amazon EFS: a shared, elastic network file system</a></p>
+</li><li class="ref-item" data-text="keyword triggers to memorise efs vs ebs (and instance store): choosing the right ec2 storage - &quot;**shared** between **many instances**, **linux**, **multi-az**&quot; → **efs** - &quot;**block storage**, **boot volume**, **database** on one instance&quot; → **ebs** - &quot;**temporary**, **cache**, **highest iops**, **local**&quot; → **instance store** - &quot;**windows** shared file system, smb, active directory&quot; → **fsx for windows** - &quot;**hpc**, hundreds of gb/s, shared, ml training&quot; → **fsx for lustre**">
+  <p class="ref-title">Keyword triggers to memorise</p>
+  <ul><li>&quot;<strong>Shared</strong> between <strong>many instances</strong>, <strong>Linux</strong>, <strong>multi-AZ</strong>&quot; → <strong>EFS</strong></li><li>&quot;<strong>Block storage</strong>, <strong>boot volume</strong>, <strong>database</strong> on one instance&quot; → <strong>EBS</strong></li><li>&quot;<strong>Temporary</strong>, <strong>cache</strong>, <strong>highest IOPS</strong>, <strong>local</strong>&quot; → <strong>Instance store</strong></li><li>&quot;<strong>Windows</strong> shared file system, SMB, Active Directory&quot; → <strong>FSx for Windows</strong></li><li>&quot;<strong>HPC</strong>, hundreds of GB/s, shared, ML training&quot; → <strong>FSx for Lustre</strong></li></ul>
+  <p class="ref-src"><a href="../../../posts/efs-vs-ebs/">Lesson 7.9: EFS vs EBS (and instance store): choosing the right EC2 storage</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s8">
+  <h2 id="ref-s8"><span class="sec-no">8</span> <span class="visually-hidden">Resilient domain. </span>High availability and scalability: ELB and ASG</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger scalability and high availability, explained properly &quot;handle **unpredictable traffic**&quot;, &quot;**no single point of failure**&quot;, &quot;grow without limit&quot; → **horizontal** scaling. &quot;quick fix, app can&#x27;t be changed, **single instance**&quot; → vertical (resize).">
+  
+  <p>&quot;Handle <strong>unpredictable traffic</strong>&quot;, &quot;<strong>no single point of failure</strong>&quot;, &quot;grow without limit&quot; → <strong>horizontal</strong> scaling. &quot;Quick fix, app can&#x27;t be changed, <strong>single instance</strong>&quot; → vertical (resize).</p>
+  <p class="ref-src"><a href="../../../posts/scalability-and-high-availability/">Lesson 8.1: Scalability and high availability, explained properly</a></p>
+</li><li class="ref-item" data-text="keyword trigger elastic load balancing: what it is and how the four types differ &quot;route by **url path or hostname**&quot;, &quot;http/https&quot;, &quot;containers/microservices&quot; → **alb**. &quot;**tcp/udp**&quot;, &quot;millions of requests per second&quot;, &quot;**static ip**&quot;, &quot;ultra-low latency&quot; → **nlb**. &quot;send traffic through **third-party firewall or inspection appliances**&quot; → **gwlb**.">
+  
+  <p>&quot;Route by <strong>URL path or hostname</strong>&quot;, &quot;HTTP/HTTPS&quot;, &quot;containers/microservices&quot; → <strong>ALB</strong>. &quot;<strong>TCP/UDP</strong>&quot;, &quot;millions of requests per second&quot;, &quot;<strong>static IP</strong>&quot;, &quot;ultra-low latency&quot; → <strong>NLB</strong>. &quot;Send traffic through <strong>third-party firewall or inspection appliances</strong>&quot; → <strong>GWLB</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/elastic-load-balancing-overview/">Lesson 8.2: Elastic Load Balancing: what it is and how the four types differ</a></p>
+</li><li class="ref-item" data-text="keyword trigger elastic load balancing: what it is and how the four types differ &quot;instances must only accept traffic **from the load balancer**&quot; → **security group rule whose source is the load balancer&#x27;s security group**. not an ip range, not a nacl.">
+  
+  <p>&quot;Instances must only accept traffic <strong>from the load balancer</strong>&quot; → <strong>security group rule whose source is the load balancer&#x27;s security group</strong>. Not an IP range, not a NACL.</p>
+  <p class="ref-src"><a href="../../../posts/elastic-load-balancing-overview/">Lesson 8.2: Elastic Load Balancing: what it is and how the four types differ</a></p>
+</li><li class="ref-item" data-text="keyword trigger application load balancer: layer 7 routing, target groups and rules &quot;the application needs the **client&#x27;s real ip** behind an alb&quot; → read **`x-forwarded-for`**. (behind an nlb the client ip is preserved at the network layer, covered in lesson 8.4.)">
+  
+  <p>&quot;The application needs the <strong>client&#x27;s real IP</strong> behind an ALB&quot; → read <strong><code>X-Forwarded-For</code></strong>. (Behind an NLB the client IP is preserved at the network layer, covered in lesson 8.4.)</p>
+  <p class="ref-src"><a href="../../../posts/application-load-balancer/">Lesson 8.3: Application Load Balancer: layer 7 routing, target groups and rules</a></p>
+</li><li class="ref-item" data-text="keyword trigger application load balancer: layer 7 routing, target groups and rules &quot;route requests to different backends based on the **url path** or **hostname**&quot; → **alb listener rules**. &quot;multiple applications behind one load balancer&quot; → alb with several target groups.">
+  
+  <p>&quot;Route requests to different backends based on the <strong>URL path</strong> or <strong>hostname</strong>&quot; → <strong>ALB listener rules</strong>. &quot;Multiple applications behind one load balancer&quot; → ALB with several target groups.</p>
+  <p class="ref-src"><a href="../../../posts/application-load-balancer/">Lesson 8.3: Application Load Balancer: layer 7 routing, target groups and rules</a></p>
+</li><li class="ref-item" data-text="keyword trigger network load balancer: layer 4, static ips and raw performance &quot;**static ip**&quot;, &quot;elastic ip on the load balancer&quot;, &quot;allow-list a single ip&quot;, &quot;**tcp/udp**&quot;, &quot;millions of requests per second&quot;, &quot;**ultra-low latency**&quot; → **network load balancer**.">
+  
+  <p>&quot;<strong>Static IP</strong>&quot;, &quot;Elastic IP on the load balancer&quot;, &quot;allow-list a single IP&quot;, &quot;<strong>TCP/UDP</strong>&quot;, &quot;millions of requests per second&quot;, &quot;<strong>ultra-low latency</strong>&quot; → <strong>Network Load Balancer</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/network-load-balancer/">Lesson 8.4: Network Load Balancer: layer 4, static IPs and raw performance</a></p>
+</li><li class="ref-item" data-text="keyword trigger gateway load balancer: scaling third-party security appliances &quot;deploy, scale and manage a fleet of **third-party virtual appliances**&quot;, &quot;**inline** inspection&quot;, &quot;firewall/ids/ips&quot;, &quot;**geneve**&quot;, &quot;port **6081**&quot;, &quot;transparent network gateway&quot; → **gateway load balancer**.">
+  
+  <p>&quot;Deploy, scale and manage a fleet of <strong>third-party virtual appliances</strong>&quot;, &quot;<strong>inline</strong> inspection&quot;, &quot;firewall/IDS/IPS&quot;, &quot;<strong>GENEVE</strong>&quot;, &quot;port <strong>6081</strong>&quot;, &quot;transparent network gateway&quot; → <strong>Gateway Load Balancer</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/gateway-load-balancer/">Lesson 8.5: Gateway Load Balancer: scaling third-party security appliances</a></p>
+</li><li class="ref-item" data-text="keyword trigger sticky sessions: pinning a client to one target, and why to avoid it &quot;ensure a user is sent to the **same instance** for the duration of a session&quot; → **sticky sessions** (session affinity) on the alb target group. &quot;the **application** controls when the session ends&quot; → **application-based** stickiness with a custom cookie.">
+  
+  <p>&quot;Ensure a user is sent to the <strong>same instance</strong> for the duration of a session&quot; → <strong>sticky sessions</strong> (session affinity) on the ALB target group. &quot;The <strong>application</strong> controls when the session ends&quot; → <strong>application-based</strong> stickiness with a custom cookie.</p>
+  <p class="ref-src"><a href="../../../posts/sticky-sessions/">Lesson 8.6: Sticky sessions: pinning a client to one target, and why to avoid it</a></p>
+</li><li class="ref-item" data-text="keyword trigger cross-zone load balancing: the arithmetic and the bill &quot;traffic is **not evenly distributed** across instances in different azs&quot; → enable **cross-zone load balancing**. &quot;avoid **inter-az data transfer charges**&quot; on an nlb → leave cross-zone **off** (and keep targets balanced between azs).">
+  
+  <p>&quot;Traffic is <strong>not evenly distributed</strong> across instances in different AZs&quot; → enable <strong>cross-zone load balancing</strong>. &quot;Avoid <strong>inter-AZ data transfer charges</strong>&quot; on an NLB → leave cross-zone <strong>off</strong> (and keep targets balanced between AZs).</p>
+  <p class="ref-src"><a href="../../../posts/cross-zone-load-balancing/">Lesson 8.7: Cross-zone load balancing: the arithmetic and the bill</a></p>
+</li><li class="ref-item" data-text="keyword trigger tls certificates on the load balancer: termination, acm and sni &quot;provision tls certificates **automatically with renewal**, for alb/cloudfront&quot; → **aws certificate manager**. &quot;install a certificate directly on an **ec2 instance**&quot; → not acm public certs; use a third-party certificate or a private ca.">
+  
+  <p>&quot;Provision TLS certificates <strong>automatically with renewal</strong>, for ALB/CloudFront&quot; → <strong>AWS Certificate Manager</strong>. &quot;Install a certificate directly on an <strong>EC2 instance</strong>&quot; → not ACM public certs; use a third-party certificate or a private CA.</p>
+  <p class="ref-src"><a href="../../../posts/tls-certificates-and-sni/">Lesson 8.8: TLS certificates on the load balancer: termination, ACM and SNI</a></p>
+</li><li class="ref-item" data-text="keyword trigger tls certificates on the load balancer: termination, acm and sni &quot;multiple domain names with **different certificates** on a **single** load balancer&quot; → **sni** on an **alb** (or nlb). &quot;classic load balancer&quot; with multiple domains → cannot; migrate to alb.">
+  
+  <p>&quot;Multiple domain names with <strong>different certificates</strong> on a <strong>single</strong> load balancer&quot; → <strong>SNI</strong> on an <strong>ALB</strong> (or NLB). &quot;Classic Load Balancer&quot; with multiple domains → cannot; migrate to ALB.</p>
+  <p class="ref-src"><a href="../../../posts/tls-certificates-and-sni/">Lesson 8.8: TLS certificates on the load balancer: termination, ACM and SNI</a></p>
+</li><li class="ref-item" data-text="keyword trigger auto scaling groups: launch templates, health, termination and lifecycle &quot;keep a fixed number of instances running and **replace failed ones automatically**&quot; → **asg with min = max = desired**. &quot;replace instances when the **application** fails&quot; → **elb health checks**. &quot;cost-optimised, interruption-tolerant fleet&quot; → **mixed instances policy with spot**.">
+  
+  <p>&quot;Keep a fixed number of instances running and <strong>replace failed ones automatically</strong>&quot; → <strong>ASG with min = max = desired</strong>. &quot;Replace instances when the <strong>application</strong> fails&quot; → <strong>ELB health checks</strong>. &quot;Cost-optimised, interruption-tolerant fleet&quot; → <strong>mixed instances policy with Spot</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/auto-scaling-groups/">Lesson 8.10: Auto Scaling groups: launch templates, health, termination and lifecycle</a></p>
+</li><li class="ref-item" data-text="keyword trigger auto scaling policies: target tracking, step, scheduled, predictive and cooldowns &quot;**maintain** average cpu at 40%&quot;, &quot;keep requests per instance at n&quot; → **target tracking**. &quot;simplest to configure&quot; → **target tracking**.">
+  
+  <p>&quot;<strong>Maintain</strong> average CPU at 40%&quot;, &quot;keep requests per instance at N&quot; → <strong>target tracking</strong>. &quot;Simplest to configure&quot; → <strong>target tracking</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/auto-scaling-policies/">Lesson 8.11: Auto Scaling policies: target tracking, step, scheduled, predictive and cooldowns</a></p>
+</li><li class="ref-item" data-text="keyword trigger auto scaling policies: target tracking, step, scheduled, predictive and cooldowns &quot;load **increases every weekday at 9 am**&quot; → **scheduled** (or **predictive**) scaling. &quot;**recurring daily/weekly pattern**, avoid the lag of reactive scaling&quot; → **predictive scaling**. &quot;**one-off** promotion on a known date&quot; → **scheduled** action.">
+  
+  <p>&quot;Load <strong>increases every weekday at 9 am</strong>&quot; → <strong>scheduled</strong> (or <strong>predictive</strong>) scaling. &quot;<strong>Recurring daily/weekly pattern</strong>, avoid the lag of reactive scaling&quot; → <strong>predictive scaling</strong>. &quot;<strong>One-off</strong> promotion on a known date&quot; → <strong>scheduled</strong> action.</p>
+  <p class="ref-src"><a href="../../../posts/auto-scaling-policies/">Lesson 8.11: Auto Scaling policies: target tracking, step, scheduled, predictive and cooldowns</a></p>
+</li><li class="ref-item" data-text="keyword trigger auto scaling policies: target tracking, step, scheduled, predictive and cooldowns &quot;worker instances process an **sqs queue**; scale with the **number of messages**&quot; → target tracking on a **custom metric: backlog per instance** (queue length ÷ instances).">
+  
+  <p>&quot;Worker instances process an <strong>SQS queue</strong>; scale with the <strong>number of messages</strong>&quot; → target tracking on a <strong>custom metric: backlog per instance</strong> (queue length ÷ instances).</p>
+  <p class="ref-src"><a href="../../../posts/auto-scaling-policies/">Lesson 8.11: Auto Scaling policies: target tracking, step, scheduled, predictive and cooldowns</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s9">
+  <h2 id="ref-s9"><span class="sec-no">9</span> <span class="visually-hidden">High-performing domain. </span>RDS, Aurora and ElastiCache</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger amazon rds: what the managed relational database does for you &quot;application&#x27;s database runs out of space unpredictably; avoid manual intervention&quot; → **rds storage auto scaling** with a maximum storage threshold.">
+  
+  <p>&quot;Application&#x27;s database runs out of space unpredictably; avoid manual intervention&quot; → <strong>RDS Storage Auto Scaling</strong> with a maximum storage threshold.</p>
+  <p class="ref-src"><a href="../../../posts/rds-overview/">Lesson 9.1: Amazon RDS: what the managed relational database does for you</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon rds: what the managed relational database does for you &quot;relational&quot;, &quot;sql&quot;, &quot;joins&quot;, &quot;transactions&quot;, &quot;**managed**, minimal administration&quot; → **rds (or aurora)**. &quot;needs os-level access to the database server&quot; → **rds custom** or ec2.">
+  
+  <p>&quot;Relational&quot;, &quot;SQL&quot;, &quot;joins&quot;, &quot;transactions&quot;, &quot;<strong>managed</strong>, minimal administration&quot; → <strong>RDS (or Aurora)</strong>. &quot;Needs OS-level access to the database server&quot; → <strong>RDS Custom</strong> or EC2.</p>
+  <p class="ref-src"><a href="../../../posts/rds-overview/">Lesson 9.1: Amazon RDS: what the managed relational database does for you</a></p>
+</li><li class="ref-item" data-text="the one-line rule read replicas vs multi-az: scaling reads vs surviving failure **read replicas = scale reads. multi-az = disaster recovery / high availability.** never the other way round. if a question says &quot;reporting queries slow down the production database&quot;, that is read replicas. if it says &quot;the database must survive an az outage&quot;, that is multi-az.">
+  <p class="ref-title">The one-line rule</p>
+  <p><strong>Read replicas = scale reads. Multi-AZ = disaster recovery / high availability.</strong> Never the other way round. If a question says &quot;reporting queries slow down the production database&quot;, that is read replicas. If it says &quot;the database must survive an AZ outage&quot;, that is Multi-AZ.</p>
+  <p class="ref-src"><a href="../../../posts/rds-read-replicas-vs-multi-az/">Lesson 9.2: Read replicas vs Multi-AZ: scaling reads vs surviving failure</a></p>
+</li><li class="ref-item" data-text="keyword trigger read replicas vs multi-az: scaling reads vs surviving failure &quot;**reporting / analytics** queries slow the production database&quot;, &quot;scale **read** traffic&quot;, &quot;add read capacity without changing the primary&quot; → **read replicas**. &quot;cross-region read performance or dr&quot; → **cross-region read replica**.">
+  
+  <p>&quot;<strong>Reporting / analytics</strong> queries slow the production database&quot;, &quot;scale <strong>read</strong> traffic&quot;, &quot;add read capacity without changing the primary&quot; → <strong>read replicas</strong>. &quot;Cross-Region read performance or DR&quot; → <strong>cross-Region read replica</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/rds-read-replicas-vs-multi-az/">Lesson 9.2: Read replicas vs Multi-AZ: scaling reads vs surviving failure</a></p>
+</li><li class="ref-item" data-text="keyword trigger read replicas vs multi-az: scaling reads vs surviving failure &quot;**survive an az failure**&quot;, &quot;**automatic failover**&quot;, &quot;high availability&quot;, &quot;synchronous replication&quot; → **multi-az**.">
+  
+  <p>&quot;<strong>Survive an AZ failure</strong>&quot;, &quot;<strong>automatic failover</strong>&quot;, &quot;high availability&quot;, &quot;synchronous replication&quot; → <strong>Multi-AZ</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/rds-read-replicas-vs-multi-az/">Lesson 9.2: Read replicas vs Multi-AZ: scaling reads vs surviving failure</a></p>
+</li><li class="ref-item" data-text="keyword trigger rds custom: managed database with os and database access &quot;**oracle or sql server** with **os-level access** / **custom configuration** / **third-party agent**, but reduce administration&quot; → **rds custom**. &quot;access to the underlying **database and os**&quot; with &quot;least management&quot; → **rds custom**.">
+  
+  <p>&quot;<strong>Oracle or SQL Server</strong> with <strong>OS-level access</strong> / <strong>custom configuration</strong> / <strong>third-party agent</strong>, but reduce administration&quot; → <strong>RDS Custom</strong>. &quot;Access to the underlying <strong>database and OS</strong>&quot; with &quot;least management&quot; → <strong>RDS Custom</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/rds-custom/">Lesson 9.3: RDS Custom: managed database with OS and database access</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon aurora: the cloud-native relational database &quot;**six copies across three azs**&quot;, &quot;storage **auto-grows to 128 tib**&quot;, &quot;**self-healing** storage&quot; → **aurora.**">
+  
+  <p>&quot;<strong>Six copies across three AZs</strong>&quot;, &quot;storage <strong>auto-grows to 128 TiB</strong>&quot;, &quot;<strong>self-healing</strong> storage&quot; → <strong>Aurora.</strong></p>
+  <p class="ref-src"><a href="../../../posts/amazon-aurora/">Lesson 9.4: Amazon Aurora: the cloud-native relational database</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon aurora: the cloud-native relational database &quot;**high availability** with **fast failover (&lt; 30 s)**, **15 read replicas**, **mysql/postgresql compatible**, minimal admin&quot; → **aurora**. &quot;**cloud-native** relational database&quot; → **aurora**.">
+  
+  <p>&quot;<strong>High availability</strong> with <strong>fast failover (&lt; 30 s)</strong>, <strong>15 read replicas</strong>, <strong>MySQL/PostgreSQL compatible</strong>, minimal admin&quot; → <strong>Aurora</strong>. &quot;<strong>Cloud-native</strong> relational database&quot; → <strong>Aurora</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-aurora/">Lesson 9.4: Amazon Aurora: the cloud-native relational database</a></p>
+</li><li class="ref-item" data-text="keyword trigger aurora advanced: global database, serverless v2, cloning, backtrack and ml &quot;**cross-region** disaster recovery with **rto of minutes** and **rpo of seconds**&quot;, &quot;**global application** with **local read** latency&quot;, &quot;replication lag **under a second**&quot; → **aurora global database.** (a standard rds cross-region read replica has more lag and slower promotion.)">
+  
+  <p>&quot;<strong>Cross-Region</strong> disaster recovery with <strong>RTO of minutes</strong> and <strong>RPO of seconds</strong>&quot;, &quot;<strong>global application</strong> with <strong>local read</strong> latency&quot;, &quot;replication lag <strong>under a second</strong>&quot; → <strong>Aurora Global Database.</strong> (A standard RDS cross-Region read replica has more lag and slower promotion.)</p>
+  <p class="ref-src"><a href="../../../posts/aurora-advanced/">Lesson 9.5: Aurora advanced: Global Database, Serverless v2, cloning, Backtrack and ML</a></p>
+</li><li class="ref-item" data-text="keyword trigger aurora advanced: global database, serverless v2, cloning, backtrack and ml &quot;**unpredictable / intermittent** workload, **no capacity planning**, pay only for what is used, still relational&quot; → **aurora serverless (v2).**">
+  
+  <p>&quot;<strong>Unpredictable / intermittent</strong> workload, <strong>no capacity planning</strong>, pay only for what is used, still relational&quot; → <strong>Aurora Serverless (v2).</strong></p>
+  <p class="ref-src"><a href="../../../posts/aurora-advanced/">Lesson 9.5: Aurora advanced: Global Database, Serverless v2, cloning, Backtrack and ML</a></p>
+</li><li class="ref-item" data-text="keyword trigger aurora advanced: global database, serverless v2, cloning, backtrack and ml &quot;**quickly create a copy of a production aurora database for testing**, minimal cost and no impact&quot; → **aurora cloning** (not snapshot restore, which is slower and copies everything).">
+  
+  <p>&quot;<strong>Quickly create a copy of a production Aurora database for testing</strong>, minimal cost and no impact&quot; → <strong>Aurora cloning</strong> (not snapshot restore, which is slower and copies everything).</p>
+  <p class="ref-src"><a href="../../../posts/aurora-advanced/">Lesson 9.5: Aurora advanced: Global Database, Serverless v2, cloning, Backtrack and ML</a></p>
+</li><li class="ref-item" data-text="keyword trigger rds and aurora backups, snapshots, restores and monitoring &quot;recover the database to **any point in time**, to **five minutes ago**&quot; → **automated backups + transaction logs (point-in-time recovery)**. &quot;**retain a backup for years**, for compliance&quot; → **manual snapshot** (or **aws backup** with a long retention rule).">
+  
+  <p>&quot;Recover the database to <strong>any point in time</strong>, to <strong>five minutes ago</strong>&quot; → <strong>automated backups + transaction logs (point-in-time recovery)</strong>. &quot;<strong>Retain a backup for years</strong>, for compliance&quot; → <strong>manual snapshot</strong> (or <strong>AWS Backup</strong> with a long retention rule).</p>
+  <p class="ref-src"><a href="../../../posts/rds-backups-snapshots-monitoring/">Lesson 9.6: RDS and Aurora backups, snapshots, restores and monitoring</a></p>
+</li><li class="ref-item" data-text="keyword trigger rds and aurora backups, snapshots, restores and monitoring &quot;**os-level** metrics, **per process**, 1-second granularity&quot; → **enhanced monitoring**. &quot;find the **sql query** that is overloading the database&quot;, &quot;**database load**&quot; → **performance insights**. &quot;alert when **replica lag** is high&quot; → **cloudwatch alarm**.">
+  
+  <p>&quot;<strong>OS-level</strong> metrics, <strong>per process</strong>, 1-second granularity&quot; → <strong>Enhanced Monitoring</strong>. &quot;Find the <strong>SQL query</strong> that is overloading the database&quot;, &quot;<strong>database load</strong>&quot; → <strong>Performance Insights</strong>. &quot;Alert when <strong>replica lag</strong> is high&quot; → <strong>CloudWatch alarm</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/rds-backups-snapshots-monitoring/">Lesson 9.6: RDS and Aurora backups, snapshots, restores and monitoring</a></p>
+</li><li class="ref-item" data-text="keyword trigger rds security: encryption, network isolation, authentication and auditing &quot;encrypt an **existing unencrypted** rds database&quot; → **take a snapshot, copy it with encryption enabled, restore from the copy, and point the app at the new instance**. (the same logic as ebs: lesson 7.7.)">
+  
+  <p>&quot;Encrypt an <strong>existing unencrypted</strong> RDS database&quot; → <strong>take a snapshot, copy it with encryption enabled, restore from the copy, and point the app at the new instance</strong>. (The same logic as EBS: lesson 7.7.)</p>
+  <p class="ref-src"><a href="../../../posts/rds-security/">Lesson 9.7: RDS security: encryption, network isolation, authentication and auditing</a></p>
+</li><li class="ref-item" data-text="keyword trigger rds security: encryption, network isolation, authentication and auditing &quot;authenticate ec2/lambda to rds **without storing a database password**&quot;, &quot;use the instance&#x27;s **iam role**&quot; → **iam database authentication** (mysql/postgresql/aurora). remember: **tokens last 15 minutes**.">
+  
+  <p>&quot;Authenticate EC2/Lambda to RDS <strong>without storing a database password</strong>&quot;, &quot;use the instance&#x27;s <strong>IAM role</strong>&quot; → <strong>IAM database authentication</strong> (MySQL/PostgreSQL/Aurora). Remember: <strong>tokens last 15 minutes</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/rds-security/">Lesson 9.7: RDS security: encryption, network isolation, authentication and auditing</a></p>
+</li><li class="ref-item" data-text="keyword trigger rds proxy: pooling connections and surviving failovers &quot;**lambda** functions open too many connections to rds&quot;, &quot;**connection pooling**&quot;, &quot;reduce **failover time**&quot;, &quot;avoid **&#x27;too many connections&#x27;**&quot;, &quot;**no code change**&quot; → **rds proxy**.">
+  
+  <p>&quot;<strong>Lambda</strong> functions open too many connections to RDS&quot;, &quot;<strong>connection pooling</strong>&quot;, &quot;reduce <strong>failover time</strong>&quot;, &quot;avoid <strong>&#x27;too many connections&#x27;</strong>&quot;, &quot;<strong>no code change</strong>&quot; → <strong>RDS Proxy</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/rds-proxy/">Lesson 9.8: RDS Proxy: pooling connections and surviving failovers</a></p>
+</li><li class="ref-item" data-text="keyword trigger elasticache: in-memory caching with redis and memcached &quot;**high availability**, **replication**, **persistence**, **backups**, **sorted sets / leaderboard**, **pub/sub**&quot; → **redis**. &quot;**simple**, **multi-threaded**, scale out horizontally, **no persistence needed**&quot; → **memcached**.">
+  
+  <p>&quot;<strong>High availability</strong>, <strong>replication</strong>, <strong>persistence</strong>, <strong>backups</strong>, <strong>sorted sets / leaderboard</strong>, <strong>pub/sub</strong>&quot; → <strong>Redis</strong>. &quot;<strong>Simple</strong>, <strong>multi-threaded</strong>, scale out horizontally, <strong>no persistence needed</strong>&quot; → <strong>Memcached</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/elasticache/">Lesson 9.9: ElastiCache: in-memory caching with Redis and Memcached</a></p>
+</li><li class="ref-item" data-text="keyword trigger elasticache: in-memory caching with redis and memcached &quot;**redis as the primary database**, durable, microsecond reads&quot; → **memorydb**. &quot;speed up **dynamodb** reads&quot; → **dax**, not elasticache.">
+  
+  <p>&quot;<strong>Redis as the primary database</strong>, durable, microsecond reads&quot; → <strong>MemoryDB</strong>. &quot;Speed up <strong>DynamoDB</strong> reads&quot; → <strong>DAX</strong>, not ElastiCache.</p>
+  <p class="ref-src"><a href="../../../posts/elasticache/">Lesson 9.9: ElastiCache: in-memory caching with Redis and Memcached</a></p>
+</li><li class="ref-item" data-text="keyword trigger elasticache patterns: lazy loading, write-through, sessions, and a port cheat sheet &quot;cache must **always contain the latest data**&quot; → **write-through**. &quot;cache only **what is used**, tolerate **temporarily stale** data, cache failure must not break the app&quot; → **lazy loading**. &quot;data **expires** automatically&quot; → **ttl**.">
+  
+  <p>&quot;Cache must <strong>always contain the latest data</strong>&quot; → <strong>write-through</strong>. &quot;Cache only <strong>what is used</strong>, tolerate <strong>temporarily stale</strong> data, cache failure must not break the app&quot; → <strong>lazy loading</strong>. &quot;Data <strong>expires</strong> automatically&quot; → <strong>TTL</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/elasticache-patterns-and-ports/">Lesson 9.10: ElastiCache patterns: lazy loading, write-through, sessions, and a port cheat sheet</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s10">
+  <h2 id="ref-s10"><span class="sec-no">10</span> <span class="visually-hidden">Resilient domain. </span>Route 53</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger dns fundamentals: how a name becomes an address &quot;translate a **domain name to an ip address**&quot; → **dns**. &quot;authoritative dns service&quot; → **route 53**. &quot;registrar&quot; = where the **name is bought**; &quot;authoritative server&quot; = where the **records live**; they are different roles and can be different companies (lesson 10.14).">
+  
+  <p>&quot;Translate a <strong>domain name to an IP address</strong>&quot; → <strong>DNS</strong>. &quot;Authoritative DNS service&quot; → <strong>Route 53</strong>. &quot;Registrar&quot; = where the <strong>name is bought</strong>; &quot;authoritative server&quot; = where the <strong>records live</strong>; they are different roles and can be different companies (lesson 10.14).</p>
+  <p class="ref-src"><a href="../../../posts/dns-fundamentals/">Lesson 10.1: DNS fundamentals: how a name becomes an address</a></p>
+</li><li class="ref-item" data-text="keyword trigger route 53: hosted zones, record types and what it offers &quot;**100% availability sla**&quot; → **route 53**. &quot;resolve **private** names inside a vpc&quot; → **private hosted zone**. &quot;host **dns records** for a domain&quot; → **hosted zone**.">
+  
+  <p>&quot;<strong>100% availability SLA</strong>&quot; → <strong>Route 53</strong>. &quot;Resolve <strong>private</strong> names inside a VPC&quot; → <strong>private hosted zone</strong>. &quot;Host <strong>DNS records</strong> for a domain&quot; → <strong>hosted zone</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/route-53-overview-and-records/">Lesson 10.2: Route 53: hosted zones, record types and what it offers</a></p>
+</li><li class="ref-item" data-text="keyword trigger ttl: how long dns answers are cached &quot;reduce the time clients keep using the **old ip** after a failover or change&quot; → **lower the ttl**. &quot;reduce route 53 **query costs** for a rarely changing record&quot; → **raise the ttl**. &quot;**alias record**, ttl?&quot; → **not configurable**; inherits from the target.">
+  
+  <p>&quot;Reduce the time clients keep using the <strong>old IP</strong> after a failover or change&quot; → <strong>lower the TTL</strong>. &quot;Reduce Route 53 <strong>query costs</strong> for a rarely changing record&quot; → <strong>raise the TTL</strong>. &quot;<strong>Alias record</strong>, TTL?&quot; → <strong>not configurable</strong>; inherits from the target.</p>
+  <p class="ref-src"><a href="../../../posts/dns-ttl/">Lesson 10.3: TTL: how long DNS answers are cached</a></p>
+</li><li class="ref-item" data-text="keyword trigger cname vs alias: pointing a name at another name &quot;point the **root domain (`example.com`)** at a load balancer / cloudfront&quot; → **alias record**. &quot;reduce route 53 query costs for records pointing at aws resources&quot; → **alias**. &quot;point a **subdomain at a hostname outside aws**&quot; → **cname**.">
+  
+  <p>&quot;Point the <strong>root domain (<code>example.com</code>)</strong> at a load balancer / CloudFront&quot; → <strong>Alias record</strong>. &quot;Reduce Route 53 query costs for records pointing at AWS resources&quot; → <strong>Alias</strong>. &quot;Point a <strong>subdomain at a hostname outside AWS</strong>&quot; → <strong>CNAME</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cname-vs-alias/">Lesson 10.4: CNAME vs Alias: pointing a name at another name</a></p>
+</li><li class="ref-item" data-text="keyword trigger simple routing policy: one name, one or more values, no logic &quot;route traffic to a **single resource**, **no special routing needs**&quot; → **simple routing**. &quot;return **multiple values**, **random**&quot; without health checks → **simple**. if **health checks** matter, it is **not** simple (use **multi-value**, lesson 10.13).">
+  
+  <p>&quot;Route traffic to a <strong>single resource</strong>, <strong>no special routing needs</strong>&quot; → <strong>Simple routing</strong>. &quot;Return <strong>multiple values</strong>, <strong>random</strong>&quot; without health checks → <strong>Simple</strong>. If <strong>health checks</strong> matter, it is <strong>not</strong> Simple (use <strong>Multi-value</strong>, lesson 10.13).</p>
+  <p class="ref-src"><a href="../../../posts/simple-routing/">Lesson 10.5: Simple routing policy: one name, one or more values, no logic</a></p>
+</li><li class="ref-item" data-text="keyword trigger weighted routing: split traffic by percentage &quot;send **10% of traffic** to a new version&quot;, &quot;**gradually shift** traffic&quot;, &quot;**percentage** of users to each region&quot; → **weighted routing.**">
+  
+  <p>&quot;Send <strong>10% of traffic</strong> to a new version&quot;, &quot;<strong>gradually shift</strong> traffic&quot;, &quot;<strong>percentage</strong> of users to each Region&quot; → <strong>Weighted routing.</strong></p>
+  <p class="ref-src"><a href="../../../posts/weighted-routing/">Lesson 10.6: Weighted routing: split traffic by percentage</a></p>
+</li><li class="ref-item" data-text="keyword trigger latency routing: send each user to the fastest region &quot;**minimise latency** for users in different parts of the world&quot;, &quot;route to the **region with the best response time**&quot;, &quot;**multi-region** active-active, performance&quot; → **latency routing.**">
+  
+  <p>&quot;<strong>Minimise latency</strong> for users in different parts of the world&quot;, &quot;route to the <strong>Region with the best response time</strong>&quot;, &quot;<strong>multi-Region</strong> active-active, performance&quot; → <strong>Latency routing.</strong></p>
+  <p class="ref-src"><a href="../../../posts/latency-routing/">Lesson 10.7: Latency routing: send each user to the fastest Region</a></p>
+</li><li class="ref-item" data-text="the split to remember latency routing: send each user to the fastest region **fastest answer** → latency. **must be from this country** (laws, language, licensing) → geolocation. **nearest, but i want to push more/less traffic to a site** → geoproximity.">
+  <p class="ref-title">The split to remember</p>
+  <p><strong>Fastest answer</strong> → Latency. <strong>Must be from this country</strong> (laws, language, licensing) → Geolocation. <strong>Nearest, but I want to push more/less traffic to a site</strong> → Geoproximity.</p>
+  <p class="ref-src"><a href="../../../posts/latency-routing/">Lesson 10.7: Latency routing: send each user to the fastest Region</a></p>
+</li><li class="ref-item" data-text="keyword trigger route 53 health checks: endpoint, calculated and cloudwatch-based &quot;route 53 must check that the **web application responds**&quot; → **endpoint health check** (http/https with string matching if content matters). &quot;health check fails for a healthy server&quot; → **security group/firewall not allowing route 53 checker ips.**">
+  
+  <p>&quot;Route 53 must check that the <strong>web application responds</strong>&quot; → <strong>endpoint health check</strong> (HTTP/HTTPS with string matching if content matters). &quot;Health check fails for a healthy server&quot; → <strong>security group/firewall not allowing Route 53 checker IPs.</strong></p>
+  <p class="ref-src"><a href="../../../posts/route-53-health-checks/">Lesson 10.8: Route 53 health checks: endpoint, calculated and CloudWatch-based</a></p>
+</li><li class="ref-item" data-text="keyword trigger route 53 health checks: endpoint, calculated and cloudwatch-based &quot;health check for resources in a **private subnet** / **internal** endpoint / on premises&quot; → **cloudwatch alarm** based health check (the alarm watches the resource; route 53 watches the alarm).">
+  
+  <p>&quot;Health check for resources in a <strong>private subnet</strong> / <strong>internal</strong> endpoint / on premises&quot; → <strong>CloudWatch alarm</strong> based health check (the alarm watches the resource; Route 53 watches the alarm).</p>
+  <p class="ref-src"><a href="../../../posts/route-53-health-checks/">Lesson 10.8: Route 53 health checks: endpoint, calculated and CloudWatch-based</a></p>
+</li><li class="ref-item" data-text="keyword trigger failover routing: active-passive disaster recovery with dns &quot;**active-passive**&quot;, &quot;**primary and secondary**&quot;, &quot;send traffic to a **backup** only if the primary is **unhealthy**&quot;, &quot;disaster recovery site&quot; → **failover routing**.">
+  
+  <p>&quot;<strong>Active-passive</strong>&quot;, &quot;<strong>primary and secondary</strong>&quot;, &quot;send traffic to a <strong>backup</strong> only if the primary is <strong>unhealthy</strong>&quot;, &quot;disaster recovery site&quot; → <strong>Failover routing</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/failover-routing/">Lesson 10.9: Failover routing: active-passive disaster recovery with DNS</a></p>
+</li><li class="ref-item" data-text="keyword trigger geolocation routing: answers by the user&#x27;s country or continent &quot;users in **a specific country/continent** must be directed to **specific resources**&quot;, &quot;**localised** content&quot;, &quot;restrict content distribution by **geography**&quot;, &quot;**data sovereignty**&quot; → **geolocation routing.** if the stem emphasises **performance/lowest latency** → **latency**, not geolocation.">
+  
+  <p>&quot;Users in <strong>a specific country/continent</strong> must be directed to <strong>specific resources</strong>&quot;, &quot;<strong>localised</strong> content&quot;, &quot;restrict content distribution by <strong>geography</strong>&quot;, &quot;<strong>data sovereignty</strong>&quot; → <strong>Geolocation routing.</strong> If the stem emphasises <strong>performance/lowest latency</strong> → <strong>Latency</strong>, not Geolocation.</p>
+  <p class="ref-src"><a href="../../../posts/geolocation-routing/">Lesson 10.10: Geolocation routing: answers by the user&#x27;s country or continent</a></p>
+</li><li class="ref-item" data-text="keyword trigger geoproximity routing: distance with an adjustable bias &quot;shift **more traffic** to a resource without changing its location&quot;, &quot;**bias**&quot;, &quot;**expand or shrink** the geographic area served&quot;, &quot;mix **aws and on-premises** resources by proximity&quot; → **geoproximity routing (traffic flow).**">
+  
+  <p>&quot;Shift <strong>more traffic</strong> to a resource without changing its location&quot;, &quot;<strong>bias</strong>&quot;, &quot;<strong>expand or shrink</strong> the geographic area served&quot;, &quot;mix <strong>AWS and on-premises</strong> resources by proximity&quot; → <strong>Geoproximity routing (Traffic Flow).</strong></p>
+  <p class="ref-src"><a href="../../../posts/geoproximity-routing/">Lesson 10.11: Geoproximity routing: distance with an adjustable bias</a></p>
+</li><li class="ref-item" data-text="keyword trigger ip-based routing: answers chosen by the client&#x27;s cidr &quot;route users **based on their ip address / isp / cidr block**&quot;, &quot;**known client ip ranges**&quot;, &quot;optimise routing for a **specific isp&#x27;s** customers&quot;, &quot;**cidr collection**&quot; → **ip-based routing.**">
+  
+  <p>&quot;Route users <strong>based on their IP address / ISP / CIDR block</strong>&quot;, &quot;<strong>known client IP ranges</strong>&quot;, &quot;optimise routing for a <strong>specific ISP&#x27;s</strong> customers&quot;, &quot;<strong>CIDR collection</strong>&quot; → <strong>IP-based routing.</strong></p>
+  <p class="ref-src"><a href="../../../posts/ip-based-routing/">Lesson 10.12: IP-based routing: answers chosen by the client&#x27;s CIDR</a></p>
+</li><li class="ref-item" data-text="keyword trigger multi-value answer routing: several healthy answers, client-side balancing &quot;return **multiple ip addresses** to the client, but **only healthy ones**&quot;, &quot;**up to eight** healthy records&quot;, &quot;dns-based **redundancy**, without a load balancer&quot; → **multi-value answer routing.**">
+  
+  <p>&quot;Return <strong>multiple IP addresses</strong> to the client, but <strong>only healthy ones</strong>&quot;, &quot;<strong>up to eight</strong> healthy records&quot;, &quot;DNS-based <strong>redundancy</strong>, without a load balancer&quot; → <strong>Multi-value answer routing.</strong></p>
+  <p class="ref-src"><a href="../../../posts/multi-value-answer-routing/">Lesson 10.13: Multi-value answer routing: several healthy answers, client-side balancing</a></p>
+</li><li class="ref-item" data-text="keyword trigger third-party domains and route 53: registrar vs dns host &quot;domain registered with **another registrar**, use **route 53** to manage dns&quot; → **create a public hosted zone and update the registrar&#x27;s name servers** to route 53&#x27;s four ns values.">
+  
+  <p>&quot;Domain registered with <strong>another registrar</strong>, use <strong>Route 53</strong> to manage DNS&quot; → <strong>create a public hosted zone and update the registrar&#x27;s name servers</strong> to Route 53&#x27;s four NS values.</p>
+  <p class="ref-src"><a href="../../../posts/third-party-domains-and-route-53/">Lesson 10.14: Third-party domains and Route 53: registrar vs DNS host</a></p>
+</li><li class="ref-item" data-text="keyword trigger route 53 resolver and hybrid dns: inbound and outbound endpoints &quot;**on-premises** servers must resolve **private hosted zone** records / aws names&quot; → **route 53 resolver inbound endpoint.** &quot;**ec2 instances must resolve names from the corporate dns**&quot; → **outbound endpoint + forwarding rule.** &quot;**hybrid dns**&quot; → **resolver endpoints.**">
+  
+  <p>&quot;<strong>On-premises</strong> servers must resolve <strong>private hosted zone</strong> records / AWS names&quot; → <strong>Route 53 Resolver inbound endpoint.</strong> &quot;<strong>EC2 instances must resolve names from the corporate DNS</strong>&quot; → <strong>outbound endpoint + forwarding rule.</strong> &quot;<strong>Hybrid DNS</strong>&quot; → <strong>Resolver endpoints.</strong></p>
+  <p class="ref-src"><a href="../../../posts/route-53-resolver-hybrid-dns/">Lesson 10.15: Route 53 Resolver and hybrid DNS: inbound and outbound endpoints</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s11">
+  <h2 id="ref-s11"><span class="sec-no">11</span> <span class="visually-hidden">Resilient domain. </span>Classic solutions architectures</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger a stateless web app, step by step: from one ec2 instance to a multi-az, auto-scaled design &quot;must keep working if an **az fails**&quot; → alb + asg across **multiple azs**. &quot;users get errors when instances are removed&quot; with dns round robin → **load balancer with health checks**. &quot;avoid **manual** scaling&quot; → **auto scaling group**. &quot;steady base load, reduce cost&quot; → **reserved instances / savings plans** for the minimum capacity.">
+  
+  <p>&quot;Must keep working if an <strong>AZ fails</strong>&quot; → ALB + ASG across <strong>multiple AZs</strong>. &quot;Users get errors when instances are removed&quot; with DNS round robin → <strong>load balancer with health checks</strong>. &quot;Avoid <strong>manual</strong> scaling&quot; → <strong>Auto Scaling group</strong>. &quot;Steady base load, reduce cost&quot; → <strong>Reserved Instances / Savings Plans</strong> for the minimum capacity.</p>
+  <p class="ref-src"><a href="../../../posts/stateless-web-app-architecture/">Lesson 11.1: A stateless web app, step by step: from one EC2 instance to a multi-AZ, auto-scaled design</a></p>
+</li><li class="ref-item" data-text="keyword trigger a stateful e-commerce app: shopping carts, sessions, caching and a database that scales &quot;users **lose their session / cart** when instances scale in or fail&quot;, &quot;make the web tier **stateless**&quot; → store sessions in **elasticache** or **dynamodb**. &quot;users must stay on the same instance&quot; with no other constraint → **sticky sessions** (with their downside).">
+  
+  <p>&quot;Users <strong>lose their session / cart</strong> when instances scale in or fail&quot;, &quot;make the web tier <strong>stateless</strong>&quot; → store sessions in <strong>ElastiCache</strong> or <strong>DynamoDB</strong>. &quot;Users must stay on the same instance&quot; with no other constraint → <strong>sticky sessions</strong> (with their downside).</p>
+  <p class="ref-src"><a href="../../../posts/ecommerce-app-architecture/">Lesson 11.2: A stateful e-commerce app: shopping carts, sessions, caching and a database that scales</a></p>
+</li><li class="ref-item" data-text="keyword trigger a scalable wordpress site: aurora for the database, efs for the shared uploads &quot;several ec2 instances across **multiple azs** need the **same files**&quot;, &quot;uploaded content must be **shared** between web servers&quot;, linux → **amazon efs**.">
+  
+  <p>&quot;Several EC2 instances across <strong>multiple AZs</strong> need the <strong>same files</strong>&quot;, &quot;uploaded content must be <strong>shared</strong> between web servers&quot;, Linux → <strong>Amazon EFS</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/wordpress-architecture/">Lesson 11.3: A scalable WordPress site: Aurora for the database, EFS for the shared uploads</a></p>
+</li><li class="ref-item" data-text="keyword trigger launching applications quickly: golden amis, user data, and restoring from snapshots &quot;instances take **too long to become ready** when the auto scaling group scales out&quot;, &quot;reduce **bootstrap time**&quot; → **golden ami** with the software pre-installed (plus user data for per-instance settings).">
+  
+  <p>&quot;Instances take <strong>too long to become ready</strong> when the Auto Scaling group scales out&quot;, &quot;reduce <strong>bootstrap time</strong>&quot; → <strong>golden AMI</strong> with the software pre-installed (plus user data for per-instance settings).</p>
+  <p class="ref-src"><a href="../../../posts/launching-applications-quickly/">Lesson 11.4: Launching applications quickly: golden AMIs, user data, and restoring from snapshots</a></p>
+</li><li class="ref-item" data-text="keyword trigger elastic beanstalk: upload your code, get the whole alb + auto scaling + database stack &quot;developers want to **deploy** a web application **quickly** **without managing the infrastructure**&quot; (load balancing, scaling, monitoring), with a standard runtime → **elastic beanstalk**.">
+  
+  <p>&quot;Developers want to <strong>deploy</strong> a web application <strong>quickly</strong> <strong>without managing the infrastructure</strong>&quot; (load balancing, scaling, monitoring), with a standard runtime → <strong>Elastic Beanstalk</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/elastic-beanstalk/">Lesson 11.5: Elastic Beanstalk: upload your code, get the whole ALB + Auto Scaling + database stack</a></p>
+</li><li class="ref-item" data-text="keyword trigger elastic beanstalk: upload your code, get the whole alb + auto scaling + database stack &quot;offload **long-running tasks** from a beanstalk web app&quot; → a **worker environment** with **sqs**.">
+  
+  <p>&quot;Offload <strong>long-running tasks</strong> from a Beanstalk web app&quot; → a <strong>worker environment</strong> with <strong>SQS</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/elastic-beanstalk/">Lesson 11.5: Elastic Beanstalk: upload your code, get the whole ALB + Auto Scaling + database stack</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s12">
+  <h2 id="ref-s12"><span class="sec-no">12</span> <span class="visually-hidden">High-performing domain. </span>Amazon S3: the basics</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger amazon s3 overview: buckets, objects, keys and the numbers to know &quot;upload **large files** faster&quot;, &quot;**network failures** keep breaking uploads of multi-gb files&quot;, &quot;object larger than **5 gb**&quot; → **multipart upload**.">
+  
+  <p>&quot;Upload <strong>large files</strong> faster&quot;, &quot;<strong>network failures</strong> keep breaking uploads of multi-GB files&quot;, &quot;object larger than <strong>5 GB</strong>&quot; → <strong>multipart upload</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-overview/">Lesson 12.1: Amazon S3 overview: buckets, objects, keys and the numbers to know</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 security basics: bucket policies, iam, block public access and object ownership &quot;grant **another aws account** access to a bucket&quot;, &quot;make objects **publicly readable**&quot;, &quot;require **https**&quot;, &quot;only from **this vpc endpoint**&quot; → a **bucket policy** (resource-based). &quot;give an **ec2 instance** access to s3&quot; → an **iam role** on the instance (lesson 5.5), never access keys.">
+  
+  <p>&quot;Grant <strong>another AWS account</strong> access to a bucket&quot;, &quot;make objects <strong>publicly readable</strong>&quot;, &quot;require <strong>HTTPS</strong>&quot;, &quot;only from <strong>this VPC endpoint</strong>&quot; → a <strong>bucket policy</strong> (resource-based). &quot;Give an <strong>EC2 instance</strong> access to S3&quot; → an <strong>IAM role</strong> on the instance (lesson 5.5), never access keys.</p>
+  <p class="ref-src"><a href="../../../posts/s3-bucket-policies/">Lesson 12.2: S3 security basics: bucket policies, IAM, Block Public Access and object ownership</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 static website hosting: endpoints, index and error documents, and the 403 &quot;static website on s3 returns **403 forbidden**&quot; → add a **public-read bucket policy** (and disable block public access). &quot;host a **static website**, **serverless**, **cheapest**&quot; → **s3 static hosting** (plus cloudfront for https and caching).">
+  
+  <p>&quot;Static website on S3 returns <strong>403 Forbidden</strong>&quot; → add a <strong>public-read bucket policy</strong> (and disable Block Public Access). &quot;Host a <strong>static website</strong>, <strong>serverless</strong>, <strong>cheapest</strong>&quot; → <strong>S3 static hosting</strong> (plus CloudFront for HTTPS and caching).</p>
+  <p class="ref-src"><a href="../../../posts/s3-static-website-hosting/">Lesson 12.3: S3 static website hosting: endpoints, index and error documents, and the 403</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 versioning: version ids, delete markers and recovering from mistakes &quot;protect against **accidental deletion or overwrite**&quot;, &quot;**restore** a previous version&quot;, &quot;roll back objects&quot; → **enable versioning** (add **mfa delete** for extra protection, **object lock** for worm).">
+  
+  <p>&quot;Protect against <strong>accidental deletion or overwrite</strong>&quot;, &quot;<strong>restore</strong> a previous version&quot;, &quot;roll back objects&quot; → <strong>enable versioning</strong> (add <strong>MFA Delete</strong> for extra protection, <strong>Object Lock</strong> for WORM).</p>
+  <p class="ref-src"><a href="../../../posts/s3-versioning/">Lesson 12.4: S3 versioning: version IDs, delete markers and recovering from mistakes</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 replication: crr, srr, batch replication and what does not get copied &quot;copy objects **automatically** to **another region**&quot; (dr, compliance, latency) → **crr**. &quot;aggregate logs into **one bucket** in the same region&quot;, &quot;**live copy** for a test account&quot; → **srr**. either way: **versioning on both buckets**.">
+  
+  <p>&quot;Copy objects <strong>automatically</strong> to <strong>another Region</strong>&quot; (DR, compliance, latency) → <strong>CRR</strong>. &quot;Aggregate logs into <strong>one bucket</strong> in the same Region&quot;, &quot;<strong>live copy</strong> for a test account&quot; → <strong>SRR</strong>. Either way: <strong>versioning on both buckets</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-replication/">Lesson 12.5: S3 replication: CRR, SRR, Batch Replication and what does not get copied</a></p>
+</li><li class="ref-item" data-text="keyword triggers s3 storage classes: standard, ia, glacier tiers and intelligent-tiering - &quot;frequently accessed&quot;, &quot;low latency, high throughput&quot; → **standard** - &quot;**unknown** or **changing** access patterns&quot;, &quot;no operational overhead to move data&quot; → **intelligent-tiering** - &quot;infrequent but **immediate** access&quot;, &quot;backups / dr copy&quot; → **standard-ia** - &quot;infrequent, **can be re-created**&quot;, &quot;secondary copy&quot;, &quot;thumbnails&quot; → **one zone-ia** - &quot;accessed **once a quarter**, needs **milliseconds**&quot; → **glacier instant retrieval** - &quot;archive, retrieval in **minutes to hours** is fine&quot; → **glacier flexible retrieval** - &quot;keep for **7 to 10 years** for compliance, retrieval within **12 / 48 hours**, **lowest cost**&quot; → **deep archive**">
+  
+  <ul><li>&quot;Frequently accessed&quot;, &quot;low latency, high throughput&quot; → <strong>Standard</strong></li><li>&quot;<strong>Unknown</strong> or <strong>changing</strong> access patterns&quot;, &quot;no operational overhead to move data&quot; → <strong>Intelligent-Tiering</strong></li><li>&quot;Infrequent but <strong>immediate</strong> access&quot;, &quot;backups / DR copy&quot; → <strong>Standard-IA</strong></li><li>&quot;Infrequent, <strong>can be re-created</strong>&quot;, &quot;secondary copy&quot;, &quot;thumbnails&quot; → <strong>One Zone-IA</strong></li><li>&quot;Accessed <strong>once a quarter</strong>, needs <strong>milliseconds</strong>&quot; → <strong>Glacier Instant Retrieval</strong></li><li>&quot;Archive, retrieval in <strong>minutes to hours</strong> is fine&quot; → <strong>Glacier Flexible Retrieval</strong></li><li>&quot;Keep for <strong>7 to 10 years</strong> for compliance, retrieval within <strong>12 / 48 hours</strong>, <strong>lowest cost</strong>&quot; → <strong>Deep Archive</strong></li></ul>
+  <p class="ref-src"><a href="../../../posts/s3-storage-classes/">Lesson 12.6: S3 storage classes: Standard, IA, Glacier tiers and Intelligent-Tiering</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 express one zone: directory buckets for single-digit millisecond access &quot;**single-digit millisecond** latency&quot;, &quot;the **most frequently accessed** data&quot;, &quot;**ml training** / **hpc** / interactive analytics with **millions of requests**&quot;, &quot;**co-locate** storage with compute in one az&quot; → **s3 express one zone**.">
+  
+  <p>&quot;<strong>Single-digit millisecond</strong> latency&quot;, &quot;the <strong>most frequently accessed</strong> data&quot;, &quot;<strong>ML training</strong> / <strong>HPC</strong> / interactive analytics with <strong>millions of requests</strong>&quot;, &quot;<strong>co-locate</strong> storage with compute in one AZ&quot; → <strong>S3 Express One Zone</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-express-one-zone/">Lesson 12.7: S3 Express One Zone: directory buckets for single-digit millisecond access</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s13">
+  <h2 id="ref-s13"><span class="sec-no">13</span> <span class="visually-hidden">High-performing domain. </span>Advanced S3</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger s3 lifecycle rules and storage class analysis: moving and expiring data automatically &quot;move objects to cheaper storage **after n days**&quot;, &quot;**delete** logs after a year&quot;, &quot;old **versions** pile up&quot;, &quot;**incomplete multipart uploads** cost money&quot; → **lifecycle rule**.">
+  
+  <p>&quot;Move objects to cheaper storage <strong>after N days</strong>&quot;, &quot;<strong>delete</strong> logs after a year&quot;, &quot;old <strong>versions</strong> pile up&quot;, &quot;<strong>incomplete multipart uploads</strong> cost money&quot; → <strong>lifecycle rule</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-lifecycle-rules/">Lesson 13.1: S3 lifecycle rules and Storage Class Analysis: moving and expiring data automatically</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 requester pays: sharing large datasets without paying for everyone&#x27;s downloads &quot;share a **large dataset** with **other aws accounts**, and the **consumers should pay** for the downloads / data transfer&quot; → **requester pays**.">
+  
+  <p>&quot;Share a <strong>large dataset</strong> with <strong>other AWS accounts</strong>, and the <strong>consumers should pay</strong> for the downloads / data transfer&quot; → <strong>Requester Pays</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-requester-pays/">Lesson 13.2: S3 Requester Pays: sharing large datasets without paying for everyone&#x27;s downloads</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 event notifications: sns, sqs, lambda and eventbridge &quot;when an object is **uploaded**, process it / create a thumbnail&quot; → **s3 event notification → lambda** (or sqs for buffering). &quot;send s3 events to **step functions**&quot;, &quot;**advanced filtering** on object metadata or size&quot;, &quot;**multiple destinations**&quot;, &quot;**archive and replay** events&quot; → **eventbridge**.">
+  
+  <p>&quot;When an object is <strong>uploaded</strong>, process it / create a thumbnail&quot; → <strong>S3 event notification → Lambda</strong> (or SQS for buffering). &quot;Send S3 events to <strong>Step Functions</strong>&quot;, &quot;<strong>advanced filtering</strong> on object metadata or size&quot;, &quot;<strong>multiple destinations</strong>&quot;, &quot;<strong>archive and replay</strong> events&quot; → <strong>EventBridge</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-event-notifications/">Lesson 13.3: S3 event notifications: SNS, SQS, Lambda and EventBridge</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 performance: prefixes, multipart, transfer acceleration, byte-range fetches and kms limits &quot;application gets **503 slow down** / needs **more requests per second**&quot; → spread objects across **more prefixes** (for example by date, hash or customer id).">
+  
+  <p>&quot;Application gets <strong>503 Slow Down</strong> / needs <strong>more requests per second</strong>&quot; → spread objects across <strong>more prefixes</strong> (for example by date, hash or customer ID).</p>
+  <p class="ref-src"><a href="../../../posts/s3-performance/">Lesson 13.4: S3 performance: prefixes, multipart, Transfer Acceleration, byte-range fetches and KMS limits</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 performance: prefixes, multipart, transfer acceleration, byte-range fetches and kms limits &quot;users **around the world** upload large files to a bucket in **one region**, uploads are slow&quot; → **s3 transfer acceleration** (plus multipart).">
+  
+  <p>&quot;Users <strong>around the world</strong> upload large files to a bucket in <strong>one Region</strong>, uploads are slow&quot; → <strong>S3 Transfer Acceleration</strong> (plus multipart).</p>
+  <p class="ref-src"><a href="../../../posts/s3-performance/">Lesson 13.4: S3 performance: prefixes, multipart, Transfer Acceleration, byte-range fetches and KMS limits</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 batch operations: one job across billions of objects &quot;apply an operation to **millions/billions of existing objects**&quot;, &quot;**encrypt all unencrypted** objects&quot;, &quot;**retag** everything&quot;, &quot;**restore** many objects from glacier&quot;, &quot;replicate **existing** objects&quot; → **s3 batch operations** (manifest from **s3 inventory**, filtered with **athena**).">
+  
+  <p>&quot;Apply an operation to <strong>millions/billions of existing objects</strong>&quot;, &quot;<strong>encrypt all unencrypted</strong> objects&quot;, &quot;<strong>retag</strong> everything&quot;, &quot;<strong>restore</strong> many objects from Glacier&quot;, &quot;replicate <strong>existing</strong> objects&quot; → <strong>S3 Batch Operations</strong> (manifest from <strong>S3 Inventory</strong>, filtered with <strong>Athena</strong>).</p>
+  <p class="ref-src"><a href="../../../posts/s3-batch-operations/">Lesson 13.5: S3 Batch Operations: one job across billions of objects</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 storage lens: organisation-wide storage visibility and recommendations &quot;**organization-wide** visibility into s3 usage and activity&quot;, &quot;find buckets **without encryption** or **versioning** across accounts&quot;, &quot;identify **cost-saving** opportunities across all buckets&quot; → **s3 storage lens**.">
+  
+  <p>&quot;<strong>Organization-wide</strong> visibility into S3 usage and activity&quot;, &quot;find buckets <strong>without encryption</strong> or <strong>versioning</strong> across accounts&quot;, &quot;identify <strong>cost-saving</strong> opportunities across all buckets&quot; → <strong>S3 Storage Lens</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-storage-lens/">Lesson 13.6: S3 Storage Lens: organisation-wide storage visibility and recommendations</a></p>
+</li></ol>
+</section><section class="ref-sec d-sec" aria-labelledby="ref-s14">
+  <h2 id="ref-s14"><span class="sec-no">14</span> <span class="visually-hidden">Secure domain. </span>S3 security</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword triggers s3 encryption: sse-s3, sse-kms, dsse-kms, sse-c, client-side and in transit - &quot;encrypted at rest, **no management**&quot; → **sse-s3** (already default) - &quot;**audit** key usage&quot;, &quot;**control** the key&quot;, &quot;**rotate**&quot;, &quot;separate **permissions** for the key&quot; → **sse-kms** with a **customer managed key** - &quot;**two layers** of encryption&quot; → **dsse-kms** - &quot;company must **manage its own keys outside aws**, aws must not store them&quot; → **sse-c** - &quot;data must be encrypted **before it leaves** the client / aws never sees plaintext&quot; → **client-side**">
+  
+  <ul><li>&quot;Encrypted at rest, <strong>no management</strong>&quot; → <strong>SSE-S3</strong> (already default)</li><li>&quot;<strong>Audit</strong> key usage&quot;, &quot;<strong>control</strong> the key&quot;, &quot;<strong>rotate</strong>&quot;, &quot;separate <strong>permissions</strong> for the key&quot; → <strong>SSE-KMS</strong> with a <strong>customer managed key</strong></li><li>&quot;<strong>Two layers</strong> of encryption&quot; → <strong>DSSE-KMS</strong></li><li>&quot;Company must <strong>manage its own keys outside AWS</strong>, AWS must not store them&quot; → <strong>SSE-C</strong></li><li>&quot;Data must be encrypted <strong>before it leaves</strong> the client / AWS never sees plaintext&quot; → <strong>client-side</strong></li></ul>
+  <p class="ref-src"><a href="../../../posts/s3-encryption/">Lesson 14.1: S3 encryption: SSE-S3, SSE-KMS, DSSE-KMS, SSE-C, client-side and in transit</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 cors: letting a website on one origin load objects from another &quot;a website hosted in **bucket a** loads images/fonts/json from **bucket b** and the browser shows a **cors error**&quot; → add a **cors configuration on bucket b** allowing bucket a&#x27;s origin.">
+  
+  <p>&quot;A website hosted in <strong>bucket A</strong> loads images/fonts/JSON from <strong>bucket B</strong> and the browser shows a <strong>CORS error</strong>&quot; → add a <strong>CORS configuration on bucket B</strong> allowing bucket A&#x27;s origin.</p>
+  <p class="ref-src"><a href="../../../posts/s3-cors/">Lesson 14.2: S3 CORS: letting a website on one origin load objects from another</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 mfa delete: requiring a second factor to destroy versions &quot;prevent **accidental or malicious permanent deletion** of object versions&quot;, &quot;require **mfa** to delete versions or suspend versioning&quot; → **mfa delete** (with versioning). for **time-based, no-one-can-delete retention**, use **object lock** (14.6).">
+  
+  <p>&quot;Prevent <strong>accidental or malicious permanent deletion</strong> of object versions&quot;, &quot;require <strong>MFA</strong> to delete versions or suspend versioning&quot; → <strong>MFA Delete</strong> (with versioning). For <strong>time-based, no-one-can-delete retention</strong>, use <strong>Object Lock</strong> (14.6).</p>
+  <p class="ref-src"><a href="../../../posts/s3-mfa-delete/">Lesson 14.3: S3 MFA Delete: requiring a second factor to destroy versions</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 server access logs: recording every request, and the logging loop &quot;audit **all requests** made to a bucket&quot;, &quot;investigate **who accessed objects**&quot; → **s3 server access logs** (analyse with **athena**), or **cloudtrail data events**.">
+  
+  <p>&quot;Audit <strong>all requests</strong> made to a bucket&quot;, &quot;investigate <strong>who accessed objects</strong>&quot; → <strong>S3 server access logs</strong> (analyse with <strong>Athena</strong>), or <strong>CloudTrail data events</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-access-logs/">Lesson 14.4: S3 server access logs: recording every request, and the logging loop</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 pre-signed urls: temporary access to private objects &quot;give users **temporary access** to a **private** object&quot;, &quot;let users **upload directly** to s3 without aws credentials&quot;, &quot;**time-limited** download link&quot; → **s3 pre-signed url**.">
+  
+  <p>&quot;Give users <strong>temporary access</strong> to a <strong>private</strong> object&quot;, &quot;let users <strong>upload directly</strong> to S3 without AWS credentials&quot;, &quot;<strong>time-limited</strong> download link&quot; → <strong>S3 pre-signed URL</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-presigned-urls/">Lesson 14.5: S3 pre-signed URLs: temporary access to private objects</a></p>
+</li><li class="ref-item" data-text="keyword trigger glacier vault lock and s3 object lock: write once, read many &quot;**glacier vault**&quot;, &quot;**lock the policy** so it can never be changed&quot;, &quot;compliance archive&quot; → **glacier vault lock**.">
+  
+  <p>&quot;<strong>Glacier vault</strong>&quot;, &quot;<strong>lock the policy</strong> so it can never be changed&quot;, &quot;compliance archive&quot; → <strong>Glacier Vault Lock</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-object-lock/">Lesson 14.6: Glacier Vault Lock and S3 Object Lock: write once, read many</a></p>
+</li><li class="ref-item" data-text="keyword triggers glacier vault lock and s3 object lock: write once, read many - &quot;**no one, including the root user**, can delete for n years&quot; → **object lock, compliance mode** - &quot;protect from most users, but **some admins** can override&quot; → **governance mode** - &quot;preserve objects **indefinitely** during an **investigation/litigation**, no fixed date&quot; → **legal hold**">
+  
+  <ul><li>&quot;<strong>No one, including the root user</strong>, can delete for N years&quot; → <strong>Object Lock, compliance mode</strong></li><li>&quot;Protect from most users, but <strong>some admins</strong> can override&quot; → <strong>governance mode</strong></li><li>&quot;Preserve objects <strong>indefinitely</strong> during an <strong>investigation/litigation</strong>, no fixed date&quot; → <strong>legal hold</strong></li></ul>
+  <p class="ref-src"><a href="../../../posts/s3-object-lock/">Lesson 14.6: Glacier Vault Lock and S3 Object Lock: write once, read many</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 access points: one policy per team instead of one giant bucket policy &quot;many teams/applications share a bucket with **different permissions per prefix**&quot;, &quot;bucket policy is **too large / complex**&quot;, &quot;give one application access **only from its vpc**&quot; → **s3 access points**.">
+  
+  <p>&quot;Many teams/applications share a bucket with <strong>different permissions per prefix</strong>&quot;, &quot;bucket policy is <strong>too large / complex</strong>&quot;, &quot;give one application access <strong>only from its VPC</strong>&quot; → <strong>S3 Access Points</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-access-points/">Lesson 14.7: S3 Access Points: one policy per team instead of one giant bucket policy</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 multi-region access points: one global endpoint over buckets in several regions &quot;**single global endpoint** for s3 data stored in **multiple regions**&quot;, &quot;route requests to the **lowest-latency** bucket&quot;, &quot;**failover** of s3 traffic between regions&quot; → **s3 multi-region access points** (with **crr** between buckets).">
+  
+  <p>&quot;<strong>Single global endpoint</strong> for S3 data stored in <strong>multiple Regions</strong>&quot;, &quot;route requests to the <strong>lowest-latency</strong> bucket&quot;, &quot;<strong>failover</strong> of S3 traffic between Regions&quot; → <strong>S3 Multi-Region Access Points</strong> (with <strong>CRR</strong> between buckets).</p>
+  <p class="ref-src"><a href="../../../posts/s3-multi-region-access-points/">Lesson 14.8: S3 Multi-Region Access Points: one global endpoint over buckets in several Regions</a></p>
+</li><li class="ref-item" data-text="keyword trigger s3 object lambda: transforming objects on the way out &quot;**same object**, different callers need a **modified** version (redacted, converted, resized, enriched)&quot;, &quot;**without** storing extra copies&quot; → **s3 object lambda** (lambda + object lambda access point).">
+  
+  <p>&quot;<strong>Same object</strong>, different callers need a <strong>modified</strong> version (redacted, converted, resized, enriched)&quot;, &quot;<strong>without</strong> storing extra copies&quot; → <strong>S3 Object Lambda</strong> (Lambda + Object Lambda Access Point).</p>
+  <p class="ref-src"><a href="../../../posts/s3-object-lambda/">Lesson 14.9: S3 Object Lambda: transforming objects on the way out</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s15">
+  <h2 id="ref-s15"><span class="sec-no">15</span> <span class="visually-hidden">High-performing domain. </span>CloudFront and Global Accelerator</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger cloudfront overview: a cache in front of everything, close to every user &quot;users **worldwide** see **high latency** for **static content** (images, video, js/css)&quot;, &quot;reduce load on the origin&quot;, &quot;cache at the **edge**&quot; → **cloudfront**.">
+  
+  <p>&quot;Users <strong>worldwide</strong> see <strong>high latency</strong> for <strong>static content</strong> (images, video, JS/CSS)&quot;, &quot;reduce load on the origin&quot;, &quot;cache at the <strong>edge</strong>&quot; → <strong>CloudFront</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cloudfront-overview/">Lesson 15.1: CloudFront overview: a cache in front of everything, close to every user</a></p>
+</li><li class="ref-item" data-text="keyword trigger cloudfront origins: s3 with origin access control, alb and ec2, vpc origins and failover &quot;users must not access the **s3 bucket directly**, only through cloudfront&quot; → **oac** (or oai) with a bucket policy for the distribution. &quot;only cloudfront may reach the **alb**&quot; → security group allowing the **cloudfront managed prefix list** (plus a secret header), or a **vpc origin**.">
+  
+  <p>&quot;Users must not access the <strong>S3 bucket directly</strong>, only through CloudFront&quot; → <strong>OAC</strong> (or OAI) with a bucket policy for the distribution. &quot;Only CloudFront may reach the <strong>ALB</strong>&quot; → security group allowing the <strong>CloudFront managed prefix list</strong> (plus a secret header), or a <strong>VPC origin</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cloudfront-origins/">Lesson 15.2: CloudFront origins: S3 with Origin Access Control, ALB and EC2, VPC origins and failover</a></p>
+</li><li class="ref-item" data-text="keyword trigger geo restriction, price classes and signed urls: deciding who gets content, and where it is served from &quot;**copyright / licensing** allows content **only in certain countries**&quot;, &quot;block access from a specific country&quot; (for content on cloudfront) → **cloudfront geo restriction**.">
+  
+  <p>&quot;<strong>Copyright / licensing</strong> allows content <strong>only in certain countries</strong>&quot;, &quot;block access from a specific country&quot; (for content on CloudFront) → <strong>CloudFront geo restriction</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cloudfront-geo-restriction-price-classes/">Lesson 15.3: Geo restriction, price classes and signed URLs: deciding who gets content, and where it is served from</a></p>
+</li><li class="ref-item" data-text="keyword trigger geo restriction, price classes and signed urls: deciding who gets content, and where it is served from &quot;reduce **cloudfront cost**, users are mostly in **north america and europe**&quot; → **price class 100**.">
+  
+  <p>&quot;Reduce <strong>CloudFront cost</strong>, users are mostly in <strong>North America and Europe</strong>&quot; → <strong>Price Class 100</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cloudfront-geo-restriction-price-classes/">Lesson 15.3: Geo restriction, price classes and signed URLs: deciding who gets content, and where it is served from</a></p>
+</li><li class="ref-item" data-text="keyword trigger geo restriction, price classes and signed urls: deciding who gets content, and where it is served from &quot;distribute **premium/paid** content to **authorised users only** through cloudfront&quot; → **signed urls** (one file) or **signed cookies** (many files). &quot;temporary upload or download **straight to an s3 bucket**&quot; → **s3 pre-signed url**.">
+  
+  <p>&quot;Distribute <strong>premium/paid</strong> content to <strong>authorised users only</strong> through CloudFront&quot; → <strong>signed URLs</strong> (one file) or <strong>signed cookies</strong> (many files). &quot;Temporary upload or download <strong>straight to an S3 bucket</strong>&quot; → <strong>S3 pre-signed URL</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cloudfront-geo-restriction-price-classes/">Lesson 15.3: Geo restriction, price classes and signed URLs: deciding who gets content, and where it is served from</a></p>
+</li><li class="ref-item" data-text="keyword trigger cloudfront caching and invalidation: cache keys, ttls, policies, and getting new content out &quot;**increase the cache hit ratio**&quot; → cache key with only the needed values, **longer ttls**, separate **behaviors** for static and dynamic paths, and **origin shield** (an extra cache layer in front of the origin) for origins hit from many edge locations.">
+  
+  <p>&quot;<strong>Increase the cache hit ratio</strong>&quot; → cache key with only the needed values, <strong>longer TTLs</strong>, separate <strong>behaviors</strong> for static and dynamic paths, and <strong>Origin Shield</strong> (an extra cache layer in front of the origin) for origins hit from many edge locations.</p>
+  <p class="ref-src"><a href="../../../posts/cloudfront-caching-invalidation/">Lesson 15.4: CloudFront caching and invalidation: cache keys, TTLs, policies, and getting new content out</a></p>
+</li><li class="ref-item" data-text="keyword trigger cloudfront caching and invalidation: cache keys, ttls, policies, and getting new content out &quot;users still see the **old version** after an update **in s3**, and the fix is needed **now**&quot; → **cloudfront invalidation**. &quot;frequent deployments, avoid invalidation costs&quot; → **versioned object names**.">
+  
+  <p>&quot;Users still see the <strong>old version</strong> after an update <strong>in S3</strong>, and the fix is needed <strong>now</strong>&quot; → <strong>CloudFront invalidation</strong>. &quot;Frequent deployments, avoid invalidation costs&quot; → <strong>versioned object names</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cloudfront-caching-invalidation/">Lesson 15.4: CloudFront caching and invalidation: cache keys, TTLs, policies, and getting new content out</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws global accelerator: two static anycast ips and the aws backbone for any tcp or udp app &quot;**static ip addresses**&quot; for a **global** app, &quot;**udp**&quot; or non-http **tcp** (gaming, iot, voip), &quot;**fast regional failover** not affected by **dns caching**&quot;, &quot;improve performance using the **aws global network**&quot; → **aws global accelerator**.">
+  
+  <p>&quot;<strong>Static IP addresses</strong>&quot; for a <strong>global</strong> app, &quot;<strong>UDP</strong>&quot; or non-HTTP <strong>TCP</strong> (gaming, IoT, VoIP), &quot;<strong>fast regional failover</strong> not affected by <strong>DNS caching</strong>&quot;, &quot;improve performance using the <strong>AWS global network</strong>&quot; → <strong>AWS Global Accelerator</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-global-accelerator/">Lesson 15.5: AWS Global Accelerator: two static anycast IPs and the AWS backbone for any TCP or UDP app</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s16">
+  <h2 id="ref-s16"><span class="sec-no">16</span> <span class="visually-hidden">High-performing domain. </span>AWS storage extras</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger the snow family: moving data on a physical device, and computing at the edge &quot;**petabytes / hundreds of tb** to migrate&quot;, &quot;**limited bandwidth**&quot;, &quot;would take **weeks or months** over the network&quot; → **snowball edge**. &quot;process data at a remote site with **no internet**&quot; → **snowball edge (compute optimized)** for **edge computing**.">
+  
+  <p>&quot;<strong>Petabytes / hundreds of TB</strong> to migrate&quot;, &quot;<strong>limited bandwidth</strong>&quot;, &quot;would take <strong>weeks or months</strong> over the network&quot; → <strong>Snowball Edge</strong>. &quot;Process data at a remote site with <strong>no internet</strong>&quot; → <strong>Snowball Edge (Compute Optimized)</strong> for <strong>edge computing</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-snow-family/">Lesson 16.1: The Snow Family: moving data on a physical device, and computing at the edge</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon fsx: managed windows, lustre, netapp ontap and openzfs file systems &quot;**windows** workloads&quot;, &quot;**smb**&quot;, &quot;**active directory**&quot;, &quot;**ntfs** permissions&quot;, &quot;shared storage for a .net / sharepoint / sql server app&quot; → **fsx for windows file server**.">
+  
+  <p>&quot;<strong>Windows</strong> workloads&quot;, &quot;<strong>SMB</strong>&quot;, &quot;<strong>Active Directory</strong>&quot;, &quot;<strong>NTFS</strong> permissions&quot;, &quot;shared storage for a .NET / SharePoint / SQL Server app&quot; → <strong>FSx for Windows File Server</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-fsx/">Lesson 16.2: Amazon FSx: managed Windows, Lustre, NetApp ONTAP and OpenZFS file systems</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon fsx: managed windows, lustre, netapp ontap and openzfs file systems &quot;**hpc**&quot;, &quot;**machine learning** training&quot;, &quot;**parallel** / **high-throughput** file system&quot;, &quot;process data **in s3** as a file system&quot; → **fsx for lustre**. &quot;temporary, cost-optimised&quot; → **scratch**.">
+  
+  <p>&quot;<strong>HPC</strong>&quot;, &quot;<strong>machine learning</strong> training&quot;, &quot;<strong>parallel</strong> / <strong>high-throughput</strong> file system&quot;, &quot;process data <strong>in S3</strong> as a file system&quot; → <strong>FSx for Lustre</strong>. &quot;Temporary, cost-optimised&quot; → <strong>scratch</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-fsx/">Lesson 16.2: Amazon FSx: managed Windows, Lustre, NetApp ONTAP and OpenZFS file systems</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon fsx: managed windows, lustre, netapp ontap and openzfs file systems &quot;migrate a **netapp** / ontap nas&quot;, &quot;file system accessible over **nfs, smb and iscsi**&quot;, &quot;broadest compatibility&quot; → **fsx for netapp ontap**.">
+  
+  <p>&quot;Migrate a <strong>NetApp</strong> / ONTAP NAS&quot;, &quot;file system accessible over <strong>NFS, SMB and iSCSI</strong>&quot;, &quot;broadest compatibility&quot; → <strong>FSx for NetApp ONTAP</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-fsx/">Lesson 16.2: Amazon FSx: managed Windows, Lustre, NetApp ONTAP and OpenZFS file systems</a></p>
+</li><li class="ref-item" data-text="keyword trigger storage gateway: on-premises file, block and tape storage backed by aws &quot;on-premises apps access **s3** via **nfs/smb**&quot; → **s3 file gateway**. &quot;**iscsi** block storage backed by aws&quot; → **volume gateway** (**cached**: most data in aws; **stored**: full data local, backup to aws). &quot;replace **physical tapes**, keep the **backup software**&quot; → **tape gateway**. any &quot;**hybrid**&quot; storage wording → **storage gateway**.">
+  
+  <p>&quot;On-premises apps access <strong>S3</strong> via <strong>NFS/SMB</strong>&quot; → <strong>S3 File Gateway</strong>. &quot;<strong>iSCSI</strong> block storage backed by AWS&quot; → <strong>Volume Gateway</strong> (<strong>cached</strong>: most data in AWS; <strong>stored</strong>: full data local, backup to AWS). &quot;Replace <strong>physical tapes</strong>, keep the <strong>backup software</strong>&quot; → <strong>Tape Gateway</strong>. Any &quot;<strong>hybrid</strong>&quot; storage wording → <strong>Storage Gateway</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-storage-gateway/">Lesson 16.3: Storage Gateway: on-premises file, block and tape storage backed by AWS</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws transfer family: managed sftp, ftps, ftp and as2 into s3 or efs &quot;partners upload via **sftp / ftps / ftp**&quot;, &quot;**managed** file transfer into **s3 or efs**&quot;, &quot;**without changing** the partners&#x27; clients&quot;, &quot;**b2b**, **as2**&quot; → **aws transfer family**.">
+  
+  <p>&quot;Partners upload via <strong>SFTP / FTPS / FTP</strong>&quot;, &quot;<strong>managed</strong> file transfer into <strong>S3 or EFS</strong>&quot;, &quot;<strong>without changing</strong> the partners&#x27; clients&quot;, &quot;<strong>B2B</strong>, <strong>AS2</strong>&quot; → <strong>AWS Transfer Family</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-transfer-family/">Lesson 16.4: AWS Transfer Family: managed SFTP, FTPS, FTP and AS2 into S3 or EFS</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws datasync: moving and syncing large amounts of data, online, with permissions intact &quot;**migrate / synchronise** large data from **on-premises nfs or smb** (or hdfs, or another cloud) to **s3, efs or fsx**&quot;, &quot;**preserve permissions / metadata**&quot;, &quot;**scheduled** sync&quot;, &quot;move data **between aws storage services**&quot; → **aws datasync**.">
+  
+  <p>&quot;<strong>Migrate / synchronise</strong> large data from <strong>on-premises NFS or SMB</strong> (or HDFS, or another cloud) to <strong>S3, EFS or FSx</strong>&quot;, &quot;<strong>preserve permissions / metadata</strong>&quot;, &quot;<strong>scheduled</strong> sync&quot;, &quot;move data <strong>between AWS storage services</strong>&quot; → <strong>AWS DataSync</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-datasync/">Lesson 16.5: AWS DataSync: moving and syncing large amounts of data, online, with permissions intact</a></p>
+</li><li class="ref-item" data-text="keyword trigger all the aws storage options compared: picking the right one from the question&#x27;s wording &quot;archive, rarely accessed, cheapest&quot; → **s3 glacier deep archive**. &quot;shared across azs, linux&quot; → **efs**. &quot;temporary, highest i/o, data loss acceptable&quot; → **instance store**. &quot;database on ec2 needing consistent iops&quot; → **ebs io2 / gp3**. &quot;windows shares&quot; → **fsx for windows**. &quot;hpc&quot; → **fsx for lustre**.">
+  
+  <p>&quot;Archive, rarely accessed, cheapest&quot; → <strong>S3 Glacier Deep Archive</strong>. &quot;Shared across AZs, Linux&quot; → <strong>EFS</strong>. &quot;Temporary, highest I/O, data loss acceptable&quot; → <strong>instance store</strong>. &quot;Database on EC2 needing consistent IOPS&quot; → <strong>EBS io2 / gp3</strong>. &quot;Windows shares&quot; → <strong>FSx for Windows</strong>. &quot;HPC&quot; → <strong>FSx for Lustre</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-storage-options-compared/">Lesson 16.6: All the AWS storage options compared: picking the right one from the question&#x27;s wording</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s17">
+  <h2 id="ref-s17"><span class="sec-no">17</span> <span class="visually-hidden">Resilient domain. </span>Decoupling: SQS, SNS, Kinesis, MQ</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger introduction to messaging: why decouple, and the three models aws gives you &quot;**decouple** components&quot;, &quot;handle **sudden spikes** without losing requests&quot;, &quot;the **backend can&#x27;t keep up** with the frontend&quot;, &quot;process **asynchronously**&quot; → put a **messaging service** in between (usually **sqs**).">
+  
+  <p>&quot;<strong>Decouple</strong> components&quot;, &quot;handle <strong>sudden spikes</strong> without losing requests&quot;, &quot;the <strong>backend can&#x27;t keep up</strong> with the frontend&quot;, &quot;process <strong>asynchronously</strong>&quot; → put a <strong>messaging service</strong> in between (usually <strong>SQS</strong>).</p>
+  <p class="ref-src"><a href="../../../posts/aws-messaging-introduction/">Lesson 17.1: Introduction to messaging: why decouple, and the three models AWS gives you</a></p>
+</li><li class="ref-item" data-text="keyword trigger sqs standard queues: unlimited throughput, at-least-once delivery, and what that means for your code &quot;**decouple** tiers&quot;, &quot;**buffer** requests&quot;, &quot;**unlimited** throughput&quot;, &quot;don&#x27;t lose work if the backend is down&quot; → **sqs standard**. &quot;messages that **repeatedly fail** processing&quot; → **dead-letter queue**. &quot;payload **bigger than 1 mib**&quot; → **s3 + pointer** (extended client library).">
+  
+  <p>&quot;<strong>Decouple</strong> tiers&quot;, &quot;<strong>buffer</strong> requests&quot;, &quot;<strong>unlimited</strong> throughput&quot;, &quot;don&#x27;t lose work if the backend is down&quot; → <strong>SQS standard</strong>. &quot;Messages that <strong>repeatedly fail</strong> processing&quot; → <strong>dead-letter queue</strong>. &quot;Payload <strong>bigger than 1 MiB</strong>&quot; → <strong>S3 + pointer</strong> (Extended Client Library).</p>
+  <p class="ref-src"><a href="../../../posts/sqs-standard-queues/">Lesson 17.2: SQS standard queues: unlimited throughput, at-least-once delivery, and what that means for your code</a></p>
+</li><li class="ref-item" data-text="keyword trigger visibility timeout and long polling: the two sqs settings behind most exam questions &quot;messages are **processed more than once**&quot; and &quot;processing takes **longer than**&quot; some value → increase the **visibility timeout** (or call **changemessagevisibility**).">
+  
+  <p>&quot;Messages are <strong>processed more than once</strong>&quot; and &quot;processing takes <strong>longer than</strong>&quot; some value → increase the <strong>visibility timeout</strong> (or call <strong>ChangeMessageVisibility</strong>).</p>
+  <p class="ref-src"><a href="../../../posts/sqs-visibility-timeout-long-polling/">Lesson 17.3: Visibility timeout and long polling: the two SQS settings behind most exam questions</a></p>
+</li><li class="ref-item" data-text="keyword trigger visibility timeout and long polling: the two sqs settings behind most exam questions &quot;reduce the number of **empty responses** / api calls / **cost** of polling&quot;, &quot;reduce **latency** of receiving&quot; → **long polling**.">
+  
+  <p>&quot;Reduce the number of <strong>empty responses</strong> / API calls / <strong>cost</strong> of polling&quot;, &quot;reduce <strong>latency</strong> of receiving&quot; → <strong>long polling</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/sqs-visibility-timeout-long-polling/">Lesson 17.3: Visibility timeout and long polling: the two SQS settings behind most exam questions</a></p>
+</li><li class="ref-item" data-text="keyword trigger sqs fifo queues: strict order and exactly-once processing, at a throughput cost &quot;messages must be processed **in order**&quot;, &quot;**no duplicates**&quot;, &quot;**exactly-once**&quot; → **sqs fifo**. &quot;order per **customer/user**, but scale processing&quot; → **messagegroupid** per customer.">
+  
+  <p>&quot;Messages must be processed <strong>in order</strong>&quot;, &quot;<strong>no duplicates</strong>&quot;, &quot;<strong>exactly-once</strong>&quot; → <strong>SQS FIFO</strong>. &quot;Order per <strong>customer/user</strong>, but scale processing&quot; → <strong>MessageGroupId</strong> per customer.</p>
+  <p class="ref-src"><a href="../../../posts/sqs-fifo-queues/">Lesson 17.4: SQS FIFO queues: strict order and exactly-once processing, at a throughput cost</a></p>
+</li><li class="ref-item" data-text="keyword trigger sqs with auto scaling: scaling consumers on the backlog, and the queue as a write buffer &quot;scale ec2 consumers based on the **number of messages in the queue**&quot; → asg policy on the **approximatenumberofmessagesvisible** metric (best: **backlog per instance** with target tracking).">
+  
+  <p>&quot;Scale EC2 consumers based on the <strong>number of messages in the queue</strong>&quot; → ASG policy on the <strong>ApproximateNumberOfMessagesVisible</strong> metric (best: <strong>backlog per instance</strong> with target tracking).</p>
+  <p class="ref-src"><a href="../../../posts/sqs-auto-scaling/">Lesson 17.5: SQS with Auto Scaling: scaling consumers on the backlog, and the queue as a write buffer</a></p>
+</li><li class="ref-item" data-text="keyword trigger sqs with auto scaling: scaling consumers on the backlog, and the queue as a write buffer &quot;database **can&#x27;t handle the spikes** in writes&quot;, &quot;**don&#x27;t lose** any requests&quot; → **sqs** as a buffer in front of the database.">
+  
+  <p>&quot;Database <strong>can&#x27;t handle the spikes</strong> in writes&quot;, &quot;<strong>don&#x27;t lose</strong> any requests&quot; → <strong>SQS</strong> as a buffer in front of the database.</p>
+  <p class="ref-src"><a href="../../../posts/sqs-auto-scaling/">Lesson 17.5: SQS with Auto Scaling: scaling consumers on the backlog, and the queue as a write buffer</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon sns: publish once, deliver to every subscriber &quot;**one message to many** receivers&quot;, &quot;**notify** multiple systems / people&quot;, &quot;**push**&quot;, &quot;send an email or sms when a **cloudwatch alarm** fires&quot; → **sns**. &quot;each subscriber should only receive **some** messages&quot; → **filter policy**.">
+  
+  <p>&quot;<strong>One message to many</strong> receivers&quot;, &quot;<strong>notify</strong> multiple systems / people&quot;, &quot;<strong>push</strong>&quot;, &quot;send an email or SMS when a <strong>CloudWatch alarm</strong> fires&quot; → <strong>SNS</strong>. &quot;Each subscriber should only receive <strong>some</strong> messages&quot; → <strong>filter policy</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-sns/">Lesson 17.6: Amazon SNS: publish once, deliver to every subscriber</a></p>
+</li><li class="ref-item" data-text="keyword trigger the sns + sqs fan-out pattern: one event, many durable, independent consumers &quot;send the same message to **multiple** services, which must process it **independently and reliably**&quot;, &quot;**no data loss**&quot;, &quot;add consumers later&quot; → **sns + sqs fan-out**.">
+  
+  <p>&quot;Send the same message to <strong>multiple</strong> services, which must process it <strong>independently and reliably</strong>&quot;, &quot;<strong>no data loss</strong>&quot;, &quot;add consumers later&quot; → <strong>SNS + SQS fan-out</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/sns-sqs-fan-out/">Lesson 17.7: The SNS + SQS fan-out pattern: one event, many durable, independent consumers</a></p>
+</li><li class="ref-item" data-text="keyword trigger kinesis data streams: real-time, ordered, replayable streams of data &quot;**real-time** ingestion of **streaming** data (clickstreams, iot telemetry, logs)&quot;, &quot;**multiple consumers** of the same data&quot;, &quot;**replay**&quot;, &quot;**ordering per key**&quot; → **kinesis data streams**.">
+  
+  <p>&quot;<strong>Real-time</strong> ingestion of <strong>streaming</strong> data (clickstreams, IoT telemetry, logs)&quot;, &quot;<strong>multiple consumers</strong> of the same data&quot;, &quot;<strong>replay</strong>&quot;, &quot;<strong>ordering per key</strong>&quot; → <strong>Kinesis Data Streams</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/kinesis-data-streams/">Lesson 17.8: Kinesis Data Streams: real-time, ordered, replayable streams of data</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon data firehose: load streaming data into s3, redshift, opensearch and more with no code &quot;**load / deliver** streaming data into **s3, redshift, opensearch, splunk**&quot;, &quot;**near real time**&quot;, &quot;**no code / fully managed**&quot;, &quot;convert to **parquet**&quot; → **amazon data firehose**. &quot;**real time**&quot;, &quot;**replay**&quot;, &quot;**custom** consumers&quot; → **kinesis data streams**.">
+  
+  <p>&quot;<strong>Load / deliver</strong> streaming data into <strong>S3, Redshift, OpenSearch, Splunk</strong>&quot;, &quot;<strong>near real time</strong>&quot;, &quot;<strong>no code / fully managed</strong>&quot;, &quot;convert to <strong>Parquet</strong>&quot; → <strong>Amazon Data Firehose</strong>. &quot;<strong>Real time</strong>&quot;, &quot;<strong>replay</strong>&quot;, &quot;<strong>custom</strong> consumers&quot; → <strong>Kinesis Data Streams</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-data-firehose/">Lesson 17.9: Amazon Data Firehose: load streaming data into S3, Redshift, OpenSearch and more with no code</a></p>
+</li><li class="ref-item" data-text="keyword trigger sqs vs sns vs kinesis (and eventbridge): choosing the right messaging service &quot;**decouple**, buffer, worker pool&quot; → sqs. &quot;**notify / fan out**&quot; → sns. &quot;**real-time streaming**, **replay**, clickstream, iot&quot; → kinesis data streams. &quot;**deliver** stream to **s3/redshift**&quot; → firehose. &quot;**event bus**, aws service events, **saas**, **schedule**&quot; → eventbridge.">
+  
+  <p>&quot;<strong>Decouple</strong>, buffer, worker pool&quot; → SQS. &quot;<strong>Notify / fan out</strong>&quot; → SNS. &quot;<strong>Real-time streaming</strong>, <strong>replay</strong>, clickstream, IoT&quot; → Kinesis Data Streams. &quot;<strong>Deliver</strong> stream to <strong>S3/Redshift</strong>&quot; → Firehose. &quot;<strong>Event bus</strong>, AWS service events, <strong>SaaS</strong>, <strong>schedule</strong>&quot; → EventBridge.</p>
+  <p class="ref-src"><a href="../../../posts/sqs-vs-sns-vs-kinesis/">Lesson 17.10: SQS vs SNS vs Kinesis (and EventBridge): choosing the right messaging service</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon mq: managed activemq and rabbitmq for apps that already speak broker protocols &quot;migrate an on-premises app using **activemq / rabbitmq**&quot;, &quot;**amqp, mqtt, stomp, openwire, jms**&quot;, &quot;**without changing the application code**&quot; → **amazon mq**.">
+  
+  <p>&quot;Migrate an on-premises app using <strong>ActiveMQ / RabbitMQ</strong>&quot;, &quot;<strong>AMQP, MQTT, STOMP, OpenWire, JMS</strong>&quot;, &quot;<strong>without changing the application code</strong>&quot; → <strong>Amazon MQ</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-mq/">Lesson 17.11: Amazon MQ: managed ActiveMQ and RabbitMQ for apps that already speak broker protocols</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s18">
+  <h2 id="ref-s18"><span class="sec-no">18</span> <span class="visually-hidden">High-performing domain. </span>Containers on AWS</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger amazon ecs: clusters, tasks and services on ec2 or fargate &quot;run containers **without managing servers / ec2 instances**&quot; → **ecs on fargate**. &quot;need control over the **underlying instances**&quot; → **ecs on ec2**.">
+  
+  <p>&quot;Run containers <strong>without managing servers / EC2 instances</strong>&quot; → <strong>ECS on Fargate</strong>. &quot;Need control over the <strong>underlying instances</strong>&quot; → <strong>ECS on EC2</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-ecs/">Lesson 18.2: Amazon ECS: clusters, tasks and services on EC2 or Fargate</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon ecs: clusters, tasks and services on ec2 or fargate &quot;each ecs service needs **different permissions** to aws services&quot; → **iam task roles**.">
+  
+  <p>&quot;Each ECS service needs <strong>different permissions</strong> to AWS services&quot; → <strong>IAM task roles</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-ecs/">Lesson 18.2: Amazon ECS: clusters, tasks and services on EC2 or Fargate</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon ecs: clusters, tasks and services on ec2 or fargate &quot;persistent **shared** storage for containers across azs (fargate)&quot; → **amazon efs**.">
+  
+  <p>&quot;Persistent <strong>shared</strong> storage for containers across AZs (Fargate)&quot; → <strong>Amazon EFS</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-ecs/">Lesson 18.2: Amazon ECS: clusters, tasks and services on EC2 or Fargate</a></p>
+</li><li class="ref-item" data-text="keyword trigger ecs scaling and architectures: service auto scaling, capacity providers, and event-driven tasks &quot;scale ecs tasks on cpu / requests&quot; → **service auto scaling** (target tracking). &quot;scale the **ec2 instances** of an ecs cluster automatically&quot; → **capacity provider** with an asg and **managed scaling**. &quot;cheapest for **interruptible** container work&quot; → **fargate spot**.">
+  
+  <p>&quot;Scale ECS tasks on CPU / requests&quot; → <strong>service auto scaling</strong> (target tracking). &quot;Scale the <strong>EC2 instances</strong> of an ECS cluster automatically&quot; → <strong>capacity provider</strong> with an ASG and <strong>managed scaling</strong>. &quot;Cheapest for <strong>interruptible</strong> container work&quot; → <strong>Fargate Spot</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ecs-scaling-architectures/">Lesson 18.3: ECS scaling and architectures: service auto scaling, capacity providers, and event-driven tasks</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon ecr: a private container registry with scanning, lifecycle rules and replication &quot;store **private** docker images on aws&quot; → **ecr**. &quot;scan container images for **vulnerabilities**&quot; → **ecr image scanning** (enhanced = **amazon inspector**). &quot;delete **old images** automatically&quot; → **ecr lifecycle policy**. &quot;images available in **another region** for dr&quot; → **ecr replication**.">
+  
+  <p>&quot;Store <strong>private</strong> Docker images on AWS&quot; → <strong>ECR</strong>. &quot;Scan container images for <strong>vulnerabilities</strong>&quot; → <strong>ECR image scanning</strong> (enhanced = <strong>Amazon Inspector</strong>). &quot;Delete <strong>old images</strong> automatically&quot; → <strong>ECR lifecycle policy</strong>. &quot;Images available in <strong>another Region</strong> for DR&quot; → <strong>ECR replication</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-ecr/">Lesson 18.4: Amazon ECR: a private container registry with scanning, lifecycle rules and replication</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon eks: managed kubernetes, node options and storage &quot;already uses **kubernetes**&quot;, &quot;**open-source** / **cloud-agnostic** container orchestration&quot;, &quot;migrate **kubernetes** workloads&quot; → **eks**. otherwise, for simple aws-native containers → **ecs**.">
+  
+  <p>&quot;Already uses <strong>Kubernetes</strong>&quot;, &quot;<strong>open-source</strong> / <strong>cloud-agnostic</strong> container orchestration&quot;, &quot;migrate <strong>Kubernetes</strong> workloads&quot; → <strong>EKS</strong>. Otherwise, for simple AWS-native containers → <strong>ECS</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-eks/">Lesson 18.5: Amazon EKS: managed Kubernetes, node options and storage</a></p>
+</li><li class="ref-item" data-text="keyword trigger ecs anywhere and eks anywhere: aws container tooling on your own servers &quot;run containers **on premises** using the **same ecs** apis/console&quot; → **ecs anywhere**. &quot;**kubernetes on premises**, managed the eks way, possibly **disconnected / air-gapped**&quot; → **eks anywhere**. &quot;**aws hardware** and services in **our data centre**&quot; → **outposts**.">
+  
+  <p>&quot;Run containers <strong>on premises</strong> using the <strong>same ECS</strong> APIs/console&quot; → <strong>ECS Anywhere</strong>. &quot;<strong>Kubernetes on premises</strong>, managed the EKS way, possibly <strong>disconnected / air-gapped</strong>&quot; → <strong>EKS Anywhere</strong>. &quot;<strong>AWS hardware</strong> and services in <strong>our data centre</strong>&quot; → <strong>Outposts</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ecs-anywhere-eks-anywhere/">Lesson 18.6: ECS Anywhere and EKS Anywhere: AWS container tooling on your own servers</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s19">
+  <h2 id="ref-s19"><span class="sec-no">19</span> <span class="visually-hidden">High-performing domain. </span>Serverless overview</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger serverless introduction: what &#x27;no servers&#x27; really means, and the aws serverless toolbox &quot;**no servers to manage**&quot;, &quot;**least operational overhead**&quot;, &quot;**scale to zero** / pay only when used&quot;, &quot;**unpredictable** or **spiky** traffic&quot; → a **serverless** design (lambda, api gateway, dynamodb, s3...).">
+  
+  <p>&quot;<strong>No servers to manage</strong>&quot;, &quot;<strong>least operational overhead</strong>&quot;, &quot;<strong>scale to zero</strong> / pay only when used&quot;, &quot;<strong>unpredictable</strong> or <strong>spiky</strong> traffic&quot; → a <strong>serverless</strong> design (Lambda, API Gateway, DynamoDB, S3...).</p>
+  <p class="ref-src"><a href="../../../posts/serverless-introduction/">Lesson 19.1: Serverless introduction: what &#x27;no servers&#x27; really means, and the AWS serverless toolbox</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws lambda: event-driven functions, how they&#x27;re invoked, and how they&#x27;re billed &quot;the function is **cpu-bound** and slow&quot; → increase **memory** (cpu grows with it). &quot;function needs to **read from s3**&quot; → permissions on the **execution role**.">
+  
+  <p>&quot;The function is <strong>CPU-bound</strong> and slow&quot; → increase <strong>memory</strong> (CPU grows with it). &quot;Function needs to <strong>read from S3</strong>&quot; → permissions on the <strong>execution role</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-lambda/">Lesson 19.2: AWS Lambda: event-driven functions, how they&#x27;re invoked, and how they&#x27;re billed</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws lambda: event-driven functions, how they&#x27;re invoked, and how they&#x27;re billed &quot;**run code when** a file lands in s3 / a message arrives / a schedule fires&quot;, &quot;**event-driven**&quot;, &quot;no servers&quot; → **lambda**. &quot;run a lambda function **every hour**&quot; → an **eventbridge** schedule.">
+  
+  <p>&quot;<strong>Run code when</strong> a file lands in S3 / a message arrives / a schedule fires&quot;, &quot;<strong>event-driven</strong>&quot;, &quot;no servers&quot; → <strong>Lambda</strong>. &quot;Run a Lambda function <strong>every hour</strong>&quot; → an <strong>EventBridge</strong> schedule.</p>
+  <p class="ref-src"><a href="../../../posts/aws-lambda/">Lesson 19.2: AWS Lambda: event-driven functions, how they&#x27;re invoked, and how they&#x27;re billed</a></p>
+</li><li class="ref-item" data-text="keyword trigger lambda limits: the numbers that decide whether lambda fits &quot;processing takes **20 / 30 / 60 minutes**&quot; → **not lambda** (fargate, batch, ec2, or step functions to chain shorter steps). &quot;function needs **more than 512 mb of temporary disk**&quot; → raise **ephemeral storage** (up to 10 gb) or use **efs**.">
+  
+  <p>&quot;Processing takes <strong>20 / 30 / 60 minutes</strong>&quot; → <strong>not Lambda</strong> (Fargate, Batch, EC2, or Step Functions to chain shorter steps). &quot;Function needs <strong>more than 512 MB of temporary disk</strong>&quot; → raise <strong>ephemeral storage</strong> (up to 10 GB) or use <strong>EFS</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/lambda-limits/">Lesson 19.3: Lambda limits: the numbers that decide whether Lambda fits</a></p>
+</li><li class="ref-item" data-text="keyword trigger lambda concurrency: throttling, reserved and provisioned concurrency, and cold starts &quot;one function **consumes all concurrency** and others are throttled&quot; → **reserved concurrency** (cap the busy one, reserve for the critical one). &quot;limit how hard lambda hits the **database**&quot; → **reserved concurrency** (and rds proxy, lesson 19.7).">
+  
+  <p>&quot;One function <strong>consumes all concurrency</strong> and others are throttled&quot; → <strong>reserved concurrency</strong> (cap the busy one, reserve for the critical one). &quot;Limit how hard Lambda hits the <strong>database</strong>&quot; → <strong>reserved concurrency</strong> (and RDS Proxy, lesson 19.7).</p>
+  <p class="ref-src"><a href="../../../posts/lambda-concurrency/">Lesson 19.4: Lambda concurrency: throttling, reserved and provisioned concurrency, and cold starts</a></p>
+</li><li class="ref-item" data-text="keyword trigger lambda concurrency: throttling, reserved and provisioned concurrency, and cold starts &quot;**latency-sensitive** api, **cold starts** are unacceptable&quot; → **provisioned concurrency** (or **snapstart** for java, python and .net, lesson 19.5).">
+  
+  <p>&quot;<strong>Latency-sensitive</strong> API, <strong>cold starts</strong> are unacceptable&quot; → <strong>provisioned concurrency</strong> (or <strong>SnapStart</strong> for Java, Python and .NET, lesson 19.5).</p>
+  <p class="ref-src"><a href="../../../posts/lambda-concurrency/">Lesson 19.4: Lambda concurrency: throttling, reserved and provisioned concurrency, and cold starts</a></p>
+</li><li class="ref-item" data-text="keyword trigger lambda snapstart: start from a snapshot instead of initializing from scratch &quot;**java** lambda functions have **long cold starts**, minimize cost&quot; → **snapstart**. &quot;**guaranteed no cold start**, any runtime&quot; → **provisioned concurrency**.">
+  
+  <p>&quot;<strong>Java</strong> Lambda functions have <strong>long cold starts</strong>, minimize cost&quot; → <strong>SnapStart</strong>. &quot;<strong>Guaranteed no cold start</strong>, any runtime&quot; → <strong>provisioned concurrency</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/lambda-snapstart/">Lesson 19.5: Lambda SnapStart: start from a snapshot instead of initializing from scratch</a></p>
+</li><li class="ref-item" data-text="keyword trigger lambda@edge and cloudfront functions: running code at the edge &quot;**lightweight**, high-volume header/url changes, redirects, cache-key normalization at the **edge**&quot; → **cloudfront functions**. &quot;edge logic needing **network calls**, the **origin** events, or longer processing&quot; → **lambda@edge**.">
+  
+  <p>&quot;<strong>Lightweight</strong>, high-volume header/URL changes, redirects, cache-key normalization at the <strong>edge</strong>&quot; → <strong>CloudFront Functions</strong>. &quot;Edge logic needing <strong>network calls</strong>, the <strong>origin</strong> events, or longer processing&quot; → <strong>Lambda@Edge</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/lambda-edge-cloudfront-functions/">Lesson 19.6: Lambda@Edge and CloudFront Functions: running code at the edge</a></p>
+</li><li class="ref-item" data-text="keyword trigger lambda in a vpc: reaching private resources, internet access, and rds proxy &quot;lambda must access **rds / elasticache in a private subnet**&quot; → configure the function **in the vpc** with security groups. &quot;vpc-attached lambda **can&#x27;t reach the internet**&quot; → **nat gateway** route from its private subnets.">
+  
+  <p>&quot;Lambda must access <strong>RDS / ElastiCache in a private subnet</strong>&quot; → configure the function <strong>in the VPC</strong> with security groups. &quot;VPC-attached Lambda <strong>can&#x27;t reach the internet</strong>&quot; → <strong>NAT gateway</strong> route from its private subnets.</p>
+  <p class="ref-src"><a href="../../../posts/lambda-in-a-vpc/">Lesson 19.7: Lambda in a VPC: reaching private resources, internet access, and RDS Proxy</a></p>
+</li><li class="ref-item" data-text="keyword trigger lambda in a vpc: reaching private resources, internet access, and rds proxy &quot;lambda functions **exhaust database connections**&quot;, &quot;**too many connections**&quot; errors during spikes → **rds proxy**.">
+  
+  <p>&quot;Lambda functions <strong>exhaust database connections</strong>&quot;, &quot;<strong>too many connections</strong>&quot; errors during spikes → <strong>RDS Proxy</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/lambda-in-a-vpc/">Lesson 19.7: Lambda in a VPC: reaching private resources, internet access, and RDS Proxy</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon dynamodb: serverless nosql, keys, capacity modes and consistency &quot;**serverless nosql**&quot;, &quot;**key-value**&quot;, &quot;**single-digit millisecond** at any scale&quot;, &quot;**flexible schema**&quot;, sessions, carts, gaming, iot metadata → **dynamodb**. &quot;**unpredictable** traffic, no capacity planning&quot; → **on-demand** mode. &quot;steady traffic, lowest cost&quot; → **provisioned** with **auto scaling**.">
+  
+  <p>&quot;<strong>Serverless NoSQL</strong>&quot;, &quot;<strong>key-value</strong>&quot;, &quot;<strong>single-digit millisecond</strong> at any scale&quot;, &quot;<strong>flexible schema</strong>&quot;, sessions, carts, gaming, IoT metadata → <strong>DynamoDB</strong>. &quot;<strong>Unpredictable</strong> traffic, no capacity planning&quot; → <strong>on-demand</strong> mode. &quot;Steady traffic, lowest cost&quot; → <strong>provisioned</strong> with <strong>auto scaling</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-dynamodb/">Lesson 19.8: Amazon DynamoDB: serverless NoSQL, keys, capacity modes and consistency</a></p>
+</li><li class="ref-item" data-text="keyword trigger dynamodb advanced features: dax, streams, global tables, ttl, backups and s3 export &quot;dynamodb reads need **microsecond** latency&quot;, &quot;**hot items** / read-heavy, minimal code changes&quot; → **dax**.">
+  
+  <p>&quot;DynamoDB reads need <strong>microsecond</strong> latency&quot;, &quot;<strong>hot items</strong> / read-heavy, minimal code changes&quot; → <strong>DAX</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/dynamodb-advanced-features/">Lesson 19.9: DynamoDB advanced features: DAX, Streams, Global Tables, TTL, backups and S3 export</a></p>
+</li><li class="ref-item" data-text="keyword trigger dynamodb advanced features: dax, streams, global tables, ttl, backups and s3 export &quot;**multi-region**, **active-active**, low-latency **reads and writes** worldwide on dynamodb&quot; → **global tables**.">
+  
+  <p>&quot;<strong>Multi-Region</strong>, <strong>active-active</strong>, low-latency <strong>reads and writes</strong> worldwide on DynamoDB&quot; → <strong>Global Tables</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/dynamodb-advanced-features/">Lesson 19.9: DynamoDB advanced features: DAX, Streams, Global Tables, TTL, backups and S3 export</a></p>
+</li><li class="ref-item" data-text="keyword trigger dynamodb advanced features: dax, streams, global tables, ttl, backups and s3 export &quot;analyze dynamodb data **without affecting** the table&#x27;s performance&quot; → **export to s3** + athena. &quot;**restore to the state 10 minutes ago**&quot; → **pitr**. &quot;delete items **after n days** automatically&quot; → **ttl**.">
+  
+  <p>&quot;Analyze DynamoDB data <strong>without affecting</strong> the table&#x27;s performance&quot; → <strong>export to S3</strong> + Athena. &quot;<strong>Restore to the state 10 minutes ago</strong>&quot; → <strong>PITR</strong>. &quot;Delete items <strong>after N days</strong> automatically&quot; → <strong>TTL</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/dynamodb-advanced-features/">Lesson 19.9: DynamoDB advanced features: DAX, Streams, Global Tables, TTL, backups and S3 export</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon api gateway: managed front doors for apis, with auth, throttling and caching &quot;expose lambda functions as a **rest/https api**&quot;, &quot;**throttle** clients&quot;, &quot;**api keys** and **quotas** for customers&quot;, &quot;**cache** api responses&quot; → **api gateway**. &quot;**real-time two-way**&quot; → **websocket api**. &quot;authenticate **app users**&quot; → **cognito user pool authorizer**; &quot;custom/third-party tokens&quot; → **lambda authorizer**; &quot;**aws principals**&quot; → **iam**.">
+  
+  <p>&quot;Expose Lambda functions as a <strong>REST/HTTPS API</strong>&quot;, &quot;<strong>throttle</strong> clients&quot;, &quot;<strong>API keys</strong> and <strong>quotas</strong> for customers&quot;, &quot;<strong>cache</strong> API responses&quot; → <strong>API Gateway</strong>. &quot;<strong>Real-time two-way</strong>&quot; → <strong>WebSocket API</strong>. &quot;Authenticate <strong>app users</strong>&quot; → <strong>Cognito user pool authorizer</strong>; &quot;custom/third-party tokens&quot; → <strong>Lambda authorizer</strong>; &quot;<strong>AWS principals</strong>&quot; → <strong>IAM</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-api-gateway/">Lesson 19.10: Amazon API Gateway: managed front doors for APIs, with auth, throttling and caching</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws step functions: visual workflows that orchestrate lambda and aws services &quot;**orchestrate** multiple lambda functions / aws services&quot;, &quot;**workflow** with **branches, parallel steps, retries**&quot;, &quot;**visual** workflow&quot;, &quot;**human approval** step&quot;, &quot;process **longer than 15 minutes** composed of steps&quot; → **step functions**. long-running → **standard**; high-volume, short → **express**.">
+  
+  <p>&quot;<strong>Orchestrate</strong> multiple Lambda functions / AWS services&quot;, &quot;<strong>workflow</strong> with <strong>branches, parallel steps, retries</strong>&quot;, &quot;<strong>visual</strong> workflow&quot;, &quot;<strong>human approval</strong> step&quot;, &quot;process <strong>longer than 15 minutes</strong> composed of steps&quot; → <strong>Step Functions</strong>. Long-running → <strong>Standard</strong>; high-volume, short → <strong>Express</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-step-functions/">Lesson 19.11: AWS Step Functions: visual workflows that orchestrate Lambda and AWS services</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon cognito: user pools for sign-in, identity pools for aws credentials &quot;**sign-up / sign-in** for web or mobile users&quot;, &quot;**social login**&quot;, &quot;user directory, **mfa**&quot;, &quot;protect an **api gateway** api or **alb** with user login&quot; → **cognito user pools**.">
+  
+  <p>&quot;<strong>Sign-up / sign-in</strong> for web or mobile users&quot;, &quot;<strong>social login</strong>&quot;, &quot;user directory, <strong>MFA</strong>&quot;, &quot;protect an <strong>API Gateway</strong> API or <strong>ALB</strong> with user login&quot; → <strong>Cognito user pools</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-cognito/">Lesson 19.12: Amazon Cognito: user pools for sign-in, identity pools for AWS credentials</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon cognito: user pools for sign-in, identity pools for aws credentials &quot;mobile/web users must access **s3 or dynamodb directly** with **temporary credentials**&quot;, &quot;**guest** access&quot;, &quot;each user can only access **their own** objects/items&quot; → **cognito identity pools** (with policy variables).">
+  
+  <p>&quot;Mobile/web users must access <strong>S3 or DynamoDB directly</strong> with <strong>temporary credentials</strong>&quot;, &quot;<strong>guest</strong> access&quot;, &quot;each user can only access <strong>their own</strong> objects/items&quot; → <strong>Cognito identity pools</strong> (with policy variables).</p>
+  <p class="ref-src"><a href="../../../posts/amazon-cognito/">Lesson 19.12: Amazon Cognito: user pools for sign-in, identity pools for AWS credentials</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s21">
+  <h2 id="ref-s21"><span class="sec-no">21</span> <span class="visually-hidden">High-performing domain. </span>Databases in AWS</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger dynamodb and the purpose-built databases &quot;**serverless nosql**, massive scale, single-digit ms, flexible schema, key-value&quot; → **dynamodb**. &quot;**global, active-active** writes in multiple regions&quot; → **dynamodb global tables**. &quot;dynamodb reads need **microsecond** latency&quot; → **dax**. &quot;react to item changes / event-driven from the table&quot; → **dynamodb streams + lambda**.">
+  
+  <p>&quot;<strong>Serverless NoSQL</strong>, massive scale, single-digit ms, flexible schema, key-value&quot; → <strong>DynamoDB</strong>. &quot;<strong>Global, active-active</strong> writes in multiple Regions&quot; → <strong>DynamoDB Global Tables</strong>. &quot;DynamoDB reads need <strong>microsecond</strong> latency&quot; → <strong>DAX</strong>. &quot;React to item changes / event-driven from the table&quot; → <strong>DynamoDB Streams + Lambda</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/dynamodb-and-purpose-built-databases/">Overview: DynamoDB and the purpose-built databases</a></p>
+</li><li class="ref-item" data-text="keyword trigger dynamodb and the purpose-built databases &quot;**reduce database read load / microsecond-ms reads for hot data**&quot;, &quot;**session store**&quot;, &quot;leaderboard&quot; → **elasticache**. &quot;need ha/persistence/advanced structures&quot; → **redis**; &quot;simple scalable cache&quot; → **memcached**. (for caching **dynamodb** specifically, prefer **dax**.)">
+  
+  <p>&quot;<strong>Reduce database read load / microsecond-ms reads for hot data</strong>&quot;, &quot;<strong>session store</strong>&quot;, &quot;leaderboard&quot; → <strong>ElastiCache</strong>. &quot;Need HA/persistence/advanced structures&quot; → <strong>Redis</strong>; &quot;simple scalable cache&quot; → <strong>Memcached</strong>. (For caching <strong>DynamoDB</strong> specifically, prefer <strong>DAX</strong>.)</p>
+  <p class="ref-src"><a href="../../../posts/dynamodb-and-purpose-built-databases/">Overview: DynamoDB and the purpose-built databases</a></p>
+</li><li class="ref-item" data-text="keyword trigger dynamodb and the purpose-built databases &quot;**data warehouse**, complex analytical queries / bi over big structured data&quot; → **redshift**. &quot;query data **in s3 with sql, serverless, pay per query**&quot; → **athena**. &quot;**highly connected / relationships** (social graph, fraud rings)&quot; → **neptune**. &quot;**full-text search / log analytics**&quot; → **opensearch**.">
+  
+  <p>&quot;<strong>Data warehouse</strong>, complex analytical queries / BI over big structured data&quot; → <strong>Redshift</strong>. &quot;Query data <strong>in S3 with SQL, serverless, pay per query</strong>&quot; → <strong>Athena</strong>. &quot;<strong>Highly connected / relationships</strong> (social graph, fraud rings)&quot; → <strong>Neptune</strong>. &quot;<strong>Full-text search / log analytics</strong>&quot; → <strong>OpenSearch</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/dynamodb-and-purpose-built-databases/">Overview: DynamoDB and the purpose-built databases</a></p>
+</li></ol>
+</section><section class="ref-sec d-sec" aria-labelledby="ref-s26">
+  <h2 id="ref-s26"><span class="sec-no">26</span> <span class="visually-hidden">Secure domain. </span>Security and encryption</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger encryption and kms: protecting data at rest and in transit &quot;need **control over the encryption keys**, custom key policies, **audit** who used them, manage **rotation**&quot; → **customer-managed kms key**. &quot;just encrypt at rest with least effort&quot; → **aws-managed key** (default sse). &quot;auto-provision and **renew tls certificates**&quot; → **acm**.">
+  
+  <p>&quot;Need <strong>control over the encryption keys</strong>, custom key policies, <strong>audit</strong> who used them, manage <strong>rotation</strong>&quot; → <strong>customer-managed KMS key</strong>. &quot;Just encrypt at rest with least effort&quot; → <strong>AWS-managed key</strong> (default SSE). &quot;Auto-provision and <strong>renew TLS certificates</strong>&quot; → <strong>ACM</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/encryption-and-kms/">Overview: Encryption and KMS: protecting data at rest and in transit</a></p>
+</li><li class="ref-item" data-text="keyword trigger encryption and kms: protecting data at rest and in transit &quot;**dedicated hardware**, single-tenant, **full custody**, fips 140-2 level 3, aws must not access keys&quot; → **cloudhsm**. otherwise, **kms** is the default managed answer.">
+  
+  <p>&quot;<strong>Dedicated hardware</strong>, single-tenant, <strong>full custody</strong>, FIPS 140-2 Level 3, AWS must not access keys&quot; → <strong>CloudHSM</strong>. Otherwise, <strong>KMS</strong> is the default managed answer.</p>
+  <p class="ref-src"><a href="../../../posts/encryption-and-kms/">Overview: Encryption and KMS: protecting data at rest and in transit</a></p>
+</li><li class="ref-item" data-text="keyword trigger security services: waf, shield, guardduty and the protection toolkit &quot;block **sql injection / xss / common web exploits**&quot;, &quot;filter or **rate-limit http requests** by ip/pattern/country at the application layer&quot; → **aws waf**.">
+  
+  <p>&quot;Block <strong>SQL injection / XSS / common web exploits</strong>&quot;, &quot;filter or <strong>rate-limit HTTP requests</strong> by IP/pattern/country at the application layer&quot; → <strong>AWS WAF</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/security-services/">Overview: Security services: WAF, Shield, GuardDuty and the protection toolkit</a></p>
+</li><li class="ref-item" data-text="keyword trigger security services: waf, shield, guardduty and the protection toolkit &quot;protect against **ddos**&quot; → **shield** (advanced for enhanced/managed ddos protection). waf is for application-layer request filtering; shield is for volumetric/ddos defence — they&#x27;re often used together at the edge.">
+  
+  <p>&quot;Protect against <strong>DDoS</strong>&quot; → <strong>Shield</strong> (Advanced for enhanced/managed DDoS protection). WAF is for application-layer request filtering; Shield is for volumetric/DDoS defence — they&#x27;re often used together at the edge.</p>
+  <p class="ref-src"><a href="../../../posts/security-services/">Overview: Security services: WAF, Shield, GuardDuty and the protection toolkit</a></p>
+</li><li class="ref-item" data-text="keyword trigger security services: waf, shield, guardduty and the protection toolkit &quot;**detect threats / unusual activity / compromised instances** automatically from logs&quot; → **guardduty**. &quot;**scan for software vulnerabilities / cves**&quot; → **inspector**. &quot;**find pii / sensitive data in s3**&quot; → **macie**.">
+  
+  <p>&quot;<strong>Detect threats / unusual activity / compromised instances</strong> automatically from logs&quot; → <strong>GuardDuty</strong>. &quot;<strong>Scan for software vulnerabilities / CVEs</strong>&quot; → <strong>Inspector</strong>. &quot;<strong>Find PII / sensitive data in S3</strong>&quot; → <strong>Macie</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/security-services/">Overview: Security services: WAF, Shield, GuardDuty and the protection toolkit</a></p>
+</li><li class="ref-item" data-text="keyword trigger security services: waf, shield, guardduty and the protection toolkit &quot;**who made this api call / account activity audit / forensics**&quot; → **cloudtrail**. &quot;**metrics, alarms, dashboards, logs, performance**&quot; → **cloudwatch**. &quot;**track configuration changes / assess compliance** of resources&quot; → **aws config**.">
+  
+  <p>&quot;<strong>Who made this API call / account activity audit / forensics</strong>&quot; → <strong>CloudTrail</strong>. &quot;<strong>Metrics, alarms, dashboards, logs, performance</strong>&quot; → <strong>CloudWatch</strong>. &quot;<strong>Track configuration changes / assess compliance</strong> of resources&quot; → <strong>AWS Config</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/security-services/">Overview: Security services: WAF, Shield, GuardDuty and the protection toolkit</a></p>
+</li><li class="ref-item" data-text="keyword trigger security services: waf, shield, guardduty and the protection toolkit &quot;**restrict what an entire account / ou can do**, guardrails across accounts&quot; → **scps in aws organizations**. &quot;**single pane** of security findings across services&quot; → **security hub**.">
+  
+  <p>&quot;<strong>Restrict what an entire account / OU can do</strong>, guardrails across accounts&quot; → <strong>SCPs in AWS Organizations</strong>. &quot;<strong>Single pane</strong> of security findings across services&quot; → <strong>Security Hub</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/security-services/">Overview: Security services: WAF, Shield, GuardDuty and the protection toolkit</a></p>
+</li><li class="ref-item" data-text="check the direction first reading a guardduty finding from its name alone for ec2 findings, look at `resourcerole` in the finding json. `target` means your instance is being attacked. `actor` means your instance is doing the attacking, which usually means it&#x27;s already compromised. the same `sshbruteforce` name covers both, and they&#x27;re very different incidents.">
+  <p class="ref-title">Check the direction first</p>
+  <p>For EC2 findings, look at <code>resourceRole</code> in the finding JSON. <code>TARGET</code> means your instance is being attacked. <code>ACTOR</code> means your instance is doing the attacking, which usually means it&#x27;s already compromised. The same <code>SSHBruteForce</code> name covers both, and they&#x27;re very different incidents.</p>
+  <p class="ref-src"><a href="../../../posts/guardduty-finding-types/">Overview: Reading a GuardDuty finding from its name alone</a></p>
+</li></ol>
+</section><section class="ref-sec d-sec" aria-labelledby="ref-s27">
+  <h2 id="ref-s27"><span class="sec-no">27</span> <span class="visually-hidden">Secure domain. </span>Networking: VPC</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger vpc networking: subnets, routes and the path a packet takes &quot;instances in a private subnet must download updates but must **not** be reachable from the internet&quot; → **nat gateway** in a public subnet, routed from the private subnet. for ipv6, the equivalent outbound-only device is the **egress-only internet gateway**.">
+  
+  <p>&quot;Instances in a private subnet must download updates but must <strong>not</strong> be reachable from the internet&quot; → <strong>NAT gateway</strong> in a public subnet, routed from the private subnet. For IPv6, the equivalent outbound-only device is the <strong>egress-only internet gateway</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-networking-fundamentals/">Overview: VPC networking: subnets, routes and the path a packet takes</a></p>
+</li><li class="ref-item" data-text="keyword trigger vpc networking: subnets, routes and the path a packet takes &quot;**block** a specific malicious ip range&quot; → **network acl** (security groups can&#x27;t deny). &quot;allow only the web tier to reach the database&quot; → **security group referencing the web tier&#x27;s sg**.">
+  
+  <p>&quot;<strong>Block</strong> a specific malicious IP range&quot; → <strong>network ACL</strong> (security groups can&#x27;t deny). &quot;Allow only the web tier to reach the database&quot; → <strong>security group referencing the web tier&#x27;s SG</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-networking-fundamentals/">Overview: VPC networking: subnets, routes and the path a packet takes</a></p>
+</li><li class="ref-item" data-text="keyword trigger vpc networking: subnets, routes and the path a packet takes &quot;private instances must reach **s3 or dynamodb** without traversing the internet, at the lowest cost&quot; → **gateway vpc endpoint**. it also removes nat data-processing charges for that traffic, which makes it a cost answer as well.">
+  
+  <p>&quot;Private instances must reach <strong>S3 or DynamoDB</strong> without traversing the internet, at the lowest cost&quot; → <strong>gateway VPC endpoint</strong>. It also removes NAT data-processing charges for that traffic, which makes it a cost answer as well.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-networking-fundamentals/">Overview: VPC networking: subnets, routes and the path a packet takes</a></p>
+</li><li class="ref-item" data-text="keyword trigger connecting networks: peering, transit gateway, vpn and direct connect &quot;connect **two** vpcs simply and cheaply&quot; → **vpc peering**. &quot;connect **many** vpcs and on-prem, centrally managed, transitive routing&quot; → **transit gateway**.">
+  
+  <p>&quot;Connect <strong>two</strong> VPCs simply and cheaply&quot; → <strong>VPC peering</strong>. &quot;Connect <strong>many</strong> VPCs and on-prem, centrally managed, transitive routing&quot; → <strong>Transit Gateway</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/connecting-networks/">Overview: Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></p>
+</li><li class="ref-item" data-text="keyword trigger connecting networks: peering, transit gateway, vpn and direct connect &quot;**consistent, high throughput, low latency** to on-prem / hybrid for the long term&quot; → **direct connect**. &quot;**quick, cheap, encrypted** connection&quot; or &quot;**temporary / backup** link&quot; → **site-to-site vpn**. &quot;need private bandwidth **and** encryption&quot; → **direct connect with a vpn on top**.">
+  
+  <p>&quot;<strong>Consistent, high throughput, low latency</strong> to on-prem / hybrid for the long term&quot; → <strong>Direct Connect</strong>. &quot;<strong>Quick, cheap, encrypted</strong> connection&quot; or &quot;<strong>temporary / backup</strong> link&quot; → <strong>Site-to-Site VPN</strong>. &quot;Need private bandwidth <strong>and</strong> encryption&quot; → <strong>Direct Connect with a VPN on top</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/connecting-networks/">Overview: Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></p>
+</li><li class="ref-item" data-text="keyword trigger connecting networks: peering, transit gateway, vpn and direct connect &quot;expose **one application/service** to other vpcs or customers **without** peering whole networks or managing routes, and without cidr overlap concerns&quot; → **privatelink / interface endpoint**.">
+  
+  <p>&quot;Expose <strong>one application/service</strong> to other VPCs or customers <strong>without</strong> peering whole networks or managing routes, and without CIDR overlap concerns&quot; → <strong>PrivateLink / interface endpoint</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/connecting-networks/">Overview: Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s28">
+  <h2 id="ref-s28"><span class="sec-no">28</span> <span class="visually-hidden">Resilient domain. </span>Disaster recovery and migrations</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger disaster recovery: rpo, rto and the four strategies &quot;**lowest cost**, can tolerate **hours** of downtime&quot; → **backup &amp; restore**. &quot;keep only the **database replicated**, everything else off, start on failover&quot; → **pilot light**. &quot;**scaled-down running** copy, recover in **minutes**&quot; → **warm standby**. &quot;**near-zero downtime/data loss**, serve from **both regions**, cost no object&quot; → **multi-site active-active**.">
+  
+  <p>&quot;<strong>Lowest cost</strong>, can tolerate <strong>hours</strong> of downtime&quot; → <strong>Backup &amp; Restore</strong>. &quot;Keep only the <strong>database replicated</strong>, everything else off, start on failover&quot; → <strong>Pilot Light</strong>. &quot;<strong>Scaled-down running</strong> copy, recover in <strong>minutes</strong>&quot; → <strong>Warm Standby</strong>. &quot;<strong>Near-zero downtime/data loss</strong>, serve from <strong>both Regions</strong>, cost no object&quot; → <strong>Multi-site active-active</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/disaster-recovery-strategies/">Overview: Disaster recovery: RPO, RTO and the four strategies</a></p>
+</li></ol>
+</section><section class="ref-sec d-cost" aria-labelledby="ref-s30">
+  <h2 id="ref-s30"><span class="sec-no">30</span> <span class="visually-hidden">Cost-optimized domain. </span>Other services</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger cost optimization: pricing models and the cheapest right answer &quot;**steady, predictable, 24/7** usage for a year+ → cheapest&quot; → **savings plans** (or **ris**). &quot;**fault-tolerant / flexible / interruptible / batch**, maximum discount&quot; → **spot**. &quot;**short-term / unpredictable / can&#x27;t commit**&quot; → **on-demand**. &quot;**bring-your-own licensing** bound to hardware&quot; → **dedicated hosts**.">
+  
+  <p>&quot;<strong>Steady, predictable, 24/7</strong> usage for a year+ → cheapest&quot; → <strong>Savings Plans</strong> (or <strong>RIs</strong>). &quot;<strong>Fault-tolerant / flexible / interruptible / batch</strong>, maximum discount&quot; → <strong>Spot</strong>. &quot;<strong>Short-term / unpredictable / can&#x27;t commit</strong>&quot; → <strong>On-Demand</strong>. &quot;<strong>Bring-your-own licensing</strong> bound to hardware&quot; → <strong>Dedicated Hosts</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cost-optimization/">Overview: Cost optimization: pricing models and the cheapest right answer</a></p>
+</li><li class="ref-item" data-text="keyword trigger cost optimization: pricing models and the cheapest right answer &quot;high **nat gateway / data-transfer** bill for s3 or dynamodb from private subnets&quot; → **gateway vpc endpoint** (free, bypasses nat). &quot;high egress serving content globally&quot; → **cloudfront**.">
+  
+  <p>&quot;High <strong>NAT gateway / data-transfer</strong> bill for S3 or DynamoDB from private subnets&quot; → <strong>gateway VPC endpoint</strong> (free, bypasses NAT). &quot;High egress serving content globally&quot; → <strong>CloudFront</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cost-optimization/">Overview: Cost optimization: pricing models and the cheapest right answer</a></p>
+</li><li class="ref-item" data-text="keyword trigger cost optimization: pricing models and the cheapest right answer &quot;**alert when spend exceeds** a threshold&quot; → **aws budgets**. &quot;**analyse / visualise** cost trends&quot; → **cost explorer**. &quot;**right-size** over-provisioned resources&quot; → **compute optimizer / trusted advisor**.">
+  
+  <p>&quot;<strong>Alert when spend exceeds</strong> a threshold&quot; → <strong>AWS Budgets</strong>. &quot;<strong>Analyse / visualise</strong> cost trends&quot; → <strong>Cost Explorer</strong>. &quot;<strong>Right-size</strong> over-provisioned resources&quot; → <strong>Compute Optimizer / Trusted Advisor</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cost-optimization/">Overview: Cost optimization: pricing models and the cheapest right answer</a></p>
+</li></ol>
+</section>
+  <p class="ref-none" hidden>Nothing matches that search.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
+  <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
+</footer>
+<script src="../../../assets/site.js?v=2e749f36" defer></script>
+</body>
+</html>

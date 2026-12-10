@@ -476,6 +476,29 @@ a.cc-title:hover { color: var(--link); }
 .cc-meta { margin: 0; font-size: .9rem; color: var(--muted); }
 .cc-practice { border-style: dashed; }
 
+/* cheat sheet and traps */
+.ref { max-width: 50rem; }
+.ref [hidden] { display: none !important; }
+.ref-controls { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: 1.5rem 0 1rem;
+  position: sticky; top: 0; z-index: 2; background: var(--paper); padding: .6rem 0; }
+.ref-controls label { font-weight: 600; }
+.ref-q { font: inherit; flex: 1 1 18rem; padding: .45rem .7rem; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--panel); color: var(--ink); }
+.ref-count { margin: 0; color: var(--muted); font-size: .92rem; }
+.ref-sec { margin: 2rem 0 0; }
+.ref-sec h2 { font-size: 1.2rem; display: flex; gap: .6rem; align-items: baseline; border-bottom: 2px solid var(--d, var(--rule));
+  padding-bottom: .35rem; margin: 0 0 .8rem; }
+.ref-sec h2 .sec-no { color: var(--d, var(--muted)); font-variant-numeric: tabular-nums; }
+.ref-list { list-style: none; margin: 0; padding: 0; }
+.ref-item { border-left: 3px solid var(--d, var(--rule)); background: var(--panel); border-radius: 0 6px 6px 0;
+  padding: .7rem 1rem; margin: 0 0 .7rem; }
+.ref-item p, .ref-item ul { margin: 0 0 .4rem; line-height: 1.55; }
+.ref-item ul { padding-left: 1.2rem; }
+.ref-title { font-weight: 700; }
+.ref-src { font-size: .85rem; color: var(--muted); margin: .3rem 0 0 !important; }
+.ref-none { color: var(--muted); }
+@media print { .ref-controls { display: none; } .ref-item { break-inside: avoid; } }
+
 /* practice questions */
 .quiz { max-width: 46rem; }
 .quiz [hidden] { display: none !important; }

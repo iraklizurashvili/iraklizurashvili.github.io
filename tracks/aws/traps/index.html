@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
+<meta name="description" content="93 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="author" content="Irakli Zurashvili">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03)">
+<meta property="og:description" content="93 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Irakli Zurashvili">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://iraklizurashvili.github.io/tracks/aws/traps/"><meta property="og:url" content="https://iraklizurashvili.github.io/tracks/aws/traps/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../../../assets/style.css?v=2e749f36">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../../feed.xml">
+
+</head>
+<body class="page-track">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="../../../">Irakli Zurashvili</a>
+  <nav aria-label="Site">
+    <a href="../../../">Notes</a>
+    <a href="../../../about/">About</a>
+    <a href="../../../feed.xml">RSS</a>
+  </nav>
+</header>
+<main id="main">
+
+<header class="post-head course-head">
+  <div class="post-head-inner">
+    <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Exam traps</p>
+    <h1>Exam traps</h1>
+    <p class="summary">Every trap and common mix-up called out in the lessons, in one place: the wrong answers that look right. Worth a read the night before the exam.</p>
+    <p class="course-facts">93 entries from 20 sections &middot; also see the
+      <a href="../cheatsheet/">keyword cheat sheet</a> and the <a href="../practice/">practice questions</a></p>
+  </div>
+</header>
+<section class="capture ref" data-ref aria-label="Exam traps">
+  <div class="ref-controls">
+    <label for="ref-q">Search</label>
+    <input id="ref-q" class="ref-q" type="search" placeholder="e.g. NAT gateway, cold start, 15 minutes" autocomplete="off">
+    <p class="ref-count" aria-live="polite"></p>
+  </div>
+  <section class="ref-sec d-res" aria-labelledby="ref-s3">
+  <h2 id="ref-s3"><span class="sec-no">3</span> <span class="visually-hidden">Resilient domain. </span>Getting started with AWS</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="read the verb multi-az vs multi-region: the question the exam asks ten ways &quot;our database **can&#x27;t go down**&quot; → **multi-az**. &quot;our database is **slow under read load** / reporting is hammering it&quot; → **read replicas**. same service, opposite answers. a cross-region read replica also doubles as a dr building block — note that when both ideas appear.">
+  <p class="ref-title">Read the verb</p>
+  <p>&quot;Our database <strong>can&#x27;t go down</strong>&quot; → <strong>Multi-AZ</strong>. &quot;Our database is <strong>slow under read load</strong> / reporting is hammering it&quot; → <strong>read replicas</strong>. Same service, opposite answers. A cross-Region read replica also doubles as a DR building block — note that when both ideas appear.</p>
+  <p class="ref-src"><a href="../../../posts/multi-az-vs-multi-region/">Overview: Multi-AZ vs multi-Region: the question the exam asks ten ways</a></p>
+</li></ol>
+</section><section class="ref-sec d-cost" aria-labelledby="ref-s5">
+  <h2 id="ref-s5"><span class="sec-no">5</span> <span class="visually-hidden">Cost-optimized domain. </span>EC2 fundamentals</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap ec2 instance types: reading the names and matching families to workloads &quot;the application is fine for weeks then becomes slow every time it runs a long job on a t instance.&quot; it exhausted its **cpu credits** and was throttled. move the sustained load to a fixed-performance family (m or c), or switch the t instance to **unlimited** mode.">
+  
+  <p>&quot;The application is fine for weeks then becomes slow every time it runs a long job on a T instance.&quot; It exhausted its <strong>CPU credits</strong> and was throttled. Move the sustained load to a fixed-performance family (M or C), or switch the T instance to <strong>unlimited</strong> mode.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-instance-types-and-families/">Lesson 5.2: EC2 instance types: reading the names and matching families to workloads</a></p>
+</li><li class="ref-item" data-text="never leave ssh or rdp open to the world security groups: the instance firewall, and the ports you must know allowing **port 22 or 3389 from `0.0.0.0/0`** is a top finding in every security review. restrict the source to your own ip or a bastion, or better, use **session manager** (lesson 5.4) and open no inbound ports at all.">
+  <p class="ref-title">Never leave SSH or RDP open to the world</p>
+  <p>Allowing <strong>port 22 or 3389 from <code>0.0.0.0/0</code></strong> is a top finding in every security review. Restrict the source to your own IP or a bastion, or better, use <strong>Session Manager</strong> (lesson 5.4) and open no inbound ports at all.</p>
+  <p class="ref-src"><a href="../../../posts/security-groups-and-ports/">Lesson 5.3: Security groups: the instance firewall, and the ports you must know</a></p>
+</li><li class="ref-item" data-text="the timeout reasoning chain getting into an instance: ssh, ec2 instance connect and session manager if ssh **times out**, check in order: (1) security group allows **22** from your address, (2) the subnet has a route to an **internet gateway**, (3) the instance has a **public ip**, (4) the **network acl** allows it, (5) any host firewall. a timeout is **never** a key problem. key problems fail *after* the connection is made, with &quot;permission denied&quot;.">
+  <p class="ref-title">The timeout reasoning chain</p>
+  <p>If SSH <strong>times out</strong>, check in order: (1) security group allows <strong>22</strong> from your address, (2) the subnet has a route to an <strong>internet gateway</strong>, (3) the instance has a <strong>public IP</strong>, (4) the <strong>network ACL</strong> allows it, (5) any host firewall. A timeout is <strong>never</strong> a key problem. Key problems fail *after* the connection is made, with &quot;permission denied&quot;.</p>
+  <p class="ref-src"><a href="../../../posts/ssh-instance-connect-and-troubleshooting/">Lesson 5.4: Getting into an instance: SSH, EC2 Instance Connect and Session Manager</a></p>
+</li><li class="ref-item" data-text="the distinction exam writers love ec2 purchasing options: on-demand, reserved, savings plans, dedicated and capacity reservations **reserved instances / savings plans = a discount, no guarantee of capacity** (except zonal ris). **capacity reservation = a guarantee of capacity, no discount.** a scenario that says &quot;must be able to launch 20 instances in a specific az at any time&quot; wants a **capacity reservation**.">
+  <p class="ref-title">The distinction exam writers love</p>
+  <p><strong>Reserved Instances / Savings Plans = a discount, no guarantee of capacity</strong> (except zonal RIs). <strong>Capacity Reservation = a guarantee of capacity, no discount.</strong> A scenario that says &quot;must be able to launch 20 instances in a specific AZ at any time&quot; wants a <strong>Capacity Reservation</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-purchasing-options/">Lesson 5.6: EC2 purchasing options: On-Demand, Reserved, Savings Plans, Dedicated and Capacity Reservations</a></p>
+</li><li class="ref-item" data-text="spot blocks are gone spot instances and spot fleets: cheap compute you can lose the old feature &quot;spot block&quot; (a spot instance guaranteed for 1–6 hours) was **discontinued**. if a question or old note offers it as a way to avoid interruption, it is no longer the answer. a **capacity reservation** or **on-demand** is.">
+  <p class="ref-title">Spot Blocks are gone</p>
+  <p>The old feature &quot;Spot Block&quot; (a Spot instance guaranteed for 1–6 hours) was <strong>discontinued</strong>. If a question or old note offers it as a way to avoid interruption, it is no longer the answer. A <strong>Capacity Reservation</strong> or <strong>On-Demand</strong> is.</p>
+  <p class="ref-src"><a href="../../../posts/spot-instances-and-fleets/">Lesson 5.7: Spot Instances and Spot Fleets: cheap compute you can lose</a></p>
+</li><li class="ref-item" data-text="the cancel-then-terminate rule spot instances and spot fleets: cheap compute you can lose to **stop** spot instances from a **persistent** request you must **cancel the request first**, **then** terminate the instances. if you only terminate the instance, the **still-open persistent request will launch a new one**. this is a classic trap: &quot;a terminated spot instance keeps coming back&quot;. (one-time requests close themselves; cancelling an open request does **not** terminate instances already launched.)">
+  <p class="ref-title">The cancel-then-terminate rule</p>
+  <p>To <strong>stop</strong> Spot instances from a <strong>persistent</strong> request you must <strong>cancel the request first</strong>, <strong>then</strong> terminate the instances. If you only terminate the instance, the <strong>still-open persistent request will launch a new one</strong>. This is a classic trap: &quot;a terminated Spot instance keeps coming back&quot;. (One-time requests close themselves; cancelling an open request does <strong>not</strong> terminate instances already launched.)</p>
+  <p class="ref-src"><a href="../../../posts/spot-instances-and-fleets/">Lesson 5.7: Spot Instances and Spot Fleets: cheap compute you can lose</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s6">
+  <h2 id="ref-s6"><span class="sec-no">6</span> <span class="visually-hidden">High-performing domain. </span>EC2 at Solutions Architect level</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap private, public and elastic ip addresses &quot;an application must keep the same address even if the instance fails and is replaced.&quot; a single elastic ip remapped by script is a possible answer, but if a **load balancer or dns** option exists, that is nearly always preferred. read the options before reaching for an eip.">
+  
+  <p>&quot;An application must keep the same address even if the instance fails and is replaced.&quot; A single Elastic IP remapped by script is a possible answer, but if a <strong>load balancer or DNS</strong> option exists, that is nearly always preferred. Read the options before reaching for an EIP.</p>
+  <p class="ref-src"><a href="../../../posts/private-public-and-elastic-ips/">Lesson 6.1: Private, public and Elastic IP addresses</a></p>
+</li><li class="ref-item" data-text="exam traps ec2 hibernate: saving memory to disk to resume fast - &quot;enable hibernation on a **running** instance that was launched without it&quot;: **not possible**; it must be enabled at launch. - &quot;the root volume is **unencrypted**&quot;: hibernation will **fail**; encryption is mandatory. - &quot;hibernate for **90 days**&quot;: over the **60-day** maximum.">
+  
+  <ul><li>&quot;Enable hibernation on a <strong>running</strong> instance that was launched without it&quot;: <strong>not possible</strong>; it must be enabled at launch.</li><li>&quot;The root volume is <strong>unencrypted</strong>&quot;: hibernation will <strong>fail</strong>; encryption is mandatory.</li><li>&quot;Hibernate for <strong>90 days</strong>&quot;: over the <strong>60-day</strong> maximum.</li></ul>
+  <p class="ref-src"><a href="../../../posts/ec2-hibernate/">Lesson 6.4: EC2 Hibernate: saving memory to disk to resume fast</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s7">
+  <h2 id="ref-s7"><span class="sec-no">7</span> <span class="visually-hidden">High-performing domain. </span>EC2 instance storage</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="the az trap ebs volumes: network drives for ec2 &quot;attach this volume to an instance in a **different az**&quot;: **impossible**. to move data across azs you take a **snapshot** (lesson 7.2), restore it as a **new volume in the target az**, then attach it. snapshots are regional, volumes are not.">
+  <p class="ref-title">The AZ trap</p>
+  <p>&quot;Attach this volume to an instance in a <strong>different AZ</strong>&quot;: <strong>impossible</strong>. To move data across AZs you take a <strong>snapshot</strong> (lesson 7.2), restore it as a <strong>new volume in the target AZ</strong>, then attach it. Snapshots are Regional, volumes are not.</p>
+  <p class="ref-src"><a href="../../../posts/ebs-volumes/">Lesson 7.1: EBS volumes: network drives for EC2</a></p>
+</li><li class="ref-item" data-text="never bake secrets into an ami amis: building, copying and sharing machine images credentials, private keys and tokens left on the disk travel with every copy and every launch, and anyone you share the ami with gets them. use **iam roles** (lesson 5.5), **secrets manager**, or **parameter store** at runtime instead.">
+  <p class="ref-title">Never bake secrets into an AMI</p>
+  <p>Credentials, private keys and tokens left on the disk travel with every copy and every launch, and anyone you share the AMI with gets them. Use <strong>IAM roles</strong> (lesson 5.5), <strong>Secrets Manager</strong>, or <strong>Parameter Store</strong> at runtime instead.</p>
+  <p class="ref-src"><a href="../../../posts/amis/">Lesson 7.3: AMIs: building, copying and sharing machine images</a></p>
+</li><li class="ref-item" data-text="backups are your job instance store: very fast, very temporary local disks aws does not back up instance store, and you cannot snapshot it. if it holds anything valuable, copy it to **s3** or **ebs** yourself or **replicate** it across nodes. answers like &quot;snapshot the instance store volume&quot; are always wrong.">
+  <p class="ref-title">Backups are your job</p>
+  <p>AWS does not back up instance store, and you cannot snapshot it. If it holds anything valuable, copy it to <strong>S3</strong> or <strong>EBS</strong> yourself or <strong>replicate</strong> it across nodes. Answers like &quot;snapshot the instance store volume&quot; are always wrong.</p>
+  <p class="ref-src"><a href="../../../posts/instance-store/">Lesson 7.4: Instance Store: very fast, very temporary local disks</a></p>
+</li><li class="ref-item" data-text="common wrong answers ebs volume types: gp2/gp3, io1/io2, st1 and sc1 - choosing **io2** when **gp3** already meets the iops: costs more for nothing. - choosing **st1/sc1** for a **boot volume** or a **random-io database**: unsupported or slow. - believing **gp2 performance can be set independently of size**: that is **gp3**.">
+  <p class="ref-title">Common wrong answers</p>
+  <ul><li>Choosing <strong>io2</strong> when <strong>gp3</strong> already meets the IOPS: costs more for nothing.</li><li>Choosing <strong>st1/sc1</strong> for a <strong>boot volume</strong> or a <strong>random-IO database</strong>: unsupported or slow.</li><li>Believing <strong>gp2 performance can be set independently of size</strong>: that is <strong>gp3</strong>.</li></ul>
+  <p class="ref-src"><a href="../../../posts/ebs-volume-types/">Lesson 7.5: EBS volume types: gp2/gp3, io1/io2, st1 and sc1</a></p>
+</li><li class="ref-item" data-text="a regular file system will corrupt the data ebs multi-attach: one io1/io2 volume on many instances xfs, ext4 or ntfs assume **one** machine controls the disk. if two instances mount such a file system on the same volume at once, they overwrite each other&#x27;s metadata and **corrupt** it. multi-attach needs a **cluster-aware file system** or an application that arbitrates access (for example a clustered database that uses raw block access). multi-attach gives you the **block device**, not coordination.">
+  <p class="ref-title">A regular file system will corrupt the data</p>
+  <p>XFS, ext4 or NTFS assume <strong>one</strong> machine controls the disk. If two instances mount such a file system on the same volume at once, they overwrite each other&#x27;s metadata and <strong>corrupt</strong> it. Multi-Attach needs a <strong>cluster-aware file system</strong> or an application that arbitrates access (for example a clustered database that uses raw block access). Multi-Attach gives you the <strong>block device</strong>, not coordination.</p>
+  <p class="ref-src"><a href="../../../posts/ebs-multi-attach/">Lesson 7.6: EBS Multi-Attach: one io1/io2 volume on many instances</a></p>
+</li><li class="ref-item" data-text="exam trap ebs encryption: kms keys, snapshots and encrypting existing volumes a snapshot encrypted with the **aws managed key `aws/ebs` cannot be shared** with other accounts. the fix is to **copy it with a customer managed key**, then share that.">
+  
+  <p>A snapshot encrypted with the <strong>AWS managed key <code>aws/ebs</code> cannot be shared</strong> with other accounts. The fix is to <strong>copy it with a customer managed key</strong>, then share that.</p>
+  <p class="ref-src"><a href="../../../posts/ebs-encryption/">Lesson 7.7: EBS encryption: KMS keys, snapshots and encrypting existing volumes</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s8">
+  <h2 id="ref-s8"><span class="sec-no">8</span> <span class="visually-hidden">Resilient domain. </span>High availability and scalability: ELB and ASG</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="the classic wrong answer scalability and high availability, explained properly &quot;use a larger instance&quot; does not fix a **single point of failure**, and &quot;add a read replica&quot; does not fix **availability of the writer**. when a question says the app must &quot;survive an az failure&quot;, check that every tier in your answer exists in at least two azs, including the database.">
+  <p class="ref-title">The classic wrong answer</p>
+  <p>&quot;Use a larger instance&quot; does not fix a <strong>single point of failure</strong>, and &quot;add a read replica&quot; does not fix <strong>availability of the writer</strong>. When a question says the app must &quot;survive an AZ failure&quot;, check that every tier in your answer exists in at least two AZs, including the database.</p>
+  <p class="ref-src"><a href="../../../posts/scalability-and-high-availability/">Lesson 8.1: Scalability and high availability, explained properly</a></p>
+</li><li class="ref-item" data-text="clean up elastic load balancing: what it is and how the four types differ a load balancer bills **per hour while it exists**, even with no traffic. delete the balancer, the target group and both instances when you finish.">
+  <p class="ref-title">Clean up</p>
+  <p>A load balancer bills <strong>per hour while it exists</strong>, even with no traffic. Delete the balancer, the target group and both instances when you finish.</p>
+  <p class="ref-src"><a href="../../../posts/elastic-load-balancing-overview/">Lesson 8.2: Elastic Load Balancing: what it is and how the four types differ</a></p>
+</li><li class="ref-item" data-text="the usual mix-ups gateway load balancer: scaling third-party security appliances - it is **not** for routing web traffic by url. that is the alb. - it does **not** terminate connections or tls. it forwards the packets untouched. - it does not replace security groups or nacls; it adds an inspection layer in the path.">
+  <p class="ref-title">The usual mix-ups</p>
+  <ul><li>It is <strong>not</strong> for routing web traffic by URL. That is the ALB.</li><li>It does <strong>not</strong> terminate connections or TLS. It forwards the packets untouched.</li><li>It does not replace security groups or NACLs; it adds an inspection layer in the path.</li></ul>
+  <p class="ref-src"><a href="../../../posts/gateway-load-balancer/">Lesson 8.5: Gateway Load Balancer: scaling third-party security appliances</a></p>
+</li><li class="ref-item" data-text="exam trap sticky sessions: pinning a client to one target, and why to avoid it if an answer offers both &quot;enable sticky sessions&quot; and &quot;store session data in elasticache/dynamodb&quot;, and the question mentions **scaling in**, **instance failure** or **high availability**, the shared store is the better answer. stickiness only wins when the question says **do not change the application** or asks for the **quickest** fix.">
+  
+  <p>If an answer offers both &quot;enable sticky sessions&quot; and &quot;store session data in ElastiCache/DynamoDB&quot;, and the question mentions <strong>scaling in</strong>, <strong>instance failure</strong> or <strong>high availability</strong>, the shared store is the better answer. Stickiness only wins when the question says <strong>do not change the application</strong> or asks for the <strong>quickest</strong> fix.</p>
+  <p class="ref-src"><a href="../../../posts/sticky-sessions/">Lesson 8.6: Sticky sessions: pinning a client to one target, and why to avoid it</a></p>
+</li><li class="ref-item" data-text="common trap connection draining (deregistration delay): leaving without dropping users with the default 300 seconds, a rolling deployment over many instances is slower than people expect, and a fleet of short-lived requests gains nothing from five minutes of draining. lower it for apis. do not set it to 0 for anything with long operations.">
+  <p class="ref-title">Common trap</p>
+  <p>With the default 300 seconds, a rolling deployment over many instances is slower than people expect, and a fleet of short-lived requests gains nothing from five minutes of draining. Lower it for APIs. Do not set it to 0 for anything with long operations.</p>
+  <p class="ref-src"><a href="../../../posts/connection-draining/">Lesson 8.9: Connection draining (deregistration delay): leaving without dropping users</a></p>
+</li><li class="ref-item" data-text="classic trap auto scaling groups: launch templates, health, termination and lifecycle with only ec2 health checks, an instance whose web server has crashed is still &quot;running&quot;, so the group keeps it. if the question mentions an **application that hung while the instance stayed up**, the answer is to **enable elb health checks on the asg**.">
+  <p class="ref-title">Classic trap</p>
+  <p>With only EC2 health checks, an instance whose web server has crashed is still &quot;running&quot;, so the group keeps it. If the question mentions an <strong>application that hung while the instance stayed up</strong>, the answer is to <strong>enable ELB health checks on the ASG</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/auto-scaling-groups/">Lesson 8.10: Auto Scaling groups: launch templates, health, termination and lifecycle</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s9">
+  <h2 id="ref-s9"><span class="sec-no">9</span> <span class="visually-hidden">High-performing domain. </span>RDS, Aurora and ElastiCache</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap read replicas vs multi-az: scaling reads vs surviving failure &quot;make an existing database highly available **without downtime**&quot; → just **modify it to multi-az**. you do **not** need to create a new database or migrate. and &quot;**multi-az to improve read performance**&quot; is always wrong in classic multi-az.">
+  
+  <p>&quot;Make an existing database highly available <strong>without downtime</strong>&quot; → just <strong>modify it to Multi-AZ</strong>. You do <strong>not</strong> need to create a new database or migrate. And &quot;<strong>Multi-AZ to improve read performance</strong>&quot; is always wrong in classic Multi-AZ.</p>
+  <p class="ref-src"><a href="../../../posts/rds-read-replicas-vs-multi-az/">Lesson 9.2: Read replicas vs Multi-AZ: scaling reads vs surviving failure</a></p>
+</li><li class="ref-item" data-text="safety habit the exam can ask about rds custom: managed database with os and database access **take a db snapshot before customising**, since a bad change can put the instance outside the support perimeter. make changes **while automation is paused**, then resume. changes made with automation running may be reverted or break recovery.">
+  <p class="ref-title">Safety habit the exam can ask about</p>
+  <p><strong>Take a DB snapshot before customising</strong>, since a bad change can put the instance outside the support perimeter. Make changes <strong>while automation is paused</strong>, then resume. Changes made with automation running may be reverted or break recovery.</p>
+  <p class="ref-src"><a href="../../../posts/rds-custom/">Lesson 9.3: RDS Custom: managed database with OS and database access</a></p>
+</li><li class="ref-item" data-text="the rule that decides many questions rds and aurora backups, snapshots, restores and monitoring you **never restore &quot;over&quot; an existing database**. a restore (from an automated backup, a point in time, or a snapshot) always creates a **brand-new db instance with a new endpoint**. you then **switch the application** to the new endpoint (or rename instances so the old name moves). the old instance is untouched.">
+  <p class="ref-title">The rule that decides many questions</p>
+  <p>You <strong>never restore &quot;over&quot; an existing database</strong>. A restore (from an automated backup, a point in time, or a snapshot) always creates a <strong>brand-new DB instance with a new endpoint</strong>. You then <strong>switch the application</strong> to the new endpoint (or rename instances so the old name moves). The old instance is untouched.</p>
+  <p class="ref-src"><a href="../../../posts/rds-backups-snapshots-monitoring/">Lesson 9.6: RDS and Aurora backups, snapshots, restores and monitoring</a></p>
+</li><li class="ref-item" data-text="public access rds security: encryption, network isolation, authentication and auditing &quot;publicly accessible = yes&quot; **plus** a security group open to `0.0.0.0/0` exposes the database to the internet. both settings must be wrong for that, and you want neither.">
+  <p class="ref-title">Public access</p>
+  <p>&quot;Publicly accessible = Yes&quot; <strong>plus</strong> a security group open to <code>0.0.0.0/0</code> exposes the database to the internet. Both settings must be wrong for that, and you want neither.</p>
+  <p class="ref-src"><a href="../../../posts/rds-security/">Lesson 9.7: RDS security: encryption, network isolation, authentication and auditing</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s10">
+  <h2 id="ref-s10"><span class="sec-no">10</span> <span class="visually-hidden">Resilient domain. </span>Route 53</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="common mistake ttl: how long dns answers are cached lowering the ttl **at the moment of the change** does nothing for caches that already stored the old long-ttl answer: they keep it until **the old ttl** runs out. lower it **in advance**, at least one old-ttl period beforehand.">
+  <p class="ref-title">Common mistake</p>
+  <p>Lowering the TTL <strong>at the moment of the change</strong> does nothing for caches that already stored the old long-TTL answer: they keep it until <strong>the old TTL</strong> runs out. Lower it <strong>in advance</strong>, at least one old-TTL period beforehand.</p>
+  <p class="ref-src"><a href="../../../posts/dns-ttl/">Lesson 10.3: TTL: how long DNS answers are cached</a></p>
+</li><li class="ref-item" data-text="the classic exam trap cname vs alias: pointing a name at another name **you cannot create an alias record for an ec2 instance&#x27;s public dns name.** (ec2 is not an alias target.) for a single ec2 instance use an **a record with its elastic ip**, or put a load balancer in front and alias that.">
+  <p class="ref-title">The classic exam trap</p>
+  <p><strong>You cannot create an Alias record for an EC2 instance&#x27;s public DNS name.</strong> (EC2 is not an alias target.) For a single EC2 instance use an <strong>A record with its Elastic IP</strong>, or put a load balancer in front and alias that.</p>
+  <p class="ref-src"><a href="../../../posts/cname-vs-alias/">Lesson 10.4: CNAME vs Alias: pointing a name at another name</a></p>
+</li><li class="ref-item" data-text="two classic mistakes failover routing: active-passive disaster recovery with dns 1. **forgetting the health check on the primary:** without it, failover **never happens**. 2. **a long ttl:** clients keep resolving the **dead primary** until their cache expires. use a **short ttl** (about 30–60 s) on failover records.">
+  <p class="ref-title">Two classic mistakes</p>
+  <ul><li><strong>Forgetting the health check on the primary:</strong> without it, failover <strong>never happens</strong>.</li><li><strong>A long TTL:</strong> clients keep resolving the <strong>dead primary</strong> until their cache expires. Use a <strong>short TTL</strong> (about 30–60 s) on failover records.</li></ul>
+  <p class="ref-src"><a href="../../../posts/failover-routing/">Lesson 10.9: Failover routing: active-passive disaster recovery with DNS</a></p>
+</li><li class="ref-item" data-text="always create a default record geolocation routing: answers by the user&#x27;s country or continent if a user&#x27;s location matches **no** record and there is **no default** record, route 53 returns **&quot;no answer&quot;** (nxdomain-style), and that user **cannot reach your site at all**. create a **default** location record for everyone not otherwise covered, including users whose location cannot be determined.">
+  <p class="ref-title">Always create a Default record</p>
+  <p>If a user&#x27;s location matches <strong>no</strong> record and there is <strong>no Default</strong> record, Route 53 returns <strong>&quot;no answer&quot;</strong> (NXDOMAIN-style), and that user <strong>cannot reach your site at all</strong>. Create a <strong>Default</strong> location record for everyone not otherwise covered, including users whose location cannot be determined.</p>
+  <p class="ref-src"><a href="../../../posts/geolocation-routing/">Lesson 10.10: Geolocation routing: answers by the user&#x27;s country or continent</a></p>
+</li><li class="ref-item" data-text="it needs traffic flow geoproximity routing: distance with an adjustable bias geoproximity routing is only available when you use **route 53 traffic flow**: the visual **traffic policy** editor (and the api for traffic policies). you build a **traffic policy** and attach it to a **policy record**, rather than creating plain records one by one.">
+  <p class="ref-title">It needs Traffic Flow</p>
+  <p>Geoproximity routing is only available when you use <strong>Route 53 Traffic Flow</strong>: the visual <strong>traffic policy</strong> editor (and the API for traffic policies). You build a <strong>traffic policy</strong> and attach it to a <strong>policy record</strong>, rather than creating plain records one by one.</p>
+  <p class="ref-src"><a href="../../../posts/geoproximity-routing/">Lesson 10.11: Geoproximity routing: distance with an adjustable bias</a></p>
+</li><li class="ref-item" data-text="default location again ip-based routing: answers chosen by the client&#x27;s cidr as with geolocation, create a **default** record. without it, clients whose ip is not in any listed cidr get **no answer**.">
+  <p class="ref-title">Default location again</p>
+  <p>As with geolocation, create a <strong>default</strong> record. Without it, clients whose IP is not in any listed CIDR get <strong>no answer</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ip-based-routing/">Lesson 10.12: IP-based routing: answers chosen by the client&#x27;s CIDR</a></p>
+</li><li class="ref-item" data-text="not a load balancer multi-value answer routing: several healthy answers, client-side balancing multi-value **does not replace an elb**. it does **client-side distribution** of a few addresses chosen at random, with no knowledge of load, connection counts, or session handling, and the answer is **cached for the ttl**. use it for **small sets of endpoints** (for instance several web servers with public ips, or dns-based redundancy for services without a load balancer), not as your primary scaling mechanism.">
+  <p class="ref-title">Not a load balancer</p>
+  <p>Multi-value <strong>does not replace an ELB</strong>. It does <strong>client-side distribution</strong> of a few addresses chosen at random, with no knowledge of load, connection counts, or session handling, and the answer is <strong>cached for the TTL</strong>. Use it for <strong>small sets of endpoints</strong> (for instance several web servers with public IPs, or DNS-based redundancy for services without a load balancer), not as your primary scaling mechanism.</p>
+  <p class="ref-src"><a href="../../../posts/multi-value-answer-routing/">Lesson 10.13: Multi-value answer routing: several healthy answers, client-side balancing</a></p>
+</li><li class="ref-item" data-text="the mismatch trap third-party domains and route 53: registrar vs dns host the ns records **inside** the hosted zone and the ns delegation **at the registrar** must **match**. if you delete and recreate a hosted zone, you get **new name servers**: you must update the registrar with the **new** four, or the domain keeps pointing at the old (now empty) zone and appears broken.">
+  <p class="ref-title">The mismatch trap</p>
+  <p>The NS records <strong>inside</strong> the hosted zone and the NS delegation <strong>at the registrar</strong> must <strong>match</strong>. If you delete and recreate a hosted zone, you get <strong>new name servers</strong>: you must update the registrar with the <strong>new</strong> four, or the domain keeps pointing at the old (now empty) zone and appears broken.</p>
+  <p class="ref-src"><a href="../../../posts/third-party-domains-and-route-53/">Lesson 10.14: Third-party domains and Route 53: registrar vs DNS host</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s11">
+  <h2 id="ref-s11"><span class="sec-no">11</span> <span class="visually-hidden">Resilient domain. </span>Classic solutions architectures</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap a stateless web app, step by step: from one ec2 instance to a multi-az, auto-scaled design **elastic ips** don&#x27;t make an app highly available or scalable; they only keep one address fixed. when an answer pairs &quot;elastic ip per instance&quot; with a high-availability requirement, it is almost always wrong.">
+  
+  <p><strong>Elastic IPs</strong> don&#x27;t make an app highly available or scalable; they only keep one address fixed. When an answer pairs &quot;Elastic IP per instance&quot; with a high-availability requirement, it is almost always wrong.</p>
+  <p class="ref-src"><a href="../../../posts/stateless-web-app-architecture/">Lesson 11.1: A stateless web app, step by step: from one EC2 instance to a multi-AZ, auto-scaled design</a></p>
+</li><li class="ref-item" data-text="exam trap a scalable wordpress site: aurora for the database, efs for the shared uploads efs is **linux / nfs only**. for a **windows** app that needs a shared smb file system, the answer is **amazon fsx for windows file server** (lesson 16.2).">
+  
+  <p>EFS is <strong>Linux / NFS only</strong>. For a <strong>Windows</strong> app that needs a shared SMB file system, the answer is <strong>Amazon FSx for Windows File Server</strong> (lesson 16.2).</p>
+  <p class="ref-src"><a href="../../../posts/wordpress-architecture/">Lesson 11.3: A scalable WordPress site: Aurora for the database, EFS for the shared uploads</a></p>
+</li><li class="ref-item" data-text="exam trap launching applications quickly: golden amis, user data, and restoring from snapshots a volume restored from a snapshot loads its blocks **lazily from s3**, so the first read of each block is slow. if the question says &quot;full performance **immediately** after restore&quot;, the answer is **fast snapshot restore** (or reading every block first to initialise the volume).">
+  
+  <p>A volume restored from a snapshot loads its blocks <strong>lazily from S3</strong>, so the first read of each block is slow. If the question says &quot;full performance <strong>immediately</strong> after restore&quot;, the answer is <strong>Fast Snapshot Restore</strong> (or reading every block first to initialise the volume).</p>
+  <p class="ref-src"><a href="../../../posts/launching-applications-quickly/">Lesson 11.4: Launching applications quickly: golden AMIs, user data, and restoring from snapshots</a></p>
+</li><li class="ref-item" data-text="exam trap elastic beanstalk: upload your code, get the whole alb + auto scaling + database stack &quot;**quickest** deployment, downtime acceptable (dev)&quot; → **all at once**. &quot;**no reduction in capacity**, lowest cost&quot; → **rolling with additional batch**. &quot;**safest**, quick rollback, new instances only&quot; → **immutable**. &quot;test the new version on a **small percentage** of users&quot; → **traffic splitting**. &quot;fully separate environment, switch dns&quot; → **blue/green with swap urls**.">
+  
+  <p>&quot;<strong>Quickest</strong> deployment, downtime acceptable (dev)&quot; → <strong>all at once</strong>. &quot;<strong>No reduction in capacity</strong>, lowest cost&quot; → <strong>rolling with additional batch</strong>. &quot;<strong>Safest</strong>, quick rollback, new instances only&quot; → <strong>immutable</strong>. &quot;Test the new version on a <strong>small percentage</strong> of users&quot; → <strong>traffic splitting</strong>. &quot;Fully separate environment, switch DNS&quot; → <strong>blue/green with swap URLs</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/elastic-beanstalk/">Lesson 11.5: Elastic Beanstalk: upload your code, get the whole ALB + Auto Scaling + database stack</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s12">
+  <h2 id="ref-s12"><span class="sec-no">12</span> <span class="visually-hidden">High-performing domain. </span>Amazon S3: the basics</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="not a file system amazon s3 overview: buckets, objects, keys and the numbers to know s3 is accessed over **http apis** (put, get, list, delete). you cannot mount it as a posix file system, append to an object, or lock a byte range. if the question needs **shared posix files across many instances**, the answer is **efs**; for a **block device** on one instance, **ebs** (lesson 7.9).">
+  <p class="ref-title">Not a file system</p>
+  <p>S3 is accessed over <strong>HTTP APIs</strong> (PUT, GET, LIST, DELETE). You cannot mount it as a POSIX file system, append to an object, or lock a byte range. If the question needs <strong>shared POSIX files across many instances</strong>, the answer is <strong>EFS</strong>; for a <strong>block device</strong> on one instance, <strong>EBS</strong> (lesson 7.9).</p>
+  <p class="ref-src"><a href="../../../posts/s3-overview/">Lesson 12.1: Amazon S3 overview: buckets, objects, keys and the numbers to know</a></p>
+</li><li class="ref-item" data-text="durability is not availability amazon s3 overview: buckets, objects, keys and the numbers to know **durability** = &quot;will my data still exist?&quot; **availability** = &quot;can i read it right now?&quot; every class has eleven-nines durability; they differ in availability, retrieval time and price.">
+  <p class="ref-title">Durability is not availability</p>
+  <p><strong>Durability</strong> = &quot;will my data still exist?&quot; <strong>Availability</strong> = &quot;can I read it right now?&quot; Every class has eleven-nines durability; they differ in availability, retrieval time and price.</p>
+  <p class="ref-src"><a href="../../../posts/s3-overview/">Lesson 12.1: Amazon S3 overview: buckets, objects, keys and the numbers to know</a></p>
+</li><li class="ref-item" data-text="bucket arn versus object arn s3 security basics: bucket policies, iam, block public access and object ownership `s3:listbucket` applies to the **bucket** (`arn:aws:s3:::bucket`). `s3:getobject` and `s3:putobject` apply to **objects** (`arn:aws:s3:::bucket/*`). a policy that grants getobject on the bucket arn grants nothing. watch for this in &quot;why does the policy not work&quot; questions.">
+  <p class="ref-title">Bucket ARN versus object ARN</p>
+  <p><code>s3:ListBucket</code> applies to the <strong>bucket</strong> (<code>arn:aws:s3:::bucket</code>). <code>s3:GetObject</code> and <code>s3:PutObject</code> apply to <strong>objects</strong> (<code>arn:aws:s3:::bucket/*</code>). A policy that grants GetObject on the bucket ARN grants nothing. Watch for this in &quot;why does the policy not work&quot; questions.</p>
+  <p class="ref-src"><a href="../../../posts/s3-bucket-policies/">Lesson 12.2: S3 security basics: bucket policies, IAM, Block Public Access and object ownership</a></p>
+</li><li class="ref-item" data-text="the classic &quot;still access denied&quot; trap s3 security basics: bucket policies, iam, block public access and object ownership you wrote a perfect public-read bucket policy, but users still get **403**. the reason: **block public access** is still on (at the bucket or **account** level). static website hosting (lesson 12.3) needs it turned off for that bucket.">
+  <p class="ref-title">The classic &quot;still Access Denied&quot; trap</p>
+  <p>You wrote a perfect public-read bucket policy, but users still get <strong>403</strong>. The reason: <strong>Block Public Access</strong> is still on (at the bucket or <strong>account</strong> level). Static website hosting (lesson 12.3) needs it turned off for that bucket.</p>
+  <p class="ref-src"><a href="../../../posts/s3-bucket-policies/">Lesson 12.2: S3 security basics: bucket policies, IAM, Block Public Access and object ownership</a></p>
+</li><li class="ref-item" data-text="https s3 static website hosting: endpoints, index and error documents, and the 403 the s3 website endpoint **does not support https**. for a custom domain over https, put **cloudfront** in front with an **acm certificate** (the certificate must be in **us-east-1** for cloudfront).">
+  <p class="ref-title">HTTPS</p>
+  <p>The S3 website endpoint <strong>does not support HTTPS</strong>. For a custom domain over HTTPS, put <strong>CloudFront</strong> in front with an <strong>ACM certificate</strong> (the certificate must be in <strong>us-east-1</strong> for CloudFront).</p>
+  <p class="ref-src"><a href="../../../posts/s3-static-website-hosting/">Lesson 12.3: S3 static website hosting: endpoints, index and error documents, and the 403</a></p>
+</li><li class="ref-item" data-text="you can never go back to &quot;unversioned&quot; s3 versioning: version ids, delete markers and recovering from mistakes once enabled, versioning can only be **suspended**, not removed. suspending **does not delete** any existing versions.">
+  <p class="ref-title">You can never go back to &quot;unversioned&quot;</p>
+  <p>Once enabled, versioning can only be <strong>suspended</strong>, not removed. Suspending <strong>does not delete</strong> any existing versions.</p>
+  <p class="ref-src"><a href="../../../posts/s3-versioning/">Lesson 12.4: S3 versioning: version IDs, delete markers and recovering from mistakes</a></p>
+</li><li class="ref-item" data-text="existing objects and chaining s3 replication: crr, srr, batch replication and what does not get copied turning on replication does **not** copy what is already in the bucket. the answer to &quot;replicate existing objects&quot; is **s3 batch replication**. replication is **not transitive**: with a → b and b → c, an object written to a lands in b but **not** in c. configure a → c explicitly if needed.">
+  <p class="ref-title">Existing objects and chaining</p>
+  <p>Turning on replication does <strong>not</strong> copy what is already in the bucket. The answer to &quot;replicate existing objects&quot; is <strong>S3 Batch Replication</strong>. Replication is <strong>not transitive</strong>: with A → B and B → C, an object written to A lands in B but <strong>not</strong> in C. Configure A → C explicitly if needed.</p>
+  <p class="ref-src"><a href="../../../posts/s3-replication/">Lesson 12.5: S3 replication: CRR, SRR, Batch Replication and what does not get copied</a></p>
+</li><li class="ref-item" data-text="traps s3 storage classes: standard, ia, glacier tiers and intelligent-tiering - **one zone-ia** loses data if that **az is destroyed**. never for the **only copy** of important data. - **standard-ia** for data read **every day** costs more than standard (retrieval fees). - **deep archive** cannot meet &quot;retrieve within **minutes**&quot;. flexible retrieval expedited can (1 to 5 min). - deleting a glacier object after 10 days still bills **90** (or **180**) days.">
+  <p class="ref-title">Traps</p>
+  <ul><li><strong>One Zone-IA</strong> loses data if that <strong>AZ is destroyed</strong>. Never for the <strong>only copy</strong> of important data.</li><li><strong>Standard-IA</strong> for data read <strong>every day</strong> costs more than Standard (retrieval fees).</li><li><strong>Deep Archive</strong> cannot meet &quot;retrieve within <strong>minutes</strong>&quot;. Flexible Retrieval Expedited can (1 to 5 min).</li><li>Deleting a Glacier object after 10 days still bills <strong>90</strong> (or <strong>180</strong>) days.</li></ul>
+  <p class="ref-src"><a href="../../../posts/s3-storage-classes/">Lesson 12.6: S3 storage classes: Standard, IA, Glacier tiers and Intelligent-Tiering</a></p>
+</li><li class="ref-item" data-text="it is one zone s3 express one zone: directory buckets for single-digit millisecond access like one zone-ia, the data lives in **a single az**. if the question needs data to **survive an az failure**, or it is the **only copy**, express one zone is wrong. if it needs a **posix file system** with sub-millisecond latency for hpc, look at **fsx for lustre** instead (section 16).">
+  <p class="ref-title">It is One Zone</p>
+  <p>Like One Zone-IA, the data lives in <strong>a single AZ</strong>. If the question needs data to <strong>survive an AZ failure</strong>, or it is the <strong>only copy</strong>, Express One Zone is wrong. If it needs a <strong>POSIX file system</strong> with sub-millisecond latency for HPC, look at <strong>FSx for Lustre</strong> instead (Section 16).</p>
+  <p class="ref-src"><a href="../../../posts/s3-express-one-zone/">Lesson 12.7: S3 Express One Zone: directory buckets for single-digit millisecond access</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s13">
+  <h2 id="ref-s13"><span class="sec-no">13</span> <span class="visually-hidden">High-performing domain. </span>Advanced S3</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="limits of the analysis s3 lifecycle rules and storage class analysis: moving and expiring data automatically storage class analysis recommends **standard → standard-ia** only. it does **not** recommend one zone-ia or glacier. for hands-off optimisation across all tiers, use **intelligent-tiering**. for organisation-wide cost insight, use **storage lens** (13.6).">
+  <p class="ref-title">Limits of the analysis</p>
+  <p>Storage Class Analysis recommends <strong>Standard → Standard-IA</strong> only. It does <strong>not</strong> recommend One Zone-IA or Glacier. For hands-off optimisation across all tiers, use <strong>Intelligent-Tiering</strong>. For organisation-wide cost insight, use <strong>Storage Lens</strong> (13.6).</p>
+  <p class="ref-src"><a href="../../../posts/s3-lifecycle-rules/">Lesson 13.1: S3 lifecycle rules and Storage Class Analysis: moving and expiring data automatically</a></p>
+</li><li class="ref-item" data-text="no anonymous access s3 requester pays: sharing large datasets without paying for everyone&#x27;s downloads the requester must be **authenticated in aws** (an iam identity, so aws knows whom to bill). requester pays buckets **cannot** be read anonymously and do not work with static website hosting or bittorrent.">
+  <p class="ref-title">No anonymous access</p>
+  <p>The requester must be <strong>authenticated in AWS</strong> (an IAM identity, so AWS knows whom to bill). Requester Pays buckets <strong>cannot</strong> be read anonymously and do not work with static website hosting or BitTorrent.</p>
+  <p class="ref-src"><a href="../../../posts/s3-requester-pays/">Lesson 13.2: S3 Requester Pays: sharing large datasets without paying for everyone&#x27;s downloads</a></p>
+</li><li class="ref-item" data-text="fifo queues s3 event notifications: sns, sqs, lambda and eventbridge s3 event notifications **cannot** target an **sqs fifo** queue directly. use a **standard** queue, or send events through **eventbridge** (which can target fifo queues).">
+  <p class="ref-title">FIFO queues</p>
+  <p>S3 event notifications <strong>cannot</strong> target an <strong>SQS FIFO</strong> queue directly. Use a <strong>Standard</strong> queue, or send events through <strong>EventBridge</strong> (which can target FIFO queues).</p>
+  <p class="ref-src"><a href="../../../posts/s3-event-notifications/">Lesson 13.3: S3 event notifications: SNS, SQS, Lambda and EventBridge</a></p>
+</li><li class="ref-item" data-text="overlapping rules and loops s3 event notifications: sns, sqs, lambda and eventbridge two notification rules with **overlapping** prefix/suffix for the same event type are rejected. and a lambda that writes its output **back into the same prefix** that triggers it creates an **infinite loop**: write to a different bucket or prefix.">
+  <p class="ref-title">Overlapping rules and loops</p>
+  <p>Two notification rules with <strong>overlapping</strong> prefix/suffix for the same event type are rejected. And a Lambda that writes its output <strong>back into the same prefix</strong> that triggers it creates an <strong>infinite loop</strong>: write to a different bucket or prefix.</p>
+  <p class="ref-src"><a href="../../../posts/s3-event-notifications/">Lesson 13.3: S3 event notifications: SNS, SQS, Lambda and EventBridge</a></p>
+</li><li class="ref-item" data-text="throttling with sse-kms s3 performance: prefixes, multipart, transfer acceleration, byte-range fetches and kms limits &quot;high request rate, objects encrypted with **sse-kms**, requests are **throttled**&quot; → the bottleneck is **kms**. fixes: enable **s3 bucket keys** (cuts kms calls dramatically, lesson 14.1), request a **kms quota increase**, or use **sse-s3** if requirements allow.">
+  <p class="ref-title">Throttling with SSE-KMS</p>
+  <p>&quot;High request rate, objects encrypted with <strong>SSE-KMS</strong>, requests are <strong>throttled</strong>&quot; → the bottleneck is <strong>KMS</strong>. Fixes: enable <strong>S3 Bucket Keys</strong> (cuts KMS calls dramatically, lesson 14.1), request a <strong>KMS quota increase</strong>, or use <strong>SSE-S3</strong> if requirements allow.</p>
+  <p class="ref-src"><a href="../../../posts/s3-performance/">Lesson 13.4: S3 performance: prefixes, multipart, Transfer Acceleration, byte-range fetches and KMS limits</a></p>
+</li><li class="ref-item" data-text="not for new objects s3 batch operations: one job across billions of objects batch operations acts on a **fixed list** of existing objects. to act on objects **as they arrive**, use **event notifications** (13.3), **lifecycle rules** (13.1) or **default encryption** (14.1).">
+  <p class="ref-title">Not for new objects</p>
+  <p>Batch Operations acts on a <strong>fixed list</strong> of existing objects. To act on objects <strong>as they arrive</strong>, use <strong>event notifications</strong> (13.3), <strong>lifecycle rules</strong> (13.1) or <strong>default encryption</strong> (14.1).</p>
+  <p class="ref-src"><a href="../../../posts/s3-batch-operations/">Lesson 13.5: S3 Batch Operations: one job across billions of objects</a></p>
+</li><li class="ref-item" data-text="retention trap s3 storage lens: organisation-wide storage visibility and recommendations free storage lens metrics are kept for **14 days** only. a question that needs **15 months of history** or **prefix-level** detail requires **advanced metrics**.">
+  <p class="ref-title">Retention trap</p>
+  <p>Free Storage Lens metrics are kept for <strong>14 days</strong> only. A question that needs <strong>15 months of history</strong> or <strong>prefix-level</strong> detail requires <strong>advanced metrics</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/s3-storage-lens/">Lesson 13.6: S3 Storage Lens: organisation-wide storage visibility and recommendations</a></p>
+</li></ol>
+</section><section class="ref-sec d-sec" aria-labelledby="ref-s14">
+  <h2 id="ref-s14"><span class="sec-no">14</span> <span class="visually-hidden">Secure domain. </span>S3 security</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="traps s3 encryption: sse-s3, sse-kms, dsse-kms, sse-c, client-side and in transit - a user with `s3:getobject` but **no `kms:decrypt`** gets **access denied** on sse-kms objects. - **cross-account** access to sse-kms objects needs the **kms key policy** to allow the other account; the **aws managed `aws/s3` key cannot be shared**, so use a **customer managed key**. - sse-c over **http** is rejected.">
+  <p class="ref-title">Traps</p>
+  <ul><li>A user with <code>s3:GetObject</code> but <strong>no <code>kms:Decrypt</code></strong> gets <strong>Access Denied</strong> on SSE-KMS objects.</li><li><strong>Cross-account</strong> access to SSE-KMS objects needs the <strong>KMS key policy</strong> to allow the other account; the <strong>AWS managed <code>aws/s3</code> key cannot be shared</strong>, so use a <strong>customer managed key</strong>.</li><li>SSE-C over <strong>HTTP</strong> is rejected.</li></ul>
+  <p class="ref-src"><a href="../../../posts/s3-encryption/">Lesson 14.1: S3 encryption: SSE-S3, SSE-KMS, DSSE-KMS, SSE-C, client-side and in transit</a></p>
+</li><li class="ref-item" data-text="on the bucket being called, not the calling site s3 cors: letting a website on one origin load objects from another the cors configuration must be on the bucket **serving the cross-origin resource** (the &quot;other&quot; origin), not on the bucket hosting the page that makes the request.">
+  <p class="ref-title">On the bucket being called, not the calling site</p>
+  <p>The CORS configuration must be on the bucket <strong>serving the cross-origin resource</strong> (the &quot;other&quot; origin), not on the bucket hosting the page that makes the request.</p>
+  <p class="ref-src"><a href="../../../posts/s3-cors/">Lesson 14.2: S3 CORS: letting a website on one origin load objects from another</a></p>
+</li><li class="ref-item" data-text="root only, cli only s3 mfa delete: requiring a second factor to destroy versions a question that asks an iam administrator to enable mfa delete in the console has no valid answer path: it needs the **root account** and the **cli/api** (`put-bucket-versioning` with `--mfa`).">
+  <p class="ref-title">Root only, CLI only</p>
+  <p>A question that asks an IAM administrator to enable MFA Delete in the console has no valid answer path: it needs the <strong>root account</strong> and the <strong>CLI/API</strong> (<code>put-bucket-versioning</code> with <code>--mfa</code>).</p>
+  <p class="ref-src"><a href="../../../posts/s3-mfa-delete/">Lesson 14.3: S3 MFA Delete: requiring a second factor to destroy versions</a></p>
+</li><li class="ref-item" data-text="the logging loop s3 server access logs: recording every request, and the logging loop **never** set the target bucket to the **same bucket** being logged. every log object written is itself a request, which is logged, which is written... the bucket **grows exponentially**. always log to a **separate** bucket.">
+  <p class="ref-title">The logging loop</p>
+  <p><strong>Never</strong> set the target bucket to the <strong>same bucket</strong> being logged. Every log object written is itself a request, which is logged, which is written... the bucket <strong>grows exponentially</strong>. Always log to a <strong>separate</strong> bucket.</p>
+  <p class="ref-src"><a href="../../../posts/s3-access-logs/">Lesson 14.4: S3 server access logs: recording every request, and the logging loop</a></p>
+</li><li class="ref-item" data-text="credentials shorter than the url s3 pre-signed urls: temporary access to private objects a lambda function (role credentials, typically valid for hours) signs a url with a 7-day expiry. the url stops working **when the role session expires**. for long-lived links, sign with an identity whose credentials last, or regenerate links on demand.">
+  <p class="ref-title">Credentials shorter than the URL</p>
+  <p>A Lambda function (role credentials, typically valid for hours) signs a URL with a 7-day expiry. The URL stops working <strong>when the role session expires</strong>. For long-lived links, sign with an identity whose credentials last, or regenerate links on demand.</p>
+  <p class="ref-src"><a href="../../../posts/s3-presigned-urls/">Lesson 14.5: S3 pre-signed URLs: temporary access to private objects</a></p>
+</li><li class="ref-item" data-text="compliance mode is final glacier vault lock and s3 object lock: write once, read many in compliance mode a mistake (say, 10 years instead of 10 days) **cannot be undone**: you pay for storage until it expires. test with **governance mode** first.">
+  <p class="ref-title">Compliance mode is final</p>
+  <p>In compliance mode a mistake (say, 10 years instead of 10 days) <strong>cannot be undone</strong>: you pay for storage until it expires. Test with <strong>governance mode</strong> first.</p>
+  <p class="ref-src"><a href="../../../posts/s3-object-lock/">Lesson 14.6: Glacier Vault Lock and S3 Object Lock: write once, read many</a></p>
+</li><li class="ref-item" data-text="three layers must agree s3 access points: one policy per team instead of one giant bucket policy for a vpc access point, a request needs: the **vpc endpoint policy**, the **access point policy** and the **bucket policy** (or its delegation) to allow it, plus the caller&#x27;s **iam policy**. a missing piece in any layer gives access denied.">
+  <p class="ref-title">Three layers must agree</p>
+  <p>For a VPC access point, a request needs: the <strong>VPC endpoint policy</strong>, the <strong>access point policy</strong> and the <strong>bucket policy</strong> (or its delegation) to allow it, plus the caller&#x27;s <strong>IAM policy</strong>. A missing piece in any layer gives Access Denied.</p>
+  <p class="ref-src"><a href="../../../posts/s3-access-points/">Lesson 14.7: S3 Access Points: one policy per team instead of one giant bucket policy</a></p>
+</li><li class="ref-item" data-text="writes and consistency s3 multi-region access points: one global endpoint over buckets in several regions data written to one region appears in the others only after **replication** (asynchronous). right after a write, a read routed to another region can miss the object. design for this or route writes to one region (active-passive).">
+  <p class="ref-title">Writes and consistency</p>
+  <p>Data written to one Region appears in the others only after <strong>replication</strong> (asynchronous). Right after a write, a read routed to another Region can miss the object. Design for this or route writes to one Region (active-passive).</p>
+  <p class="ref-src"><a href="../../../posts/s3-multi-region-access-points/">Lesson 14.8: S3 Multi-Region Access Points: one global endpoint over buckets in several Regions</a></p>
+</li><li class="ref-item" data-text="availability s3 object lambda: transforming objects on the way out aws has closed s3 object lambda to **new customers** (from 7 november 2025); existing users keep it. it still appears in saa-c03 practice material, so learn the pattern; for new designs, check the current s3 docs for the recommended alternative (for example a lambda or api behind cloudfront that transforms objects).">
+  <p class="ref-title">Availability</p>
+  <p>AWS has closed S3 Object Lambda to <strong>new customers</strong> (from 7 November 2025); existing users keep it. It still appears in SAA-C03 practice material, so learn the pattern; for new designs, check the current S3 docs for the recommended alternative (for example a Lambda or API behind CloudFront that transforms objects).</p>
+  <p class="ref-src"><a href="../../../posts/s3-object-lambda/">Lesson 14.9: S3 Object Lambda: transforming objects on the way out</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s15">
+  <h2 id="ref-s15"><span class="sec-no">15</span> <span class="visually-hidden">High-performing domain. </span>CloudFront and Global Accelerator</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap cloudfront overview: a cache in front of everything, close to every user &quot;low latency for users in **two specific regions** reading content that **changes constantly**&quot; points to **s3 crr** (or a multi-region database), not cloudfront. &quot;global users, **static** files&quot; points to **cloudfront**.">
+  
+  <p>&quot;Low latency for users in <strong>two specific Regions</strong> reading content that <strong>changes constantly</strong>&quot; points to <strong>S3 CRR</strong> (or a multi-Region database), not CloudFront. &quot;Global users, <strong>static</strong> files&quot; points to <strong>CloudFront</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cloudfront-overview/">Lesson 15.1: CloudFront overview: a cache in front of everything, close to every user</a></p>
+</li><li class="ref-item" data-text="oac, not oai cloudfront origins: s3 with origin access control, alb and ec2, vpc origins and failover **origin access identity (oai)** is the older mechanism. **oac** replaces it and supports what oai does not, notably objects encrypted with **sse-kms** and all regions. older practice questions say &quot;oai&quot;; pick whichever of the two the answers offer. both mean &quot;only cloudfront can read the bucket&quot;.">
+  <p class="ref-title">OAC, not OAI</p>
+  <p><strong>Origin Access Identity (OAI)</strong> is the older mechanism. <strong>OAC</strong> replaces it and supports what OAI does not, notably objects encrypted with <strong>SSE-KMS</strong> and all Regions. Older practice questions say &quot;OAI&quot;; pick whichever of the two the answers offer. Both mean &quot;only CloudFront can read the bucket&quot;.</p>
+  <p class="ref-src"><a href="../../../posts/cloudfront-origins/">Lesson 15.2: CloudFront origins: S3 with Origin Access Control, ALB and EC2, VPC origins and failover</a></p>
+</li><li class="ref-item" data-text="geo restriction is not geolocation routing geo restriction, price classes and signed urls: deciding who gets content, and where it is served from **route 53 geolocation routing** sends users to **different endpoints** by location (lesson 10.10). **cloudfront geo restriction** **denies** content by country. for finer rules than country (a city, a logged-in user&#x27;s licence), use **waf geo-match rules** or check the location in your application.">
+  <p class="ref-title">Geo restriction is not geolocation routing</p>
+  <p><strong>Route 53 geolocation routing</strong> sends users to <strong>different endpoints</strong> by location (lesson 10.10). <strong>CloudFront geo restriction</strong> <strong>denies</strong> content by country. For finer rules than country (a city, a logged-in user&#x27;s licence), use <strong>WAF geo-match rules</strong> or check the location in your application.</p>
+  <p class="ref-src"><a href="../../../posts/cloudfront-geo-restriction-price-classes/">Lesson 15.3: Geo restriction, price classes and signed URLs: deciding who gets content, and where it is served from</a></p>
+</li><li class="ref-item" data-text="exam trap cloudfront caching and invalidation: cache keys, ttls, policies, and getting new content out &quot;low **cache hit ratio**&quot; → remove what you don&#x27;t need from the cache key: forward only the **query strings, headers and cookies** the origin uses. including **all headers** or **all cookies** practically disables caching.">
+  
+  <p>&quot;Low <strong>cache hit ratio</strong>&quot; → remove what you don&#x27;t need from the cache key: forward only the <strong>query strings, headers and cookies</strong> the origin uses. Including <strong>all headers</strong> or <strong>all cookies</strong> practically disables caching.</p>
+  <p class="ref-src"><a href="../../../posts/cloudfront-caching-invalidation/">Lesson 15.4: CloudFront caching and invalidation: cache keys, TTLs, policies, and getting new content out</a></p>
+</li><li class="ref-item" data-text="exam trap aws global accelerator: two static anycast ips and the aws backbone for any tcp or udp app global accelerator does **not** cache. &quot;reduce origin load for **images and videos**&quot; is **cloudfront**. and it does not replace route 53 as your dns: you still point a record (an alias or a record) at the accelerator.">
+  
+  <p>Global Accelerator does <strong>not</strong> cache. &quot;Reduce origin load for <strong>images and videos</strong>&quot; is <strong>CloudFront</strong>. And it does not replace Route 53 as your DNS: you still point a record (an alias or A record) at the accelerator.</p>
+  <p class="ref-src"><a href="../../../posts/aws-global-accelerator/">Lesson 15.5: AWS Global Accelerator: two static anycast IPs and the AWS backbone for any TCP or UDP app</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s16">
+  <h2 id="ref-s16"><span class="sec-no">16</span> <span class="visually-hidden">High-performing domain. </span>AWS storage extras</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="availability the snow family: moving data on a physical device, and computing at the edge existing customers can still order snowball edge, but new aws accounts can&#x27;t. the exam (saa-c03) still asks about the snow family, so learn the pattern below. for a real project, aws now points to **aws datasync** (online, lesson 16.5), the **aws data transfer terminal** (physical sites where you bring your own storage and upload over a fast connection), or partner solutions.">
+  <p class="ref-title">Availability</p>
+  <p>Existing customers can still order Snowball Edge, but new AWS accounts can&#x27;t. The exam (SAA-C03) still asks about the Snow Family, so learn the pattern below. For a real project, AWS now points to <strong>AWS DataSync</strong> (online, lesson 16.5), the <strong>AWS Data Transfer Terminal</strong> (physical sites where you bring your own storage and upload over a fast connection), or partner solutions.</p>
+  <p class="ref-src"><a href="../../../posts/aws-snow-family/">Lesson 16.1: The Snow Family: moving data on a physical device, and computing at the edge</a></p>
+</li><li class="ref-item" data-text="exam trap: snowball into glacier the snow family: moving data on a physical device, and computing at the edge snowball **imports into s3**, not directly into glacier. to end up in glacier, import into s3 and add an **s3 lifecycle rule** that transitions the objects to a glacier storage class.">
+  <p class="ref-title">Exam trap: Snowball into Glacier</p>
+  <p>Snowball <strong>imports into S3</strong>, not directly into Glacier. To end up in Glacier, import into S3 and add an <strong>S3 lifecycle rule</strong> that transitions the objects to a Glacier storage class.</p>
+  <p class="ref-src"><a href="../../../posts/aws-snow-family/">Lesson 16.1: The Snow Family: moving data on a physical device, and computing at the edge</a></p>
+</li><li class="ref-item" data-text="exam trap amazon fsx: managed windows, lustre, netapp ontap and openzfs file systems efs **doesn&#x27;t** speak smb and **can&#x27;t** be used by windows instances. &quot;windows&quot; plus &quot;shared file system&quot; is never efs.">
+  
+  <p>EFS <strong>doesn&#x27;t</strong> speak SMB and <strong>can&#x27;t</strong> be used by Windows instances. &quot;Windows&quot; plus &quot;shared file system&quot; is never EFS.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-fsx/">Lesson 16.2: Amazon FSx: managed Windows, Lustre, NetApp ONTAP and OpenZFS file systems</a></p>
+</li><li class="ref-item" data-text="exam trap: storage gateway versus datasync storage gateway: on-premises file, block and tape storage backed by aws **storage gateway** = **ongoing** hybrid **access** (apps keep reading and writing). **datasync** = **moving** data (one-off migration or scheduled sync, lesson 16.5). &quot;migrate and then retire the nas&quot; is datasync; &quot;keep using on-prem apps with cloud-backed storage&quot; is storage gateway.">
+  <p class="ref-title">Exam trap: Storage Gateway versus DataSync</p>
+  <p><strong>Storage Gateway</strong> = <strong>ongoing</strong> hybrid <strong>access</strong> (apps keep reading and writing). <strong>DataSync</strong> = <strong>moving</strong> data (one-off migration or scheduled sync, lesson 16.5). &quot;Migrate and then retire the NAS&quot; is DataSync; &quot;keep using on-prem apps with cloud-backed storage&quot; is Storage Gateway.</p>
+  <p class="ref-src"><a href="../../../posts/aws-storage-gateway/">Lesson 16.3: Storage Gateway: on-premises file, block and tape storage backed by AWS</a></p>
+</li><li class="ref-item" data-text="exam trap aws transfer family: managed sftp, ftps, ftp and as2 into s3 or efs transfer family is for **protocol-based** exchange with clients that speak sftp/ftp/as2. bulk migration of an on-premises file server is **datasync**; ongoing nfs/smb access to s3 from on premises is **storage gateway**.">
+  
+  <p>Transfer Family is for <strong>protocol-based</strong> exchange with clients that speak SFTP/FTP/AS2. Bulk migration of an on-premises file server is <strong>DataSync</strong>; ongoing NFS/SMB access to S3 from on premises is <strong>Storage Gateway</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-transfer-family/">Lesson 16.4: AWS Transfer Family: managed SFTP, FTPS, FTP and AS2 into S3 or EFS</a></p>
+</li><li class="ref-item" data-text="exam trap aws datasync: moving and syncing large amounts of data, online, with permissions intact datasync runs **tasks on a schedule**; it is not real-time replication. for a database migration the answer is **dms** (section 28), not datasync.">
+  
+  <p>DataSync runs <strong>tasks on a schedule</strong>; it is not real-time replication. For a database migration the answer is <strong>DMS</strong> (Section 28), not DataSync.</p>
+  <p class="ref-src"><a href="../../../posts/aws-datasync/">Lesson 16.5: AWS DataSync: moving and syncing large amounts of data, online, with permissions intact</a></p>
+</li><li class="ref-item" data-text="exam traps that recur all the aws storage options compared: picking the right one from the question&#x27;s wording - **ebs is az-bound**: to move a volume to another az, snapshot it and create a volume from the snapshot. - **instance store** data is lost when the instance **stops**, not only on termination. - **efs** is not for windows; **fsx for windows** is. - **snowball** imports to **s3**, never straight into glacier.">
+  <p class="ref-title">Exam traps that recur</p>
+  <ul><li><strong>EBS is AZ-bound</strong>: to move a volume to another AZ, snapshot it and create a volume from the snapshot.</li><li><strong>Instance store</strong> data is lost when the instance <strong>stops</strong>, not only on termination.</li><li><strong>EFS</strong> is not for Windows; <strong>FSx for Windows</strong> is.</li><li><strong>Snowball</strong> imports to <strong>S3</strong>, never straight into Glacier.</li></ul>
+  <p class="ref-src"><a href="../../../posts/aws-storage-options-compared/">Lesson 16.6: All the AWS storage options compared: picking the right one from the question&#x27;s wording</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s17">
+  <h2 id="ref-s17"><span class="sec-no">17</span> <span class="visually-hidden">Resilient domain. </span>Decoupling: SQS, SNS, Kinesis, MQ</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="design for duplicates sqs standard queues: unlimited throughput, at-least-once delivery, and what that means for your code at-least-once delivery means consumers must be **idempotent**: processing the same message twice must be harmless (check an order id before charging, for example). if you need exactly-once processing and strict order, use a **fifo** queue (lesson 17.4).">
+  <p class="ref-title">Design for duplicates</p>
+  <p>At-least-once delivery means consumers must be <strong>idempotent</strong>: processing the same message twice must be harmless (check an order ID before charging, for example). If you need exactly-once processing and strict order, use a <strong>FIFO</strong> queue (lesson 17.4).</p>
+  <p class="ref-src"><a href="../../../posts/sqs-standard-queues/">Lesson 17.2: SQS standard queues: unlimited throughput, at-least-once delivery, and what that means for your code</a></p>
+</li><li class="ref-item" data-text="exam trap sqs fifo queues: strict order and exactly-once processing, at a throughput cost fifo&#x27;s limits used to make it wrong for &quot;very high throughput&quot;. if a question needs **strict order** and **thousands of messages per second**, the answer is fifo **with batching** (3,000/s) or **high-throughput mode**; if it needs order and **replay by many consumers**, it&#x27;s **kinesis** (lesson 17.8).">
+  
+  <p>FIFO&#x27;s limits used to make it wrong for &quot;very high throughput&quot;. If a question needs <strong>strict order</strong> and <strong>thousands of messages per second</strong>, the answer is FIFO <strong>with batching</strong> (3,000/s) or <strong>high-throughput mode</strong>; if it needs order and <strong>replay by many consumers</strong>, it&#x27;s <strong>Kinesis</strong> (lesson 17.8).</p>
+  <p class="ref-src"><a href="../../../posts/sqs-fifo-queues/">Lesson 17.4: SQS FIFO queues: strict order and exactly-once processing, at a throughput cost</a></p>
+</li><li class="ref-item" data-text="exam trap the sns + sqs fan-out pattern: one event, many durable, independent consumers &quot;sns alone&quot; loses messages when a subscriber is unavailable, and &quot;the producer writes to three queues&quot; couples the producer to every consumer. the intended answer is **sns → multiple sqs queues**.">
+  
+  <p>&quot;SNS alone&quot; loses messages when a subscriber is unavailable, and &quot;the producer writes to three queues&quot; couples the producer to every consumer. The intended answer is <strong>SNS → multiple SQS queues</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/sns-sqs-fan-out/">Lesson 17.7: The SNS + SQS fan-out pattern: one event, many durable, independent consumers</a></p>
+</li><li class="ref-item" data-text="exam trap kinesis data streams: real-time, ordered, replayable streams of data kinesis data streams **doesn&#x27;t load data into s3 or redshift on its own**: you need a consumer, usually **amazon data firehose** (lesson 17.9). &quot;ingest and deliver to s3 with no code&quot; is firehose.">
+  
+  <p>Kinesis Data Streams <strong>doesn&#x27;t load data into S3 or Redshift on its own</strong>: you need a consumer, usually <strong>Amazon Data Firehose</strong> (lesson 17.9). &quot;Ingest and deliver to S3 with no code&quot; is Firehose.</p>
+  <p class="ref-src"><a href="../../../posts/kinesis-data-streams/">Lesson 17.8: Kinesis Data Streams: real-time, ordered, replayable streams of data</a></p>
+</li><li class="ref-item" data-text="exam trap amazon mq: managed activemq and rabbitmq for apps that already speak broker protocols for a **new** application, &quot;decoupling with **unlimited scale** and **no infrastructure**&quot; is **sqs / sns**, not amazon mq. mq is the migration answer, when the protocols are already in use.">
+  
+  <p>For a <strong>new</strong> application, &quot;decoupling with <strong>unlimited scale</strong> and <strong>no infrastructure</strong>&quot; is <strong>SQS / SNS</strong>, not Amazon MQ. MQ is the migration answer, when the protocols are already in use.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-mq/">Lesson 17.11: Amazon MQ: managed ActiveMQ and RabbitMQ for apps that already speak broker protocols</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s18">
+  <h2 id="ref-s18"><span class="sec-no">18</span> <span class="visually-hidden">High-performing domain. </span>Containers on AWS</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap amazon ecr: a private container registry with scanning, lifecycle rules and replication tasks in **private subnets** without a nat gateway can&#x27;t pull from ecr unless you add **vpc endpoints** for ecr (`ecr.api`, `ecr.dkr`) **and** the **s3 gateway endpoint** (image layers come from s3).">
+  
+  <p>Tasks in <strong>private subnets</strong> without a NAT gateway can&#x27;t pull from ECR unless you add <strong>VPC endpoints</strong> for ECR (<code>ecr.api</code>, <code>ecr.dkr</code>) <strong>and</strong> the <strong>S3 gateway endpoint</strong> (image layers come from S3).</p>
+  <p class="ref-src"><a href="../../../posts/amazon-ecr/">Lesson 18.4: Amazon ECR: a private container registry with scanning, lifecycle rules and replication</a></p>
+</li><li class="ref-item" data-text="exam trap amazon eks: managed kubernetes, node options and storage **eks on fargate** can&#x27;t use ebs volumes; for persistent storage with fargate pods, use **efs**.">
+  
+  <p><strong>EKS on Fargate</strong> can&#x27;t use EBS volumes; for persistent storage with Fargate pods, use <strong>EFS</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-eks/">Lesson 18.5: Amazon EKS: managed Kubernetes, node options and storage</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s19">
+  <h2 id="ref-s19"><span class="sec-no">19</span> <span class="visually-hidden">High-performing domain. </span>Serverless overview</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap serverless introduction: what &#x27;no servers&#x27; really means, and the aws serverless toolbox serverless is not always cheapest. a **steady, high, 24/7** load can cost less on ec2 or fargate with savings plans. and lambda has hard limits (15-minute runtime, lesson 19.3) that rule it out for long jobs.">
+  
+  <p>Serverless is not always cheapest. A <strong>steady, high, 24/7</strong> load can cost less on EC2 or Fargate with Savings Plans. And Lambda has hard limits (15-minute runtime, lesson 19.3) that rule it out for long jobs.</p>
+  <p class="ref-src"><a href="../../../posts/serverless-introduction/">Lesson 19.1: Serverless introduction: what &#x27;no servers&#x27; really means, and the AWS serverless toolbox</a></p>
+</li><li class="ref-item" data-text="exam trap lambda limits: the numbers that decide whether lambda fits &quot;increase the lambda timeout to 30 minutes&quot; is never valid: **15 minutes is the hard maximum**.">
+  
+  <p>&quot;Increase the Lambda timeout to 30 minutes&quot; is never valid: <strong>15 minutes is the hard maximum</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/lambda-limits/">Lesson 19.3: Lambda limits: the numbers that decide whether Lambda fits</a></p>
+</li><li class="ref-item" data-text="exam trap lambda concurrency: throttling, reserved and provisioned concurrency, and cold starts **reserved** concurrency doesn&#x27;t pre-warm anything; it only reserves and caps. **provisioned** concurrency pre-initializes environments. questions about **latency / cold starts** want **provisioned**.">
+  
+  <p><strong>Reserved</strong> concurrency doesn&#x27;t pre-warm anything; it only reserves and caps. <strong>Provisioned</strong> concurrency pre-initializes environments. Questions about <strong>latency / cold starts</strong> want <strong>provisioned</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/lambda-concurrency/">Lesson 19.4: Lambda concurrency: throttling, reserved and provisioned concurrency, and cold starts</a></p>
+</li><li class="ref-item" data-text="exam trap lambda@edge and cloudfront functions: running code at the edge neither runs in **your region&#x27;s vpc**, and neither replaces the origin&#x27;s business logic. &quot;reduce latency of **personalizing content per user** globally with a database lookup&quot; leans to **lambda@edge**; &quot;add an http header to every response&quot; to **cloudfront functions**.">
+  
+  <p>Neither runs in <strong>your Region&#x27;s VPC</strong>, and neither replaces the origin&#x27;s business logic. &quot;Reduce latency of <strong>personalizing content per user</strong> globally with a database lookup&quot; leans to <strong>Lambda@Edge</strong>; &quot;add an HTTP header to every response&quot; to <strong>CloudFront Functions</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/lambda-edge-cloudfront-functions/">Lesson 19.6: Lambda@Edge and CloudFront Functions: running code at the edge</a></p>
+</li><li class="ref-item" data-text="exam trap lambda in a vpc: reaching private resources, internet access, and rds proxy &quot;put the lambda function in a **public subnet**&quot; does **not** give it internet access. the answer is **private subnet + nat gateway** (or vpc endpoints for aws services).">
+  
+  <p>&quot;Put the Lambda function in a <strong>public subnet</strong>&quot; does <strong>not</strong> give it internet access. The answer is <strong>private subnet + NAT gateway</strong> (or VPC endpoints for AWS services).</p>
+  <p class="ref-src"><a href="../../../posts/lambda-in-a-vpc/">Lesson 19.7: Lambda in a VPC: reaching private resources, internet access, and RDS Proxy</a></p>
+</li><li class="ref-item" data-text="exam trap amazon dynamodb: serverless nosql, keys, capacity modes and consistency dynamodb is not for **complex sql joins**, ad-hoc analytics or **items over 400 kb**. relational joins → rds/aurora; analytics → export to s3 and use athena, or redshift; big objects → **s3** with a pointer.">
+  
+  <p>DynamoDB is not for <strong>complex SQL joins</strong>, ad-hoc analytics or <strong>items over 400 KB</strong>. Relational joins → RDS/Aurora; analytics → export to S3 and use Athena, or Redshift; big objects → <strong>S3</strong> with a pointer.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-dynamodb/">Lesson 19.8: Amazon DynamoDB: serverless NoSQL, keys, capacity modes and consistency</a></p>
+</li><li class="ref-item" data-text="exam trap aws step functions: visual workflows that orchestrate lambda and aws services step functions **orchestrates**; it doesn&#x27;t replace queues for **decoupling** high-volume producers from consumers (sqs) or event **routing** (eventbridge). and for long single computations, the **task** itself still needs a fitting service (ecs/fargate, batch), not lambda.">
+  
+  <p>Step Functions <strong>orchestrates</strong>; it doesn&#x27;t replace queues for <strong>decoupling</strong> high-volume producers from consumers (SQS) or event <strong>routing</strong> (EventBridge). And for long single computations, the <strong>task</strong> itself still needs a fitting service (ECS/Fargate, Batch), not Lambda.</p>
+  <p class="ref-src"><a href="../../../posts/aws-step-functions/">Lesson 19.11: AWS Step Functions: visual workflows that orchestrate Lambda and AWS services</a></p>
+</li><li class="ref-item" data-text="exam trap amazon cognito: user pools for sign-in, identity pools for aws credentials **never** embed iam access keys in a mobile app, and don&#x27;t create **iam users** for app customers. app users → **cognito**. workforce single sign-on to aws accounts → **iam identity center** (section 25).">
+  
+  <p><strong>Never</strong> embed IAM access keys in a mobile app, and don&#x27;t create <strong>IAM users</strong> for app customers. App users → <strong>Cognito</strong>. Workforce single sign-on to AWS accounts → <strong>IAM Identity Center</strong> (Section 25).</p>
+  <p class="ref-src"><a href="../../../posts/amazon-cognito/">Lesson 19.12: Amazon Cognito: user pools for sign-in, identity pools for AWS credentials</a></p>
+</li></ol>
+</section><section class="ref-sec d-sec" aria-labelledby="ref-s27">
+  <h2 id="ref-s27"><span class="sec-no">27</span> <span class="visually-hidden">Secure domain. </span>Networking: VPC</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="nat gateways are zonal vpc networking: subnets, routes and the path a packet takes a nat gateway lives in **one az**. if that az fails, private subnets in the other azs that route through it lose internet access. for high availability, put **one nat gateway per az** and point each az&#x27;s private route table at its own local nat gateway. this is one of the most-tested vpc details.">
+  <p class="ref-title">NAT gateways are zonal</p>
+  <p>A NAT gateway lives in <strong>one AZ</strong>. If that AZ fails, private subnets in the other AZs that route through it lose internet access. For high availability, put <strong>one NAT gateway per AZ</strong> and point each AZ&#x27;s private route table at its own local NAT gateway. This is one of the most-tested VPC details.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-networking-fundamentals/">Overview: VPC networking: subnets, routes and the path a packet takes</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s28">
+  <h2 id="ref-s28"><span class="sec-no">28</span> <span class="visually-hidden">Resilient domain. </span>Disaster recovery and migrations</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="don&#x27;t mix them up disaster recovery: rpo, rto and the four strategies **rpo looks backward** (data: how much can i lose?). **rto looks forward** (time: how fast back up?). a scenario that stresses &quot;can&#x27;t lose more than n minutes of data&quot; is constraining **rpo**; one that stresses &quot;must be back within n minutes&quot; is constraining **rto**.">
+  <p class="ref-title">Don&#x27;t mix them up</p>
+  <p><strong>RPO looks backward</strong> (data: how much can I lose?). <strong>RTO looks forward</strong> (time: how fast back up?). A scenario that stresses &quot;can&#x27;t lose more than N minutes of data&quot; is constraining <strong>RPO</strong>; one that stresses &quot;must be back within N minutes&quot; is constraining <strong>RTO</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/disaster-recovery-strategies/">Overview: Disaster recovery: RPO, RTO and the four strategies</a></p>
+</li></ol>
+</section><section class="ref-sec d-cost" aria-labelledby="ref-s30">
+  <h2 id="ref-s30"><span class="sec-no">30</span> <span class="visually-hidden">Cost-optimized domain. </span>Other services</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="the spot trap cost optimization: pricing models and the cheapest right answer spot is the cheapest, so it tempts you — but if the workload is a **stateful database** or anything that **can&#x27;t tolerate sudden termination**, spot is **wrong** regardless of price. read for fault-tolerance before choosing it.">
+  <p class="ref-title">The Spot trap</p>
+  <p>Spot is the cheapest, so it tempts you — but if the workload is a <strong>stateful database</strong> or anything that <strong>can&#x27;t tolerate sudden termination</strong>, Spot is <strong>wrong</strong> regardless of price. Read for fault-tolerance before choosing it.</p>
+  <p class="ref-src"><a href="../../../posts/cost-optimization/">Overview: Cost optimization: pricing models and the cheapest right answer</a></p>
+</li></ol>
+</section><section class="ref-sec d-" aria-labelledby="ref-s32">
+  <h2 id="ref-s32"><span class="sec-no">32</span> Preparing for the exam</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="the classic distractor patterns exam-day strategy and the keyword cheat sheet - **right service, wrong variant:** multi-az vs read replica; latency vs geolocation routing; spot for a stateful db; cname at the apex instead of alias. - **a valid-but-costlier option** when the question says &quot;cost-effective.&quot; - **a high-ops option** when the question says &quot;least operational overhead&quot; (push toward managed / serverless). - **over-engineering:** multi-region active-active when the stated rto allows warm standby.">
+  <p class="ref-title">The classic distractor patterns</p>
+  <ul><li><strong>Right service, wrong variant:</strong> Multi-AZ vs read replica; latency vs geolocation routing; Spot for a stateful DB; CNAME at the apex instead of alias.</li><li><strong>A valid-but-costlier option</strong> when the question says &quot;cost-effective.&quot;</li><li><strong>A high-ops option</strong> when the question says &quot;least operational overhead&quot; (push toward managed / serverless).</li><li><strong>Over-engineering:</strong> multi-Region active-active when the stated RTO allows warm standby.</li></ul>
+  <p class="ref-src"><a href="../../../posts/exam-day-strategy/">Overview: Exam-day strategy and the keyword cheat sheet</a></p>
+</li></ol>
+</section>
+  <p class="ref-none" hidden>Nothing matches that search.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
+  <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
+</footer>
+<script src="../../../assets/site.js?v=2e749f36" defer></script>
+</body>
+</html>
