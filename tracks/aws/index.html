@@ -37,15 +37,15 @@
     <p class="crumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> Tracks</p>
     <h1>AWS Certified Solutions Architect – Associate (SAA-C03)</h1>
     <p class="summary">A hands-on course for the SAA-C03 exam. Learn to design secure, resilient, high-performing and cost-optimized architectures the way the exam actually tests it: real scenarios, the keyword triggers that decode each question, and practice questions with worked explanations. Start with the course overview.</p>
-    <p class="course-facts">142 of 230 lessons written &middot; 12 h 30 min of reading &middot; updated <time datetime="2026-12-11">11 December 2026</time></p>
+    <p class="course-facts">164 of 230 lessons written &middot; 13 h 36 min of reading &middot; updated <time datetime="2026-12-11">11 December 2026</time></p>
   </div>
 </header>
 <section class="capture track-capture track-course" aria-label="AWS SAA notes">
   <div class="course">
   <h2 class="visually-hidden">Coverage by exam domain</h2><ol class="coverage"><li class="dom d-sec" style="flex-grow:30">
-      <span class="dom-bar" aria-hidden="true"><span style="width:15%"></span></span>
+      <span class="dom-bar" aria-hidden="true"><span style="width:50%"></span></span>
       <span class="dom-name">Secure</span>
-      <span class="dom-meta">30% of the exam &middot; 9 of 62 lessons</span></li><li class="dom d-res" style="flex-grow:26">
+      <span class="dom-meta">30% of the exam &middot; 31 of 62 lessons</span></li><li class="dom d-res" style="flex-grow:26">
       <span class="dom-bar" aria-hidden="true"><span style="width:74%"></span></span>
       <span class="dom-name">Resilient</span>
       <span class="dom-meta">26% of the exam &middot; 46 of 62 lessons</span></li><li class="dom d-perf" style="flex-grow:24">
@@ -61,24 +61,24 @@
     <a class="cc-title" href="../../posts/saa-c03-start-here/">AWS Solutions Architect Associate (SAA-C03): start here</a>
     <p class="cc-meta">Section 1, section overview</p>
   </div>
-  <div class="cc d-sec">
+  <div class="cc d-cost">
     <p class="cc-kicker">Least covered so far</p>
-    <p class="cc-title">Secure: 15% written</p>
-    <p class="cc-meta">Next up: <a href="#s4">Section 4, IAM and the AWS CLI</a></p>
+    <p class="cc-title">Cost-optimized: 47% written</p>
+    <p class="cc-meta">Next up: <a href="#s30">Section 30, Other services</a></p>
   </div>
   <div class="cc cc-practice">
     <p class="cc-kicker">Drill for the exam</p>
-    <a class="cc-title" href="practice/">690 practice questions</a>
+    <a class="cc-title" href="practice/">764 practice questions</a>
     <p class="cc-meta">One at a time, by section, with your progress saved</p>
   </div><div class="cc cc-practice">
     <p class="cc-kicker">Revise</p>
     <a class="cc-title" href="cheatsheet/">Keyword cheat sheet</a>
-    <p class="cc-meta">212 question keywords and the service each points to.
-      <a href="traps/">109 exam traps</a> to read before the exam.</p>
+    <p class="cc-meta">227 question keywords and the service each points to.
+      <a href="traps/">131 exam traps</a> to read before the exam.</p>
   </div><div class="cc cc-practice">
     <p class="cc-kicker">Test yourself</p>
     <a class="cc-title" href="mock/">Timed mock exam</a>
-    <p class="cc-meta">65 questions in 130 minutes from a bank of 72, scored per exam domain.</p>
+    <p class="cc-meta">65 questions in 130 minutes from a bank of 90, scored per exam domain.</p>
   </div>
 </div>
   <h2 class="course-sub">Sections</h2>
@@ -1074,6 +1074,60 @@
         <span class="lesson-sum">Put Section 22 together: IoT devices stream into Kinesis Data Streams, Firehose batches and converts the data into S3, Lambda or Glue process it, Athena queries it, results feed QuickSight dashboards or Redshift, and a separate real-time branch alerts within seconds. Each choice explained, and the variations the exam asks about.</span></span>
         <span class="lesson-len">4 min</span>
       </a></li></ol>
+  </details></li><li><details class="sec d-sec" id="s24" data-sec="24">
+    <summary><span class="sec-no">24</span>
+      <span class="sec-title"><span class="visually-hidden">Secure domain. </span>Monitoring and audit</span>
+      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
+      <span class="sec-meta">8/8 &middot; 28 min</span></summary>
+    <ol class="module-lessons"><li class="lesson">
+      <a href="../../posts/cloudwatch-metrics/">
+        <span class="lesson-no">24.1</span>
+        <span class="lesson-main"><span class="lesson-title">CloudWatch metrics: what AWS measures for you, and what it doesn&#x27;t</span>
+        <span class="lesson-sum">How CloudWatch metrics work: namespaces, dimensions and timestamps, the EC2 metrics you get by default (and the memory metric you don&#x27;t), basic versus detailed monitoring, custom and high-resolution metrics with PutMetricData, and metric streams to Firehose for near real-time export to S3 or third-party tools.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/cloudwatch-logs-and-agent/">
+        <span class="lesson-no">24.2</span>
+        <span class="lesson-main"><span class="lesson-title">CloudWatch Logs and the CloudWatch agent: collecting, keeping and shipping logs</span>
+        <span class="lesson-sum">Where logs come from (Lambda, API Gateway, VPC Flow Logs, the CloudWatch agent on EC2 and on-premises), log groups, streams and retention, encryption with KMS, metric filters that turn log lines into metrics, export to S3 versus real-time subscription filters to Kinesis, Firehose, Lambda or OpenSearch, cross-account aggregation, and Logs Insights queries.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/cloudwatch-alarms/">
+        <span class="lesson-no">24.3</span>
+        <span class="lesson-main"><span class="lesson-title">CloudWatch alarms: states, actions, composite alarms and EC2 recovery</span>
+        <span class="lesson-sum">How alarms watch a metric and act: the OK, ALARM and INSUFFICIENT_DATA states, periods and evaluation, the three action targets (EC2 stop/terminate/reboot/recover, Auto Scaling, SNS), composite alarms to cut alert noise, EC2 instance recovery on status check failure, and testing alarms with set-alarm-state.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-eventbridge/">
+        <span class="lesson-no">24.4</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon EventBridge: reacting to events and running things on a schedule</span>
+        <span class="lesson-sum">EventBridge as the nervous system of an AWS account: the default bus with events from AWS services, custom and partner (SaaS) buses, rules with event patterns and targets, schedules with EventBridge Scheduler, archive and replay, the schema registry, and resource policies for receiving events from other accounts.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/cloudwatch-insights/">
+        <span class="lesson-no">24.5</span>
+        <span class="lesson-main"><span class="lesson-title">CloudWatch Insights: Container, Lambda, Contributor and Application Insights, and Logs Insights</span>
+        <span class="lesson-sum">The CloudWatch features that turn raw metrics and logs into answers: Logs Insights queries, Container Insights for ECS, EKS and Kubernetes, Lambda Insights for function-level system metrics, Contributor Insights for top-N talkers, Application Insights for automatic dashboards on .NET, SQL Server and Java apps, and where X-Ray tracing fits.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-cloudtrail/">
+        <span class="lesson-no">24.6</span>
+        <span class="lesson-main"><span class="lesson-title">AWS CloudTrail: who did what, when, from where</span>
+        <span class="lesson-sum">CloudTrail records API activity in an account: the 90-day event history, trails to S3 and CloudWatch Logs for long-term retention and organization-wide logging, management versus data versus Insights events, log file integrity validation, CloudTrail Lake for SQL queries, and reacting to API calls with EventBridge.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-config/">
+        <span class="lesson-no">24.7</span>
+        <span class="lesson-main"><span class="lesson-title">AWS Config: resource configuration history and compliance rules</span>
+        <span class="lesson-sum">Config records how every resource is configured and how that changes over time, then evaluates it against rules (managed or custom Lambda/Guard rules): which buckets are public, which volumes unencrypted, which security groups open SSH. Remediation with SSM Automation, notifications via EventBridge and SNS, conformance packs, multi-account aggregators, and what Config can&#x27;t do (prevent changes).</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/cloudtrail-vs-cloudwatch-vs-config/">
+        <span class="lesson-no">24.8</span>
+        <span class="lesson-main"><span class="lesson-title">CloudTrail vs CloudWatch vs Config: three services, three questions</span>
+        <span class="lesson-sum">The comparison the exam loves: CloudWatch answers how the system is performing, CloudTrail answers who called which API, Config answers what a resource looks like and whether it complies. Worked through one example, an ELB, then a decision table with the wording that points to each, and how they work together.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li></ol>
   </details></li><li><details class="sec d-sec" id="s25" data-sec="25">
     <summary><span class="sec-no">25</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM: advanced</span>
@@ -1103,55 +1157,99 @@
   </details></li><li><details class="sec d-sec" id="s26" data-sec="26">
     <summary><span class="sec-no">26</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>Security and encryption</span>
-      <span class="sec-bar" aria-hidden="true"><span style="width:18%"></span></span>
-      <span class="sec-meta">3/17 &middot; 14 min</span></summary>
+      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
+      <span class="sec-meta">15/15 &middot; 52 min</span></summary>
     <ol class="module-lessons"><li class="lesson">
-      <a href="../../posts/encryption-and-kms/">
-        <span class="lesson-no">&middot;</span>
-        <span class="lesson-main"><span class="lesson-title">Encryption and KMS: protecting data at rest and in transit</span>
-        <span class="lesson-sum">How AWS encrypts data and who holds the keys. Learn KMS keys and the envelope-encryption model, AWS-managed vs customer-managed keys, CloudHSM, and where Secrets Manager and ACM fit — the Domain 1 encryption questions, decoded.</span></span>
-        <span class="lesson-len">overview, 5 min</span>
-      </a></li><li class="lesson">
-      <a href="../../posts/security-services/">
-        <span class="lesson-no">&middot;</span>
-        <span class="lesson-main"><span class="lesson-title">Security services: WAF, Shield, GuardDuty and the protection toolkit</span>
-        <span class="lesson-sum">The services that defend, detect and audit. Learn WAF and Shield at the edge, GuardDuty/Inspector/Macie for detection, CloudTrail/Config/CloudWatch for audit and monitoring, and the exam signals that pick each one.</span></span>
-        <span class="lesson-len">overview, 5 min</span>
-      </a></li><li class="lesson">
       <a href="../../posts/guardduty-finding-types/">
         <span class="lesson-no">&middot;</span>
         <span class="lesson-main"><span class="lesson-title">Reading a GuardDuty finding from its name alone</span>
         <span class="lesson-sum">GuardDuty finding types look like noise until you learn their five-part grammar. How to decode them, what GuardDuty watches, and the settings that quietly stop findings from appearing.</span></span>
         <span class="lesson-len">overview, 4 min</span>
-      </a></li><li class="lesson is-planned"><div><span class="lesson-no">26.1</span>
-        <span class="lesson-main"><span class="lesson-title">Encryption 101</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.2</span>
-        <span class="lesson-main"><span class="lesson-title">KMS</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.3</span>
-        <span class="lesson-main"><span class="lesson-title">KMS multi-Region keys</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.4</span>
-        <span class="lesson-main"><span class="lesson-title">Encrypted replication and AMI sharing</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.5</span>
-        <span class="lesson-main"><span class="lesson-title">SSM Parameter Store</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.6</span>
-        <span class="lesson-main"><span class="lesson-title">Secrets Manager</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.7</span>
-        <span class="lesson-main"><span class="lesson-title">Certificate Manager</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.8</span>
-        <span class="lesson-main"><span class="lesson-title">CloudHSM</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.9</span>
-        <span class="lesson-main"><span class="lesson-title">WAF</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.10</span>
-        <span class="lesson-main"><span class="lesson-title">Shield</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.11</span>
-        <span class="lesson-main"><span class="lesson-title">Firewall Manager</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.12</span>
-        <span class="lesson-main"><span class="lesson-title">GuardDuty</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.13</span>
-        <span class="lesson-main"><span class="lesson-title">Inspector</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">26.14</span>
-        <span class="lesson-main"><span class="lesson-title">Macie</span></span>
-        <span class="lesson-len">not written yet</span></div></li></ol>
+      </a></li><li class="lesson">
+      <a href="../../posts/encryption-101/">
+        <span class="lesson-no">26.1</span>
+        <span class="lesson-main"><span class="lesson-title">Encryption 101: in transit, at rest on the server side, and on the client side</span>
+        <span class="lesson-sum">The three places encryption happens and who holds the key in each: TLS for data in flight, server-side encryption where AWS encrypts data it receives, and client-side encryption where AWS never sees plaintext. Plus envelope encryption, the idea behind how KMS encrypts large data.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-kms/">
+        <span class="lesson-no">26.2</span>
+        <span class="lesson-main"><span class="lesson-title">AWS KMS: key types, key policies, rotation, and what the exam asks about them</span>
+        <span class="lesson-sum">How AWS Key Management Service works: AWS owned, AWS managed and customer managed keys, symmetric versus asymmetric keys, key policies (the one control every key must have), automatic and on-demand rotation, scheduled deletion, Regional scope and copying encrypted snapshots across Regions, API quotas, and auditing with CloudTrail.</span></span>
+        <span class="lesson-len">5 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/kms-multi-region-keys/">
+        <span class="lesson-no">26.3</span>
+        <span class="lesson-main"><span class="lesson-title">KMS multi-Region keys: the same key in several Regions</span>
+        <span class="lesson-sum">Why normal KMS keys stop at the Region boundary, how multi-Region keys replicate the same key ID and key material into other Regions so data encrypted in one Region decrypts in another without a KMS call across Regions, how they&#x27;re managed independently, and the client-side encryption use cases the exam pairs them with.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/encrypted-replication-and-ami-sharing/">
+        <span class="lesson-no">26.4</span>
+        <span class="lesson-main"><span class="lesson-title">Encrypted S3 replication and sharing encrypted AMIs across accounts</span>
+        <span class="lesson-sum">Two scenarios where KMS permissions make or break a copy: S3 replication of SSE-KMS objects (opt in, name the destination key, give the replication role decrypt and encrypt rights) and sharing an AMI backed by encrypted EBS snapshots with another account (customer managed key, key policy for the other account, launch permission).</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/ssm-parameter-store/">
+        <span class="lesson-no">26.5</span>
+        <span class="lesson-main"><span class="lesson-title">SSM Parameter Store: configuration and secrets in one hierarchy</span>
+        <span class="lesson-sum">Store configuration values and secrets centrally: plain String and encrypted SecureString parameters, path hierarchies like /app/prod/db-url, versioning, IAM access by path, standard versus advanced tiers (size, count, parameter policies like expiration), and how it differs from Secrets Manager.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-secrets-manager/">
+        <span class="lesson-no">26.6</span>
+        <span class="lesson-main"><span class="lesson-title">AWS Secrets Manager: store, rotate and replicate secrets</span>
+        <span class="lesson-sum">When the exam wants Secrets Manager: secrets encrypted with KMS, automatic rotation on a schedule (native for RDS, Aurora, Redshift and DocumentDB, Lambda for anything else), managed master passwords for RDS, replication of secrets to other Regions for disaster recovery, and the comparison with Parameter Store.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-certificate-manager/">
+        <span class="lesson-no">26.7</span>
+        <span class="lesson-main"><span class="lesson-title">AWS Certificate Manager: free TLS certificates that renew themselves</span>
+        <span class="lesson-sum">How ACM provides public TLS certificates for HTTPS on load balancers, CloudFront and API Gateway: DNS versus email validation, automatic renewal, imported certificates and their expiry alerts, the us-east-1 rule for CloudFront and edge-optimized APIs, and exportable public certificates for workloads like EC2.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-cloudhsm/">
+        <span class="lesson-no">26.8</span>
+        <span class="lesson-main"><span class="lesson-title">AWS CloudHSM: your own dedicated hardware security modules</span>
+        <span class="lesson-sum">When KMS isn&#x27;t enough: CloudHSM gives you single-tenant HSMs in your VPC where you alone manage the keys and users (AWS can&#x27;t see or recover them), FIPS-validated hardware, clusters across AZs for availability, use cases like SSL offload and Oracle TDE, the KMS custom key store link, and the KMS comparison.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-waf/">
+        <span class="lesson-no">26.9</span>
+        <span class="lesson-main"><span class="lesson-title">AWS WAF: filtering web requests at layer 7</span>
+        <span class="lesson-sum">Protect web applications from common exploits with AWS WAF: where it attaches (ALB, CloudFront, API Gateway, AppSync, Cognito, not NLB), web ACLs and rules (IP sets, geo match, SQL injection and XSS, size limits, rate-based rules), AWS managed rule groups and Bot Control, and the fixed-IP pattern with Global Accelerator.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-shield/">
+        <span class="lesson-no">26.10</span>
+        <span class="lesson-main"><span class="lesson-title">AWS Shield: DDoS protection, Standard and Advanced</span>
+        <span class="lesson-sum">How AWS protects against distributed denial-of-service attacks: Shield Standard (free, automatic, layer 3 and 4) and Shield Advanced (paid, more protected resource types, the Shield Response Team, cost protection for scaling during attacks, automatic layer 7 mitigation with WAF), plus the DDoS-resilient architecture the exam describes.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-firewall-manager/">
+        <span class="lesson-no">26.11</span>
+        <span class="lesson-main"><span class="lesson-title">AWS Firewall Manager: security rules across every account in an organization</span>
+        <span class="lesson-sum">Manage WAF rules, Shield Advanced protections, security groups, Network Firewall and DNS Firewall policies centrally for all accounts in AWS Organizations, with new accounts and resources covered automatically, and how it relates to WAF and Shield themselves.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-guardduty/">
+        <span class="lesson-no">26.12</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon GuardDuty: intelligent threat detection from your logs</span>
+        <span class="lesson-sum">What GuardDuty watches (CloudTrail management and S3 data events, VPC Flow Logs and DNS logs as foundational sources, plus optional protection for EKS, RDS, Lambda, S3 malware and runtime), how it finds threats with machine learning and threat intelligence, sending findings to EventBridge for automated response, and multi-account setup.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-inspector/">
+        <span class="lesson-no">26.13</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon Inspector: automated vulnerability scanning for EC2, container images and Lambda</span>
+        <span class="lesson-sum">What Inspector scans and how: EC2 instances (through the SSM agent or agentless snapshots) for software vulnerabilities and unintended network exposure, ECR container images on push and continuously, and Lambda function code and dependencies, with risk scores, findings in Security Hub and EventBridge, and how it differs from GuardDuty and Macie.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-macie/">
+        <span class="lesson-no">26.14</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon Macie: finding sensitive data in S3</span>
+        <span class="lesson-sum">Macie uses machine learning and pattern matching to discover personally identifiable and other sensitive data in S3, reports bucket security posture (public, unencrypted, shared), runs automated discovery and targeted jobs with custom data identifiers, and sends findings to EventBridge and Security Hub. Plus a recap of all of Section 26.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li></ol>
   </details></li><li><details class="sec d-sec" id="s27" data-sec="27">
     <summary><span class="sec-no">27</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>Networking: VPC</span>
@@ -1281,7 +1379,7 @@
         <span class="lesson-main"><span class="lesson-title">Practice questions walkthrough</span></span>
         <span class="lesson-len">not written yet</span></div></li></ol>
   </details></li></ol>
-  <details class="sec-later"><summary>Show 5 sections still being written</summary><ol class="sec-stubs"><li class="sec-stub d-sec" id="s4"><span class="sec-no">4</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM and the AWS CLI</span><span class="sec-meta">7 lessons planned</span></li><li class="sec-stub d-perf" id="s23"><span class="sec-no">23</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Machine learning services</span><span class="sec-meta">3 lessons planned</span></li><li class="sec-stub d-sec" id="s24"><span class="sec-no">24</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>Monitoring and audit</span><span class="sec-meta">8 lessons planned</span></li><li class="sec-stub d-res" id="s29"><span class="sec-no">29</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>More solutions architectures</span><span class="sec-meta">5 lessons planned</span></li><li class="sec-stub d-" id="s31"><span class="sec-no">31</span><span class="sec-title">Well-Architected and whitepapers</span><span class="sec-meta">3 lessons planned</span></li></ol></details>
+  <details class="sec-later"><summary>Show 4 sections still being written</summary><ol class="sec-stubs"><li class="sec-stub d-sec" id="s4"><span class="sec-no">4</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM and the AWS CLI</span><span class="sec-meta">7 lessons planned</span></li><li class="sec-stub d-perf" id="s23"><span class="sec-no">23</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Machine learning services</span><span class="sec-meta">3 lessons planned</span></li><li class="sec-stub d-res" id="s29"><span class="sec-no">29</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>More solutions architectures</span><span class="sec-meta">5 lessons planned</span></li><li class="sec-stub d-" id="s31"><span class="sec-no">31</span><span class="sec-title">Well-Architected and whitepapers</span><span class="sec-meta">3 lessons planned</span></li></ol></details>
 </div>
   <nav class="other-tracks" aria-label="Other tracks"><p>Other tracks</p><ul><li><a href="../cjca/">CJCA</a></li><li><a href="../labs/">Labs</a></li><li><a href="../cwes/">CWES</a></li></ul></nav>
 </section>

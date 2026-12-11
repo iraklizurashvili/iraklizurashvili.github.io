@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="109 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="description" content="131 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="109 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:description" content="131 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Exam traps</p>
     <h1>Exam traps</h1>
     <p class="summary">Every trap and common mix-up called out in the lessons, in one place: the wrong answers that look right. Worth a read the night before the exam.</p>
-    <p class="course-facts">109 entries from 23 sections &middot; also see the
+    <p class="course-facts">131 entries from 25 sections &middot; also see the
       <a href="../cheatsheet/">keyword cheat sheet</a> and the <a href="../practice/">practice questions</a></p>
   </div>
 </header>
@@ -523,6 +523,100 @@
   
   <p>Firehose is <strong>near real time</strong> (buffers from seconds to minutes) and keeps no replayable copy. When the question needs <strong>sub-second</strong> processing, <strong>replay</strong>, or <strong>several consumers</strong> of the same stream, put <strong>Kinesis Data Streams</strong> in front of Firehose.</p>
   <p class="ref-src"><a href="../../../posts/big-data-ingestion-pipeline/">Lesson 22.10: A big-data ingestion pipeline: from IoT devices to dashboards, all serverless</a></p>
+</li></ol>
+</section><section class="ref-sec d-sec" aria-labelledby="ref-s24">
+  <h2 id="ref-s24"><span class="sec-no">24</span> <span class="visually-hidden">Secure domain. </span>Monitoring and audit</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap cloudwatch metrics: what aws measures for you, and what it doesn&#x27;t **ram usage is not a default ec2 metric**. any answer that &quot;creates a cloudwatch alarm on the memoryutilization metric&quot; without installing the agent is wrong.">
+  
+  <p><strong>RAM usage is not a default EC2 metric</strong>. Any answer that &quot;creates a CloudWatch alarm on the MemoryUtilization metric&quot; without installing the agent is wrong.</p>
+  <p class="ref-src"><a href="../../../posts/cloudwatch-metrics/">Lesson 24.1: CloudWatch metrics: what AWS measures for you, and what it doesn&#x27;t</a></p>
+</li><li class="ref-item" data-text="exam trap cloudwatch logs and the cloudwatch agent: collecting, keeping and shipping logs **export to s3** is a batch task that can take hours: it&#x27;s not the answer for &quot;real time&quot; or &quot;near real time&quot;. that&#x27;s **subscription filters** to kinesis or firehose.">
+  
+  <p><strong>Export to S3</strong> is a batch task that can take hours: it&#x27;s not the answer for &quot;real time&quot; or &quot;near real time&quot;. That&#x27;s <strong>subscription filters</strong> to Kinesis or Firehose.</p>
+  <p class="ref-src"><a href="../../../posts/cloudwatch-logs-and-agent/">Lesson 24.2: CloudWatch Logs and the CloudWatch agent: collecting, keeping and shipping logs</a></p>
+</li><li class="ref-item" data-text="exam trap cloudwatch alarms: states, actions, composite alarms and ec2 recovery recovery keeps the instance&#x27;s **ips and id**, unlike terminating and replacing it. and instance store data is **lost** in recovery: only ebs-backed state survives.">
+  
+  <p>Recovery keeps the instance&#x27;s <strong>IPs and ID</strong>, unlike terminating and replacing it. And instance store data is <strong>lost</strong> in recovery: only EBS-backed state survives.</p>
+  <p class="ref-src"><a href="../../../posts/cloudwatch-alarms/">Lesson 24.3: CloudWatch alarms: states, actions, composite alarms and EC2 recovery</a></p>
+</li><li class="ref-item" data-text="exam trap amazon eventbridge: reacting to events and running things on a schedule to react to an **api call** (for example `createuser` or `deletebucket`), eventbridge needs **cloudtrail** to record it: the event arrives as &quot;aws api call via cloudtrail&quot;. no trail logging management events, no event.">
+  
+  <p>To react to an <strong>API call</strong> (for example <code>CreateUser</code> or <code>DeleteBucket</code>), EventBridge needs <strong>CloudTrail</strong> to record it: the event arrives as &quot;AWS API Call via CloudTrail&quot;. No trail logging management events, no event.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-eventbridge/">Lesson 24.4: Amazon EventBridge: reacting to events and running things on a schedule</a></p>
+</li><li class="ref-item" data-text="exam trap cloudwatch insights: container, lambda, contributor and application insights, and logs insights logs insights queries existing data; for alerts as logs arrive you need **metric filters + alarms** or **subscription filters** (lesson 24.2).">
+  
+  <p>Logs Insights queries existing data; for alerts as logs arrive you need <strong>metric filters + alarms</strong> or <strong>subscription filters</strong> (lesson 24.2).</p>
+  <p class="ref-src"><a href="../../../posts/cloudwatch-insights/">Lesson 24.5: CloudWatch Insights: Container, Lambda, Contributor and Application Insights, and Logs Insights</a></p>
+</li><li class="ref-item" data-text="exam trap aws cloudtrail: who did what, when, from where event history keeps only **90 days** and only **management events**. for s3 `getobject` auditing you must **enable data events** on a trail; they&#x27;re off by default.">
+  
+  <p>Event history keeps only <strong>90 days</strong> and only <strong>management events</strong>. For S3 <code>GetObject</code> auditing you must <strong>enable data events</strong> on a trail; they&#x27;re off by default.</p>
+  <p class="ref-src"><a href="../../../posts/aws-cloudtrail/">Lesson 24.6: AWS CloudTrail: who did what, when, from where</a></p>
+</li><li class="ref-item" data-text="exam trap aws config: resource configuration history and compliance rules config **does not block** anything; it evaluates after the fact. and for **who** made a change, combine it with **cloudtrail**.">
+  
+  <p>Config <strong>does not block</strong> anything; it evaluates after the fact. And for <strong>who</strong> made a change, combine it with <strong>CloudTrail</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-config/">Lesson 24.7: AWS Config: resource configuration history and compliance rules</a></p>
+</li><li class="ref-item" data-text="exam trap cloudtrail vs cloudwatch vs config: three services, three questions &quot;track configuration changes&quot; can sound like cloudtrail, because changes are api calls. if the question wants the **state of the resource over time** or **compliance evaluation**, it&#x27;s **config**; if it wants **who made the call**, it&#x27;s **cloudtrail**.">
+  
+  <p>&quot;Track configuration changes&quot; can sound like CloudTrail, because changes are API calls. If the question wants the <strong>state of the resource over time</strong> or <strong>compliance evaluation</strong>, it&#x27;s <strong>Config</strong>; if it wants <strong>who made the call</strong>, it&#x27;s <strong>CloudTrail</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cloudtrail-vs-cloudwatch-vs-config/">Lesson 24.8: CloudTrail vs CloudWatch vs Config: three services, three questions</a></p>
+</li></ol>
+</section><section class="ref-sec d-sec" aria-labelledby="ref-s26">
+  <h2 id="ref-s26"><span class="sec-no">26</span> <span class="visually-hidden">Secure domain. </span>Security and encryption</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap encryption 101: in transit, at rest on the server side, and on the client side &quot;encrypt a 10 mb file with kms&quot; doesn&#x27;t mean calling the `encrypt` api on it: that&#x27;s limited to 4 kb. the answer is **envelope encryption** with **generatedatakey** (or the encryption sdk that does it).">
+  
+  <p>&quot;Encrypt a 10 MB file with KMS&quot; doesn&#x27;t mean calling the <code>Encrypt</code> API on it: that&#x27;s limited to 4 KB. The answer is <strong>envelope encryption</strong> with <strong>GenerateDataKey</strong> (or the Encryption SDK that does it).</p>
+  <p class="ref-src"><a href="../../../posts/encryption-101/">Lesson 26.1: Encryption 101: in transit, at rest on the server side, and on the client side</a></p>
+</li><li class="ref-item" data-text="exam trap aws kms: key types, key policies, rotation, and what the exam asks about them aws managed keys (`aws/ebs`, `aws/s3`) can&#x27;t have their key policy changed, so they **can&#x27;t be shared across accounts**. cross-account use needs a **customer managed key**.">
+  
+  <p>AWS managed keys (<code>aws/ebs</code>, <code>aws/s3</code>) can&#x27;t have their key policy changed, so they <strong>can&#x27;t be shared across accounts</strong>. Cross-account use needs a <strong>customer managed key</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-kms/">Lesson 26.2: AWS KMS: key types, key policies, rotation, and what the exam asks about them</a></p>
+</li><li class="ref-item" data-text="exam trap kms multi-region keys: the same key in several regions services that encrypt **server-side** (ebs snapshot copy, s3 replication) already re-encrypt with a key in the destination region, so they **don&#x27;t need** multi-region keys. the signal is **client-side** encryption across regions.">
+  
+  <p>Services that encrypt <strong>server-side</strong> (EBS snapshot copy, S3 replication) already re-encrypt with a key in the destination Region, so they <strong>don&#x27;t need</strong> multi-Region keys. The signal is <strong>client-side</strong> encryption across Regions.</p>
+  <p class="ref-src"><a href="../../../posts/kms-multi-region-keys/">Lesson 26.3: KMS multi-Region keys: the same key in several Regions</a></p>
+</li><li class="ref-item" data-text="exam trap encrypted s3 replication and sharing encrypted amis across accounts objects encrypted with sse-kms are **not** replicated by default, and amis encrypted with the **aws managed key** (`aws/ebs`) **can&#x27;t** be shared at all: re-encrypt with a customer managed key first.">
+  
+  <p>Objects encrypted with SSE-KMS are <strong>not</strong> replicated by default, and AMIs encrypted with the <strong>AWS managed key</strong> (<code>aws/ebs</code>) <strong>can&#x27;t</strong> be shared at all: re-encrypt with a customer managed key first.</p>
+  <p class="ref-src"><a href="../../../posts/encrypted-replication-and-ami-sharing/">Lesson 26.4: Encrypted S3 replication and sharing encrypted AMIs across accounts</a></p>
+</li><li class="ref-item" data-text="exam trap ssm parameter store: configuration and secrets in one hierarchy parameter store has **no built-in rotation**. &quot;rotate database credentials **automatically**&quot; → **secrets manager**.">
+  
+  <p>Parameter Store has <strong>no built-in rotation</strong>. &quot;Rotate database credentials <strong>automatically</strong>&quot; → <strong>Secrets Manager</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ssm-parameter-store/">Lesson 26.5: SSM Parameter Store: configuration and secrets in one hierarchy</a></p>
+</li><li class="ref-item" data-text="exam trap aws secrets manager: store, rotate and replicate secrets both parameter store and secrets manager can hold an encrypted password. the deciding words are **rotation** (secrets manager) versus **cheap/free configuration** (parameter store).">
+  
+  <p>Both Parameter Store and Secrets Manager can hold an encrypted password. The deciding words are <strong>rotation</strong> (Secrets Manager) versus <strong>cheap/free configuration</strong> (Parameter Store).</p>
+  <p class="ref-src"><a href="../../../posts/aws-secrets-manager/">Lesson 26.6: AWS Secrets Manager: store, rotate and replicate secrets</a></p>
+</li><li class="ref-item" data-text="exam trap aws certificate manager: free tls certificates that renew themselves a certificate in eu-west-1 **can&#x27;t** be used by cloudfront: cloudfront only reads certificates from **us-east-1**. and **imported** certificates never renew automatically.">
+  
+  <p>A certificate in eu-west-1 <strong>can&#x27;t</strong> be used by CloudFront: CloudFront only reads certificates from <strong>us-east-1</strong>. And <strong>imported</strong> certificates never renew automatically.</p>
+  <p class="ref-src"><a href="../../../posts/aws-certificate-manager/">Lesson 26.7: AWS Certificate Manager: free TLS certificates that renew themselves</a></p>
+</li><li class="ref-item" data-text="exam trap aws cloudhsm: your own dedicated hardware security modules with cloudhsm, if you lose the hsm user credentials, **nobody** can recover the keys, aws included. and a single hsm is a single point of failure: run **at least two in different azs**.">
+  
+  <p>With CloudHSM, if you lose the HSM user credentials, <strong>nobody</strong> can recover the keys, AWS included. And a single HSM is a single point of failure: run <strong>at least two in different AZs</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-cloudhsm/">Lesson 26.8: AWS CloudHSM: your own dedicated hardware security modules</a></p>
+</li><li class="ref-item" data-text="exam trap aws waf: filtering web requests at layer 7 waf can&#x27;t be attached to an **nlb** or directly to **ec2**. layer 7 protection for an ec2 app means **alb (or cloudfront) + waf**. and security groups can&#x27;t do request inspection or rate limiting.">
+  
+  <p>WAF can&#x27;t be attached to an <strong>NLB</strong> or directly to <strong>EC2</strong>. Layer 7 protection for an EC2 app means <strong>ALB (or CloudFront) + WAF</strong>. And security groups can&#x27;t do request inspection or rate limiting.</p>
+  <p class="ref-src"><a href="../../../posts/aws-waf/">Lesson 26.9: AWS WAF: filtering web requests at layer 7</a></p>
+</li><li class="ref-item" data-text="exam trap aws shield: ddos protection, standard and advanced shield standard is already on: it&#x27;s never &quot;the step to enable&quot;. when the question wants a **response team, cost protection or layer 7 automatic mitigation**, the answer is **shield advanced**, usually with **waf**.">
+  
+  <p>Shield Standard is already on: it&#x27;s never &quot;the step to enable&quot;. When the question wants a <strong>response team, cost protection or layer 7 automatic mitigation</strong>, the answer is <strong>Shield Advanced</strong>, usually with <strong>WAF</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-shield/">Lesson 26.10: AWS Shield: DDoS protection, Standard and Advanced</a></p>
+</li><li class="ref-item" data-text="exam trap aws firewall manager: security rules across every account in an organization one web acl for one alb is just **waf**. the moment the question says **many accounts**, **organization** or **automatically for new resources**, it&#x27;s **firewall manager**.">
+  
+  <p>One web ACL for one ALB is just <strong>WAF</strong>. The moment the question says <strong>many accounts</strong>, <strong>organization</strong> or <strong>automatically for new resources</strong>, it&#x27;s <strong>Firewall Manager</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-firewall-manager/">Lesson 26.11: AWS Firewall Manager: security rules across every account in an organization</a></p>
+</li><li class="ref-item" data-text="exam trap amazon guardduty: intelligent threat detection from your logs guardduty **detects**; it doesn&#x27;t block. blocking needs an automated response (eventbridge + lambda) or another service (waf, nacls). and it doesn&#x27;t need you to enable vpc flow logs or a cloudtrail trail for its foundational sources.">
+  
+  <p>GuardDuty <strong>detects</strong>; it doesn&#x27;t block. Blocking needs an automated response (EventBridge + Lambda) or another service (WAF, NACLs). And it doesn&#x27;t need you to enable VPC Flow Logs or a CloudTrail trail for its foundational sources.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-guardduty/">Lesson 26.12: Amazon GuardDuty: intelligent threat detection from your logs</a></p>
+</li><li class="ref-item" data-text="exam trap amazon inspector: automated vulnerability scanning for ec2, container images and lambda inspector covers **ec2, ecr images and lambda**. it doesn&#x27;t scan databases or s3 objects, and it doesn&#x27;t detect live attacks (that&#x27;s guardduty).">
+  
+  <p>Inspector covers <strong>EC2, ECR images and Lambda</strong>. It doesn&#x27;t scan databases or S3 objects, and it doesn&#x27;t detect live attacks (that&#x27;s GuardDuty).</p>
+  <p class="ref-src"><a href="../../../posts/amazon-inspector/">Lesson 26.13: Amazon Inspector: automated vulnerability scanning for EC2, container images and Lambda</a></p>
+</li><li class="ref-item" data-text="exam trap amazon macie: finding sensitive data in s3 macie works on **s3** only. it doesn&#x27;t scan rds databases or ebs volumes, and it doesn&#x27;t detect attacks (guardduty) or vulnerabilities (inspector).">
+  
+  <p>Macie works on <strong>S3</strong> only. It doesn&#x27;t scan RDS databases or EBS volumes, and it doesn&#x27;t detect attacks (GuardDuty) or vulnerabilities (Inspector).</p>
+  <p class="ref-src"><a href="../../../posts/amazon-macie/">Lesson 26.14: Amazon Macie: finding sensitive data in S3</a></p>
 </li></ol>
 </section><section class="ref-sec d-sec" aria-labelledby="ref-s27">
   <h2 id="ref-s27"><span class="sec-no">27</span> <span class="visually-hidden">Secure domain. </span>Networking: VPC</h2>

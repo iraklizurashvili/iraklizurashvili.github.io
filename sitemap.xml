@@ -68,7 +68,6 @@
   <url><loc>https://iraklizurashvili.github.io/posts/elastic-beanstalk/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/elastic-load-balancing-overview/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/elastic-network-interfaces/</loc></url>
-  <url><loc>https://iraklizurashvili.github.io/posts/encryption-and-kms/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/exam-day-strategy/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/failover-routing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/gateway-load-balancer/</loc></url>
@@ -124,7 +123,6 @@
   <url><loc>https://iraklizurashvili.github.io/posts/sqs-auto-scaling/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/scalability-and-high-availability/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/security-groups-and-ports/</loc></url>
-  <url><loc>https://iraklizurashvili.github.io/posts/security-services/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/simple-routing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/spot-instances-and-fleets/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/sticky-sessions/</loc></url>
@@ -141,18 +139,31 @@
   <url><loc>https://iraklizurashvili.github.io/posts/serverless-website-architecture/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/microservices-architecture/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/serverless-mobile-app-backend/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-certificate-manager/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-cloudhsm/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-cloudtrail/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-config/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-firewall-manager/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-glue/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-kms/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-lake-formation/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-lambda/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-secrets-manager/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-shield/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-step-functions/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-waf/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-api-gateway/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-athena/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-cognito/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-documentdb/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-dynamodb/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-emr/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-eventbridge/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-guardduty/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-inspector/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-keyspaces/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-msk/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-macie/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/managed-service-for-apache-flink/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-neptune/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-opensearch/</loc></url>
@@ -160,12 +171,21 @@
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-redshift/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-timestream/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/choosing-the-right-database/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/cloudtrail-vs-cloudwatch-vs-config/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/cloudwatch-insights/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/cloudwatch-logs-and-agent/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/cloudwatch-alarms/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/cloudwatch-metrics/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/distributing-software-updates/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/dynamodb-advanced-features/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/encrypted-replication-and-ami-sharing/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/encryption-101/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/kms-multi-region-keys/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-snapstart/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-concurrency/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-in-a-vpc/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-limits/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-edge-cloudfront-functions/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/ssm-parameter-store/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/serverless-introduction/</loc></url>
 </urlset>

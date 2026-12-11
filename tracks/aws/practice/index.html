@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice questions: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="690 exam-style practice questions with answers, from every lesson of the course.">
+<meta name="description" content="764 exam-style practice questions with answers, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Practice questions: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="690 exam-style practice questions with answers, from every lesson of the course.">
+<meta property="og:description" content="764 exam-style practice questions with answers, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,12 +36,12 @@
   <div class="post-head-inner">
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Practice</p>
     <h1>Practice questions</h1>
-    <p class="summary">All 690 worked questions from the lessons in one place. Answer each one in your head before you open the answer, then mark whether you knew it. Your marks stay in this browser.</p>
+    <p class="summary">All 764 worked questions from the lessons in one place. Answer each one in your head before you open the answer, then mark whether you knew it. Your marks stay in this browser.</p>
   </div>
 </header>
 <section class="capture quiz" data-quiz="aws" aria-label="Practice questions">
   <div class="quiz-controls">
-    <label>Section <select class="quiz-sec"><option value="">All sections (690)</option><option value="5">Section 5: EC2 fundamentals (40)</option><option value="6">Section 6: EC2 at Solutions Architect level (24)</option><option value="7">Section 7: EC2 instance storage (53)</option><option value="8">Section 8: High availability and scalability: ELB and ASG (55)</option><option value="9">Section 9: RDS, Aurora and ElastiCache (57)</option><option value="10">Section 10: Route 53 (78)</option><option value="11">Section 11: Classic solutions architectures (22)</option><option value="12">Section 12: Amazon S3: the basics (38)</option><option value="13">Section 13: Advanced S3 (27)</option><option value="14">Section 14: S3 security (40)</option><option value="15">Section 15: CloudFront and Global Accelerator (26)</option><option value="16">Section 16: AWS storage extras (29)</option><option value="17">Section 17: Decoupling: SQS, SNS, Kinesis, MQ (48)</option><option value="18">Section 18: Containers on AWS (26)</option><option value="19">Section 19: Serverless overview (59)</option><option value="20">Section 20: Serverless solution architectures (15)</option><option value="21">Section 21: Databases in AWS (18)</option><option value="22">Section 22: Data and analytics (35)</option></select></label>
+    <label>Section <select class="quiz-sec"><option value="">All sections (764)</option><option value="5">Section 5: EC2 fundamentals (40)</option><option value="6">Section 6: EC2 at Solutions Architect level (24)</option><option value="7">Section 7: EC2 instance storage (53)</option><option value="8">Section 8: High availability and scalability: ELB and ASG (55)</option><option value="9">Section 9: RDS, Aurora and ElastiCache (57)</option><option value="10">Section 10: Route 53 (78)</option><option value="11">Section 11: Classic solutions architectures (22)</option><option value="12">Section 12: Amazon S3: the basics (38)</option><option value="13">Section 13: Advanced S3 (27)</option><option value="14">Section 14: S3 security (40)</option><option value="15">Section 15: CloudFront and Global Accelerator (26)</option><option value="16">Section 16: AWS storage extras (29)</option><option value="17">Section 17: Decoupling: SQS, SNS, Kinesis, MQ (48)</option><option value="18">Section 18: Containers on AWS (26)</option><option value="19">Section 19: Serverless overview (59)</option><option value="20">Section 20: Serverless solution architectures (15)</option><option value="21">Section 21: Databases in AWS (18)</option><option value="22">Section 22: Data and analytics (35)</option><option value="24">Section 24: Monitoring and audit (30)</option><option value="26">Section 26: Security and encryption (44)</option></select></label>
     <label class="quiz-check"><input type="checkbox" class="quiz-hide"> Skip questions I know</label>
     <button type="button" class="quiz-shuffle">Shuffle</button>
     <button type="button" class="quiz-reset">Clear my marks</button>
@@ -2807,6 +2807,302 @@
   <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 22 &middot; <a href="../../../posts/big-data-ingestion-pipeline/">Lesson 22.10 A big-data ingestion pipeline</a></p>
   <p class="quiz-q">What makes the S3 data cheap and fast to query with Athena?</p>
   <details class="quiz-a"><summary>Show answer</summary><p><strong>Parquet</strong> + compression + <strong>partitioning by date</strong>, cataloged by <strong>Glue</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-metrics-q1" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-metrics/">Lesson 24.1 CloudWatch metrics</a></p>
+  <p class="quiz-q">Operations needs alarms on EC2 memory usage. What must be done first?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Install the <strong>CloudWatch agent</strong> to publish memory as a <strong>custom metric</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-metrics-q2" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-metrics/">Lesson 24.1 CloudWatch metrics</a></p>
+  <p class="quiz-q">Auto Scaling reacts too slowly because EC2 metrics arrive every 5 minutes. Fix?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Enable <strong>detailed monitoring</strong> (1-minute metrics).</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-metrics-q3" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-metrics/">Lesson 24.1 CloudWatch metrics</a></p>
+  <p class="quiz-q">An application must publish a metric every second and alarm on 10-second periods. Option?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>high-resolution custom metric</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-metrics-q4" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-metrics/">Lesson 24.1 CloudWatch metrics</a></p>
+  <p class="quiz-q">All CloudWatch metrics must flow to a third-party observability tool in near real time. Feature?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>CloudWatch Metric Streams</strong> (to Firehose).</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-logs-and-agent-q1" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-logs-and-agent/">Lesson 24.2 CloudWatch Logs and the agent</a></p>
+  <p class="quiz-q">Logs from an EC2 fleet must be centralised and kept after instances terminate. Solution?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Install the <strong>CloudWatch agent</strong> to send log files to <strong>CloudWatch Logs</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-logs-and-agent-q2" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-logs-and-agent/">Lesson 24.2 CloudWatch Logs and the agent</a></p>
+  <p class="quiz-q">Logs must reach S3 within a minute or two for analysis. Which feature?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>subscription filter</strong> to <strong>Data Firehose</strong> delivering to S3.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-logs-and-agent-q3" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-logs-and-agent/">Lesson 24.2 CloudWatch Logs and the agent</a></p>
+  <p class="quiz-q">The team wants an alarm when more than 50 &quot;Timeout&quot; messages appear in 5 minutes. How?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>metric filter</strong> on &quot;Timeout&quot; creating a metric, plus a <strong>CloudWatch alarm</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-logs-and-agent-q4" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-logs-and-agent/">Lesson 24.2 CloudWatch Logs and the agent</a></p>
+  <p class="quiz-q">Logs are piling up and costs grow every month. Quick fix?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Set a <strong>retention period</strong> on the log groups (default is never expire).</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-alarms-q1" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-alarms/">Lesson 24.3 CloudWatch alarms</a></p>
+  <p class="quiz-q">An EC2 instance must be automatically moved to healthy hardware if the underlying host fails, keeping its Elastic IP. How?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A CloudWatch alarm on <strong>StatusCheckFailed_System</strong> with the <strong>EC2 recover</strong> action.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-alarms-q2" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-alarms/">Lesson 24.3 CloudWatch alarms</a></p>
+  <p class="quiz-q">The team wants one alert only when both CPU and error rate are high. Feature?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>composite alarm</strong> (AND of two alarms).</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-alarms-q3" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-alarms/">Lesson 24.3 CloudWatch alarms</a></p>
+  <p class="quiz-q">How can you verify an alarm&#x27;s SNS notification works without waiting for a real incident?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Use <strong><code>set-alarm-state</code></strong> to put the alarm in ALARM.</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-eventbridge-q1" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/amazon-eventbridge/">Lesson 24.4 EventBridge</a></p>
+  <p class="quiz-q">Notify the security team whenever the root user signs in. Design?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>EventBridge rule</strong> on the console sign-in event for the root user → <strong>SNS</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-eventbridge-q2" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/amazon-eventbridge/">Lesson 24.4 EventBridge</a></p>
+  <p class="quiz-q">Run a Lambda function every day at 02:00 in the company&#x27;s time zone. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>EventBridge Scheduler</strong> (cron schedule with a time zone).</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-eventbridge-q3" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/amazon-eventbridge/">Lesson 24.4 EventBridge</a></p>
+  <p class="quiz-q">Events from 30 accounts must reach a central security account. How?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Rules in each account target the central <strong>event bus</strong>, whose <strong>resource policy</strong> allows those accounts (or the organization).</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-eventbridge-q4" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/amazon-eventbridge/">Lesson 24.4 EventBridge</a></p>
+  <p class="quiz-q">A bug lost three hours of event processing. How can the events be processed again?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Replay</strong> them from an EventBridge <strong>archive</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-insights-q1" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-insights/">Lesson 24.5 CloudWatch Insights and operational visibility</a></p>
+  <p class="quiz-q">Operations needs CPU and memory metrics per ECS task and EKS pod. Feature?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>CloudWatch Container Insights</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-insights-q2" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-insights/">Lesson 24.5 CloudWatch Insights and operational visibility</a></p>
+  <p class="quiz-q">Find the 10 IP addresses generating the most rejected traffic in VPC Flow Logs. Feature?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>CloudWatch Contributor Insights</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudwatch-insights-q3" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudwatch-insights/">Lesson 24.5 CloudWatch Insights and operational visibility</a></p>
+  <p class="quiz-q">Search for an error message across 20 log groups from last week and count it per hour. Feature?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>CloudWatch Logs Insights</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-cloudtrail-q1" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/aws-cloudtrail/">Lesson 24.6 CloudTrail</a></p>
+  <p class="quiz-q">An auditor needs every API call in all Regions kept for 7 years. Solution?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>multi-Region CloudTrail trail</strong> delivering to <strong>S3</strong> (with lifecycle to Glacier and integrity validation).</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-cloudtrail-q2" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/aws-cloudtrail/">Lesson 24.6 CloudTrail</a></p>
+  <p class="quiz-q">Security must know who downloaded specific objects from a bucket. What must be enabled?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>CloudTrail data events</strong> for that bucket.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-cloudtrail-q3" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/aws-cloudtrail/">Lesson 24.6 CloudTrail</a></p>
+  <p class="quiz-q">A company wants to be alerted to unusual spikes in API activity, such as a burst of TerminateInstances calls. Feature?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>CloudTrail Insights</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-cloudtrail-q4" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/aws-cloudtrail/">Lesson 24.6 CloudTrail</a></p>
+  <p class="quiz-q">Send an alert within minutes when anyone deletes a DynamoDB table. Design?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>EventBridge rule</strong> on the <code>DeleteTable</code> CloudTrail event → <strong>SNS</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-config-q1" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/aws-config/">Lesson 24.7 AWS Config</a></p>
+  <p class="quiz-q">A company must prove EBS volumes were encrypted throughout the last 6 months and be told about any unencrypted ones. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS Config</strong> with the <strong>encrypted-volumes</strong> rule and configuration history.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-config-q2" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/aws-config/">Lesson 24.7 AWS Config</a></p>
+  <p class="quiz-q">Security groups that allow SSH from anywhere must be fixed automatically. Design?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Config rule <strong>restricted-ssh</strong> with an <strong>automatic remediation</strong> SSM Automation document.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-config-q3" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/aws-config/">Lesson 24.7 AWS Config</a></p>
+  <p class="quiz-q">Can AWS Config stop a user from creating a public S3 bucket?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>No</strong>: Config detects and remediates after the fact. Prevention needs <strong>Block Public Access</strong>, IAM or SCPs.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-config-q4" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/aws-config/">Lesson 24.7 AWS Config</a></p>
+  <p class="quiz-q">Compliance status from 40 accounts in 3 Regions must be visible in one place. Feature?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A Config <strong>aggregator</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudtrail-vs-cloudwatch-vs-config-q1" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudtrail-vs-cloudwatch-vs-config/">Lesson 24.8 CloudTrail vs CloudWatch vs Config</a></p>
+  <p class="quiz-q">A company must find out which user deleted an S3 bucket yesterday. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>CloudTrail</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudtrail-vs-cloudwatch-vs-config-q2" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudtrail-vs-cloudwatch-vs-config/">Lesson 24.8 CloudTrail vs CloudWatch vs Config</a></p>
+  <p class="quiz-q">Ensure all EBS volumes stay encrypted and report non-compliant ones. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS Config</strong> (managed rule <code>encrypted-volumes</code>).</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudtrail-vs-cloudwatch-vs-config-q3" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudtrail-vs-cloudwatch-vs-config/">Lesson 24.8 CloudTrail vs CloudWatch vs Config</a></p>
+  <p class="quiz-q">Alert when an ALB&#x27;s 5xx error rate goes above 2% for 5 minutes. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>CloudWatch</strong> alarm on the ALB metric.</p></details>
+</li><li class="quiz-item d-sec" data-id="cloudtrail-vs-cloudwatch-vs-config-q4" data-sec="24">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 24 &middot; <a href="../../../posts/cloudtrail-vs-cloudwatch-vs-config/">Lesson 24.8 CloudTrail vs CloudWatch vs Config</a></p>
+  <p class="quiz-q">Show how a security group&#x27;s rules changed over the last 3 months. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS Config</strong> (configuration timeline).</p></details>
+</li><li class="quiz-item d-sec" data-id="encryption-101-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/encryption-101/">Lesson 26.1 Encryption 101</a></p>
+  <p class="quiz-q">A company must ensure data sent from clients to its ALB can&#x27;t be read on the network. What does it need?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Encryption in transit</strong>: an <strong>HTTPS listener</strong> with a TLS certificate (from ACM).</p></details>
+</li><li class="quiz-item d-sec" data-id="encryption-101-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/encryption-101/">Lesson 26.1 Encryption 101</a></p>
+  <p class="quiz-q">A regulation says AWS must never have access to unencrypted data or keys. Which encryption model?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Client-side encryption</strong> with keys the company manages.</p></details>
+</li><li class="quiz-item d-sec" data-id="encryption-101-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/encryption-101/">Lesson 26.1 Encryption 101</a></p>
+  <p class="quiz-q">How does KMS encrypt data larger than 4 KB?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>With <strong>envelope encryption</strong>: a <strong>data key</strong> from <code>GenerateDataKey</code> encrypts the data, and KMS encrypts the data key.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-kms-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-kms/">Lesson 26.2 KMS</a></p>
+  <p class="quiz-q">A company wants to encrypt EBS volumes, control which roles can use the key, and see every use in logs. Which key type?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>KMS customer managed key</strong> (key policy + CloudTrail logging).</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-kms-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-kms/">Lesson 26.2 KMS</a></p>
+  <p class="quiz-q">An encrypted AMI must be shared with another account. The volumes use the aws/ebs key. What must change?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Re-encrypt with a <strong>customer managed key</strong> whose <strong>key policy</strong> allows the other account; AWS managed keys can&#x27;t be shared.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-kms-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-kms/">Lesson 26.2 KMS</a></p>
+  <p class="quiz-q">A KMS key was scheduled for deletion by mistake 3 days ago. Can it be saved?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Yes: <strong>cancel the deletion</strong> during the 7 to 30 day waiting period.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-kms-q4" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-kms/">Lesson 26.2 KMS</a></p>
+  <p class="quiz-q">S3 uploads with SSE-KMS start failing with throttling errors at high request rates. Fix?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Enable <strong>S3 Bucket Keys</strong> (fewer KMS calls) or request a <strong>KMS quota increase</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="kms-multi-region-keys-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/kms-multi-region-keys/">Lesson 26.3 KMS multi-Region keys</a></p>
+  <p class="quiz-q">Field-level client-side encryption is used on a DynamoDB Global Table, and each Region must decrypt locally. What should be used?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>KMS multi-Region keys</strong> (primary in one Region, replicas in the others).</p></details>
+</li><li class="quiz-item d-sec" data-id="kms-multi-region-keys-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/kms-multi-region-keys/">Lesson 26.3 KMS multi-Region keys</a></p>
+  <p class="quiz-q">Are multi-Region keys one global resource?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>No</strong>: they&#x27;re independent keys sharing key ID and material, each with its own policy.</p></details>
+</li><li class="quiz-item d-sec" data-id="kms-multi-region-keys-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/kms-multi-region-keys/">Lesson 26.3 KMS multi-Region keys</a></p>
+  <p class="quiz-q">Does copying an encrypted EBS snapshot to another Region need a multi-Region key?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>No: the copy is <strong>re-encrypted</strong> with a KMS key in the destination Region.</p></details>
+</li><li class="quiz-item d-sec" data-id="encrypted-replication-and-ami-sharing-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/encrypted-replication-and-ami-sharing/">Lesson 26.4 Encrypted replication and AMI sharing</a></p>
+  <p class="quiz-q">Cross-Region Replication copies some objects but not those encrypted with SSE-KMS. Why?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>SSE-KMS replication must be <strong>explicitly enabled</strong> with a <strong>destination KMS key</strong>, and the role needs permissions on both keys.</p></details>
+</li><li class="quiz-item d-sec" data-id="encrypted-replication-and-ami-sharing-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/encrypted-replication-and-ami-sharing/">Lesson 26.4 Encrypted replication and AMI sharing</a></p>
+  <p class="quiz-q">Instances can&#x27;t launch in account B from an AMI shared by account A with encrypted snapshots. What&#x27;s missing?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Account A&#x27;s <strong>customer managed key policy</strong> must allow account B (and B&#x27;s roles need IAM permissions for the key).</p></details>
+</li><li class="quiz-item d-sec" data-id="encrypted-replication-and-ami-sharing-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/encrypted-replication-and-ami-sharing/">Lesson 26.4 Encrypted replication and AMI sharing</a></p>
+  <p class="quiz-q">Can an AMI encrypted with aws/ebs be shared?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>No</strong>: re-encrypt it with a <strong>customer managed key</strong> first.</p></details>
+</li><li class="quiz-item d-sec" data-id="ssm-parameter-store-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/ssm-parameter-store/">Lesson 26.5 SSM Parameter Store</a></p>
+  <p class="quiz-q">Applications need a central, free place for configuration and some encrypted values, organised per environment. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>SSM Parameter Store</strong> with <strong>SecureString</strong> parameters in a path hierarchy.</p></details>
+</li><li class="quiz-item d-sec" data-id="ssm-parameter-store-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/ssm-parameter-store/">Lesson 26.5 SSM Parameter Store</a></p>
+  <p class="quiz-q">A temporary parameter must be deleted automatically at the end of the month. What&#x27;s needed?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>An <strong>advanced-tier</strong> parameter with an <strong>Expiration policy</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="ssm-parameter-store-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/ssm-parameter-store/">Lesson 26.5 SSM Parameter Store</a></p>
+  <p class="quiz-q">Which is cheaper for 50 non-rotating config values: Parameter Store or Secrets Manager?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Parameter Store</strong> (standard tier is free).</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-secrets-manager-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-secrets-manager/">Lesson 26.6 Secrets Manager</a></p>
+  <p class="quiz-q">An application&#x27;s RDS password must rotate every 30 days with no code redeploys. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS Secrets Manager</strong> with automatic rotation; the app reads the secret at runtime.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-secrets-manager-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-secrets-manager/">Lesson 26.6 Secrets Manager</a></p>
+  <p class="quiz-q">How does Secrets Manager rotate an API key for a third-party SaaS?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>With a custom <strong>Lambda rotation function</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-secrets-manager-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-secrets-manager/">Lesson 26.6 Secrets Manager</a></p>
+  <p class="quiz-q">A DR plan needs database secrets readable in a second Region even if the first is down. Feature?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Multi-Region secret replication</strong> (promote the replica if needed).</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-certificate-manager-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-certificate-manager/">Lesson 26.7 Certificate Manager</a></p>
+  <p class="quiz-q">A company needs free TLS certificates on its ALBs that renew without manual work. Solution?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>ACM public certificates</strong> with <strong>DNS validation</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-certificate-manager-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-certificate-manager/">Lesson 26.7 Certificate Manager</a></p>
+  <p class="quiz-q">A CloudFront distribution can&#x27;t find the ACM certificate the team created in eu-west-1. Fix?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Request (or import) the certificate in <strong>us-east-1</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-certificate-manager-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-certificate-manager/">Lesson 26.7 Certificate Manager</a></p>
+  <p class="quiz-q">A certificate from a third-party CA was imported into ACM. How do you avoid surprise expiry?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Use <strong>ACM expiry events in EventBridge</strong> (or the Config rule) to alert, and import the renewed certificate in time.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-cloudhsm-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-cloudhsm/">Lesson 26.8 CloudHSM</a></p>
+  <p class="quiz-q">Regulations require single-tenant HSMs under the company&#x27;s exclusive control. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS CloudHSM</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-cloudhsm-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-cloudhsm/">Lesson 26.8 CloudHSM</a></p>
+  <p class="quiz-q">A company wants KMS integration with S3 and EBS but key material must stay in its own HSMs. Option?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>KMS custom key store</strong> backed by <strong>CloudHSM</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-cloudhsm-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-cloudhsm/">Lesson 26.8 CloudHSM</a></p>
+  <p class="quiz-q">How do you make a CloudHSM deployment highly available?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Put <strong>multiple HSMs in a cluster across Availability Zones</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-waf-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-waf/">Lesson 26.9 WAF</a></p>
+  <p class="quiz-q">An application behind an ALB must block SQL injection attacks. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS WAF</strong> with SQL injection rules (or the managed SQL database rule group) on the ALB.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-waf-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-waf/">Lesson 26.9 WAF</a></p>
+  <p class="quiz-q">A login endpoint is hit by thousands of requests per minute from single IPs. How to limit them?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A WAF <strong>rate-based rule</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-waf-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-waf/">Lesson 26.9 WAF</a></p>
+  <p class="quiz-q">An app needs static IP addresses and WAF protection. Design?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Global Accelerator</strong> in front of an <strong>ALB</strong> with a <strong>WAF</strong> web ACL.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-waf-q4" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-waf/">Lesson 26.9 WAF</a></p>
+  <p class="quiz-q">Can WAF protect a Network Load Balancer?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>No</strong>: WAF works on layer 7 resources (ALB, CloudFront, API Gateway, AppSync, Cognito…).</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-shield-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-shield/">Lesson 26.10 Shield</a></p>
+  <p class="quiz-q">A company wants protection from DDoS cost spikes and 24/7 help from AWS experts during attacks. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS Shield Advanced</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-shield-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-shield/">Lesson 26.10 Shield</a></p>
+  <p class="quiz-q">What DDoS protection do all AWS customers get for free?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Shield Standard</strong> (layer 3/4, automatic).</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-shield-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-shield/">Lesson 26.10 Shield</a></p>
+  <p class="quiz-q">Which services absorb DDoS traffic at the edge in a resilient design?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>CloudFront</strong>, <strong>Route 53</strong> and <strong>Global Accelerator</strong>, with <strong>WAF</strong> for layer 7.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-firewall-manager-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-firewall-manager/">Lesson 26.11 Firewall Manager</a></p>
+  <p class="quiz-q">A security team must ensure every ALB in 50 accounts, including future ones, has the same WAF rules. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS Firewall Manager</strong> with a WAF policy.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-firewall-manager-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-firewall-manager/">Lesson 26.11 Firewall Manager</a></p>
+  <p class="quiz-q">What must be in place before using Firewall Manager?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS Organizations</strong>, a Firewall Manager <strong>administrator account</strong>, and <strong>AWS Config</strong> enabled.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-firewall-manager-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/aws-firewall-manager/">Lesson 26.11 Firewall Manager</a></p>
+  <p class="quiz-q">How can the company detect security groups across accounts that allow 0.0.0.0/0 on port 22?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A Firewall Manager <strong>security group audit</strong> policy.</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-guardduty-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/amazon-guardduty/">Lesson 26.12 GuardDuty</a></p>
+  <p class="quiz-q">A company wants to detect compromised EC2 instances mining cryptocurrency without installing agents. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon GuardDuty</strong> (DNS logs and VPC Flow Logs analysis).</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-guardduty-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/amazon-guardduty/">Lesson 26.12 GuardDuty</a></p>
+  <p class="quiz-q">Security wants an email every time GuardDuty raises a high-severity finding. Design?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>EventBridge rule</strong> on GuardDuty findings (filtered by severity) → <strong>SNS</strong> topic.</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-guardduty-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/amazon-guardduty/">Lesson 26.12 GuardDuty</a></p>
+  <p class="quiz-q">Which data sources does GuardDuty analyse without extra configuration?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>CloudTrail management events, VPC Flow Logs, DNS logs</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-inspector-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/amazon-inspector/">Lesson 26.13 Inspector</a></p>
+  <p class="quiz-q">A company needs continuous scanning of ECR images and EC2 instances for known software vulnerabilities. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon Inspector</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-inspector-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/amazon-inspector/">Lesson 26.13 Inspector</a></p>
+  <p class="quiz-q">Inspector or GuardDuty: which detects an instance talking to a known command-and-control server?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>GuardDuty</strong> (threat detection). Inspector finds vulnerabilities.</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-inspector-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/amazon-inspector/">Lesson 26.13 Inspector</a></p>
+  <p class="quiz-q">What does Inspector need to scan EC2 instances with the agent-based method?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>The <strong>SSM agent</strong> running with Systems Manager permissions (agentless snapshot scanning is the alternative).</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-macie-q1" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/amazon-macie/">Lesson 26.14 Macie</a></p>
+  <p class="quiz-q">A company must find which S3 objects contain personally identifiable information. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon Macie</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-macie-q2" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/amazon-macie/">Lesson 26.14 Macie</a></p>
+  <p class="quiz-q">Macie should detect internal employee ID numbers with a known format. Feature?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Custom data identifiers</strong> (regex + keywords).</p></details>
+</li><li class="quiz-item d-sec" data-id="amazon-macie-q3" data-sec="26">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/amazon-macie/">Lesson 26.14 Macie</a></p>
+  <p class="quiz-q">Security wants a notification whenever Macie finds credit card numbers. Design?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Macie findings → <strong>EventBridge rule</strong> → <strong>SNS</strong>.</p></details>
 </li></ol>
   <div class="quiz-nav" hidden>
     <button type="button" class="quiz-prev">Previous</button>
