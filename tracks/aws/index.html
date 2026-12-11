@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=012671cd">
+<link rel="stylesheet" href="../../assets/style.css?v=f44727a8">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
 
@@ -28,7 +28,6 @@
   <nav aria-label="Site">
     <a href="../../">Notes</a>
     <a href="../../about/">About</a>
-    <a href="../../feed.xml">RSS</a>
   </nav>
 </header>
 <main id="main">
@@ -38,7 +37,7 @@
     <p class="crumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> Tracks</p>
     <h1>AWS Certified Solutions Architect – Associate (SAA-C03)</h1>
     <p class="summary">A hands-on course for the SAA-C03 exam. Learn to design secure, resilient, high-performing and cost-optimized architectures the way the exam actually tests it: real scenarios, the keyword triggers that decode each question, and practice questions with worked explanations. Start with the course overview.</p>
-    <p class="course-facts">132 of 230 lessons written &middot; 11 h 57 min of reading &middot; updated <time datetime="2026-12-11">11 December 2026</time></p>
+    <p class="course-facts">142 of 230 lessons written &middot; 12 h 30 min of reading &middot; updated <time datetime="2026-12-11">11 December 2026</time></p>
   </div>
 </header>
 <section class="capture track-capture track-course" aria-label="AWS SAA notes">
@@ -50,9 +49,9 @@
       <span class="dom-bar" aria-hidden="true"><span style="width:74%"></span></span>
       <span class="dom-name">Resilient</span>
       <span class="dom-meta">26% of the exam &middot; 46 of 62 lessons</span></li><li class="dom d-perf" style="flex-grow:24">
-      <span class="dom-bar" aria-hidden="true"><span style="width:84%"></span></span>
+      <span class="dom-bar" aria-hidden="true"><span style="width:96%"></span></span>
       <span class="dom-name">High-performing</span>
-      <span class="dom-meta">24% of the exam &middot; 70 of 83 lessons</span></li><li class="dom d-cost" style="flex-grow:20">
+      <span class="dom-meta">24% of the exam &middot; 80 of 83 lessons</span></li><li class="dom d-cost" style="flex-grow:20">
       <span class="dom-bar" aria-hidden="true"><span style="width:47%"></span></span>
       <span class="dom-name">Cost-optimized</span>
       <span class="dom-meta">20% of the exam &middot; 7 of 15 lessons</span></li></ol>
@@ -69,13 +68,17 @@
   </div>
   <div class="cc cc-practice">
     <p class="cc-kicker">Drill for the exam</p>
-    <a class="cc-title" href="practice/">655 practice questions</a>
+    <a class="cc-title" href="practice/">690 practice questions</a>
     <p class="cc-meta">One at a time, by section, with your progress saved</p>
   </div><div class="cc cc-practice">
     <p class="cc-kicker">Revise</p>
     <a class="cc-title" href="cheatsheet/">Keyword cheat sheet</a>
-    <p class="cc-meta">202 question keywords and the service each points to.
-      <a href="traps/">100 exam traps</a> to read before the exam.</p>
+    <p class="cc-meta">212 question keywords and the service each points to.
+      <a href="traps/">109 exam traps</a> to read before the exam.</p>
+  </div><div class="cc cc-practice">
+    <p class="cc-kicker">Test yourself</p>
+    <a class="cc-title" href="mock/">Timed mock exam</a>
+    <p class="cc-meta">65 questions in 130 minutes from a bank of 72, scored per exam domain.</p>
   </div>
 </div>
   <h2 class="course-sub">Sections</h2>
@@ -1005,6 +1008,72 @@
         <span class="lesson-sum">What makes time-series data special, how Timestream stores recent data in memory and older data in cheaper storage with time-based queries and functions, the two flavours today (Timestream for InfluxDB, and LiveAnalytics, closed to new customers since June 2025), and the IoT and monitoring use cases that signal it.</span></span>
         <span class="lesson-len">3 min</span>
       </a></li></ol>
+  </details></li><li><details class="sec d-perf" id="s22" data-sec="22">
+    <summary><span class="sec-no">22</span>
+      <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Data and analytics</span>
+      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
+      <span class="sec-meta">10/10 &middot; 33 min</span></summary>
+    <ol class="module-lessons"><li class="lesson">
+      <a href="../../posts/amazon-athena/">
+        <span class="lesson-no">22.1</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon Athena: serverless SQL straight on files in S3</span>
+        <span class="lesson-sum">Query CSV, JSON, Parquet and ORC files in S3 with standard SQL and no servers: how Athena is billed (data scanned), the four ways to make it faster and cheaper (columnar formats, compression, partitions, bigger files), federated queries to other data sources, and when the exam wants Athena rather than Redshift.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-redshift/">
+        <span class="lesson-no">22.2</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon Redshift: the data warehouse for analytics and BI</span>
+        <span class="lesson-sum">What makes Redshift fast for analytics (columnar storage, massively parallel processing), provisioned clusters versus Redshift Serverless, loading data, snapshots and cross-Region copies for disaster recovery, Redshift Spectrum for querying S3, and how it compares with Athena and RDS.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-opensearch/">
+        <span class="lesson-no">22.3</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon OpenSearch Service: search any field, and analyse logs</span>
+        <span class="lesson-sum">Why OpenSearch is the answer for full-text search and partial matches that databases can&#x27;t do well, managed clusters versus OpenSearch Serverless, the common patterns (DynamoDB or app data indexed for search, logs streamed for analysis with OpenSearch Dashboards), and how it pairs with a primary database.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-emr/">
+        <span class="lesson-no">22.4</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon EMR: managed Hadoop and Spark clusters for big data processing</span>
+        <span class="lesson-sum">When the exam wants EMR: big data processing with Hadoop, Spark, Hive or Presto on clusters AWS sets up for you. Node types (primary, core, task), which ones suit Spot Instances, purchasing options, transient versus long-running clusters, EMR Serverless, and storage on S3 with EMRFS.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-quicksight/">
+        <span class="lesson-no">22.5</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon QuickSight: serverless BI dashboards (now AWS Quick Sight)</span>
+        <span class="lesson-sum">QuickSight, the serverless business intelligence service, under its new name: data sources (Athena, Redshift, RDS, S3, SaaS apps), the SPICE in-memory engine, dashboards versus analyses, users and groups with row- and column-level security, embedding, and per-user pricing.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-glue/">
+        <span class="lesson-no">22.6</span>
+        <span class="lesson-main"><span class="lesson-title">AWS Glue: serverless ETL, crawlers and the Data Catalog</span>
+        <span class="lesson-sum">Glue as the glue of AWS analytics: serverless Spark ETL jobs (for example CSV to Parquet), crawlers that discover schemas into the Glue Data Catalog used by Athena, Redshift Spectrum and EMR, job bookmarks for incremental runs, and the related tools (DataBrew, Glue Studio, Data Quality).</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-lake-formation/">
+        <span class="lesson-no">22.7</span>
+        <span class="lesson-main"><span class="lesson-title">AWS Lake Formation: build a data lake and control access in one place</span>
+        <span class="lesson-sum">What a data lake is and why securing it service by service gets out of hand. Lake Formation sets up an S3 data lake on top of Glue, ingests data with blueprints, and gives one place for fine-grained permissions (database, table, column, row and cell level) that Athena, Redshift Spectrum, EMR and QuickSight all respect.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/managed-service-for-apache-flink/">
+        <span class="lesson-no">22.8</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon Managed Service for Apache Flink: real-time analytics on streams</span>
+        <span class="lesson-sum">Process streaming data as it arrives with Apache Flink applications that AWS runs for you: sources (Kinesis Data Streams, MSK), windowed aggregations and anomaly detection, sinks, Studio notebooks, the old Kinesis Data Analytics name, and why Flink can&#x27;t read from Firehose.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-msk/">
+        <span class="lesson-no">22.9</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon MSK: managed Apache Kafka, and how it compares with Kinesis</span>
+        <span class="lesson-sum">When a streaming question says Kafka: Amazon MSK runs Apache Kafka brokers across AZs for you (provisioned with Standard or Express brokers, or MSK Serverless). Producers and consumers, MSK Connect, message size and retention, and the Kinesis Data Streams versus MSK comparison the exam likes.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/big-data-ingestion-pipeline/">
+        <span class="lesson-no">22.10</span>
+        <span class="lesson-main"><span class="lesson-title">A big-data ingestion pipeline: from IoT devices to dashboards, all serverless</span>
+        <span class="lesson-sum">Put Section 22 together: IoT devices stream into Kinesis Data Streams, Firehose batches and converts the data into S3, Lambda or Glue process it, Athena queries it, results feed QuickSight dashboards or Redshift, and a separate real-time branch alerts within seconds. Each choice explained, and the variations the exam asks about.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li></ol>
   </details></li><li><details class="sec d-sec" id="s25" data-sec="25">
     <summary><span class="sec-no">25</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM: advanced</span>
@@ -1212,7 +1281,7 @@
         <span class="lesson-main"><span class="lesson-title">Practice questions walkthrough</span></span>
         <span class="lesson-len">not written yet</span></div></li></ol>
   </details></li></ol>
-  <details class="sec-later"><summary>Show 6 sections still being written</summary><ol class="sec-stubs"><li class="sec-stub d-sec" id="s4"><span class="sec-no">4</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM and the AWS CLI</span><span class="sec-meta">7 lessons planned</span></li><li class="sec-stub d-perf" id="s22"><span class="sec-no">22</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Data and analytics</span><span class="sec-meta">10 lessons planned</span></li><li class="sec-stub d-perf" id="s23"><span class="sec-no">23</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Machine learning services</span><span class="sec-meta">3 lessons planned</span></li><li class="sec-stub d-sec" id="s24"><span class="sec-no">24</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>Monitoring and audit</span><span class="sec-meta">8 lessons planned</span></li><li class="sec-stub d-res" id="s29"><span class="sec-no">29</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>More solutions architectures</span><span class="sec-meta">5 lessons planned</span></li><li class="sec-stub d-" id="s31"><span class="sec-no">31</span><span class="sec-title">Well-Architected and whitepapers</span><span class="sec-meta">3 lessons planned</span></li></ol></details>
+  <details class="sec-later"><summary>Show 5 sections still being written</summary><ol class="sec-stubs"><li class="sec-stub d-sec" id="s4"><span class="sec-no">4</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM and the AWS CLI</span><span class="sec-meta">7 lessons planned</span></li><li class="sec-stub d-perf" id="s23"><span class="sec-no">23</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Machine learning services</span><span class="sec-meta">3 lessons planned</span></li><li class="sec-stub d-sec" id="s24"><span class="sec-no">24</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>Monitoring and audit</span><span class="sec-meta">8 lessons planned</span></li><li class="sec-stub d-res" id="s29"><span class="sec-no">29</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>More solutions architectures</span><span class="sec-meta">5 lessons planned</span></li><li class="sec-stub d-" id="s31"><span class="sec-no">31</span><span class="sec-title">Well-Architected and whitepapers</span><span class="sec-meta">3 lessons planned</span></li></ol></details>
 </div>
   <nav class="other-tracks" aria-label="Other tracks"><p>Other tracks</p><ul><li><a href="../cjca/">CJCA</a></li><li><a href="../labs/">Labs</a></li><li><a href="../cwes/">CWES</a></li></ul></nav>
 </section>
@@ -1222,6 +1291,6 @@
   <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
   <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
 </footer>
-<script src="../../assets/site.js?v=012671cd" defer></script>
+<script src="../../assets/site.js?v=f44727a8" defer></script>
 </body>
 </html>

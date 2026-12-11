@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="202 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="description" content="212 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="202 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:description" content="212 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../../../assets/style.css?v=012671cd">
+<link rel="stylesheet" href="../../../assets/style.css?v=f44727a8">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../../feed.xml">
 
@@ -28,7 +28,6 @@
   <nav aria-label="Site">
     <a href="../../../">Notes</a>
     <a href="../../../about/">About</a>
-    <a href="../../../feed.xml">RSS</a>
   </nav>
 </header>
 <main id="main">
@@ -38,7 +37,7 @@
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Keyword cheat sheet</p>
     <h1>Keyword cheat sheet</h1>
     <p class="summary">Every “keyword trigger” from the lessons: the wording in a question and the service or feature it points to. Read it section by section, or search for a service or a phrase.</p>
-    <p class="course-facts">202 entries from 23 sections &middot; also see the
+    <p class="course-facts">212 entries from 24 sections &middot; also see the
       <a href="../traps/">exam traps</a> and the <a href="../practice/">practice questions</a></p>
   </div>
 </header>
@@ -841,6 +840,49 @@
   <p>&quot;<strong>Time-series</strong>&quot;, &quot;<strong>IoT</strong> sensor data / telemetry over time&quot;, &quot;<strong>metrics</strong> with time-window aggregations&quot;, &quot;<strong>InfluxDB</strong>&quot; → <strong>Amazon Timestream</strong>.</p>
   <p class="ref-src"><a href="../../../posts/amazon-timestream/">Lesson 21.5: Amazon Timestream: a database built for time-series data</a></p>
 </li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s22">
+  <h2 id="ref-s22"><span class="sec-no">22</span> <span class="visually-hidden">High-performing domain. </span>Data and analytics</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger amazon athena: serverless sql straight on files in s3 &quot;analyse data **in s3** with **sql**, **serverless**, **ad-hoc**&quot;, &quot;query **vpc flow logs / alb logs / cloudtrail** logs&quot; → **athena**. &quot;make athena **cheaper**&quot; → **parquet/orc + compression + partitions**. &quot;sql across **several data sources**&quot; → **athena federated query**.">
+  
+  <p>&quot;Analyse data <strong>in S3</strong> with <strong>SQL</strong>, <strong>serverless</strong>, <strong>ad-hoc</strong>&quot;, &quot;query <strong>VPC flow logs / ALB logs / CloudTrail</strong> logs&quot; → <strong>Athena</strong>. &quot;Make Athena <strong>cheaper</strong>&quot; → <strong>Parquet/ORC + compression + partitions</strong>. &quot;SQL across <strong>several data sources</strong>&quot; → <strong>Athena Federated Query</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-athena/">Lesson 22.1: Amazon Athena: serverless SQL straight on files in S3</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon redshift: the data warehouse for analytics and bi &quot;**data warehouse**&quot;, &quot;**olap**&quot;, &quot;**bi / complex analytical queries** over **petabytes**&quot;, &quot;**columnar**&quot; → **redshift**. &quot;query **s3 data from redshift** without loading it&quot; → **redshift spectrum**. &quot;dr for redshift&quot; → **cross-region snapshot copy**.">
+  
+  <p>&quot;<strong>Data warehouse</strong>&quot;, &quot;<strong>OLAP</strong>&quot;, &quot;<strong>BI / complex analytical queries</strong> over <strong>petabytes</strong>&quot;, &quot;<strong>columnar</strong>&quot; → <strong>Redshift</strong>. &quot;Query <strong>S3 data from Redshift</strong> without loading it&quot; → <strong>Redshift Spectrum</strong>. &quot;DR for Redshift&quot; → <strong>cross-Region snapshot copy</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-redshift/">Lesson 22.2: Amazon Redshift: the data warehouse for analytics and BI</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon opensearch service: search any field, and analyse logs &quot;**search** by any field&quot;, &quot;**full-text** search&quot;, &quot;**partial matches**&quot;, &quot;search box for products&quot; → **opensearch**. &quot;**log analytics** with dashboards&quot; → **opensearch** (+ dashboards).">
+  
+  <p>&quot;<strong>Search</strong> by any field&quot;, &quot;<strong>full-text</strong> search&quot;, &quot;<strong>partial matches</strong>&quot;, &quot;search box for products&quot; → <strong>OpenSearch</strong>. &quot;<strong>Log analytics</strong> with dashboards&quot; → <strong>OpenSearch</strong> (+ Dashboards).</p>
+  <p class="ref-src"><a href="../../../posts/amazon-opensearch/">Lesson 22.3: Amazon OpenSearch Service: search any field, and analyse logs</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon emr: managed hadoop and spark clusters for big data processing &quot;**hadoop**&quot;, &quot;**spark**&quot;, &quot;**hive**&quot;, &quot;**big data** processing on a **cluster**&quot;, &quot;**mapreduce**&quot; → **amazon emr**. &quot;run spark jobs **without managing clusters**&quot; → **emr serverless**. &quot;cut emr cost&quot; → **spot for task nodes**, transient clusters, data in s3.">
+  
+  <p>&quot;<strong>Hadoop</strong>&quot;, &quot;<strong>Spark</strong>&quot;, &quot;<strong>Hive</strong>&quot;, &quot;<strong>big data</strong> processing on a <strong>cluster</strong>&quot;, &quot;<strong>MapReduce</strong>&quot; → <strong>Amazon EMR</strong>. &quot;Run Spark jobs <strong>without managing clusters</strong>&quot; → <strong>EMR Serverless</strong>. &quot;Cut EMR cost&quot; → <strong>Spot for task nodes</strong>, transient clusters, data in S3.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-emr/">Lesson 22.4: Amazon EMR: managed Hadoop and Spark clusters for big data processing</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon quicksight: serverless bi dashboards (now aws quick sight) &quot;**dashboards**&quot;, &quot;**business intelligence / bi**&quot;, &quot;visualise data for business users&quot;, &quot;**embed** dashboards in an app&quot; → **quicksight**. &quot;users see only **their own rows**&quot; → **row-level security**. &quot;fast dashboards with an **in-memory** engine&quot; → **spice**.">
+  
+  <p>&quot;<strong>Dashboards</strong>&quot;, &quot;<strong>business intelligence / BI</strong>&quot;, &quot;visualise data for business users&quot;, &quot;<strong>embed</strong> dashboards in an app&quot; → <strong>QuickSight</strong>. &quot;Users see only <strong>their own rows</strong>&quot; → <strong>row-level security</strong>. &quot;Fast dashboards with an <strong>in-memory</strong> engine&quot; → <strong>SPICE</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-quicksight/">Lesson 22.5: Amazon QuickSight: serverless BI dashboards (now AWS Quick Sight)</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws glue: serverless etl, crawlers and the data catalog &quot;**serverless etl**&quot;, &quot;**transform** data / convert **csv to parquet**&quot; → **aws glue**. &quot;**discover schemas** / catalog data in s3 for athena&quot; → **glue crawler + data catalog**. &quot;process **only new data** each run&quot; → **job bookmarks**.">
+  
+  <p>&quot;<strong>Serverless ETL</strong>&quot;, &quot;<strong>transform</strong> data / convert <strong>CSV to Parquet</strong>&quot; → <strong>AWS Glue</strong>. &quot;<strong>Discover schemas</strong> / catalog data in S3 for Athena&quot; → <strong>Glue crawler + Data Catalog</strong>. &quot;Process <strong>only new data</strong> each run&quot; → <strong>job bookmarks</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-glue/">Lesson 22.6: AWS Glue: serverless ETL, crawlers and the Data Catalog</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws lake formation: build a data lake and control access in one place &quot;build a **data lake** quickly&quot;, &quot;**central / fine-grained access control** for data in s3&quot;, &quot;**column-level** or **row-level** permissions for analysts using athena&quot; → **aws lake formation**.">
+  
+  <p>&quot;Build a <strong>data lake</strong> quickly&quot;, &quot;<strong>central / fine-grained access control</strong> for data in S3&quot;, &quot;<strong>column-level</strong> or <strong>row-level</strong> permissions for analysts using Athena&quot; → <strong>AWS Lake Formation</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-lake-formation/">Lesson 22.7: AWS Lake Formation: build a data lake and control access in one place</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon managed service for apache flink: real-time analytics on streams &quot;**real-time analytics** on a **stream**&quot;, &quot;aggregate / detect anomalies **as data arrives**&quot;, &quot;**apache flink**&quot;, &quot;kinesis data analytics&quot; → **managed service for apache flink**.">
+  
+  <p>&quot;<strong>Real-time analytics</strong> on a <strong>stream</strong>&quot;, &quot;aggregate / detect anomalies <strong>as data arrives</strong>&quot;, &quot;<strong>Apache Flink</strong>&quot;, &quot;Kinesis Data Analytics&quot; → <strong>Managed Service for Apache Flink</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/managed-service-for-apache-flink/">Lesson 22.8: Amazon Managed Service for Apache Flink: real-time analytics on streams</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon msk: managed apache kafka, and how it compares with kinesis &quot;**apache kafka**&quot;, &quot;migrate **kafka** workloads&quot;, &quot;kafka apis / **topics**&quot; → **amazon msk**. &quot;kafka without managing capacity&quot; → **msk serverless**. &quot;move kafka data into s3/opensearch with connectors&quot; → **msk connect**.">
+  
+  <p>&quot;<strong>Apache Kafka</strong>&quot;, &quot;migrate <strong>Kafka</strong> workloads&quot;, &quot;Kafka APIs / <strong>topics</strong>&quot; → <strong>Amazon MSK</strong>. &quot;Kafka without managing capacity&quot; → <strong>MSK Serverless</strong>. &quot;Move Kafka data into S3/OpenSearch with connectors&quot; → <strong>MSK Connect</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-msk/">Lesson 22.9: Amazon MSK: managed Apache Kafka, and how it compares with Kinesis</a></p>
+</li><li class="ref-item" data-text="keyword trigger a big-data ingestion pipeline: from iot devices to dashboards, all serverless &quot;ingest **iot / streaming** data, store in **s3**, query with **sql**, build **dashboards**, serverless&quot; → **kinesis data streams / firehose → s3 → glue → athena → quicksight**. &quot;also alert in **real time**&quot; → add **managed flink** (or lambda on the stream).">
+  
+  <p>&quot;Ingest <strong>IoT / streaming</strong> data, store in <strong>S3</strong>, query with <strong>SQL</strong>, build <strong>dashboards</strong>, serverless&quot; → <strong>Kinesis Data Streams / Firehose → S3 → Glue → Athena → QuickSight</strong>. &quot;Also alert in <strong>real time</strong>&quot; → add <strong>Managed Flink</strong> (or Lambda on the stream).</p>
+  <p class="ref-src"><a href="../../../posts/big-data-ingestion-pipeline/">Lesson 22.10: A big-data ingestion pipeline: from IoT devices to dashboards, all serverless</a></p>
+</li></ol>
 </section><section class="ref-sec d-sec" aria-labelledby="ref-s26">
   <h2 id="ref-s26"><span class="sec-no">26</span> <span class="visually-hidden">Secure domain. </span>Security and encryption</h2>
   <ol class="ref-list"><li class="ref-item" data-text="keyword trigger encryption and kms: protecting data at rest and in transit &quot;need **control over the encryption keys**, custom key policies, **audit** who used them, manage **rotation**&quot; → **customer-managed kms key**. &quot;just encrypt at rest with least effort&quot; → **aws-managed key** (default sse). &quot;auto-provision and **renew tls certificates**&quot; → **acm**.">
@@ -934,6 +976,6 @@
   <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
   <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
 </footer>
-<script src="../../../assets/site.js?v=012671cd" defer></script>
+<script src="../../../assets/site.js?v=f44727a8" defer></script>
 </body>
 </html>

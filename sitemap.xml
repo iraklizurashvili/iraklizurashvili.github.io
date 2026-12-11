@@ -7,6 +7,7 @@
   <url><loc>https://iraklizurashvili.github.io/tracks/labs/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/tracks/cwes/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/tracks/aws/practice/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/tracks/aws/mock/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/tracks/aws/cheatsheet/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/tracks/aws/traps/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/tracks/labs/cheatsheet/</loc></url>
@@ -136,17 +137,27 @@
   <url><loc>https://iraklizurashvili.github.io/posts/vpc-networking-fundamentals/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/sqs-visibility-timeout-long-polling/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/weighted-routing/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/big-data-ingestion-pipeline/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/serverless-website-architecture/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/microservices-architecture/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/serverless-mobile-app-backend/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-glue/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-lake-formation/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-lambda/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-step-functions/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-api-gateway/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-athena/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-cognito/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-documentdb/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-dynamodb/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-emr/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-keyspaces/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-msk/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/managed-service-for-apache-flink/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-neptune/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-opensearch/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-quicksight/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-redshift/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-timestream/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/choosing-the-right-database/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/distributing-software-updates/</loc></url>

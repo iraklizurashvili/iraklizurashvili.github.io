@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="100 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="description" content="109 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="100 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:description" content="109 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../../../assets/style.css?v=012671cd">
+<link rel="stylesheet" href="../../../assets/style.css?v=f44727a8">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../../feed.xml">
 
@@ -28,7 +28,6 @@
   <nav aria-label="Site">
     <a href="../../../">Notes</a>
     <a href="../../../about/">About</a>
-    <a href="../../../feed.xml">RSS</a>
   </nav>
 </header>
 <main id="main">
@@ -38,7 +37,7 @@
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Exam traps</p>
     <h1>Exam traps</h1>
     <p class="summary">Every trap and common mix-up called out in the lessons, in one place: the wrong answers that look right. Worth a read the night before the exam.</p>
-    <p class="course-facts">100 entries from 22 sections &middot; also see the
+    <p class="course-facts">109 entries from 23 sections &middot; also see the
       <a href="../cheatsheet/">keyword cheat sheet</a> and the <a href="../practice/">practice questions</a></p>
   </div>
 </header>
@@ -486,6 +485,45 @@
   <p>Timestream for LiveAnalytics no longer accepts new customers (June 2025); AWS points new and migrating workloads to <strong>Timestream for InfluxDB</strong>. Exam questions just say &quot;Timestream&quot;: recognise the <strong>time-series</strong> signal.</p>
   <p class="ref-src"><a href="../../../posts/amazon-timestream/">Lesson 21.5: Amazon Timestream: a database built for time-series data</a></p>
 </li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s22">
+  <h2 id="ref-s22"><span class="sec-no">22</span> <span class="visually-hidden">High-performing domain. </span>Data and analytics</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap amazon athena: serverless sql straight on files in s3 athena is for **ad-hoc and interactive** queries on s3. for **complex, frequent bi queries** over huge, structured data with many joins and dashboards hitting it all day, the answer is usually **redshift** (lesson 22.2).">
+  
+  <p>Athena is for <strong>ad-hoc and interactive</strong> queries on S3. For <strong>complex, frequent BI queries</strong> over huge, structured data with many joins and dashboards hitting it all day, the answer is usually <strong>Redshift</strong> (lesson 22.2).</p>
+  <p class="ref-src"><a href="../../../posts/amazon-athena/">Lesson 22.1: Amazon Athena: serverless SQL straight on files in S3</a></p>
+</li><li class="ref-item" data-text="exam trap amazon redshift: the data warehouse for analytics and bi redshift isn&#x27;t a transactional database: don&#x27;t pick it for an app&#x27;s orders table. rds/aurora = **oltp**; redshift = **olap**. and athena vs redshift: **ad-hoc on s3, serverless** → athena; **many complex, repeated queries, joins, dashboards** → redshift.">
+  
+  <p>Redshift isn&#x27;t a transactional database: don&#x27;t pick it for an app&#x27;s orders table. RDS/Aurora = <strong>OLTP</strong>; Redshift = <strong>OLAP</strong>. And Athena vs Redshift: <strong>ad-hoc on S3, serverless</strong> → Athena; <strong>many complex, repeated queries, joins, dashboards</strong> → Redshift.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-redshift/">Lesson 22.2: Amazon Redshift: the data warehouse for analytics and BI</a></p>
+</li><li class="ref-item" data-text="exam trap amazon opensearch service: search any field, and analyse logs opensearch adds search to data that lives elsewhere: keep **dynamodb / rds as the source of truth** and feed opensearch from it (streams, cdc, ingestion). it&#x27;s not where you&#x27;d store orders as the primary copy.">
+  
+  <p>OpenSearch adds search to data that lives elsewhere: keep <strong>DynamoDB / RDS as the source of truth</strong> and feed OpenSearch from it (Streams, CDC, Ingestion). It&#x27;s not where you&#x27;d store orders as the primary copy.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-opensearch/">Lesson 22.3: Amazon OpenSearch Service: search any field, and analyse logs</a></p>
+</li><li class="ref-item" data-text="exam trap amazon emr: managed hadoop and spark clusters for big data processing spot instances belong on **task nodes**. putting the **primary** node on spot can lose the whole cluster; core nodes on spot can lose hdfs data.">
+  
+  <p>Spot Instances belong on <strong>task nodes</strong>. Putting the <strong>primary</strong> node on Spot can lose the whole cluster; core nodes on Spot can lose HDFS data.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-emr/">Lesson 22.4: Amazon EMR: managed Hadoop and Spark clusters for big data processing</a></p>
+</li><li class="ref-item" data-text="exam trap aws glue: serverless etl, crawlers and the data catalog glue is for **etl and metadata**, not for running sql queries (that&#x27;s athena) or long-running hadoop clusters (that&#x27;s emr). &quot;least operational overhead&quot; to transform data in s3 usually means **glue** over emr.">
+  
+  <p>Glue is for <strong>ETL and metadata</strong>, not for running SQL queries (that&#x27;s Athena) or long-running Hadoop clusters (that&#x27;s EMR). &quot;Least operational overhead&quot; to transform data in S3 usually means <strong>Glue</strong> over EMR.</p>
+  <p class="ref-src"><a href="../../../posts/aws-glue/">Lesson 22.6: AWS Glue: serverless ETL, crawlers and the Data Catalog</a></p>
+</li><li class="ref-item" data-text="exam trap aws lake formation: build a data lake and control access in one place without lake formation, column-level control across athena, emr and quicksight needs separate s3, iam and per-service settings. when a question wants **one place to manage** who sees which tables and columns in a data lake, the answer is **lake formation**, not hand-built bucket policies.">
+  
+  <p>Without Lake Formation, column-level control across Athena, EMR and QuickSight needs separate S3, IAM and per-service settings. When a question wants <strong>one place to manage</strong> who sees which tables and columns in a data lake, the answer is <strong>Lake Formation</strong>, not hand-built bucket policies.</p>
+  <p class="ref-src"><a href="../../../posts/aws-lake-formation/">Lesson 22.7: AWS Lake Formation: build a data lake and control access in one place</a></p>
+</li><li class="ref-item" data-text="exam trap amazon managed service for apache flink: real-time analytics on streams flink reads from **kinesis data streams** or **msk**, **not from data firehose**. firehose is a delivery service (lesson 17.9); it can be a **sink** after flink, never the source.">
+  
+  <p>Flink reads from <strong>Kinesis Data Streams</strong> or <strong>MSK</strong>, <strong>not from Data Firehose</strong>. Firehose is a delivery service (lesson 17.9); it can be a <strong>sink</strong> after Flink, never the source.</p>
+  <p class="ref-src"><a href="../../../posts/managed-service-for-apache-flink/">Lesson 22.8: Amazon Managed Service for Apache Flink: real-time analytics on streams</a></p>
+</li><li class="ref-item" data-text="exam trap amazon msk: managed apache kafka, and how it compares with kinesis both kinesis and msk are streaming services. the deciding word is **kafka**: keep existing kafka code → **msk**; otherwise the aws-native, fully serverless option is usually **kinesis data streams**.">
+  
+  <p>Both Kinesis and MSK are streaming services. The deciding word is <strong>Kafka</strong>: keep existing Kafka code → <strong>MSK</strong>; otherwise the AWS-native, fully serverless option is usually <strong>Kinesis Data Streams</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-msk/">Lesson 22.9: Amazon MSK: managed Apache Kafka, and how it compares with Kinesis</a></p>
+</li><li class="ref-item" data-text="exam trap a big-data ingestion pipeline: from iot devices to dashboards, all serverless firehose is **near real time** (buffers from seconds to minutes) and keeps no replayable copy. when the question needs **sub-second** processing, **replay**, or **several consumers** of the same stream, put **kinesis data streams** in front of firehose.">
+  
+  <p>Firehose is <strong>near real time</strong> (buffers from seconds to minutes) and keeps no replayable copy. When the question needs <strong>sub-second</strong> processing, <strong>replay</strong>, or <strong>several consumers</strong> of the same stream, put <strong>Kinesis Data Streams</strong> in front of Firehose.</p>
+  <p class="ref-src"><a href="../../../posts/big-data-ingestion-pipeline/">Lesson 22.10: A big-data ingestion pipeline: from IoT devices to dashboards, all serverless</a></p>
+</li></ol>
 </section><section class="ref-sec d-sec" aria-labelledby="ref-s27">
   <h2 id="ref-s27"><span class="sec-no">27</span> <span class="visually-hidden">Secure domain. </span>Networking: VPC</h2>
   <ol class="ref-list"><li class="ref-item" data-text="nat gateways are zonal vpc networking: subnets, routes and the path a packet takes a nat gateway lives in **one az**. if that az fails, private subnets in the other azs that route through it lose internet access. for high availability, put **one nat gateway per az** and point each az&#x27;s private route table at its own local nat gateway. this is one of the most-tested vpc details.">
@@ -523,6 +561,6 @@
   <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
   <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
 </footer>
-<script src="../../../assets/site.js?v=012671cd" defer></script>
+<script src="../../../assets/site.js?v=f44727a8" defer></script>
 </body>
 </html>

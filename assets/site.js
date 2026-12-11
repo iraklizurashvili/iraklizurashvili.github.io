@@ -338,6 +338,179 @@
     run();
   }
 
+  // ------------------------------------------- mock exam: timed, domain-weighted, scored per domain
+  const mock = document.querySelector("[data-mock]");
+  if (mock) {
+    const DATA = JSON.parse(mock.querySelector(".mock-data").textContent);
+    const BANK = DATA.questions;
+    const byId = Object.fromEntries(BANK.map((q) => [q.id, q]));
+    const DOMS = DATA.domains;
+    const RUN_KEY = `mock-run:${DATA.track}`;
+    const HIST_KEY = `mock-history:${DATA.track}`;
+    const $ = (s) => mock.querySelector(s);
+    const startEl = $(".mock-start"), runEl = $(".mock-run"), resEl = $(".mock-result");
+    const qEl = $(".mock-q"), palette = $(".mock-palette");
+    let run = null, tick = null;
+
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const fmt = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      return (h ? `${h}:${String(m).padStart(2, "0")}` : `${m}`) + `:${String(r).padStart(2, "0")}`; };
+
+    // pick n questions in the exam's domain proportions, as far as the bank allows
+    function pick(n) {
+      n = Math.min(n, BANK.length);
+      const pools = Object.fromEntries(DOMS.map((d) => [d.k, shuffle(BANK.filter((q) => q.dom === d.k))]));
+      const chosen = [];
+      DOMS.forEach((d) => { chosen.push(...pools[d.k].splice(0, Math.round((n * d.w) / 100))); });
+      const rest = shuffle(DOMS.flatMap((d) => pools[d.k]));
+      while (chosen.length < n && rest.length) chosen.push(rest.pop());
+      return shuffle(chosen.slice(0, n)).map((q) => ({ id: q.id, order: shuffle(q.opts.map((_, i) => i)), ans: [], flag: false }));
+    }
+
+    const save = () => store.set(RUN_KEY, run);
+    const isRight = (item) => { const q = byId[item.id];
+      const ok = q.opts.map((o, i) => (o.ok ? i : -1)).filter((i) => i >= 0);
+      return item.ans.length === ok.length && ok.every((i) => item.ans.includes(i)); };
+
+    function start(n, minutes) {
+      run = { items: pick(n), pos: 0, end: Date.now() + minutes * 60000, minutes };
+      save(); show();
+    }
+
+    function show() {
+      startEl.hidden = true; resEl.hidden = true; runEl.hidden = false;
+      clearInterval(tick);
+      const timer = $(".mock-timer");
+      const upd = () => { const left = run.end - Date.now(); timer.textContent = `${fmt(left)} left`;
+        timer.classList.toggle("is-low", left < 5 * 60000); if (left <= 0) finish(true); };
+      upd(); tick = setInterval(upd, 1000);
+      render();
+    }
+
+    function render() {
+      const item = run.items[run.pos], q = byId[item.id];
+      const multi = q.pick > 1, type = multi ? "checkbox" : "radio";
+      $(".mock-count").textContent = `Question ${run.pos + 1} of ${run.items.length}`;
+      qEl.innerHTML = `<p class="mock-text">${q.q}</p>
+        ${multi ? `<p class="mock-pick">Choose ${q.pick}.</p>` : ""}
+        <fieldset class="mock-opts"><legend class="sr-only">Answer options</legend>
+        ${item.order.map((oi, k) => `<label class="mock-opt"><input type="${type}" name="mock-opt" value="${oi}"
+          ${item.ans.includes(oi) ? "checked" : ""}><span class="mock-letter">${"ABCDEF"[k]}</span><span>${q.opts[oi].t}</span></label>`).join("")}
+        </fieldset>`;
+      qEl.querySelectorAll("input").forEach((inp) => inp.addEventListener("change", () => {
+        const vals = [...qEl.querySelectorAll("input:checked")].map((i) => Number(i.value));
+        if (multi && vals.length > q.pick) { inp.checked = false; return; }
+        item.ans = vals; save(); paint();
+      }));
+      const flag = $(".mock-flag");
+      flag.setAttribute("aria-pressed", String(item.flag));
+      flag.textContent = item.flag ? "Flagged" : "Flag for review";
+      $(".mock-prev").disabled = run.pos === 0;
+      $(".mock-next").textContent = run.pos === run.items.length - 1 ? "Review all" : "Next";
+      paint();
+    }
+
+    function paint() {
+      palette.innerHTML = run.items.map((it, i) => `<li><button type="button" data-i="${i}"
+        class="${it.ans.length ? "is-done" : ""} ${it.flag ? "is-flag" : ""} ${i === run.pos ? "is-here" : ""}"
+        aria-label="Question ${i + 1}${it.ans.length ? ", answered" : ""}${it.flag ? ", flagged" : ""}">${i + 1}</button></li>`).join("");
+    }
+
+    palette.addEventListener("click", (ev) => { const b = ev.target.closest("button[data-i]"); if (!b) return;
+      run.pos = Number(b.dataset.i); save(); render(); qEl.scrollIntoView({ block: "nearest" }); });
+    $(".mock-prev").addEventListener("click", () => { if (run.pos > 0) { run.pos--; save(); render(); } });
+    $(".mock-next").addEventListener("click", () => {
+      if (run.pos < run.items.length - 1) { run.pos++; save(); render(); }
+      else $(".mock-palette-wrap").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    $(".mock-flag").addEventListener("click", () => { const it = run.items[run.pos]; it.flag = !it.flag; save(); render(); });
+    $(".mock-submit").addEventListener("click", () => {
+      const open = run.items.filter((i) => !i.ans.length).length, flagged = run.items.filter((i) => i.flag).length;
+      const warn = [open && `${open} unanswered`, flagged && `${flagged} flagged`].filter(Boolean).join(" and ");
+      if (!warn || confirm(`You have ${warn}. Finish and score the exam now?`)) finish(false);
+    });
+
+    function finish(timeUp) {
+      clearInterval(tick);
+      const per = Object.fromEntries(DOMS.map((d) => [d.k, [0, 0]]));
+      let right = 0;
+      run.items.forEach((it) => { const ok = isRight(it); it.ok = ok; if (ok) right++; const p = per[byId[it.id].dom]; p[1]++; if (ok) p[0]++; });
+      const pct = Math.round((100 * right) / run.items.length);
+      const hist = store.get(HIST_KEY) || [];
+      hist.unshift({ when: new Date().toISOString(), n: run.items.length, right, pct,
+        used: run.minutes * 60000 - Math.max(0, run.end - Date.now()), per });
+      store.set(HIST_KEY, hist.slice(0, 20));
+      const done = run; run = null; localStorage.removeItem(RUN_KEY);
+      result(done, right, pct, per, timeUp);
+    }
+
+    function result(done, right, pct, per, timeUp) {
+      runEl.hidden = true; startEl.hidden = true; resEl.hidden = false;
+      const pass = pct >= 72;
+      const doms = DOMS.filter((d) => per[d.k][1]).map((d) => { const [r, t] = per[d.k]; const p = Math.round((100 * r) / t);
+        return `<li class="dom d-${d.k}"><span class="dom-bar" aria-hidden="true"><span style="width:${p}%"></span></span>
+          <span class="dom-name">${esc(d.name)}: ${p}%</span><span class="dom-meta">${r} of ${t} right &middot; ${d.w}% of the real exam</span></li>`; }).join("");
+      const review = done.items.map((it, i) => { const q = byId[it.id];
+        const opts = it.order.map((oi, k) => { const o = q.opts[oi], mine = it.ans.includes(oi);
+          return `<li class="${o.ok ? "is-right" : ""} ${mine ? "is-mine" : ""}"><span class="mock-letter">${"ABCDEF"[k]}</span>
+            <div><p>${o.t}${mine ? ' <span class="mock-tag">your answer</span>' : ""}${o.ok ? ' <span class="mock-tag mock-tag-ok">correct</span>' : ""}</p>
+            <p class="mock-why">${o.why}</p></div></li>`; }).join("");
+        return `<li class="mock-rev ${it.ok ? "is-ok" : "is-bad"} d-${q.dom}" data-ok="${it.ok ? 1 : 0}">
+          <details${it.ok ? "" : " open"}><summary><span class="mock-mark">${it.ok ? "Right" : it.ans.length ? "Wrong" : "Not answered"}</span>
+          ${i + 1}. ${q.q}</summary>
+          <ol class="mock-rev-opts">${opts}</ol>
+          <p class="mock-src">Section ${q.sec}${q.secTitle ? `: ${esc(q.secTitle)}` : ""} &middot; <a href="../#s${q.sec}">review this section</a></p>
+          </details></li>`; }).join("");
+      resEl.innerHTML = `<div class="mock-score ${pass ? "is-pass" : "is-fail"}">
+          <p class="mock-big">${pct}%</p>
+          <p>${right} of ${done.items.length} right${timeUp ? ", time ran out" : ""}. ${pass ? "Above the rough 72% pass line." : "Below the rough 72% pass line: review the wrong answers below."}</p>
+        </div>
+        <ul class="coverage mock-doms">${doms}</ul>
+        <p class="mock-again"><button type="button" class="btn btn-main" data-again>Back to the start</button>
+          <label class="quiz-check"><input type="checkbox" class="mock-only-wrong"> Show only questions I got wrong</label></p>
+        <ol class="mock-review">${review}</ol>`;
+      resEl.querySelector("[data-again]").addEventListener("click", home);
+      resEl.querySelector(".mock-only-wrong").addEventListener("change", (ev) => {
+        resEl.querySelectorAll(".mock-rev").forEach((li) => { li.hidden = ev.target.checked && li.dataset.ok === "1"; }); });
+      resEl.scrollIntoView({ block: "start" });
+    }
+
+    function home() {
+      runEl.hidden = true; resEl.hidden = true; startEl.hidden = false;
+      const saved = store.get(RUN_KEY);
+      const live = saved && saved.items && saved.items.every((i) => byId[i.id]);
+      $(".mock-resume").hidden = !live;
+      if (live) {
+        const left = saved.end - Date.now();
+        $(".mock-resume-btn").textContent = left > 0
+          ? `Resume your unfinished exam (${saved.items.filter((i) => i.ans.length).length} of ${saved.items.length} answered, ${fmt(left)} left)`
+          : "Score your unfinished exam (its time ran out)";
+      }
+      const hist = store.get(HIST_KEY) || [];
+      $(".mock-history").innerHTML = hist.length ? `<h2 class="section-title">Your attempts</h2><table class="mock-hist">
+        <thead><tr><th>Date</th><th>Score</th>${DOMS.map((d) => `<th>${esc(d.name)}</th>`).join("")}<th>Time</th></tr></thead><tbody>
+        ${hist.map((h) => `<tr><td>${new Date(h.when).toLocaleDateString()}</td><td><b>${h.pct}%</b> (${h.right}/${h.n})</td>
+          ${DOMS.map((d) => { const p = h.per[d.k]; return `<td>${p && p[1] ? Math.round((100 * p[0]) / p[1]) + "%" : "–"}</td>`; }).join("")}
+          <td>${fmt(h.used)}</td></tr>`).join("")}</tbody></table>` : "";
+    }
+
+    mock.querySelectorAll(".mock-modes button").forEach((b) => b.addEventListener("click", () => {
+      if (store.get(RUN_KEY) && !confirm("Start a new exam? Your unfinished one will be discarded.")) return;
+      start(Number(b.dataset.n), Number(b.dataset.min));
+    }));
+    $(".mock-resume-btn").addEventListener("click", () => {
+      run = store.get(RUN_KEY);
+      if (run.end - Date.now() <= 0) finish(true); else show();
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (!run || runEl.hidden || ev.target.closest("input, textarea, select")) return;
+      if (ev.key === "ArrowRight") $(".mock-next").click();
+      if (ev.key === "ArrowLeft") $(".mock-prev").click();
+    });
+    home();
+  }
+
   // open a section linked by #sN
   const openHash = () => {
     const t = location.hash && document.getElementById(location.hash.slice(1));
