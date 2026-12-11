@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="173 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="description" content="177 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="173 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:description" content="177 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Exam traps</p>
     <h1>Exam traps</h1>
     <p class="summary">Every trap and common mix-up called out in the lessons, in one place: the wrong answers that look right. Worth a read the night before the exam.</p>
-    <p class="course-facts">173 entries from 27 sections &middot; also see the
+    <p class="course-facts">177 entries from 29 sections &middot; also see the
       <a href="../cheatsheet/">keyword cheat sheet</a> and the <a href="../practice/">practice questions</a></p>
   </div>
 </header>
@@ -47,7 +47,14 @@
     <input id="ref-q" class="ref-q" type="search" placeholder="e.g. NAT gateway, cold start, 15 minutes" autocomplete="off">
     <p class="ref-count" aria-live="polite"></p>
   </div>
-  <section class="ref-sec d-res" aria-labelledby="ref-s3">
+  <section class="ref-sec d-" aria-labelledby="ref-s1">
+  <h2 id="ref-s1"><span class="sec-no">1</span> Introduction</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap setting up a study account and a budget alert a budget **alerts**; it doesn&#x27;t stop resources unless you configure **budget actions**. the same is true in real life: read your alerts.">
+  
+  <p>A budget <strong>alerts</strong>; it doesn&#x27;t stop resources unless you configure <strong>budget actions</strong>. The same is true in real life: read your alerts.</p>
+  <p class="ref-src"><a href="../../../posts/aws-study-account-and-budget/">Lesson 1.2: Setting up a study account and a budget alert</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s3">
   <h2 id="ref-s3"><span class="sec-no">3</span> <span class="visually-hidden">Resilient domain. </span>Getting started with AWS</h2>
   <ol class="ref-list"><li class="ref-item" data-text="read the verb multi-az vs multi-region: the question the exam asks ten ways &quot;our database **can&#x27;t go down**&quot; → **multi-az**. &quot;our database is **slow under read load** / reporting is hammering it&quot; → **read replicas**. same service, opposite answers. a cross-region read replica also doubles as a dr building block — note that when both ideas appear.">
   <p class="ref-title">Read the verb</p>
@@ -523,6 +530,21 @@
   
   <p>Firehose is <strong>near real time</strong> (buffers from seconds to minutes) and keeps no replayable copy. When the question needs <strong>sub-second</strong> processing, <strong>replay</strong>, or <strong>several consumers</strong> of the same stream, put <strong>Kinesis Data Streams</strong> in front of Firehose.</p>
   <p class="ref-src"><a href="../../../posts/big-data-ingestion-pipeline/">Lesson 22.10: A big-data ingestion pipeline: from IoT devices to dashboards, all serverless</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s23">
+  <h2 id="ref-s23"><span class="sec-no">23</span> <span class="visually-hidden">High-performing domain. </span>Machine learning services</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap vision and speech: rekognition, transcribe and polly transcribe and polly are opposites: **transcribe** = audio **in**, text out; **polly** = text in, audio **out**. and extracting text from **scanned documents/forms** is **textract**, not rekognition.">
+  
+  <p>Transcribe and Polly are opposites: <strong>Transcribe</strong> = audio <strong>in</strong>, text out; <strong>Polly</strong> = text in, audio <strong>out</strong>. And extracting text from <strong>scanned documents/forms</strong> is <strong>Textract</strong>, not Rekognition.</p>
+  <p class="ref-src"><a href="../../../posts/rekognition-transcribe-polly/">Lesson 23.1: Vision and speech: Rekognition, Transcribe and Polly</a></p>
+</li><li class="ref-item" data-text="exam trap language services: translate, comprehend and lex **lex** builds the bot; **connect** is the contact centre that routes calls to it. and sentiment analysis of **call audio** first needs **transcribe** (or transcribe call analytics), then comprehend on the text.">
+  
+  <p><strong>Lex</strong> builds the bot; <strong>Connect</strong> is the contact centre that routes calls to it. And sentiment analysis of <strong>call audio</strong> first needs <strong>Transcribe</strong> (or Transcribe Call Analytics), then Comprehend on the text.</p>
+  <p class="ref-src"><a href="../../../posts/translate-comprehend-lex/">Lesson 23.2: Language services: Translate, Comprehend and Lex</a></p>
+</li><li class="ref-item" data-text="exam trap sagemaker, kendra, personalize and textract (and where bedrock fits) don&#x27;t pick **sagemaker** when a pre-trained service already does the job (sentiment → comprehend, ocr of forms → textract): the question usually wants the option with **least development effort**.">
+  
+  <p>Don&#x27;t pick <strong>SageMaker</strong> when a pre-trained service already does the job (sentiment → Comprehend, OCR of forms → Textract): the question usually wants the option with <strong>least development effort</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/sagemaker-kendra-personalize-textract/">Lesson 23.3: SageMaker, Kendra, Personalize and Textract (and where Bedrock fits)</a></p>
 </li></ol>
 </section><section class="ref-sec d-sec" aria-labelledby="ref-s24">
   <h2 id="ref-s24"><span class="sec-no">24</span> <span class="visually-hidden">Secure domain. </span>Monitoring and audit</h2>

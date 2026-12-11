@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="264 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="description" content="268 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="264 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:description" content="268 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Keyword cheat sheet</p>
     <h1>Keyword cheat sheet</h1>
     <p class="summary">Every “keyword trigger” from the lessons: the wording in a question and the service or feature it points to. Read it section by section, or search for a service or a phrase.</p>
-    <p class="course-facts">264 entries from 28 sections &middot; also see the
+    <p class="course-facts">268 entries from 29 sections &middot; also see the
       <a href="../traps/">exam traps</a> and the <a href="../practice/">practice questions</a></p>
   </div>
 </header>
@@ -53,6 +53,10 @@
   <p class="ref-title">The one habit that raises your score</p>
   <p>Every SAA question is secretly asking &quot;which of these four pillars matters most *here*?&quot; — <strong>secure, resilient, high-performing, or cost-optimized.</strong> The scenario always signals which one. Train yourself to spot the signal and half the work is done.</p>
   <p class="ref-src"><a href="../../../posts/saa-c03-start-here/">Lesson 1.1: AWS Solutions Architect Associate (SAA-C03): start here</a></p>
+</li><li class="ref-item" data-text="keyword trigger setting up a study account and a budget alert &quot;alert when spending is **forecast** to exceed an amount&quot; → **aws budgets**. you&#x27;ll see this in the exam too.">
+  
+  <p>&quot;Alert when spending is <strong>forecast</strong> to exceed an amount&quot; → <strong>AWS Budgets</strong>. You&#x27;ll see this in the exam too.</p>
+  <p class="ref-src"><a href="../../../posts/aws-study-account-and-budget/">Lesson 1.2: Setting up a study account and a budget alert</a></p>
 </li></ol>
 </section><section class="ref-sec d-res" aria-labelledby="ref-s3">
   <h2 id="ref-s3"><span class="sec-no">3</span> <span class="visually-hidden">Resilient domain. </span>Getting started with AWS</h2>
@@ -882,6 +886,21 @@
   
   <p>&quot;Ingest <strong>IoT / streaming</strong> data, store in <strong>S3</strong>, query with <strong>SQL</strong>, build <strong>dashboards</strong>, serverless&quot; → <strong>Kinesis Data Streams / Firehose → S3 → Glue → Athena → QuickSight</strong>. &quot;Also alert in <strong>real time</strong>&quot; → add <strong>Managed Flink</strong> (or Lambda on the stream).</p>
   <p class="ref-src"><a href="../../../posts/big-data-ingestion-pipeline/">Lesson 22.10: A big-data ingestion pipeline: from IoT devices to dashboards, all serverless</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s23">
+  <h2 id="ref-s23"><span class="sec-no">23</span> <span class="visually-hidden">High-performing domain. </span>Machine learning services</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger vision and speech: rekognition, transcribe and polly &quot;detect objects / faces / **inappropriate content** in images or video&quot; → **rekognition**. &quot;**speech to text**, subtitles, call transcripts, remove pii from recordings&quot; → **transcribe**. &quot;**text to speech**&quot; → **polly** (custom pronunciation → **lexicons**, pauses/emphasis → **ssml**).">
+  
+  <p>&quot;Detect objects / faces / <strong>inappropriate content</strong> in images or video&quot; → <strong>Rekognition</strong>. &quot;<strong>Speech to text</strong>, subtitles, call transcripts, remove PII from recordings&quot; → <strong>Transcribe</strong>. &quot;<strong>Text to speech</strong>&quot; → <strong>Polly</strong> (custom pronunciation → <strong>lexicons</strong>, pauses/emphasis → <strong>SSML</strong>).</p>
+  <p class="ref-src"><a href="../../../posts/rekognition-transcribe-polly/">Lesson 23.1: Vision and speech: Rekognition, Transcribe and Polly</a></p>
+</li><li class="ref-item" data-text="keyword trigger language services: translate, comprehend and lex &quot;**translate**/localise content&quot; → **translate**. &quot;**sentiment** of reviews&quot;, &quot;extract entities&quot;, &quot;classify text&quot;, &quot;find pii in documents&quot; → **comprehend**. &quot;medical notes&quot; → **comprehend medical**. &quot;**chatbot**&quot;, &quot;voice bot for the call centre&quot; → **lex** (+ **connect**).">
+  
+  <p>&quot;<strong>Translate</strong>/localise content&quot; → <strong>Translate</strong>. &quot;<strong>Sentiment</strong> of reviews&quot;, &quot;extract entities&quot;, &quot;classify text&quot;, &quot;find PII in documents&quot; → <strong>Comprehend</strong>. &quot;Medical notes&quot; → <strong>Comprehend Medical</strong>. &quot;<strong>Chatbot</strong>&quot;, &quot;voice bot for the call centre&quot; → <strong>Lex</strong> (+ <strong>Connect</strong>).</p>
+  <p class="ref-src"><a href="../../../posts/translate-comprehend-lex/">Lesson 23.2: Language services: Translate, Comprehend and Lex</a></p>
+</li><li class="ref-item" data-text="keyword trigger sagemaker, kendra, personalize and textract (and where bedrock fits) &quot;**recommendations**&quot; → **personalize**. &quot;**search** documents with natural language&quot; → **kendra**. &quot;extract **forms and tables** from scanned documents&quot; → **textract**. &quot;**build and train** our own model&quot; → **sagemaker ai**. &quot;**generative ai** / llm&quot; → **bedrock**.">
+  
+  <p>&quot;<strong>Recommendations</strong>&quot; → <strong>Personalize</strong>. &quot;<strong>Search</strong> documents with natural language&quot; → <strong>Kendra</strong>. &quot;Extract <strong>forms and tables</strong> from scanned documents&quot; → <strong>Textract</strong>. &quot;<strong>Build and train</strong> our own model&quot; → <strong>SageMaker AI</strong>. &quot;<strong>Generative AI</strong> / LLM&quot; → <strong>Bedrock</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/sagemaker-kendra-personalize-textract/">Lesson 23.3: SageMaker, Kendra, Personalize and Textract (and where Bedrock fits)</a></p>
 </li></ol>
 </section><section class="ref-sec d-sec" aria-labelledby="ref-s24">
   <h2 id="ref-s24"><span class="sec-no">24</span> <span class="visually-hidden">Secure domain. </span>Monitoring and audit</h2>

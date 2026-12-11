@@ -204,6 +204,7 @@
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-in-a-vpc/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-limits/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-edge-cloudfront-functions/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/translate-comprehend-lex/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ec2-instance-high-availability/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/nat-instances-and-gateways/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/nacls-vs-security-groups/</loc></url>
@@ -214,7 +215,9 @@
   <url><loc>https://iraklizurashvili.github.io/posts/reference-architectures/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ses-and-pinpoint/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ssm-parameter-store/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/sagemaker-kendra-personalize-textract/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/serverless-introduction/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-study-account-and-budget/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/site-to-site-vpn/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/vpc-subnets/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/systems-manager-session-manager/</loc></url>
@@ -228,4 +231,5 @@
   <url><loc>https://iraklizurashvili.github.io/posts/vpc-flow-logs/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/vpc-endpoints/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/vpc-peering/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/rekognition-transcribe-polly/</loc></url>
 </urlset>
