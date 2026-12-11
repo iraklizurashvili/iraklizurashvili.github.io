@@ -50,7 +50,6 @@
   <url><loc>https://iraklizurashvili.github.io/posts/dns-fundamentals/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/disaster-recovery-strategies/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/docker-introduction/</loc></url>
-  <url><loc>https://iraklizurashvili.github.io/posts/dynamodb-and-purpose-built-databases/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ebs-multi-attach/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ebs-encryption/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ebs-snapshots-and-recycle-bin/</loc></url>
@@ -137,11 +136,20 @@
   <url><loc>https://iraklizurashvili.github.io/posts/vpc-networking-fundamentals/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/sqs-visibility-timeout-long-polling/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/weighted-routing/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/serverless-website-architecture/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/microservices-architecture/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/serverless-mobile-app-backend/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-lambda/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-step-functions/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-api-gateway/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-cognito/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-documentdb/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-dynamodb/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-keyspaces/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-neptune/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/amazon-timestream/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/choosing-the-right-database/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/distributing-software-updates/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/dynamodb-advanced-features/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-snapstart/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-concurrency/</loc></url>

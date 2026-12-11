@@ -38,7 +38,7 @@
     <p class="crumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> Tracks</p>
     <h1>AWS Certified Solutions Architect – Associate (SAA-C03)</h1>
     <p class="summary">A hands-on course for the SAA-C03 exam. Learn to design secure, resilient, high-performing and cost-optimized architectures the way the exam actually tests it: real scenarios, the keyword triggers that decode each question, and practice questions with worked explanations. Start with the course overview.</p>
-    <p class="course-facts">123 of 230 lessons written &middot; 11 h 31 min of reading &middot; updated <time datetime="2026-12-11">11 December 2026</time></p>
+    <p class="course-facts">132 of 230 lessons written &middot; 11 h 57 min of reading &middot; updated <time datetime="2026-12-11">11 December 2026</time></p>
   </div>
 </header>
 <section class="capture track-capture track-course" aria-label="AWS SAA notes">
@@ -47,12 +47,12 @@
       <span class="dom-bar" aria-hidden="true"><span style="width:15%"></span></span>
       <span class="dom-name">Secure</span>
       <span class="dom-meta">30% of the exam &middot; 9 of 62 lessons</span></li><li class="dom d-res" style="flex-grow:26">
-      <span class="dom-bar" aria-hidden="true"><span style="width:68%"></span></span>
+      <span class="dom-bar" aria-hidden="true"><span style="width:74%"></span></span>
       <span class="dom-name">Resilient</span>
-      <span class="dom-meta">26% of the exam &middot; 42 of 62 lessons</span></li><li class="dom d-perf" style="flex-grow:24">
-      <span class="dom-bar" aria-hidden="true"><span style="width:78%"></span></span>
+      <span class="dom-meta">26% of the exam &middot; 46 of 62 lessons</span></li><li class="dom d-perf" style="flex-grow:24">
+      <span class="dom-bar" aria-hidden="true"><span style="width:84%"></span></span>
       <span class="dom-name">High-performing</span>
-      <span class="dom-meta">24% of the exam &middot; 65 of 83 lessons</span></li><li class="dom d-cost" style="flex-grow:20">
+      <span class="dom-meta">24% of the exam &middot; 70 of 83 lessons</span></li><li class="dom d-cost" style="flex-grow:20">
       <span class="dom-bar" aria-hidden="true"><span style="width:47%"></span></span>
       <span class="dom-name">Cost-optimized</span>
       <span class="dom-meta">20% of the exam &middot; 7 of 15 lessons</span></li></ol>
@@ -69,13 +69,13 @@
   </div>
   <div class="cc cc-practice">
     <p class="cc-kicker">Drill for the exam</p>
-    <a class="cc-title" href="practice/">622 practice questions</a>
+    <a class="cc-title" href="practice/">655 practice questions</a>
     <p class="cc-meta">One at a time, by section, with your progress saved</p>
   </div><div class="cc cc-practice">
     <p class="cc-kicker">Revise</p>
     <a class="cc-title" href="cheatsheet/">Keyword cheat sheet</a>
-    <p class="cc-meta">196 question keywords and the service each points to.
-      <a href="traps/">93 exam traps</a> to read before the exam.</p>
+    <p class="cc-meta">202 question keywords and the service each points to.
+      <a href="traps/">100 exam traps</a> to read before the exam.</p>
   </div>
 </div>
   <h2 class="course-sub">Sections</h2>
@@ -939,28 +939,72 @@
         <span class="lesson-sum">The two halves of Cognito and when to use each: user pools as a managed user directory with sign-up, sign-in, MFA, social and SAML federation that issue JWTs for API Gateway and ALB, and identity pools that exchange identities for temporary AWS credentials so apps can call S3 or DynamoDB directly, with fine-grained per-user access.</span></span>
         <span class="lesson-len">4 min</span>
       </a></li></ol>
+  </details></li><li><details class="sec d-res" id="s20" data-sec="20">
+    <summary><span class="sec-no">20</span>
+      <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Serverless solution architectures</span>
+      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
+      <span class="sec-meta">4/4 &middot; 16 min</span></summary>
+    <ol class="module-lessons"><li class="lesson">
+      <a href="../../posts/serverless-mobile-app-backend/">
+        <span class="lesson-no">20.1</span>
+        <span class="lesson-main"><span class="lesson-title">A serverless mobile app backend: API Gateway, Cognito, Lambda, DynamoDB and direct S3 uploads</span>
+        <span class="lesson-sum">Design the backend for a to-do list mobile app step by step: a REST API with API Gateway, Lambda and DynamoDB, sign-in with Cognito, users uploading files straight to their own S3 prefix with temporary credentials, then scaling reads with DAX and API Gateway caching.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/serverless-website-architecture/">
+        <span class="lesson-no">20.2</span>
+        <span class="lesson-main"><span class="lesson-title">A fully serverless website: static content at the edge, a global API, and event-driven extras</span>
+        <span class="lesson-sum">Design MyBlog.com without a single server: S3 and CloudFront with OAC for global static content, a public API on API Gateway, Lambda and DynamoDB Global Tables with DAX, welcome emails through DynamoDB Streams, Lambda and SES, and thumbnails generated by S3 events.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/microservices-architecture/">
+        <span class="lesson-no">20.3</span>
+        <span class="lesson-main"><span class="lesson-title">A microservices architecture: synchronous and asynchronous patterns, and the right compute per service</span>
+        <span class="lesson-sum">How to split an application into independently deployed services on AWS: front doors (API Gateway, ALB), synchronous versus asynchronous communication (SQS, SNS, EventBridge, Kinesis), choosing Lambda, ECS/Fargate or EC2 per service, one database per service, and the trade-offs the exam hints at.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/distributing-software-updates/">
+        <span class="lesson-no">20.4</span>
+        <span class="lesson-main"><span class="lesson-title">Distributing software updates: putting CloudFront in front of an existing app instead of redesigning it</span>
+        <span class="lesson-sum">A company&#x27;s EC2 application serves large update files and buckles every release day. The cheapest, quickest fix is not a rewrite: CloudFront in front of the existing ALB caches the static files at the edge, cuts origin load and data transfer cost, and needs no application changes.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li></ol>
   </details></li><li><details class="sec d-perf" id="s21" data-sec="21">
     <summary><span class="sec-no">21</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Databases in AWS</span>
-      <span class="sec-bar" aria-hidden="true"><span style="width:17%"></span></span>
-      <span class="sec-meta">1/6 &middot; 5 min</span></summary>
+      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
+      <span class="sec-meta">5/5 &middot; 15 min</span></summary>
     <ol class="module-lessons"><li class="lesson">
-      <a href="../../posts/dynamodb-and-purpose-built-databases/">
-        <span class="lesson-no">&middot;</span>
-        <span class="lesson-main"><span class="lesson-title">DynamoDB and the purpose-built databases</span>
-        <span class="lesson-sum">When relational isn&#x27;t the right tool. Learn DynamoDB (serverless NoSQL) and its global/scaling features, plus ElastiCache, Redshift, Athena and the other purpose-built stores, so you can match a database to a workload the way the exam expects.</span></span>
-        <span class="lesson-len">overview, 5 min</span>
-      </a></li><li class="lesson is-planned"><div><span class="lesson-no">21.1</span>
-        <span class="lesson-main"><span class="lesson-title">Choosing the right database</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">21.2</span>
-        <span class="lesson-main"><span class="lesson-title">DocumentDB</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">21.3</span>
-        <span class="lesson-main"><span class="lesson-title">Neptune</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">21.4</span>
-        <span class="lesson-main"><span class="lesson-title">Keyspaces</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">21.5</span>
-        <span class="lesson-main"><span class="lesson-title">Timestream</span></span>
-        <span class="lesson-len">not written yet</span></div></li></ol>
+      <a href="../../posts/choosing-the-right-database/">
+        <span class="lesson-no">21.1</span>
+        <span class="lesson-main"><span class="lesson-title">Choosing the right database: matching the workload to AWS&#x27;s purpose-built databases</span>
+        <span class="lesson-sum">The questions to ask about a workload (data model, access pattern, scale, latency, consistency, operations) and the AWS database that answers each: RDS, Aurora, DynamoDB, ElastiCache, DocumentDB, Neptune, Keyspaces, Timestream, OpenSearch, Redshift and S3, with a decision table and the retired options to recognise.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-documentdb/">
+        <span class="lesson-no">21.2</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon DocumentDB: a managed, MongoDB-compatible document database</span>
+        <span class="lesson-sum">When DocumentDB is the answer: JSON documents and MongoDB workloads moved to a managed service. Its Aurora-like architecture (storage replicated six ways across three AZs, up to 15 read replicas), automatic storage growth, backups, elastic clusters for sharding, and how it compares with DynamoDB.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-neptune/">
+        <span class="lesson-no">21.3</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon Neptune: a managed graph database for highly connected data</span>
+        <span class="lesson-sum">Why graph data breaks relational databases, how Neptune stores nodes and edges and queries them with Gremlin, openCypher or SPARQL, its availability (six copies across three AZs, up to 15 replicas), Neptune Streams, and the use cases that signal it: social networks, recommendations, fraud rings, knowledge graphs.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-keyspaces/">
+        <span class="lesson-no">21.4</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon Keyspaces: serverless, Apache Cassandra-compatible tables</span>
+        <span class="lesson-sum">When Keyspaces is the answer: Apache Cassandra workloads moved to a serverless managed service. CQL compatibility, tables replicated across three AZs, on-demand and provisioned capacity, point-in-time recovery, multi-Region replication, and the use cases (IoT data, device logs, high-volume writes).</span></span>
+        <span class="lesson-len">2 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/amazon-timestream/">
+        <span class="lesson-no">21.5</span>
+        <span class="lesson-main"><span class="lesson-title">Amazon Timestream: a database built for time-series data</span>
+        <span class="lesson-sum">What makes time-series data special, how Timestream stores recent data in memory and older data in cheaper storage with time-based queries and functions, the two flavours today (Timestream for InfluxDB, and LiveAnalytics, closed to new customers since June 2025), and the IoT and monitoring use cases that signal it.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li></ol>
   </details></li><li><details class="sec d-sec" id="s25" data-sec="25">
     <summary><span class="sec-no">25</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM: advanced</span>
@@ -1168,7 +1212,7 @@
         <span class="lesson-main"><span class="lesson-title">Practice questions walkthrough</span></span>
         <span class="lesson-len">not written yet</span></div></li></ol>
   </details></li></ol>
-  <details class="sec-later"><summary>Show 7 sections still being written</summary><ol class="sec-stubs"><li class="sec-stub d-sec" id="s4"><span class="sec-no">4</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM and the AWS CLI</span><span class="sec-meta">7 lessons planned</span></li><li class="sec-stub d-res" id="s20"><span class="sec-no">20</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Serverless solution architectures</span><span class="sec-meta">4 lessons planned</span></li><li class="sec-stub d-perf" id="s22"><span class="sec-no">22</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Data and analytics</span><span class="sec-meta">10 lessons planned</span></li><li class="sec-stub d-perf" id="s23"><span class="sec-no">23</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Machine learning services</span><span class="sec-meta">3 lessons planned</span></li><li class="sec-stub d-sec" id="s24"><span class="sec-no">24</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>Monitoring and audit</span><span class="sec-meta">8 lessons planned</span></li><li class="sec-stub d-res" id="s29"><span class="sec-no">29</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>More solutions architectures</span><span class="sec-meta">5 lessons planned</span></li><li class="sec-stub d-" id="s31"><span class="sec-no">31</span><span class="sec-title">Well-Architected and whitepapers</span><span class="sec-meta">3 lessons planned</span></li></ol></details>
+  <details class="sec-later"><summary>Show 6 sections still being written</summary><ol class="sec-stubs"><li class="sec-stub d-sec" id="s4"><span class="sec-no">4</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM and the AWS CLI</span><span class="sec-meta">7 lessons planned</span></li><li class="sec-stub d-perf" id="s22"><span class="sec-no">22</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Data and analytics</span><span class="sec-meta">10 lessons planned</span></li><li class="sec-stub d-perf" id="s23"><span class="sec-no">23</span><span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Machine learning services</span><span class="sec-meta">3 lessons planned</span></li><li class="sec-stub d-sec" id="s24"><span class="sec-no">24</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>Monitoring and audit</span><span class="sec-meta">8 lessons planned</span></li><li class="sec-stub d-res" id="s29"><span class="sec-no">29</span><span class="sec-title"><span class="visually-hidden">Resilient domain. </span>More solutions architectures</span><span class="sec-meta">5 lessons planned</span></li><li class="sec-stub d-" id="s31"><span class="sec-no">31</span><span class="sec-title">Well-Architected and whitepapers</span><span class="sec-meta">3 lessons planned</span></li></ol></details>
 </div>
   <nav class="other-tracks" aria-label="Other tracks"><p>Other tracks</p><ul><li><a href="../cjca/">CJCA</a></li><li><a href="../labs/">Labs</a></li><li><a href="../cwes/">CWES</a></li></ul></nav>
 </section>

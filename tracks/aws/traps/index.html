@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="93 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="description" content="100 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="93 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:description" content="100 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary">
@@ -38,7 +38,7 @@
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Exam traps</p>
     <h1>Exam traps</h1>
     <p class="summary">Every trap and common mix-up called out in the lessons, in one place: the wrong answers that look right. Worth a read the night before the exam.</p>
-    <p class="course-facts">93 entries from 20 sections &middot; also see the
+    <p class="course-facts">100 entries from 22 sections &middot; also see the
       <a href="../cheatsheet/">keyword cheat sheet</a> and the <a href="../practice/">practice questions</a></p>
   </div>
 </header>
@@ -451,6 +451,40 @@
   
   <p><strong>Never</strong> embed IAM access keys in a mobile app, and don&#x27;t create <strong>IAM users</strong> for app customers. App users → <strong>Cognito</strong>. Workforce single sign-on to AWS accounts → <strong>IAM Identity Center</strong> (Section 25).</p>
   <p class="ref-src"><a href="../../../posts/amazon-cognito/">Lesson 19.12: Amazon Cognito: user pools for sign-in, identity pools for AWS credentials</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s20">
+  <h2 id="ref-s20"><span class="sec-no">20</span> <span class="visually-hidden">Resilient domain. </span>Serverless solution architectures</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap a serverless mobile app backend: api gateway, cognito, lambda, dynamodb and direct s3 uploads **never** put iam user access keys in a mobile app, and don&#x27;t route large uploads through api gateway. mobile users → **cognito identity pools + sts**, or **pre-signed urls**.">
+  
+  <p><strong>Never</strong> put IAM user access keys in a mobile app, and don&#x27;t route large uploads through API Gateway. Mobile users → <strong>Cognito identity pools + STS</strong>, or <strong>pre-signed URLs</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/serverless-mobile-app-backend/">Lesson 20.1: A serverless mobile app backend: API Gateway, Cognito, Lambda, DynamoDB and direct S3 uploads</a></p>
+</li><li class="ref-item" data-text="exam trap a fully serverless website: static content at the edge, a global api, and event-driven extras an s3-triggered lambda function that writes its output into the **same bucket and prefix** that triggers it creates an **infinite loop**. use a separate bucket or prefix filter.">
+  
+  <p>An S3-triggered Lambda function that writes its output into the <strong>same bucket and prefix</strong> that triggers it creates an <strong>infinite loop</strong>. Use a separate bucket or prefix filter.</p>
+  <p class="ref-src"><a href="../../../posts/serverless-website-architecture/">Lesson 20.2: A fully serverless website: static content at the edge, a global API, and event-driven extras</a></p>
+</li><li class="ref-item" data-text="exam trap distributing software updates: putting cloudfront in front of an existing app instead of redesigning it answers like &quot;rewrite as serverless&quot;, &quot;move to bigger instances&quot; or &quot;add more regions&quot; are more work and cost. when content is **static and repeated**, **caching at the edge** is the most cost-effective, least-effort fix. a further step can move the files to **s3** as a cloudfront origin, but that&#x27;s an architecture change, not needed to fix the problem.">
+  
+  <p>Answers like &quot;rewrite as serverless&quot;, &quot;move to bigger instances&quot; or &quot;add more Regions&quot; are more work and cost. When content is <strong>static and repeated</strong>, <strong>caching at the edge</strong> is the most cost-effective, least-effort fix. A further step can move the files to <strong>S3</strong> as a CloudFront origin, but that&#x27;s an architecture change, not needed to fix the problem.</p>
+  <p class="ref-src"><a href="../../../posts/distributing-software-updates/">Lesson 20.4: Distributing software updates: putting CloudFront in front of an existing app instead of redesigning it</a></p>
+</li></ol>
+</section><section class="ref-sec d-perf" aria-labelledby="ref-s21">
+  <h2 id="ref-s21"><span class="sec-no">21</span> <span class="visually-hidden">High-performing domain. </span>Databases in AWS</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap choosing the right database: matching the workload to aws&#x27;s purpose-built databases don&#x27;t run **analytics** on the production oltp database; copy the data to **redshift** or to **s3** for **athena**. and don&#x27;t pick a relational database just because the data &quot;has ids&quot;: if every access is **by key** at huge scale with no joins, **dynamodb** wins.">
+  
+  <p>Don&#x27;t run <strong>analytics</strong> on the production OLTP database; copy the data to <strong>Redshift</strong> or to <strong>S3</strong> for <strong>Athena</strong>. And don&#x27;t pick a relational database just because the data &quot;has IDs&quot;: if every access is <strong>by key</strong> at huge scale with no joins, <strong>DynamoDB</strong> wins.</p>
+  <p class="ref-src"><a href="../../../posts/choosing-the-right-database/">Lesson 21.1: Choosing the right database: matching the workload to AWS&#x27;s purpose-built databases</a></p>
+</li><li class="ref-item" data-text="exam trap amazon documentdb: a managed, mongodb-compatible document database &quot;document&quot; doesn&#x27;t automatically mean dynamodb. if the question mentions **mongodb compatibility**, the answer is **documentdb**. if it stresses **serverless, key-value, any scale**, it&#x27;s dynamodb.">
+  
+  <p>&quot;Document&quot; doesn&#x27;t automatically mean DynamoDB. If the question mentions <strong>MongoDB compatibility</strong>, the answer is <strong>DocumentDB</strong>. If it stresses <strong>serverless, key-value, any scale</strong>, it&#x27;s DynamoDB.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-documentdb/">Lesson 21.2: Amazon DocumentDB: a managed, MongoDB-compatible document database</a></p>
+</li><li class="ref-item" data-text="exam trap amazon keyspaces: serverless, apache cassandra-compatible tables keyspaces isn&#x27;t the general answer for iot or time series; it&#x27;s the answer when **cassandra / cql** is in the question. time-series analytics without that hint → **timestream** (lesson 21.5); generic key-value → **dynamodb**.">
+  
+  <p>Keyspaces isn&#x27;t the general answer for IoT or time series; it&#x27;s the answer when <strong>Cassandra / CQL</strong> is in the question. Time-series analytics without that hint → <strong>Timestream</strong> (lesson 21.5); generic key-value → <strong>DynamoDB</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-keyspaces/">Lesson 21.4: Amazon Keyspaces: serverless, Apache Cassandra-compatible tables</a></p>
+</li><li class="ref-item" data-text="availability amazon timestream: a database built for time-series data timestream for liveanalytics no longer accepts new customers (june 2025); aws points new and migrating workloads to **timestream for influxdb**. exam questions just say &quot;timestream&quot;: recognise the **time-series** signal.">
+  <p class="ref-title">Availability</p>
+  <p>Timestream for LiveAnalytics no longer accepts new customers (June 2025); AWS points new and migrating workloads to <strong>Timestream for InfluxDB</strong>. Exam questions just say &quot;Timestream&quot;: recognise the <strong>time-series</strong> signal.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-timestream/">Lesson 21.5: Amazon Timestream: a database built for time-series data</a></p>
 </li></ol>
 </section><section class="ref-sec d-sec" aria-labelledby="ref-s27">
   <h2 id="ref-s27"><span class="sec-no">27</span> <span class="visually-hidden">Secure domain. </span>Networking: VPC</h2>

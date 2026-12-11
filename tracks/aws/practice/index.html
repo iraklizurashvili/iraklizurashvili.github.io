@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice questions: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="622 exam-style practice questions with answers, from every lesson of the course.">
+<meta name="description" content="655 exam-style practice questions with answers, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Practice questions: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="622 exam-style practice questions with answers, from every lesson of the course.">
+<meta property="og:description" content="655 exam-style practice questions with answers, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary">
@@ -37,12 +37,12 @@
   <div class="post-head-inner">
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Practice</p>
     <h1>Practice questions</h1>
-    <p class="summary">All 622 worked questions from the lessons in one place. Answer each one in your head before you open the answer, then mark whether you knew it. Your marks stay in this browser.</p>
+    <p class="summary">All 655 worked questions from the lessons in one place. Answer each one in your head before you open the answer, then mark whether you knew it. Your marks stay in this browser.</p>
   </div>
 </header>
 <section class="capture quiz" data-quiz="aws" aria-label="Practice questions">
   <div class="quiz-controls">
-    <label>Section <select class="quiz-sec"><option value="">All sections (622)</option><option value="5">Section 5: EC2 fundamentals (40)</option><option value="6">Section 6: EC2 at Solutions Architect level (24)</option><option value="7">Section 7: EC2 instance storage (53)</option><option value="8">Section 8: High availability and scalability: ELB and ASG (55)</option><option value="9">Section 9: RDS, Aurora and ElastiCache (57)</option><option value="10">Section 10: Route 53 (78)</option><option value="11">Section 11: Classic solutions architectures (22)</option><option value="12">Section 12: Amazon S3: the basics (38)</option><option value="13">Section 13: Advanced S3 (27)</option><option value="14">Section 14: S3 security (40)</option><option value="15">Section 15: CloudFront and Global Accelerator (26)</option><option value="16">Section 16: AWS storage extras (29)</option><option value="17">Section 17: Decoupling: SQS, SNS, Kinesis, MQ (48)</option><option value="18">Section 18: Containers on AWS (26)</option><option value="19">Section 19: Serverless overview (59)</option></select></label>
+    <label>Section <select class="quiz-sec"><option value="">All sections (655)</option><option value="5">Section 5: EC2 fundamentals (40)</option><option value="6">Section 6: EC2 at Solutions Architect level (24)</option><option value="7">Section 7: EC2 instance storage (53)</option><option value="8">Section 8: High availability and scalability: ELB and ASG (55)</option><option value="9">Section 9: RDS, Aurora and ElastiCache (57)</option><option value="10">Section 10: Route 53 (78)</option><option value="11">Section 11: Classic solutions architectures (22)</option><option value="12">Section 12: Amazon S3: the basics (38)</option><option value="13">Section 13: Advanced S3 (27)</option><option value="14">Section 14: S3 security (40)</option><option value="15">Section 15: CloudFront and Global Accelerator (26)</option><option value="16">Section 16: AWS storage extras (29)</option><option value="17">Section 17: Decoupling: SQS, SNS, Kinesis, MQ (48)</option><option value="18">Section 18: Containers on AWS (26)</option><option value="19">Section 19: Serverless overview (59)</option><option value="20">Section 20: Serverless solution architectures (15)</option><option value="21">Section 21: Databases in AWS (18)</option></select></label>
     <label class="quiz-check"><input type="checkbox" class="quiz-hide"> Skip questions I know</label>
     <button type="button" class="quiz-shuffle">Shuffle</button>
     <button type="button" class="quiz-reset">Clear my marks</button>
@@ -2536,6 +2536,138 @@
   <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 19 &middot; <a href="../../../posts/amazon-cognito/">Lesson 19.12 Amazon Cognito</a></p>
   <p class="quiz-q">An ALB must require users to log in before reaching the application. Option?</p>
   <details class="quiz-a"><summary>Show answer</summary><p>The ALB <strong>authenticate</strong> action with a <strong>Cognito user pool</strong> (or an OIDC provider).</p></details>
+</li><li class="quiz-item d-res" data-id="serverless-mobile-app-backend-q1" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/serverless-mobile-app-backend/">Lesson 20.1 A mobile app backend</a></p>
+  <p class="quiz-q">A mobile app&#x27;s users must upload files to S3 securely without the app holding long-term AWS credentials. Best approach?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Cognito identity pools</strong> issuing <strong>temporary credentials</strong> (STS) limited to the user&#x27;s prefix, or <strong>pre-signed URLs</strong>.</p></details>
+</li><li class="quiz-item d-res" data-id="serverless-mobile-app-backend-q2" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/serverless-mobile-app-backend/">Lesson 20.1 A mobile app backend</a></p>
+  <p class="quiz-q">Reads of DynamoDB data are 50 times more frequent than writes and latency must drop. Cheapest change with no application rewrite?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Add <strong>DAX</strong> (and <strong>API Gateway caching</strong> for identical requests).</p></details>
+</li><li class="quiz-item d-res" data-id="serverless-mobile-app-backend-q3" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/serverless-mobile-app-backend/">Lesson 20.1 A mobile app backend</a></p>
+  <p class="quiz-q">How should the API ensure users only see their own items?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Authenticate with a <strong>Cognito authorizer</strong> and use the <strong>user ID from the verified token</strong> as the DynamoDB partition key in queries.</p></details>
+</li><li class="quiz-item d-res" data-id="serverless-mobile-app-backend-q4" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/serverless-mobile-app-backend/">Lesson 20.1 A mobile app backend</a></p>
+  <p class="quiz-q">Which DynamoDB key design makes &quot;list all to-dos for a user&quot; efficient?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Partition key <strong>UserId</strong>, sort key <strong>TodoId</strong> (or a timestamp), queried with <strong>Query</strong>.</p></details>
+</li><li class="quiz-item d-res" data-id="serverless-website-architecture-q1" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/serverless-website-architecture/">Lesson 20.2 A serverless website</a></p>
+  <p class="quiz-q">A static website must be served globally with low latency, and the bucket must not be public. Design?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>CloudFront</strong> with a private <strong>S3</strong> origin using <strong>Origin Access Control</strong>.</p></details>
+</li><li class="quiz-item d-res" data-id="serverless-website-architecture-q2" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/serverless-website-architecture/">Lesson 20.2 A serverless website</a></p>
+  <p class="quiz-q">An API&#x27;s data must be writable with low latency in three Regions. Which database feature?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>DynamoDB Global Tables</strong>.</p></details>
+</li><li class="quiz-item d-res" data-id="serverless-website-architecture-q3" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/serverless-website-architecture/">Lesson 20.2 A serverless website</a></p>
+  <p class="quiz-q">Send a welcome email every time a new user is added to a DynamoDB table, without changing the sign-up code. Design?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>DynamoDB Streams</strong> → <strong>Lambda</strong> → <strong>SES</strong>.</p></details>
+</li><li class="quiz-item d-res" data-id="serverless-website-architecture-q4" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/serverless-website-architecture/">Lesson 20.2 A serverless website</a></p>
+  <p class="quiz-q">A thumbnail Lambda function writes to the same bucket that triggers it and costs explode. Why?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>recursive loop</strong>: each output object triggers the function again. Write to another bucket or prefix.</p></details>
+</li><li class="quiz-item d-res" data-id="microservices-architecture-q1" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/microservices-architecture/">Lesson 20.3 A microservices architecture</a></p>
+  <p class="quiz-q">A monolith&#x27;s components must be deployed and scaled independently, and a failure in notifications must not affect order placement. Approach?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Split into <strong>microservices</strong> that communicate <strong>asynchronously</strong> (SQS/SNS/EventBridge) for non-blocking work.</p></details>
+</li><li class="quiz-item d-res" data-id="microservices-architecture-q2" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/microservices-architecture/">Lesson 20.3 A microservices architecture</a></p>
+  <p class="quiz-q">One endpoint must route /api/users to one service and /api/orders to another running on ECS. Options?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>ALB path-based routing</strong> to separate target groups, or <strong>API Gateway</strong> routes (VPC link to private services).</p></details>
+</li><li class="quiz-item d-res" data-id="microservices-architecture-q3" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/microservices-architecture/">Lesson 20.3 A microservices architecture</a></p>
+  <p class="quiz-q">An OrderPlaced event must reach payments, shipping and analytics, each processing at its own pace. Design?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>EventBridge</strong> (or SNS) fanning out to <strong>SQS queues</strong> per service.</p></details>
+</li><li class="quiz-item d-res" data-id="microservices-architecture-q4" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/microservices-architecture/">Lesson 20.3 A microservices architecture</a></p>
+  <p class="quiz-q">Teams need to trace a request across 12 microservices to find latency. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS X-Ray</strong>.</p></details>
+</li><li class="quiz-item d-res" data-id="distributing-software-updates-q1" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/distributing-software-updates/">Lesson 20.4 Distributing software updates</a></p>
+  <p class="quiz-q">An application on EC2 behind an ALB distributes large, static update files. Each release overloads it and drives up costs. What&#x27;s the most cost-effective fix with minimal changes?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Put <strong>Amazon CloudFront</strong> in front of the ALB to cache the files at the edge.</p></details>
+</li><li class="quiz-item d-res" data-id="distributing-software-updates-q2" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/distributing-software-updates/">Lesson 20.4 Distributing software updates</a></p>
+  <p class="quiz-q">Why does CloudFront reduce EC2 costs here?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Most requests become <strong>cache hits</strong>, so the <strong>ASG scales far less</strong>, and origin-to-CloudFront transfer is free.</p></details>
+</li><li class="quiz-item d-res" data-id="distributing-software-updates-q3" data-sec="20">
+  <p class="quiz-meta"><span class="visually-hidden">Resilient domain. </span>Section 20 &middot; <a href="../../../posts/distributing-software-updates/">Lesson 20.4 Distributing software updates</a></p>
+  <p class="quiz-q">Update files are named by version and never change. Which caching setting fits?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Long TTLs</strong> (no invalidations needed thanks to <strong>versioned file names</strong>).</p></details>
+</li><li class="quiz-item d-perf" data-id="choosing-the-right-database-q1" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/choosing-the-right-database/">Lesson 21.1 Choosing the right database</a></p>
+  <p class="quiz-q">An order system needs complex joins and ACID transactions, with minimal administration and high availability. Database?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon Aurora</strong> (or RDS Multi-AZ).</p></details>
+</li><li class="quiz-item d-perf" data-id="choosing-the-right-database-q2" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/choosing-the-right-database/">Lesson 21.1 Choosing the right database</a></p>
+  <p class="quiz-q">A shopping cart needs single-digit millisecond access at millions of requests per second with no servers. Database?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>DynamoDB</strong>.</p></details>
+</li><li class="quiz-item d-perf" data-id="choosing-the-right-database-q3" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/choosing-the-right-database/">Lesson 21.1 Choosing the right database</a></p>
+  <p class="quiz-q">A company runs MongoDB on premises and wants a managed AWS service with minimal code changes. Database?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon DocumentDB</strong>.</p></details>
+</li><li class="quiz-item d-perf" data-id="choosing-the-right-database-q4" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/choosing-the-right-database/">Lesson 21.1 Choosing the right database</a></p>
+  <p class="quiz-q">A social network must find friends-of-friends and detect fraud rings across billions of relationships. Database?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon Neptune</strong>.</p></details>
+</li><li class="quiz-item d-perf" data-id="choosing-the-right-database-q5" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/choosing-the-right-database/">Lesson 21.1 Choosing the right database</a></p>
+  <p class="quiz-q">Business analysts run complex SQL reports over 50 TB of historical sales. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon Redshift</strong> (or Athena over S3).</p></details>
+</li><li class="quiz-item d-perf" data-id="choosing-the-right-database-q6" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/choosing-the-right-database/">Lesson 21.1 Choosing the right database</a></p>
+  <p class="quiz-q">Users need full-text search over product descriptions. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon OpenSearch Service</strong>.</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-documentdb-q1" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-documentdb/">Lesson 21.2 DocumentDB</a></p>
+  <p class="quiz-q">A company wants to migrate its MongoDB database to a managed AWS service with minimal changes. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon DocumentDB</strong>.</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-documentdb-q2" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-documentdb/">Lesson 21.2 DocumentDB</a></p>
+  <p class="quiz-q">How is DocumentDB storage made durable?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Six copies across <strong>three AZs</strong> in a shared, auto-growing storage volume (Aurora-like).</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-documentdb-q3" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-documentdb/">Lesson 21.2 DocumentDB</a></p>
+  <p class="quiz-q">Reads on DocumentDB are growing. How do you scale them?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Add <strong>read replicas</strong> (up to 15) and use the <strong>reader endpoint</strong>.</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-neptune-q1" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-neptune/">Lesson 21.3 Neptune</a></p>
+  <p class="quiz-q">A social media app must quickly find friends-of-friends across billions of connections. Database?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon Neptune</strong>.</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-neptune-q2" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-neptune/">Lesson 21.3 Neptune</a></p>
+  <p class="quiz-q">Which query languages does Neptune support?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Gremlin</strong> and <strong>openCypher</strong> (property graph), <strong>SPARQL</strong> (RDF).</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-neptune-q3" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-neptune/">Lesson 21.3 Neptune</a></p>
+  <p class="quiz-q">A bank wants to detect networks of accounts sharing devices and cards. Which database fits?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Neptune</strong> (graph queries for fraud rings).</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-keyspaces-q1" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-keyspaces/">Lesson 21.4 Keyspaces</a></p>
+  <p class="quiz-q">A company wants to move its Apache Cassandra workloads to a fully managed, serverless AWS service while keeping CQL. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon Keyspaces</strong>.</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-keyspaces-q2" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-keyspaces/">Lesson 21.4 Keyspaces</a></p>
+  <p class="quiz-q">Which capacity modes does Keyspaces offer?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>On-demand</strong> and <strong>provisioned</strong> (with auto scaling).</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-keyspaces-q3" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-keyspaces/">Lesson 21.4 Keyspaces</a></p>
+  <p class="quiz-q">How long can Keyspaces point-in-time recovery go back?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Up to <strong>35 days</strong>.</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-timestream-q1" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-timestream/">Lesson 21.5 Timestream</a></p>
+  <p class="quiz-q">IoT devices send readings every second; analysts query averages over time windows and old data must be stored cheaply. Database?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon Timestream</strong>.</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-timestream-q2" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-timestream/">Lesson 21.5 Timestream</a></p>
+  <p class="quiz-q">A team runs InfluxDB on EC2 and wants a managed version on AWS. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Amazon Timestream for InfluxDB</strong>.</p></details>
+</li><li class="quiz-item d-perf" data-id="amazon-timestream-q3" data-sec="21">
+  <p class="quiz-meta"><span class="visually-hidden">High-performing domain. </span>Section 21 &middot; <a href="../../../posts/amazon-timestream/">Lesson 21.5 Timestream</a></p>
+  <p class="quiz-q">A company needs a document database compatible with MongoDB, not time series. Is Timestream right?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>No: <strong>DocumentDB</strong> (lesson 21.2).</p></details>
 </li></ol>
   <div class="quiz-nav" hidden>
     <button type="button" class="quiz-prev">Previous</button>

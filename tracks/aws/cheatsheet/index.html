@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="196 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="description" content="202 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="196 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:description" content="202 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary">
@@ -38,7 +38,7 @@
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Keyword cheat sheet</p>
     <h1>Keyword cheat sheet</h1>
     <p class="summary">Every “keyword trigger” from the lessons: the wording in a question and the service or feature it points to. Read it section by section, or search for a service or a phrase.</p>
-    <p class="course-facts">196 entries from 22 sections &middot; also see the
+    <p class="course-facts">202 entries from 23 sections &middot; also see the
       <a href="../traps/">exam traps</a> and the <a href="../practice/">practice questions</a></p>
   </div>
 </header>
@@ -799,20 +799,47 @@
   <p>&quot;Mobile/web users must access <strong>S3 or DynamoDB directly</strong> with <strong>temporary credentials</strong>&quot;, &quot;<strong>guest</strong> access&quot;, &quot;each user can only access <strong>their own</strong> objects/items&quot; → <strong>Cognito identity pools</strong> (with policy variables).</p>
   <p class="ref-src"><a href="../../../posts/amazon-cognito/">Lesson 19.12: Amazon Cognito: user pools for sign-in, identity pools for AWS credentials</a></p>
 </li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s20">
+  <h2 id="ref-s20"><span class="sec-no">20</span> <span class="visually-hidden">Resilient domain. </span>Serverless solution architectures</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger a serverless mobile app backend: api gateway, cognito, lambda, dynamodb and direct s3 uploads &quot;**serverless** mobile backend, users **sign in**, store user **files in s3**, **read-heavy**&quot; → **api gateway + cognito + lambda + dynamodb**, uploads via **cognito identity pools** (sts) or pre-signed urls, reads accelerated with **dax** and **api gateway caching**.">
+  
+  <p>&quot;<strong>Serverless</strong> mobile backend, users <strong>sign in</strong>, store user <strong>files in S3</strong>, <strong>read-heavy</strong>&quot; → <strong>API Gateway + Cognito + Lambda + DynamoDB</strong>, uploads via <strong>Cognito identity pools</strong> (STS) or pre-signed URLs, reads accelerated with <strong>DAX</strong> and <strong>API Gateway caching</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/serverless-mobile-app-backend/">Lesson 20.1: A serverless mobile app backend: API Gateway, Cognito, Lambda, DynamoDB and direct S3 uploads</a></p>
+</li><li class="ref-item" data-text="keyword trigger a fully serverless website: static content at the edge, a global api, and event-driven extras &quot;**serverless** website with **global** users&quot; → **s3 + cloudfront (oac)**. &quot;global, **multi-region** api data&quot; → **dynamodb global tables**. &quot;send an email **when a record is inserted**&quot; → **dynamodb streams + lambda + ses**. &quot;process each **uploaded file**&quot; → **s3 event + lambda**.">
+  
+  <p>&quot;<strong>Serverless</strong> website with <strong>global</strong> users&quot; → <strong>S3 + CloudFront (OAC)</strong>. &quot;Global, <strong>multi-Region</strong> API data&quot; → <strong>DynamoDB Global Tables</strong>. &quot;Send an email <strong>when a record is inserted</strong>&quot; → <strong>DynamoDB Streams + Lambda + SES</strong>. &quot;Process each <strong>uploaded file</strong>&quot; → <strong>S3 event + Lambda</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/serverless-website-architecture/">Lesson 20.2: A fully serverless website: static content at the edge, a global API, and event-driven extras</a></p>
+</li><li class="ref-item" data-text="keyword trigger a microservices architecture: synchronous and asynchronous patterns, and the right compute per service &quot;**decouple** components so they **deploy and scale independently**&quot;, &quot;a failure in one part must not stop the others&quot; → **microservices** with **asynchronous** messaging (**sqs / sns / eventbridge**). &quot;route different url paths to different services&quot; → **alb path-based routing** or **api gateway** routes.">
+  
+  <p>&quot;<strong>Decouple</strong> components so they <strong>deploy and scale independently</strong>&quot;, &quot;a failure in one part must not stop the others&quot; → <strong>microservices</strong> with <strong>asynchronous</strong> messaging (<strong>SQS / SNS / EventBridge</strong>). &quot;Route different URL paths to different services&quot; → <strong>ALB path-based routing</strong> or <strong>API Gateway</strong> routes.</p>
+  <p class="ref-src"><a href="../../../posts/microservices-architecture/">Lesson 20.3: A microservices architecture: synchronous and asynchronous patterns, and the right compute per service</a></p>
+</li><li class="ref-item" data-text="keyword trigger distributing software updates: putting cloudfront in front of an existing app instead of redesigning it &quot;existing application on **ec2** serves **static** files (updates, installers, media) to many users, scaling and **cost** problems, **minimal changes**&quot; → put **cloudfront** in front of it.">
+  
+  <p>&quot;Existing application on <strong>EC2</strong> serves <strong>static</strong> files (updates, installers, media) to many users, scaling and <strong>cost</strong> problems, <strong>minimal changes</strong>&quot; → put <strong>CloudFront</strong> in front of it.</p>
+  <p class="ref-src"><a href="../../../posts/distributing-software-updates/">Lesson 20.4: Distributing software updates: putting CloudFront in front of an existing app instead of redesigning it</a></p>
+</li></ol>
 </section><section class="ref-sec d-perf" aria-labelledby="ref-s21">
   <h2 id="ref-s21"><span class="sec-no">21</span> <span class="visually-hidden">High-performing domain. </span>Databases in AWS</h2>
-  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger dynamodb and the purpose-built databases &quot;**serverless nosql**, massive scale, single-digit ms, flexible schema, key-value&quot; → **dynamodb**. &quot;**global, active-active** writes in multiple regions&quot; → **dynamodb global tables**. &quot;dynamodb reads need **microsecond** latency&quot; → **dax**. &quot;react to item changes / event-driven from the table&quot; → **dynamodb streams + lambda**.">
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger choosing the right database: matching the workload to aws&#x27;s purpose-built databases &quot;**joins**, **acid**, existing sql app&quot; → **rds / aurora**. &quot;**key-value**, massive scale, **serverless**&quot; → **dynamodb**. &quot;**mongodb**&quot; → **documentdb**. &quot;**graph / relationships**&quot; → **neptune**. &quot;**cassandra**&quot; → **keyspaces**. &quot;**time series / iot**&quot; → **timestream**. &quot;**full-text search**&quot; → **opensearch**. &quot;**analytics / data warehouse**&quot; → **redshift**. &quot;**cache**, microseconds&quot; → **elasticache** (or **dax** for dynamodb).">
   
-  <p>&quot;<strong>Serverless NoSQL</strong>, massive scale, single-digit ms, flexible schema, key-value&quot; → <strong>DynamoDB</strong>. &quot;<strong>Global, active-active</strong> writes in multiple Regions&quot; → <strong>DynamoDB Global Tables</strong>. &quot;DynamoDB reads need <strong>microsecond</strong> latency&quot; → <strong>DAX</strong>. &quot;React to item changes / event-driven from the table&quot; → <strong>DynamoDB Streams + Lambda</strong>.</p>
-  <p class="ref-src"><a href="../../../posts/dynamodb-and-purpose-built-databases/">Overview: DynamoDB and the purpose-built databases</a></p>
-</li><li class="ref-item" data-text="keyword trigger dynamodb and the purpose-built databases &quot;**reduce database read load / microsecond-ms reads for hot data**&quot;, &quot;**session store**&quot;, &quot;leaderboard&quot; → **elasticache**. &quot;need ha/persistence/advanced structures&quot; → **redis**; &quot;simple scalable cache&quot; → **memcached**. (for caching **dynamodb** specifically, prefer **dax**.)">
+  <p>&quot;<strong>Joins</strong>, <strong>ACID</strong>, existing SQL app&quot; → <strong>RDS / Aurora</strong>. &quot;<strong>Key-value</strong>, massive scale, <strong>serverless</strong>&quot; → <strong>DynamoDB</strong>. &quot;<strong>MongoDB</strong>&quot; → <strong>DocumentDB</strong>. &quot;<strong>Graph / relationships</strong>&quot; → <strong>Neptune</strong>. &quot;<strong>Cassandra</strong>&quot; → <strong>Keyspaces</strong>. &quot;<strong>Time series / IoT</strong>&quot; → <strong>Timestream</strong>. &quot;<strong>Full-text search</strong>&quot; → <strong>OpenSearch</strong>. &quot;<strong>Analytics / data warehouse</strong>&quot; → <strong>Redshift</strong>. &quot;<strong>Cache</strong>, microseconds&quot; → <strong>ElastiCache</strong> (or <strong>DAX</strong> for DynamoDB).</p>
+  <p class="ref-src"><a href="../../../posts/choosing-the-right-database/">Lesson 21.1: Choosing the right database: matching the workload to AWS&#x27;s purpose-built databases</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon documentdb: a managed, mongodb-compatible document database &quot;**mongodb**&quot; (migrate, compatible, managed) or &quot;**json documents** with rich queries&quot; → **amazon documentdb**.">
   
-  <p>&quot;<strong>Reduce database read load / microsecond-ms reads for hot data</strong>&quot;, &quot;<strong>session store</strong>&quot;, &quot;leaderboard&quot; → <strong>ElastiCache</strong>. &quot;Need HA/persistence/advanced structures&quot; → <strong>Redis</strong>; &quot;simple scalable cache&quot; → <strong>Memcached</strong>. (For caching <strong>DynamoDB</strong> specifically, prefer <strong>DAX</strong>.)</p>
-  <p class="ref-src"><a href="../../../posts/dynamodb-and-purpose-built-databases/">Overview: DynamoDB and the purpose-built databases</a></p>
-</li><li class="ref-item" data-text="keyword trigger dynamodb and the purpose-built databases &quot;**data warehouse**, complex analytical queries / bi over big structured data&quot; → **redshift**. &quot;query data **in s3 with sql, serverless, pay per query**&quot; → **athena**. &quot;**highly connected / relationships** (social graph, fraud rings)&quot; → **neptune**. &quot;**full-text search / log analytics**&quot; → **opensearch**.">
+  <p>&quot;<strong>MongoDB</strong>&quot; (migrate, compatible, managed) or &quot;<strong>JSON documents</strong> with rich queries&quot; → <strong>Amazon DocumentDB</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-documentdb/">Lesson 21.2: Amazon DocumentDB: a managed, MongoDB-compatible document database</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon neptune: a managed graph database for highly connected data &quot;**graph**&quot;, &quot;**relationships** between entities&quot;, &quot;**social network**&quot;, &quot;**fraud rings**&quot;, &quot;**recommendations** based on connections&quot;, &quot;**knowledge graph**&quot; → **amazon neptune**.">
   
-  <p>&quot;<strong>Data warehouse</strong>, complex analytical queries / BI over big structured data&quot; → <strong>Redshift</strong>. &quot;Query data <strong>in S3 with SQL, serverless, pay per query</strong>&quot; → <strong>Athena</strong>. &quot;<strong>Highly connected / relationships</strong> (social graph, fraud rings)&quot; → <strong>Neptune</strong>. &quot;<strong>Full-text search / log analytics</strong>&quot; → <strong>OpenSearch</strong>.</p>
-  <p class="ref-src"><a href="../../../posts/dynamodb-and-purpose-built-databases/">Overview: DynamoDB and the purpose-built databases</a></p>
+  <p>&quot;<strong>Graph</strong>&quot;, &quot;<strong>relationships</strong> between entities&quot;, &quot;<strong>social network</strong>&quot;, &quot;<strong>fraud rings</strong>&quot;, &quot;<strong>recommendations</strong> based on connections&quot;, &quot;<strong>knowledge graph</strong>&quot; → <strong>Amazon Neptune</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-neptune/">Lesson 21.3: Amazon Neptune: a managed graph database for highly connected data</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon keyspaces: serverless, apache cassandra-compatible tables &quot;**apache cassandra**&quot;, &quot;**cql**&quot;, &quot;migrate cassandra to a **serverless** managed service&quot; → **amazon keyspaces**.">
+  
+  <p>&quot;<strong>Apache Cassandra</strong>&quot;, &quot;<strong>CQL</strong>&quot;, &quot;migrate Cassandra to a <strong>serverless</strong> managed service&quot; → <strong>Amazon Keyspaces</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-keyspaces/">Lesson 21.4: Amazon Keyspaces: serverless, Apache Cassandra-compatible tables</a></p>
+</li><li class="ref-item" data-text="keyword trigger amazon timestream: a database built for time-series data &quot;**time-series**&quot;, &quot;**iot** sensor data / telemetry over time&quot;, &quot;**metrics** with time-window aggregations&quot;, &quot;**influxdb**&quot; → **amazon timestream**.">
+  
+  <p>&quot;<strong>Time-series</strong>&quot;, &quot;<strong>IoT</strong> sensor data / telemetry over time&quot;, &quot;<strong>metrics</strong> with time-window aggregations&quot;, &quot;<strong>InfluxDB</strong>&quot; → <strong>Amazon Timestream</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/amazon-timestream/">Lesson 21.5: Amazon Timestream: a database built for time-series data</a></p>
 </li></ol>
 </section><section class="ref-sec d-sec" aria-labelledby="ref-s26">
   <h2 id="ref-s26"><span class="sec-no">26</span> <span class="visually-hidden">Secure domain. </span>Security and encryption</h2>
