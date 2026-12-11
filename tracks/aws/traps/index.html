@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="147 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="description" content="173 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="147 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:description" content="173 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../../../assets/style.css?v=f44727a8">
+<link rel="stylesheet" href="../../../assets/style.css?v=c3e8f582">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../../feed.xml">
 
@@ -37,7 +37,7 @@
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Exam traps</p>
     <h1>Exam traps</h1>
     <p class="summary">Every trap and common mix-up called out in the lessons, in one place: the wrong answers that look right. Worth a read the night before the exam.</p>
-    <p class="course-facts">147 entries from 25 sections &middot; also see the
+    <p class="course-facts">173 entries from 27 sections &middot; also see the
       <a href="../cheatsheet/">keyword cheat sheet</a> and the <a href="../practice/">practice questions</a></p>
   </div>
 </header>
@@ -52,7 +52,7 @@
   <ol class="ref-list"><li class="ref-item" data-text="read the verb multi-az vs multi-region: the question the exam asks ten ways &quot;our database **can&#x27;t go down**&quot; → **multi-az**. &quot;our database is **slow under read load** / reporting is hammering it&quot; → **read replicas**. same service, opposite answers. a cross-region read replica also doubles as a dr building block — note that when both ideas appear.">
   <p class="ref-title">Read the verb</p>
   <p>&quot;Our database <strong>can&#x27;t go down</strong>&quot; → <strong>Multi-AZ</strong>. &quot;Our database is <strong>slow under read load</strong> / reporting is hammering it&quot; → <strong>read replicas</strong>. Same service, opposite answers. A cross-Region read replica also doubles as a DR building block — note that when both ideas appear.</p>
-  <p class="ref-src"><a href="../../../posts/multi-az-vs-multi-region/">Overview: Multi-AZ vs multi-Region: the question the exam asks ten ways</a></p>
+  <p class="ref-src"><a href="../../../posts/multi-az-vs-multi-region/">Lesson 3.1: Multi-AZ vs multi-Region: the question the exam asks ten ways</a></p>
 </li></ol>
 </section><section class="ref-sec d-cost" aria-labelledby="ref-s5">
   <h2 id="ref-s5"><span class="sec-no">5</span> <span class="visually-hidden">Cost-optimized domain. </span>EC2 fundamentals</h2>
@@ -694,7 +694,62 @@
   <ol class="ref-list"><li class="ref-item" data-text="don&#x27;t mix them up disaster recovery: rpo, rto and the four strategies **rpo looks backward** (data: how much can i lose?). **rto looks forward** (time: how fast back up?). a scenario that stresses &quot;can&#x27;t lose more than n minutes of data&quot; is constraining **rpo**; one that stresses &quot;must be back within n minutes&quot; is constraining **rto**.">
   <p class="ref-title">Don&#x27;t mix them up</p>
   <p><strong>RPO looks backward</strong> (data: how much can I lose?). <strong>RTO looks forward</strong> (time: how fast back up?). A scenario that stresses &quot;can&#x27;t lose more than N minutes of data&quot; is constraining <strong>RPO</strong>; one that stresses &quot;must be back within N minutes&quot; is constraining <strong>RTO</strong>.</p>
-  <p class="ref-src"><a href="../../../posts/disaster-recovery-strategies/">Overview: Disaster recovery: RPO, RTO and the four strategies</a></p>
+  <p class="ref-src"><a href="../../../posts/disaster-recovery-strategies/">Lesson 28.1: Disaster recovery: RPO, RTO and the four strategies</a></p>
+</li><li class="ref-item" data-text="exam trap aws elastic disaster recovery: servers that fail over to aws in minutes **drs** is for **recovery** (keep replicating, launch on disaster, fail back). **application migration service (mgn)** uses the same replication technology for a one-time **migration** (cut over and stop). read whether the question says &quot;disaster recovery&quot; or &quot;migrate&quot;.">
+  
+  <p><strong>DRS</strong> is for <strong>recovery</strong> (keep replicating, launch on disaster, fail back). <strong>Application Migration Service (MGN)</strong> uses the same replication technology for a one-time <strong>migration</strong> (cut over and stop). Read whether the question says &quot;disaster recovery&quot; or &quot;migrate&quot;.</p>
+  <p class="ref-src"><a href="../../../posts/aws-elastic-disaster-recovery/">Lesson 28.2: AWS Elastic Disaster Recovery: servers that fail over to AWS in minutes</a></p>
+</li><li class="ref-item" data-text="exam trap aws database migration service: move databases with minimal downtime dms alone doesn&#x27;t convert **schemas** between different engines. for oracle → postgresql the answer pairs **sct / dms schema conversion** with **dms**. for mysql → mysql, no conversion is needed.">
+  
+  <p>DMS alone doesn&#x27;t convert <strong>schemas</strong> between different engines. For Oracle → PostgreSQL the answer pairs <strong>SCT / DMS Schema Conversion</strong> with <strong>DMS</strong>. For MySQL → MySQL, no conversion is needed.</p>
+  <p class="ref-src"><a href="../../../posts/aws-database-migration-service/">Lesson 28.3: AWS Database Migration Service: move databases with minimal downtime</a></p>
+</li><li class="ref-item" data-text="exam trap rds and aurora migrations: snapshots, read replicas, s3 and dms restoring a snapshot is simple but means **stopping writes** until cut-over. if the question stresses minimal downtime, prefer the **read replica** promotion or **dms**.">
+  
+  <p>Restoring a snapshot is simple but means <strong>stopping writes</strong> until cut-over. If the question stresses minimal downtime, prefer the <strong>read replica</strong> promotion or <strong>DMS</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/rds-and-aurora-migrations/">Lesson 28.4: RDS and Aurora migrations: snapshots, read replicas, S3 and DMS</a></p>
+</li><li class="ref-item" data-text="exam trap on-premises strategies: the 7 rs, discovery, and hybrid tools &quot;lift and shift&quot; is **rehost**, not replatform. moving to **rds** or **elastic beanstalk** with minor changes is **replatform**; moving to **lambda/containers with code changes** is **refactor**.">
+  
+  <p>&quot;Lift and shift&quot; is <strong>rehost</strong>, not replatform. Moving to <strong>RDS</strong> or <strong>Elastic Beanstalk</strong> with minor changes is <strong>replatform</strong>; moving to <strong>Lambda/containers with code changes</strong> is <strong>refactor</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/on-premises-migration-strategies/">Lesson 28.5: On-premises strategies: the 7 Rs, discovery, and hybrid tools</a></p>
+</li><li class="ref-item" data-text="exam trap aws backup: one place to back up everything, with locks service-native backups (rds automated backups, ebs snapshots via data lifecycle manager) still exist, but when the question says **many services**, **one policy**, **cross-account**, or **immutable**, the answer is **aws backup**.">
+  
+  <p>Service-native backups (RDS automated backups, EBS snapshots via Data Lifecycle Manager) still exist, but when the question says <strong>many services</strong>, <strong>one policy</strong>, <strong>cross-account</strong>, or <strong>immutable</strong>, the answer is <strong>AWS Backup</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-backup/">Lesson 28.6: AWS Backup: one place to back up everything, with locks</a></p>
+</li><li class="ref-item" data-text="exam trap aws application migration service: lift-and-shift servers to ec2 aws **server migration service (sms)** and **cloudendure migration** are retired names; if they appear as options in older questions, the modern answer is **mgn**. and mgn is not for databases you want on rds: that&#x27;s **dms**.">
+  
+  <p>AWS <strong>Server Migration Service (SMS)</strong> and <strong>CloudEndure Migration</strong> are retired names; if they appear as options in older questions, the modern answer is <strong>MGN</strong>. And MGN is not for databases you want on RDS: that&#x27;s <strong>DMS</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-application-migration-service/">Lesson 28.7: AWS Application Migration Service: lift-and-shift servers to EC2</a></p>
+</li><li class="ref-item" data-text="exam trap transferring large datasets into aws: do the maths first **direct connect** sounds fast, but provisioning takes weeks to months. if the data must be in aws within **two weeks** over a slow link, dx isn&#x27;t the answer; an offline device is.">
+  
+  <p><strong>Direct Connect</strong> sounds fast, but provisioning takes weeks to months. If the data must be in AWS within <strong>two weeks</strong> over a slow link, DX isn&#x27;t the answer; an offline device is.</p>
+  <p class="ref-src"><a href="../../../posts/transferring-large-datasets/">Lesson 28.8: Transferring large datasets into AWS: do the maths first</a></p>
+</li><li class="ref-item" data-text="exam trap vmware on aws: vmware cloud on aws and amazon evs if the question says the company wants to **stop running vmware** or convert vms to native ec2 instances, the answer is **application migration service**, not vmware cloud on aws.">
+  
+  <p>If the question says the company wants to <strong>stop running VMware</strong> or convert VMs to native EC2 instances, the answer is <strong>Application Migration Service</strong>, not VMware Cloud on AWS.</p>
+  <p class="ref-src"><a href="../../../posts/vmware-cloud-on-aws/">Lesson 28.9: VMware on AWS: VMware Cloud on AWS and Amazon EVS</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s29">
+  <h2 id="ref-s29"><span class="sec-no">29</span> <span class="visually-hidden">Resilient domain. </span>More solutions architectures</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap event processing architectures: sqs, sns, eventbridge, kinesis, and how to pick a dlq for **sqs → lambda** is configured **on the sqs queue**. a dlq or on-failure destination on the **lambda function** applies only to **asynchronous** invocations (sns, s3, eventbridge), not to sqs polling.">
+  
+  <p>A DLQ for <strong>SQS → Lambda</strong> is configured <strong>on the SQS queue</strong>. A DLQ or on-failure destination on the <strong>Lambda function</strong> applies only to <strong>asynchronous</strong> invocations (SNS, S3, EventBridge), not to SQS polling.</p>
+  <p class="ref-src"><a href="../../../posts/event-processing-architectures/">Lesson 29.1: Event processing architectures: SQS, SNS, EventBridge, Kinesis, and how to pick</a></p>
+</li><li class="ref-item" data-text="exam trap caching strategies: every layer where aws can cache **dax** only accelerates **dynamodb**. for rds or aurora, the cache is **elasticache** (or read replicas for scaling reads). and caching doesn&#x27;t help **write-heavy** workloads.">
+  
+  <p><strong>DAX</strong> only accelerates <strong>DynamoDB</strong>. For RDS or Aurora, the cache is <strong>ElastiCache</strong> (or read replicas for scaling reads). And caching doesn&#x27;t help <strong>write-heavy</strong> workloads.</p>
+  <p class="ref-src"><a href="../../../posts/caching-strategies/">Lesson 29.2: Caching strategies: every layer where AWS can cache</a></p>
+</li><li class="ref-item" data-text="exam trap blocking an ip address: where it works, and where it doesn&#x27;t behind cloudfront, the alb and instances never see the attacker&#x27;s ip as the packet source, so **nacls and security groups can&#x27;t block it**. only **waf at cloudfront** (or geo restriction) can.">
+  
+  <p>Behind CloudFront, the ALB and instances never see the attacker&#x27;s IP as the packet source, so <strong>NACLs and security groups can&#x27;t block it</strong>. Only <strong>WAF at CloudFront</strong> (or geo restriction) can.</p>
+  <p class="ref-src"><a href="../../../posts/blocking-an-ip-address/">Lesson 29.3: Blocking an IP address: where it works, and where it doesn&#x27;t</a></p>
+</li><li class="ref-item" data-text="exam trap high performance computing on aws ena is enhanced networking, but only **efa** gives **os-bypass** for mpi. and a **cluster** placement group lives in **one az**: great for performance, not for availability; **spread** placement is the opposite.">
+  
+  <p>ENA is enhanced networking, but only <strong>EFA</strong> gives <strong>OS-bypass</strong> for MPI. And a <strong>cluster</strong> placement group lives in <strong>one AZ</strong>: great for performance, not for availability; <strong>spread</strong> placement is the opposite.</p>
+  <p class="ref-src"><a href="../../../posts/high-performance-computing/">Lesson 29.4: High performance computing on AWS</a></p>
+</li><li class="ref-item" data-text="exam trap making a single ec2 instance highly available an ebs volume **can&#x27;t be attached in another az**. a design that &quot;attaches the same ebs volume after az failure&quot; is wrong: it needs a **snapshot restore** (or data on efs).">
+  
+  <p>An EBS volume <strong>can&#x27;t be attached in another AZ</strong>. A design that &quot;attaches the same EBS volume after AZ failure&quot; is wrong: it needs a <strong>snapshot restore</strong> (or data on EFS).</p>
+  <p class="ref-src"><a href="../../../posts/ec2-instance-high-availability/">Lesson 29.5: Making a single EC2 instance highly available</a></p>
 </li></ol>
 </section><section class="ref-sec d-cost" aria-labelledby="ref-s30">
   <h2 id="ref-s30"><span class="sec-no">30</span> <span class="visually-hidden">Cost-optimized domain. </span>Other services</h2>
@@ -702,13 +757,68 @@
   <p class="ref-title">The Spot trap</p>
   <p>Spot is the cheapest, so it tempts you — but if the workload is a <strong>stateful database</strong> or anything that <strong>can&#x27;t tolerate sudden termination</strong>, Spot is <strong>wrong</strong> regardless of price. Read for fault-tolerance before choosing it.</p>
   <p class="ref-src"><a href="../../../posts/cost-optimization/">Overview: Cost optimization: pricing models and the cheapest right answer</a></p>
+</li><li class="ref-item" data-text="exam trap cloudformation: infrastructure as code, the aws way cloudformation is **free**; you pay for the resources it creates. and deleting a stack **deletes the data** in its resources unless you set **deletionpolicy retain/snapshot**: the exam sometimes asks how to keep an rds database or bucket when tearing a stack down.">
+  
+  <p>CloudFormation is <strong>free</strong>; you pay for the resources it creates. And deleting a stack <strong>deletes the data</strong> in its resources unless you set <strong>DeletionPolicy Retain/Snapshot</strong>: the exam sometimes asks how to keep an RDS database or bucket when tearing a stack down.</p>
+  <p class="ref-src"><a href="../../../posts/aws-cloudformation/">Lesson 30.1: CloudFormation: infrastructure as code, the AWS way</a></p>
+</li><li class="ref-item" data-text="exam trap ses and pinpoint: sending email and messages at scale **sns** sends notifications to subscribers; it isn&#x27;t a marketing tool and doesn&#x27;t do segmented **campaigns** or rich email. and ses isn&#x27;t for sms.">
+  
+  <p><strong>SNS</strong> sends notifications to subscribers; it isn&#x27;t a marketing tool and doesn&#x27;t do segmented <strong>campaigns</strong> or rich email. And SES isn&#x27;t for SMS.</p>
+  <p class="ref-src"><a href="../../../posts/ses-and-pinpoint/">Lesson 30.2: SES and Pinpoint: sending email and messages at scale</a></p>
+</li><li class="ref-item" data-text="exam trap systems manager: session manager, run command, patch manager and friends an instance not showing up in systems manager usually lacks the **iam instance profile** or a **network path** to ssm (no nat and no vpc endpoints). opening inbound port 22 doesn&#x27;t help: ssm is **outbound only**.">
+  
+  <p>An instance not showing up in Systems Manager usually lacks the <strong>IAM instance profile</strong> or a <strong>network path</strong> to SSM (no NAT and no VPC endpoints). Opening inbound port 22 doesn&#x27;t help: SSM is <strong>outbound only</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/systems-manager-session-manager/">Lesson 30.3: Systems Manager: Session Manager, Run Command, Patch Manager and friends</a></p>
+</li><li class="ref-item" data-text="exam trap cost tools: cost explorer, budgets, anomaly detection and compute optimizer **budgets** compare against a **threshold you set**; **anomaly detection** learns your **normal pattern** and needs no threshold. and cloudwatch billing alarms work only on total estimated charges (in us-east-1), with less flexibility than budgets.">
+  
+  <p><strong>Budgets</strong> compare against a <strong>threshold you set</strong>; <strong>Anomaly Detection</strong> learns your <strong>normal pattern</strong> and needs no threshold. And CloudWatch billing alarms work only on total estimated charges (in us-east-1), with less flexibility than Budgets.</p>
+  <p class="ref-src"><a href="../../../posts/cost-explorer-and-anomaly-detection/">Lesson 30.4: Cost tools: Cost Explorer, Budgets, Anomaly Detection and Compute Optimizer</a></p>
+</li><li class="ref-item" data-text="exam trap aws outposts: aws infrastructure in your own data centre outposts doesn&#x27;t remove your responsibility for the data centre: **physical security** is the customer&#x27;s. and it isn&#x27;t a dr site by itself: it depends on a link to its parent region.">
+  
+  <p>Outposts doesn&#x27;t remove your responsibility for the data centre: <strong>physical security</strong> is the customer&#x27;s. And it isn&#x27;t a DR site by itself: it depends on a link to its parent Region.</p>
+  <p class="ref-src"><a href="../../../posts/aws-outposts/">Lesson 30.5: AWS Outposts: AWS infrastructure in your own data centre</a></p>
+</li><li class="ref-item" data-text="exam trap aws batch: run batch jobs at any scale without managing a cluster if a job runs longer than **15 minutes**, lambda is out. if the question says &quot;without managing servers&quot; and long jobs, think **batch on fargate** (or ecs fargate tasks), not ec2 you manage.">
+  
+  <p>If a job runs longer than <strong>15 minutes</strong>, Lambda is out. If the question says &quot;without managing servers&quot; and long jobs, think <strong>Batch on Fargate</strong> (or ECS Fargate tasks), not EC2 you manage.</p>
+  <p class="ref-src"><a href="../../../posts/aws-batch/">Lesson 30.6: AWS Batch: run batch jobs at any scale without managing a cluster</a></p>
+</li><li class="ref-item" data-text="exam trap appflow and amplify: saas data in, web and mobile apps out **appflow** is for **saas** sources. moving files from on-premises nfs to s3 is **datasync**; migrating databases is **dms**; streaming events is **kinesis / eventbridge**.">
+  
+  <p><strong>AppFlow</strong> is for <strong>SaaS</strong> sources. Moving files from on-premises NFS to S3 is <strong>DataSync</strong>; migrating databases is <strong>DMS</strong>; streaming events is <strong>Kinesis / EventBridge</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/appflow-and-amplify/">Lesson 30.7: AppFlow and Amplify: SaaS data in, web and mobile apps out</a></p>
+</li><li class="ref-item" data-text="exam trap instance scheduler: stop paying for servers nobody is using reserved instances or savings plans don&#x27;t help workloads that should simply be **off** most of the week: stopping them saves more. and rds restarts itself after **7 days** stopped, so a schedule (not a one-off stop) is needed.">
+  
+  <p>Reserved Instances or Savings Plans don&#x27;t help workloads that should simply be <strong>off</strong> most of the week: stopping them saves more. And RDS restarts itself after <strong>7 days</strong> stopped, so a schedule (not a one-off stop) is needed.</p>
+  <p class="ref-src"><a href="../../../posts/instance-scheduler/">Lesson 30.8: Instance Scheduler: stop paying for servers nobody is using</a></p>
+</li></ol>
+</section><section class="ref-sec d-" aria-labelledby="ref-s31">
+  <h2 id="ref-s31"><span class="sec-no">31</span> Well-Architected and whitepapers</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap the well-architected framework: six pillars behind every exam answer the framework has **six** pillars (sustainability was added in 2021). and &quot;most cost-effective&quot; never means dropping a requirement like multi-az that the question states.">
+  
+  <p>The framework has <strong>six</strong> pillars (Sustainability was added in 2021). And &quot;most cost-effective&quot; never means dropping a requirement like Multi-AZ that the question states.</p>
+  <p class="ref-src"><a href="../../../posts/well-architected-framework/">Lesson 31.1: The Well-Architected Framework: six pillars behind every exam answer</a></p>
+</li><li class="ref-item" data-text="exam trap trusted advisor: automated best-practice checks for your account trusted advisor **recommends**; it doesn&#x27;t fix things on its own. and with **basic** support you only get the core checks, so &quot;use the trusted advisor api to automate&quot; implies **business** support or above.">
+  
+  <p>Trusted Advisor <strong>recommends</strong>; it doesn&#x27;t fix things on its own. And with <strong>Basic</strong> support you only get the core checks, so &quot;use the Trusted Advisor API to automate&quot; implies <strong>Business</strong> support or above.</p>
+  <p class="ref-src"><a href="../../../posts/trusted-advisor/">Lesson 31.2: Trusted Advisor: automated best-practice checks for your account</a></p>
+</li><li class="ref-item" data-text="exam trap reference architectures: five designs to know by heart look for the **one weak point** the question hides: a single nat gateway, a single-az database, sessions stored on instances, a public database subnet. the right answer fixes that point without rebuilding everything else.">
+  
+  <p>Look for the <strong>one weak point</strong> the question hides: a single NAT gateway, a single-AZ database, sessions stored on instances, a public database subnet. The right answer fixes that point without rebuilding everything else.</p>
+  <p class="ref-src"><a href="../../../posts/reference-architectures/">Lesson 31.3: Reference architectures: five designs to know by heart</a></p>
 </li></ol>
 </section><section class="ref-sec d-" aria-labelledby="ref-s32">
   <h2 id="ref-s32"><span class="sec-no">32</span> Preparing for the exam</h2>
-  <ol class="ref-list"><li class="ref-item" data-text="the classic distractor patterns exam-day strategy and the keyword cheat sheet - **right service, wrong variant:** multi-az vs read replica; latency vs geolocation routing; spot for a stateful db; cname at the apex instead of alias. - **a valid-but-costlier option** when the question says &quot;cost-effective.&quot; - **a high-ops option** when the question says &quot;least operational overhead&quot; (push toward managed / serverless). - **over-engineering:** multi-region active-active when the stated rto allows warm standby.">
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap how the saa-c03 exam works multiple-response questions are marked **all or nothing**: choose exactly as many answers as the question asks for.">
+  
+  <p>Multiple-response questions are marked <strong>all or nothing</strong>: choose exactly as many answers as the question asks for.</p>
+  <p class="ref-src"><a href="../../../posts/how-the-saa-c03-exam-works/">Lesson 32.1: How the SAA-C03 exam works</a></p>
+</li><li class="ref-item" data-text="the classic distractor patterns exam-day strategy and the keyword cheat sheet - **right service, wrong variant:** multi-az vs read replica; latency vs geolocation routing; spot for a stateful db; cname at the apex instead of alias. - **a valid-but-costlier option** when the question says &quot;cost-effective.&quot; - **a high-ops option** when the question says &quot;least operational overhead&quot; (push toward managed / serverless). - **over-engineering:** multi-region active-active when the stated rto allows warm standby.">
   <p class="ref-title">The classic distractor patterns</p>
   <ul><li><strong>Right service, wrong variant:</strong> Multi-AZ vs read replica; latency vs geolocation routing; Spot for a stateful DB; CNAME at the apex instead of alias.</li><li><strong>A valid-but-costlier option</strong> when the question says &quot;cost-effective.&quot;</li><li><strong>A high-ops option</strong> when the question says &quot;least operational overhead&quot; (push toward managed / serverless).</li><li><strong>Over-engineering:</strong> multi-Region active-active when the stated RTO allows warm standby.</li></ul>
-  <p class="ref-src"><a href="../../../posts/exam-day-strategy/">Overview: Exam-day strategy and the keyword cheat sheet</a></p>
+  <p class="ref-src"><a href="../../../posts/exam-day-strategy/">Lesson 32.2: Exam-day strategy and the keyword cheat sheet</a></p>
+</li><li class="ref-item" data-text="exam trap practice questions walkthrough: solving five questions out loud options that &quot;work&quot; but add **manual steps** (scripts, cron jobs on an instance, manual promotion) lose to managed, automatic options whenever the question mentions **operational overhead**.">
+  
+  <p>Options that &quot;work&quot; but add <strong>manual steps</strong> (scripts, cron jobs on an instance, manual promotion) lose to managed, automatic options whenever the question mentions <strong>operational overhead</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/practice-questions-walkthrough/">Lesson 32.3: Practice questions walkthrough: solving five questions out loud</a></p>
 </li></ol>
 </section>
   <p class="ref-none" hidden>Nothing matches that search.</p>
@@ -719,6 +829,6 @@
   <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
   <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
 </footer>
-<script src="../../../assets/site.js?v=f44727a8" defer></script>
+<script src="../../../assets/site.js?v=c3e8f582" defer></script>
 </body>
 </html>

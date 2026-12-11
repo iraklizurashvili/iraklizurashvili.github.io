@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="238 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="description" content="264 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="238 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:description" content="264 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../../../assets/style.css?v=f44727a8">
+<link rel="stylesheet" href="../../../assets/style.css?v=c3e8f582">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../../feed.xml">
 
@@ -37,7 +37,7 @@
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Keyword cheat sheet</p>
     <h1>Keyword cheat sheet</h1>
     <p class="summary">Every “keyword trigger” from the lessons: the wording in a question and the service or feature it points to. Read it section by section, or search for a service or a phrase.</p>
-    <p class="course-facts">238 entries from 25 sections &middot; also see the
+    <p class="course-facts">264 entries from 28 sections &middot; also see the
       <a href="../traps/">exam traps</a> and the <a href="../practice/">practice questions</a></p>
   </div>
 </header>
@@ -52,18 +52,18 @@
   <ol class="ref-list"><li class="ref-item" data-text="the one habit that raises your score aws solutions architect associate (saa-c03): start here every saa question is secretly asking &quot;which of these four pillars matters most *here*?&quot; — **secure, resilient, high-performing, or cost-optimized.** the scenario always signals which one. train yourself to spot the signal and half the work is done.">
   <p class="ref-title">The one habit that raises your score</p>
   <p>Every SAA question is secretly asking &quot;which of these four pillars matters most *here*?&quot; — <strong>secure, resilient, high-performing, or cost-optimized.</strong> The scenario always signals which one. Train yourself to spot the signal and half the work is done.</p>
-  <p class="ref-src"><a href="../../../posts/saa-c03-start-here/">Overview: AWS Solutions Architect Associate (SAA-C03): start here</a></p>
+  <p class="ref-src"><a href="../../../posts/saa-c03-start-here/">Lesson 1.1: AWS Solutions Architect Associate (SAA-C03): start here</a></p>
 </li></ol>
 </section><section class="ref-sec d-res" aria-labelledby="ref-s3">
   <h2 id="ref-s3"><span class="sec-no">3</span> <span class="visually-hidden">Resilient domain. </span>Getting started with AWS</h2>
   <ol class="ref-list"><li class="ref-item" data-text="keyword trigger multi-az vs multi-region: the question the exam asks ten ways **&quot;highly available&quot;, &quot;withstand the loss of an az&quot;, &quot;no single point of failure&quot;, &quot;automatic failover&quot;** → a **multi-az** design. if the question stays inside one region, you almost never need multi-region, and the multi-region option is there to waste your time and money.">
   
   <p><strong>&quot;Highly available&quot;, &quot;withstand the loss of an AZ&quot;, &quot;no single point of failure&quot;, &quot;automatic failover&quot;</strong> → a <strong>multi-AZ</strong> design. If the question stays inside one Region, you almost never need multi-Region, and the multi-Region option is there to waste your time and money.</p>
-  <p class="ref-src"><a href="../../../posts/multi-az-vs-multi-region/">Overview: Multi-AZ vs multi-Region: the question the exam asks ten ways</a></p>
+  <p class="ref-src"><a href="../../../posts/multi-az-vs-multi-region/">Lesson 3.1: Multi-AZ vs multi-Region: the question the exam asks ten ways</a></p>
 </li><li class="ref-item" data-text="keyword trigger multi-az vs multi-region: the question the exam asks ten ways **&quot;disaster recovery&quot;, &quot;survive a region-wide outage&quot;, &quot;global users / lowest latency worldwide&quot;, &quot;data must remain in &lt;country&gt;&quot;** → **multi-region** (or an edge service like cloudfront for the latency flavour).">
   
   <p><strong>&quot;Disaster recovery&quot;, &quot;survive a Region-wide outage&quot;, &quot;global users / lowest latency worldwide&quot;, &quot;data must remain in &lt;country&gt;&quot;</strong> → <strong>multi-Region</strong> (or an edge service like CloudFront for the latency flavour).</p>
-  <p class="ref-src"><a href="../../../posts/multi-az-vs-multi-region/">Overview: Multi-AZ vs multi-Region: the question the exam asks ten ways</a></p>
+  <p class="ref-src"><a href="../../../posts/multi-az-vs-multi-region/">Lesson 3.1: Multi-AZ vs multi-Region: the question the exam asks ten ways</a></p>
 </li></ol>
 </section><section class="ref-sec d-cost" aria-labelledby="ref-s5">
   <h2 id="ref-s5"><span class="sec-no">5</span> <span class="visually-hidden">Cost-optimized domain. </span>EC2 fundamentals</h2>
@@ -1057,7 +1057,62 @@
   <ol class="ref-list"><li class="ref-item" data-text="keyword trigger disaster recovery: rpo, rto and the four strategies &quot;**lowest cost**, can tolerate **hours** of downtime&quot; → **backup &amp; restore**. &quot;keep only the **database replicated**, everything else off, start on failover&quot; → **pilot light**. &quot;**scaled-down running** copy, recover in **minutes**&quot; → **warm standby**. &quot;**near-zero downtime/data loss**, serve from **both regions**, cost no object&quot; → **multi-site active-active**.">
   
   <p>&quot;<strong>Lowest cost</strong>, can tolerate <strong>hours</strong> of downtime&quot; → <strong>Backup &amp; Restore</strong>. &quot;Keep only the <strong>database replicated</strong>, everything else off, start on failover&quot; → <strong>Pilot Light</strong>. &quot;<strong>Scaled-down running</strong> copy, recover in <strong>minutes</strong>&quot; → <strong>Warm Standby</strong>. &quot;<strong>Near-zero downtime/data loss</strong>, serve from <strong>both Regions</strong>, cost no object&quot; → <strong>Multi-site active-active</strong>.</p>
-  <p class="ref-src"><a href="../../../posts/disaster-recovery-strategies/">Overview: Disaster recovery: RPO, RTO and the four strategies</a></p>
+  <p class="ref-src"><a href="../../../posts/disaster-recovery-strategies/">Lesson 28.1: Disaster recovery: RPO, RTO and the four strategies</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws elastic disaster recovery: servers that fail over to aws in minutes &quot;disaster recovery of **on-premises servers** to aws&quot;, &quot;**block-level** continuous replication&quot;, &quot;rpo of **seconds**, rto of **minutes**&quot;, &quot;**cloudendure**&quot; → **aws elastic disaster recovery**.">
+  
+  <p>&quot;Disaster recovery of <strong>on-premises servers</strong> to AWS&quot;, &quot;<strong>block-level</strong> continuous replication&quot;, &quot;RPO of <strong>seconds</strong>, RTO of <strong>minutes</strong>&quot;, &quot;<strong>CloudEndure</strong>&quot; → <strong>AWS Elastic Disaster Recovery</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-elastic-disaster-recovery/">Lesson 28.2: AWS Elastic Disaster Recovery: servers that fail over to AWS in minutes</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws database migration service: move databases with minimal downtime &quot;migrate a database with **minimal downtime**&quot;, &quot;source remains operational&quot;, &quot;**continuous replication**&quot; → **dms** (with **cdc**). &quot;different engine&quot; → **schema conversion / sct** first, then dms.">
+  
+  <p>&quot;Migrate a database with <strong>minimal downtime</strong>&quot;, &quot;source remains operational&quot;, &quot;<strong>continuous replication</strong>&quot; → <strong>DMS</strong> (with <strong>CDC</strong>). &quot;Different engine&quot; → <strong>Schema Conversion / SCT</strong> first, then DMS.</p>
+  <p class="ref-src"><a href="../../../posts/aws-database-migration-service/">Lesson 28.3: AWS Database Migration Service: move databases with minimal downtime</a></p>
+</li><li class="ref-item" data-text="keyword trigger rds and aurora migrations: snapshots, read replicas, s3 and dms &quot;migrate rds mysql to aurora with **minimal downtime**&quot; → **aurora read replica, then promote**. &quot;on-premises mysql, large, fast&quot; → **percona xtrabackup → s3 → aurora**. &quot;source must keep running&quot; → **dms**.">
+  
+  <p>&quot;Migrate RDS MySQL to Aurora with <strong>minimal downtime</strong>&quot; → <strong>Aurora read replica, then promote</strong>. &quot;On-premises MySQL, large, fast&quot; → <strong>Percona XtraBackup → S3 → Aurora</strong>. &quot;Source must keep running&quot; → <strong>DMS</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/rds-and-aurora-migrations/">Lesson 28.4: RDS and Aurora migrations: snapshots, read replicas, S3 and DMS</a></p>
+</li><li class="ref-item" data-text="keyword trigger on-premises strategies: the 7 rs, discovery, and hybrid tools &quot;collect **server inventory and dependencies** before migration&quot; → **application discovery service**. &quot;move without changes, quickly&quot; → **rehost**. &quot;use managed database without changing the app much&quot; → **replatform**. &quot;import vm images&quot; → **vm import/export**.">
+  
+  <p>&quot;Collect <strong>server inventory and dependencies</strong> before migration&quot; → <strong>Application Discovery Service</strong>. &quot;Move without changes, quickly&quot; → <strong>rehost</strong>. &quot;Use managed database without changing the app much&quot; → <strong>replatform</strong>. &quot;Import VM images&quot; → <strong>VM Import/Export</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/on-premises-migration-strategies/">Lesson 28.5: On-premises strategies: the 7 Rs, discovery, and hybrid tools</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws backup: one place to back up everything, with locks &quot;**centrally** manage backups across services and accounts&quot; → **aws backup**. &quot;backups must not be deleted by anyone, including root&quot; → **backup vault lock** (compliance mode).">
+  
+  <p>&quot;<strong>Centrally</strong> manage backups across services and accounts&quot; → <strong>AWS Backup</strong>. &quot;Backups must not be deleted by anyone, including root&quot; → <strong>Backup Vault Lock</strong> (compliance mode).</p>
+  <p class="ref-src"><a href="../../../posts/aws-backup/">Lesson 28.6: AWS Backup: one place to back up everything, with locks</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws application migration service: lift-and-shift servers to ec2 &quot;**lift and shift** / **rehost** many servers to aws with **minimal downtime**&quot; → **application migration service**.">
+  
+  <p>&quot;<strong>Lift and shift</strong> / <strong>rehost</strong> many servers to AWS with <strong>minimal downtime</strong>&quot; → <strong>Application Migration Service</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-application-migration-service/">Lesson 28.7: AWS Application Migration Service: lift-and-shift servers to EC2</a></p>
+</li><li class="ref-item" data-text="keyword trigger transferring large datasets into aws: do the maths first &quot;petabytes&quot;, &quot;limited bandwidth&quot;, &quot;would take months over the network&quot; → **snowball edge** (offline). &quot;online, scheduled, nfs/smb to s3/efs/fsx&quot; → **datasync**. &quot;consistent dedicated bandwidth&quot; → **direct connect**.">
+  
+  <p>&quot;Petabytes&quot;, &quot;limited bandwidth&quot;, &quot;would take months over the network&quot; → <strong>Snowball Edge</strong> (offline). &quot;Online, scheduled, NFS/SMB to S3/EFS/FSx&quot; → <strong>DataSync</strong>. &quot;Consistent dedicated bandwidth&quot; → <strong>Direct Connect</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/transferring-large-datasets/">Lesson 28.8: Transferring large datasets into AWS: do the maths first</a></p>
+</li><li class="ref-item" data-text="keyword trigger vmware on aws: vmware cloud on aws and amazon evs &quot;existing **vmware vsphere** workloads&quot;, &quot;keep using **vcenter**&quot;, &quot;**extend** the data centre to aws without conversion&quot; → **vmware cloud on aws** (or **amazon evs**).">
+  
+  <p>&quot;Existing <strong>VMware vSphere</strong> workloads&quot;, &quot;keep using <strong>vCenter</strong>&quot;, &quot;<strong>extend</strong> the data centre to AWS without conversion&quot; → <strong>VMware Cloud on AWS</strong> (or <strong>Amazon EVS</strong>).</p>
+  <p class="ref-src"><a href="../../../posts/vmware-cloud-on-aws/">Lesson 28.9: VMware on AWS: VMware Cloud on AWS and Amazon EVS</a></p>
+</li></ol>
+</section><section class="ref-sec d-res" aria-labelledby="ref-s29">
+  <h2 id="ref-s29"><span class="sec-no">29</span> <span class="visually-hidden">Resilient domain. </span>More solutions architectures</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger event processing architectures: sqs, sns, eventbridge, kinesis, and how to pick &quot;one event, **several** services must process it independently&quot; → **sns fan-out to sqs** (or eventbridge). &quot;react to an **api call** in the account&quot; → **eventbridge + cloudtrail**. &quot;messages that keep failing&quot; → **dlq**.">
+  
+  <p>&quot;One event, <strong>several</strong> services must process it independently&quot; → <strong>SNS fan-out to SQS</strong> (or EventBridge). &quot;React to an <strong>API call</strong> in the account&quot; → <strong>EventBridge + CloudTrail</strong>. &quot;Messages that keep failing&quot; → <strong>DLQ</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/event-processing-architectures/">Lesson 29.1: Event processing architectures: SQS, SNS, EventBridge, Kinesis, and how to pick</a></p>
+</li><li class="ref-item" data-text="keyword trigger caching strategies: every layer where aws can cache &quot;global users, static content slow&quot; → **cloudfront**. &quot;same queries hit the database repeatedly&quot; → **elasticache**. &quot;dynamodb reads need **microseconds**&quot; → **dax**. &quot;store **sessions**&quot; → **elasticache** (or dynamodb).">
+  
+  <p>&quot;Global users, static content slow&quot; → <strong>CloudFront</strong>. &quot;Same queries hit the database repeatedly&quot; → <strong>ElastiCache</strong>. &quot;DynamoDB reads need <strong>microseconds</strong>&quot; → <strong>DAX</strong>. &quot;Store <strong>sessions</strong>&quot; → <strong>ElastiCache</strong> (or DynamoDB).</p>
+  <p class="ref-src"><a href="../../../posts/caching-strategies/">Lesson 29.2: Caching strategies: every layer where AWS can cache</a></p>
+</li><li class="ref-item" data-text="keyword trigger blocking an ip address: where it works, and where it doesn&#x27;t &quot;block an ip, application behind **cloudfront**&quot; → **waf on cloudfront**. &quot;block an ip at the subnet&quot; → **nacl deny**. &quot;block a **country**&quot; → cloudfront **geo restriction** or waf geo match.">
+  
+  <p>&quot;Block an IP, application behind <strong>CloudFront</strong>&quot; → <strong>WAF on CloudFront</strong>. &quot;Block an IP at the subnet&quot; → <strong>NACL deny</strong>. &quot;Block a <strong>country</strong>&quot; → CloudFront <strong>geo restriction</strong> or WAF geo match.</p>
+  <p class="ref-src"><a href="../../../posts/blocking-an-ip-address/">Lesson 29.3: Blocking an IP address: where it works, and where it doesn&#x27;t</a></p>
+</li><li class="ref-item" data-text="keyword trigger high performance computing on aws &quot;tightly coupled&quot;, &quot;**mpi**&quot;, &quot;low-latency inter-node&quot; → **efa** + **cluster placement group**. &quot;hpc file system linked to s3&quot; → **fsx for lustre**. &quot;run batch jobs, scale automatically&quot; → **aws batch**.">
+  
+  <p>&quot;Tightly coupled&quot;, &quot;<strong>MPI</strong>&quot;, &quot;low-latency inter-node&quot; → <strong>EFA</strong> + <strong>cluster placement group</strong>. &quot;HPC file system linked to S3&quot; → <strong>FSx for Lustre</strong>. &quot;Run batch jobs, scale automatically&quot; → <strong>AWS Batch</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/high-performance-computing/">Lesson 29.4: High performance computing on AWS</a></p>
+</li><li class="ref-item" data-text="keyword trigger making a single ec2 instance highly available &quot;single instance, must recover automatically, **keep the same ip**&quot; → **elastic ip** + **asg of 1 across azs** (user data re-associates it). &quot;same instance id after hardware failure&quot; → **cloudwatch recover action**.">
+  
+  <p>&quot;Single instance, must recover automatically, <strong>keep the same IP</strong>&quot; → <strong>Elastic IP</strong> + <strong>ASG of 1 across AZs</strong> (user data re-associates it). &quot;Same instance ID after hardware failure&quot; → <strong>CloudWatch recover action</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/ec2-instance-high-availability/">Lesson 29.5: Making a single EC2 instance highly available</a></p>
 </li></ol>
 </section><section class="ref-sec d-cost" aria-labelledby="ref-s30">
   <h2 id="ref-s30"><span class="sec-no">30</span> <span class="visually-hidden">Cost-optimized domain. </span>Other services</h2>
@@ -1073,6 +1128,64 @@
   
   <p>&quot;<strong>Alert when spend exceeds</strong> a threshold&quot; → <strong>AWS Budgets</strong>. &quot;<strong>Analyse / visualise</strong> cost trends&quot; → <strong>Cost Explorer</strong>. &quot;<strong>Right-size</strong> over-provisioned resources&quot; → <strong>Compute Optimizer / Trusted Advisor</strong>.</p>
   <p class="ref-src"><a href="../../../posts/cost-optimization/">Overview: Cost optimization: pricing models and the cheapest right answer</a></p>
+</li><li class="ref-item" data-text="keyword trigger cloudformation: infrastructure as code, the aws way &quot;**infrastructure as code**&quot;, &quot;recreate the environment **repeatably**&quot;, &quot;same stack in another region for dr&quot; → **cloudformation**. &quot;deploy to **many accounts/regions**&quot; → **stacksets**. &quot;users launch only approved stacks&quot; → **service catalog**.">
+  
+  <p>&quot;<strong>Infrastructure as code</strong>&quot;, &quot;recreate the environment <strong>repeatably</strong>&quot;, &quot;same stack in another Region for DR&quot; → <strong>CloudFormation</strong>. &quot;Deploy to <strong>many accounts/Regions</strong>&quot; → <strong>StackSets</strong>. &quot;Users launch only approved stacks&quot; → <strong>Service Catalog</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-cloudformation/">Lesson 30.1: CloudFormation: infrastructure as code, the AWS way</a></p>
+</li><li class="ref-item" data-text="keyword trigger ses and pinpoint: sending email and messages at scale &quot;send **email** from the application&quot;, &quot;dkim/spf&quot;, &quot;bounces and complaints&quot; → **ses**. &quot;marketing **campaigns** across email, sms and push with **segments**&quot; → **pinpoint** (in exam wording).">
+  
+  <p>&quot;Send <strong>email</strong> from the application&quot;, &quot;DKIM/SPF&quot;, &quot;bounces and complaints&quot; → <strong>SES</strong>. &quot;Marketing <strong>campaigns</strong> across email, SMS and push with <strong>segments</strong>&quot; → <strong>Pinpoint</strong> (in exam wording).</p>
+  <p class="ref-src"><a href="../../../posts/ses-and-pinpoint/">Lesson 30.2: SES and Pinpoint: sending email and messages at scale</a></p>
+</li><li class="ref-item" data-text="keyword trigger systems manager: session manager, run command, patch manager and friends &quot;shell access **without ssh / bastion / inbound ports**, with logging&quot; → **session manager**. &quot;run a command on **many instances**&quot; → **run command**. &quot;patch a fleet on a schedule&quot; → **patch manager + maintenance windows**.">
+  
+  <p>&quot;Shell access <strong>without SSH / bastion / inbound ports</strong>, with logging&quot; → <strong>Session Manager</strong>. &quot;Run a command on <strong>many instances</strong>&quot; → <strong>Run Command</strong>. &quot;Patch a fleet on a schedule&quot; → <strong>Patch Manager + Maintenance Windows</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/systems-manager-session-manager/">Lesson 30.3: Systems Manager: Session Manager, Run Command, Patch Manager and friends</a></p>
+</li><li class="ref-item" data-text="keyword trigger cost tools: cost explorer, budgets, anomaly detection and compute optimizer &quot;alert when spend is **forecast** to exceed x&quot; → **aws budgets**. &quot;detect **unusual** spend automatically&quot; → **cost anomaly detection**. &quot;visualise and forecast costs&quot; / &quot;savings plans recommendations&quot; → **cost explorer**. &quot;right-size instances&quot; → **compute optimizer**. &quot;detailed line items in s3&quot; → **cur**.">
+  
+  <p>&quot;Alert when spend is <strong>forecast</strong> to exceed X&quot; → <strong>AWS Budgets</strong>. &quot;Detect <strong>unusual</strong> spend automatically&quot; → <strong>Cost Anomaly Detection</strong>. &quot;Visualise and forecast costs&quot; / &quot;Savings Plans recommendations&quot; → <strong>Cost Explorer</strong>. &quot;Right-size instances&quot; → <strong>Compute Optimizer</strong>. &quot;Detailed line items in S3&quot; → <strong>CUR</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cost-explorer-and-anomaly-detection/">Lesson 30.4: Cost tools: Cost Explorer, Budgets, Anomaly Detection and Compute Optimizer</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws outposts: aws infrastructure in your own data centre &quot;run aws services **on-premises** with the same apis&quot;, &quot;data must stay **on-site**&quot;, &quot;low latency to on-premises equipment&quot; → **aws outposts**. &quot;low latency for users in a city&quot; → **local zones**. &quot;5g mobile&quot; → **wavelength**.">
+  
+  <p>&quot;Run AWS services <strong>on-premises</strong> with the same APIs&quot;, &quot;data must stay <strong>on-site</strong>&quot;, &quot;low latency to on-premises equipment&quot; → <strong>AWS Outposts</strong>. &quot;Low latency for users in a city&quot; → <strong>Local Zones</strong>. &quot;5G mobile&quot; → <strong>Wavelength</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-outposts/">Lesson 30.5: AWS Outposts: AWS infrastructure in your own data centre</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws batch: run batch jobs at any scale without managing a cluster &quot;**batch** processing&quot;, &quot;jobs run longer than 15 minutes&quot;, &quot;thousands of jobs, use **spot**&quot;, &quot;scale to zero between runs&quot; → **aws batch**.">
+  
+  <p>&quot;<strong>Batch</strong> processing&quot;, &quot;jobs run longer than 15 minutes&quot;, &quot;thousands of jobs, use <strong>Spot</strong>&quot;, &quot;scale to zero between runs&quot; → <strong>AWS Batch</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-batch/">Lesson 30.6: AWS Batch: run batch jobs at any scale without managing a cluster</a></p>
+</li><li class="ref-item" data-text="keyword trigger appflow and amplify: saas data in, web and mobile apps out &quot;transfer data from **salesforce / saas** to **s3 or redshift** without code&quot; → **appflow**. &quot;build and host a **full-stack web or mobile app** quickly with auth and storage&quot; → **amplify**.">
+  
+  <p>&quot;Transfer data from <strong>Salesforce / SaaS</strong> to <strong>S3 or Redshift</strong> without code&quot; → <strong>AppFlow</strong>. &quot;Build and host a <strong>full-stack web or mobile app</strong> quickly with auth and storage&quot; → <strong>Amplify</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/appflow-and-amplify/">Lesson 30.7: AppFlow and Amplify: SaaS data in, web and mobile apps out</a></p>
+</li><li class="ref-item" data-text="keyword trigger instance scheduler: stop paying for servers nobody is using &quot;start and stop instances **outside business hours**&quot; automatically, &quot;dev/test environments&quot;, &quot;by tag&quot; → **instance scheduler on aws** (or eventbridge scheduler + lambda).">
+  
+  <p>&quot;Start and stop instances <strong>outside business hours</strong>&quot; automatically, &quot;dev/test environments&quot;, &quot;by tag&quot; → <strong>Instance Scheduler on AWS</strong> (or EventBridge Scheduler + Lambda).</p>
+  <p class="ref-src"><a href="../../../posts/instance-scheduler/">Lesson 30.8: Instance Scheduler: stop paying for servers nobody is using</a></p>
+</li></ol>
+</section><section class="ref-sec d-" aria-labelledby="ref-s31">
+  <h2 id="ref-s31"><span class="sec-no">31</span> Well-Architected and whitepapers</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger the well-architected framework: six pillars behind every exam answer &quot;review a workload against **aws best practices**&quot;, &quot;identify **high-risk issues**&quot; → **aws well-architected tool**.">
+  
+  <p>&quot;Review a workload against <strong>AWS best practices</strong>&quot;, &quot;identify <strong>high-risk issues</strong>&quot; → <strong>AWS Well-Architected Tool</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/well-architected-framework/">Lesson 31.1: The Well-Architected Framework: six pillars behind every exam answer</a></p>
+</li><li class="ref-item" data-text="keyword trigger trusted advisor: automated best-practice checks for your account &quot;check the account against **best practices** for cost, security, fault tolerance and **service limits**&quot; → **trusted advisor**. &quot;full set of checks / api access&quot; → **business support** or higher.">
+  
+  <p>&quot;Check the account against <strong>best practices</strong> for cost, security, fault tolerance and <strong>service limits</strong>&quot; → <strong>Trusted Advisor</strong>. &quot;Full set of checks / API access&quot; → <strong>Business support</strong> or higher.</p>
+  <p class="ref-src"><a href="../../../posts/trusted-advisor/">Lesson 31.2: Trusted Advisor: automated best-practice checks for your account</a></p>
+</li><li class="ref-item" data-text="keyword trigger reference architectures: five designs to know by heart &quot;highly available, scalable web application&quot; → **alb + asg across azs + multi-az database**. &quot;no servers to manage&quot; → **api gateway + lambda + dynamodb**. &quot;static site, global&quot; → **s3 + cloudfront**.">
+  
+  <p>&quot;Highly available, scalable web application&quot; → <strong>ALB + ASG across AZs + Multi-AZ database</strong>. &quot;No servers to manage&quot; → <strong>API Gateway + Lambda + DynamoDB</strong>. &quot;Static site, global&quot; → <strong>S3 + CloudFront</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/reference-architectures/">Lesson 31.3: Reference architectures: five designs to know by heart</a></p>
+</li></ol>
+</section><section class="ref-sec d-" aria-labelledby="ref-s32">
+  <h2 id="ref-s32"><span class="sec-no">32</span> Preparing for the exam</h2>
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger how the saa-c03 exam works in the exam, the **last sentence** of the question holds the requirement: &quot;**most cost-effective**&quot;, &quot;**least operational overhead**&quot;, &quot;**highest availability**&quot;. read it first.">
+  
+  <p>In the exam, the <strong>last sentence</strong> of the question holds the requirement: &quot;<strong>most cost-effective</strong>&quot;, &quot;<strong>least operational overhead</strong>&quot;, &quot;<strong>highest availability</strong>&quot;. Read it first.</p>
+  <p class="ref-src"><a href="../../../posts/how-the-saa-c03-exam-works/">Lesson 32.1: How the SAA-C03 exam works</a></p>
+</li><li class="ref-item" data-text="keyword trigger practice questions walkthrough: solving five questions out loud write the qualifier on your scratch board before reading options: **cost**, **ops**, **ha**, **perf**, **sec**. it stops you choosing an answer that&#x27;s good but optimises the wrong thing.">
+  
+  <p>Write the qualifier on your scratch board before reading options: <strong>COST</strong>, <strong>OPS</strong>, <strong>HA</strong>, <strong>PERF</strong>, <strong>SEC</strong>. It stops you choosing an answer that&#x27;s good but optimises the wrong thing.</p>
+  <p class="ref-src"><a href="../../../posts/practice-questions-walkthrough/">Lesson 32.3: Practice questions walkthrough: solving five questions out loud</a></p>
 </li></ol>
 </section>
   <p class="ref-none" hidden>Nothing matches that search.</p>
@@ -1083,6 +1196,6 @@
   <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
   <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
 </footer>
-<script src="../../../assets/site.js?v=f44727a8" defer></script>
+<script src="../../../assets/site.js?v=c3e8f582" defer></script>
 </body>
 </html>

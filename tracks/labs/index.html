@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=f44727a8">
+<link rel="stylesheet" href="../../assets/style.css?v=c3e8f582">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
 
@@ -32,59 +32,76 @@
 </header>
 <main id="main">
 
-<header class="post-head course-head">
+<header class="post-head t-udp">
   <div class="post-head-inner">
     <p class="crumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> Tracks</p>
     <h1>Machine write-ups and labs</h1>
     <p class="summary">Long-form write-ups: HackTheBox machines from first scan to root, and deep dives on the tools.</p>
-    <p class="course-facts">0 of 0 lessons written &middot; 0 h 21 min of reading &middot; updated <time datetime="2026-12-04">4 December 2026</time></p>
+    <dl class="facts"><div><dt>Status</dt><dd>Ongoing</dd></div><div><dt>Notes</dt><dd>5</dd></div><div><dt>Last updated</dt><dd><time datetime="2026-12-04">4 December 2026</time></dd></div><div><dt>Reading time</dt><dd>21 min</dd></div></dl>
   </div>
 </header>
-<section class="capture track-capture track-course" aria-label="Labs notes">
-  <div class="course">
+<section class="capture track-capture" aria-label="Labs notes">
   
-  <div class="course-cards">
-  <div class="cc cc-continue" data-continue="labs">
-    <p class="cc-kicker">Start the course</p>
-    <a class="cc-title" href="../../posts/iam-policy-evaluation/">Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a>
-    <p class="cc-meta">Section 25, section overview</p>
+  <form class="filter" role="search" data-state="empty" onsubmit="return false">
+    <label for="q">Display filter</label>
+    <input id="q" name="filter" type="text" autocomplete="off" spellcheck="false"
+      placeholder="e.g. smb, or topic == &quot;web&quot;" aria-describedby="status-msg">
+    <button type="button" class="clear" hidden>Clear</button>
+  </form>
+  <div class="table-scroll">
+  <table class="packets no-track">
+    <thead><tr>
+      <th scope="col" class="c-no">No.</th><th scope="col" class="c-date">Date</th>
+      <th scope="col" class="c-proto">Topic</th>
+      <th scope="col" class="c-len">Length</th><th scope="col" class="c-info">Info</th>
+    </tr></thead>
+    <tbody>
+<tr class="row t-udp" data-post='{&quot;title&quot;: &quot;why your iam allow isn&#x27;t enough: how aws evaluates a request&quot;, &quot;topic&quot;: &quot;iam&quot;, &quot;platform&quot;: &quot;aws&quot;, &quot;tag&quot;: [&quot;aws&quot;, &quot;iam&quot;, &quot;cloud&quot;, &quot;least-privilege&quot;, &quot;saa-c03&quot;], &quot;difficulty&quot;: &quot;&quot;, &quot;track&quot;: [&quot;aws&quot;, &quot;labs&quot;, &quot;aws saa&quot;, &quot;labs&quot;], &quot;year&quot;: &quot;2026&quot;, &quot;text&quot;: &quot;why your iam allow isn&#x27;t enough: how aws evaluates a request implicit deny, explicit deny, permission boundaries and scps, explained through the questions aws asks about every api call, plus the cli commands i use to test a policy before trusting it. aws iam  aws iam cloud least-privilege saa-c03 aws saa labs&quot;}'>
+  <td class="c-no">1</td>
+  <td class="c-date"><time datetime="2026-12-04">2026-12-04</time></td>
+  
+  <td class="c-proto"><button type="button" class="proto" data-filter='topic == "iam"' title="Show only IAM">IAM</button></td>
+  <td class="c-len">4 min</td>
+  <td class="c-info"><a href="../../posts/iam-policy-evaluation/">Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a><span class="sum">Implicit deny, explicit deny, permission boundaries and SCPs, explained through the questions AWS asks about every API call, plus the CLI commands I use to test a policy before trusting it.</span></td>
+</tr><tr class="row t-udp" data-post='{&quot;title&quot;: &quot;reading a guardduty finding from its name alone&quot;, &quot;topic&quot;: &quot;aws&quot;, &quot;platform&quot;: &quot;aws&quot;, &quot;tag&quot;: [&quot;aws&quot;, &quot;guardduty&quot;, &quot;cloud&quot;, &quot;detection&quot;, &quot;soc&quot;], &quot;difficulty&quot;: &quot;&quot;, &quot;track&quot;: [&quot;aws&quot;, &quot;labs&quot;, &quot;aws saa&quot;, &quot;labs&quot;], &quot;year&quot;: &quot;2026&quot;, &quot;text&quot;: &quot;reading a guardduty finding from its name alone guardduty finding types look like noise until you learn their five-part grammar. how to decode them, what guardduty watches, and the settings that quietly stop findings from appearing. aws aws  aws guardduty cloud detection soc aws saa labs&quot;}'>
+  <td class="c-no">2</td>
+  <td class="c-date"><time datetime="2026-12-02">2026-12-02</time></td>
+  
+  <td class="c-proto"><button type="button" class="proto" data-filter='topic == "aws"' title="Show only AWS">AWS</button></td>
+  <td class="c-len">4 min</td>
+  <td class="c-info"><a href="../../posts/guardduty-finding-types/">Reading a GuardDuty finding from its name alone</a><span class="sum">GuardDuty finding types look like noise until you learn their five-part grammar. How to decode them, what GuardDuty watches, and the settings that quietly stop findings from appearing.</span></td>
+</tr><tr class="row t-smb" data-post='{&quot;title&quot;: &quot;htb dancing: walking into an smb share with no password&quot;, &quot;topic&quot;: &quot;smb&quot;, &quot;platform&quot;: &quot;hackthebox&quot;, &quot;tag&quot;: [&quot;smb&quot;, &quot;windows&quot;, &quot;smbclient&quot;, &quot;enumeration&quot;, &quot;starting-point&quot;], &quot;difficulty&quot;: &quot;very easy&quot;, &quot;track&quot;: [&quot;labs&quot;, &quot;labs&quot;], &quot;year&quot;: &quot;2024&quot;, &quot;text&quot;: &quot;htb dancing: walking into an smb share with no password a starting point box where a custom windows share accepts a blank password. enumeration with smbclient, why the admin shares said no and the custom one said yes, and how a defender would fix and spot it. hackthebox smb very easy smb windows smbclient enumeration starting-point labs&quot;}'>
+  <td class="c-no">3</td>
+  <td class="c-date"><time datetime="2024-10-29">2024-10-29</time></td>
+  
+  <td class="c-proto"><button type="button" class="proto" data-filter='topic == "smb"' title="Show only SMB">SMB</button></td>
+  <td class="c-len">4 min</td>
+  <td class="c-info"><a href="../../posts/htb-dancing/">HTB Dancing: walking into an SMB share with no password</a><span class="sum">A Starting Point box where a custom Windows share accepts a blank password. Enumeration with smbclient, why the admin shares said no and the custom one said yes, and how a defender would fix and spot it.</span></td>
+</tr><tr class="row t-tcp" data-post='{&quot;title&quot;: &quot;open, closed, filtered: reading nmap from the packets up&quot;, &quot;topic&quot;: &quot;nmap&quot;, &quot;platform&quot;: &quot;lab&quot;, &quot;tag&quot;: [&quot;nmap&quot;, &quot;tcp&quot;, &quot;udp&quot;, &quot;networking&quot;, &quot;enumeration&quot;], &quot;difficulty&quot;: &quot;&quot;, &quot;track&quot;: [&quot;cjca&quot;, &quot;labs&quot;, &quot;cjca&quot;, &quot;labs&quot;], &quot;year&quot;: &quot;2024&quot;, &quot;text&quot;: &quot;open, closed, filtered: reading nmap from the packets up what nmap actually sends and receives before it prints open, closed or filtered, using --packet-trace and --reason to watch it happen, and the scan routine i use on every box. lab nmap  nmap tcp udp networking enumeration cjca labs&quot;}'>
+  <td class="c-no">4</td>
+  <td class="c-date"><time datetime="2024-11-20">2024-11-20</time></td>
+  
+  <td class="c-proto"><button type="button" class="proto" data-filter='topic == "nmap"' title="Show only Nmap">Nmap</button></td>
+  <td class="c-len">5 min</td>
+  <td class="c-info"><a href="../../posts/nmap-port-states/">Open, closed, filtered: reading Nmap from the packets up</a><span class="sum">What Nmap actually sends and receives before it prints open, closed or filtered, using --packet-trace and --reason to watch it happen, and the scan routine I use on every box.</span></td>
+</tr><tr class="row t-smb" data-post='{&quot;title&quot;: &quot;htb lame: root in one request through samba&#x27;s username map script&quot;, &quot;topic&quot;: &quot;samba&quot;, &quot;platform&quot;: &quot;hackthebox&quot;, &quot;tag&quot;: [&quot;smb&quot;, &quot;samba&quot;, &quot;linux&quot;, &quot;cve-2007-2447&quot;, &quot;metasploit&quot;, &quot;enumeration&quot;], &quot;difficulty&quot;: &quot;easy&quot;, &quot;track&quot;: [&quot;labs&quot;, &quot;labs&quot;], &quot;year&quot;: &quot;2026&quot;, &quot;text&quot;: &quot;htb lame: root in one request through samba&#x27;s username map script rooting hackthebox&#x27;s lame through an unauthenticated samba usermap_script command injection, from version banner to root shell, plus why the vsftpd backdoor was a dead end and how to fix the bug. hackthebox samba easy smb samba linux cve-2007-2447 metasploit enumeration labs&quot;}'>
+  <td class="c-no">5</td>
+  <td class="c-date"><time datetime="2026-09-20">2026-09-20</time></td>
+  
+  <td class="c-proto"><button type="button" class="proto" data-filter='topic == "samba"' title="Show only Samba">Samba</button></td>
+  <td class="c-len">4 min</td>
+  <td class="c-info"><a href="../../posts/htb-lame/">HTB Lame: root in one request through Samba&#x27;s username map script</a><span class="sum">Rooting HackTheBox&#x27;s Lame through an unauthenticated Samba usermap_script command injection, from version banner to root shell, plus why the vsftpd backdoor was a dead end and how to fix the bug.</span></td>
+</tr>
+    </tbody>
+  </table>
   </div>
-  
-  <div class="cc cc-practice">
-    <p class="cc-kicker">Revise</p>
-    <a class="cc-title" href="cheatsheet/">Keyword cheat sheet</a>
-    <p class="cc-meta">1 question keywords and the service each points to.
-      <a href="traps/">0 exam traps</a> to read before the exam.</p>
+  <p class="empty" hidden>Nothing matches this filter. <button type="button" class="link clear">Clear the filter</button> to see all 5.</p>
+  <div class="status" role="status">
+    <span id="status-msg" class="status-msg">Filter by any word, or by field: title, topic, tag, year. Combine with &amp;&amp; and ||.</span>
+    <span class="status-count"><span>Notes: 5</span> <span>Displayed: <b class="shown">5</b></span></span>
   </div>
-</div>
-  <h2 class="course-sub">Sections</h2>
-  <ol class="secs"><li><details class="sec d-" id="s25" data-sec="25">
-    <summary><span class="sec-no">25</span>
-      <span class="sec-title">IAM: advanced</span>
-      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
-      <span class="sec-meta">1/1 &middot; 4 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
-      <a href="../../posts/iam-policy-evaluation/">
-        <span class="lesson-no">&middot;</span>
-        <span class="lesson-main"><span class="lesson-title">Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</span>
-        <span class="lesson-sum">Implicit deny, explicit deny, permission boundaries and SCPs, explained through the questions AWS asks about every API call, plus the CLI commands I use to test a policy before trusting it.</span></span>
-        <span class="lesson-len">overview, 4 min</span>
-      </a></li></ol>
-  </details></li><li><details class="sec d-" id="s26" data-sec="26">
-    <summary><span class="sec-no">26</span>
-      <span class="sec-title">Security &amp; encryption</span>
-      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
-      <span class="sec-meta">1/1 &middot; 4 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
-      <a href="../../posts/guardduty-finding-types/">
-        <span class="lesson-no">&middot;</span>
-        <span class="lesson-main"><span class="lesson-title">Reading a GuardDuty finding from its name alone</span>
-        <span class="lesson-sum">GuardDuty finding types look like noise until you learn their five-part grammar. How to decode them, what GuardDuty watches, and the settings that quietly stop findings from appearing.</span></span>
-        <span class="lesson-len">overview, 4 min</span>
-      </a></li></ol>
-  </details></li></ol>
-  
-</div>
+  <div class="tries"><p>Try</p><ul><li><button type="button" class="try" data-filter="topic == &quot;iam&quot;">topic == &quot;iam&quot;</button></li><li><button type="button" class="try" data-filter="topic == &quot;nmap&quot;">topic == &quot;nmap&quot;</button></li><li><button type="button" class="try" data-filter="windows || smb">windows || smb</button></li></ul></div>
+
   <nav class="other-tracks" aria-label="Other tracks"><p>Other tracks</p><ul><li><a href="../cjca/">CJCA</a></li><li><a href="../aws/">AWS SAA</a></li><li><a href="../cwes/">CWES</a></li></ul></nav>
 </section>
 
@@ -93,6 +110,6 @@
   <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
   <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
 </footer>
-<script src="../../assets/site.js?v=f44727a8" defer></script>
+<script src="../../assets/site.js?v=c3e8f582" defer></script>
 </body>
 </html>

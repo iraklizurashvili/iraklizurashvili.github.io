@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=f44727a8">
+<link rel="stylesheet" href="../../assets/style.css?v=c3e8f582">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
 
@@ -31,21 +31,22 @@
   </nav>
 </header>
 <main id="main">
-<div class="read-progress" aria-hidden="true"><span></span></div>
-<article class="post is-lesson" data-course="labs" data-title="HTB Dancing: walking into an SMB share with no password" data-label="" data-sec="">
-  <header class="post-head course-head d-">
+
+<article class="post">
+  <header class="post-head t-smb">
     <div class="post-head-inner">
-      <p class="crumb"><a href="../../tracks/labs/">Labs</a> <span aria-hidden="true">/</span> <a href="../../?filter=topic%20%3D%3D%20%22smb%22">SMB</a></p>
-      <p class="kicker"><span> &middot; 4 min</span></p>
+      <p class="crumb"><a href="../../tracks/labs/">Machine write-ups and labs</a> <span aria-hidden="true">/</span> <a href="../../?filter=topic%20%3D%3D%20%22smb%22">SMB</a></p>
+      
       <h1>HTB Dancing: walking into an SMB share with no password</h1>
       <p class="summary">A Starting Point box where a custom Windows share accepts a blank password. Enumeration with smbclient, why the admin shares said no and the custom one said yes, and how a defender would fix and spot it.</p>
-      
+      <dl class="facts"><div><dt>Track</dt><dd><a href="../../tracks/labs/">Labs</a>, 3 of 5</dd></div><div><dt>Platform</dt><dd>HackTheBox</dd></div><div><dt>Difficulty</dt><dd>Very easy</dd></div><div><dt>Published</dt><dd><time datetime="2024-10-29">29 October 2024</time></dd></div><div><dt>Reading time</dt><dd>4 min</dd></div></dl>
     </div>
   </header>
-  <div class="post-body has-nav">
-    <details class="cn-wrap" open><summary>Course contents</summary><nav class="course-nav" aria-label="Course contents"><a class="course-nav-title" href="../../tracks/labs/">Labs: all sections</a><details class="cn-module d-"><summary><span class="cn-sec">25</span><span class="cn-name">IAM: advanced</span><span class="cn-count">1/1</span></summary><ol><li><a href="../../posts/iam-policy-evaluation/" title="Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request"><span class="cn-no">·</span> Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a></li></ol></details><details class="cn-module d-"><summary><span class="cn-sec">26</span><span class="cn-name">Security &amp; encryption</span><span class="cn-count">1/1</span></summary><ol><li><a href="../../posts/guardduty-finding-types/" title="Reading a GuardDuty finding from its name alone"><span class="cn-no">·</span> Reading a GuardDuty finding from its name alone</a></li></ol></details></nav></details>
+  <div class="post-body has-toc">
     
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#enumeration">Enumeration</a></li><li><a href="#listing-the-shares">Listing the shares</a></li><li><a href="#foothold">Foothold</a></li><li><a href="#why-it-worked">Why it worked</a></li><li><a href="#how-to-fix-and-detect-it">How to fix and detect it</a></li><li><a href="#commands-used">Commands used</a></li></ol></nav>
     <div class="prose">
+
 <h2 id="overview">Overview</h2>
 <p>Dancing is a Tier 0 machine from HackTheBox's Starting Point track. It's a Windows host, and the whole box is one misconfiguration: a file share that lets anyone in without a password. It's a short box, but the same mistake turns up on real internal networks, and the reasoning matters more than the commands. So this write-up spends most of its time on <em>why</em>.</p>
 <p>The target address is written as <code>$TARGET</code> below.</p>
@@ -152,7 +153,7 @@ smbclient<span class="w"> </span>//<span class="nv">$TARGET</span>/WorkShares<sp
     </div>
   </div>
   <footer class="post-foot">
-    <p class="post-date">Published <time datetime="2024-10-29">29 October 2024</time></p>
+    
     <ul class="tags" aria-label="Tags"><li><a href="../../?filter=tag%20%3D%3D%20%22smb%22">smb</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22windows%22">windows</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22smbclient%22">smbclient</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22enumeration%22">enumeration</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22starting-point%22">starting-point</a></li></ul>
     <nav class="pager" aria-label="More write-ups"><a class="prev" href="../guardduty-finding-types/"><span>Previous</span>Reading a GuardDuty finding from its name alone</a><a class="next" href="../nmap-port-states/"><span>Next</span>Open, closed, filtered: reading Nmap from the packets up</a></nav>
   </footer>
@@ -163,6 +164,6 @@ smbclient<span class="w"> </span>//<span class="nv">$TARGET</span>/WorkShares<sp
   <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
   <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
 </footer>
-<script src="../../assets/site.js?v=f44727a8" defer></script>
+<script src="../../assets/site.js?v=c3e8f582" defer></script>
 </body>
 </html>

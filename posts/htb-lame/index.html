@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=f44727a8">
+<link rel="stylesheet" href="../../assets/style.css?v=c3e8f582">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
 
@@ -31,21 +31,22 @@
   </nav>
 </header>
 <main id="main">
-<div class="read-progress" aria-hidden="true"><span></span></div>
-<article class="post is-lesson" data-course="labs" data-title="HTB Lame: root in one request through Samba&#x27;s username map script" data-label="" data-sec="">
-  <header class="post-head course-head d-">
+
+<article class="post">
+  <header class="post-head t-smb">
     <div class="post-head-inner">
-      <p class="crumb"><a href="../../tracks/labs/">Labs</a> <span aria-hidden="true">/</span> <a href="../../?filter=topic%20%3D%3D%20%22samba%22">Samba</a></p>
-      <p class="kicker"><span> &middot; 4 min</span></p>
+      <p class="crumb"><a href="../../tracks/labs/">Machine write-ups and labs</a> <span aria-hidden="true">/</span> <a href="../../?filter=topic%20%3D%3D%20%22samba%22">Samba</a></p>
+      
       <h1>HTB Lame: root in one request through Samba&#x27;s username map script</h1>
       <p class="summary">Rooting HackTheBox&#x27;s Lame through an unauthenticated Samba usermap_script command injection, from version banner to root shell, plus why the vsftpd backdoor was a dead end and how to fix the bug.</p>
-      
+      <dl class="facts"><div><dt>Track</dt><dd><a href="../../tracks/labs/">Labs</a>, 5 of 5</dd></div><div><dt>Platform</dt><dd>HackTheBox</dd></div><div><dt>Difficulty</dt><dd>Easy</dd></div><div><dt>Published</dt><dd><time datetime="2026-09-20">20 September 2026</time></dd></div><div><dt>Reading time</dt><dd>4 min</dd></div></dl>
     </div>
   </header>
-  <div class="post-body has-nav">
-    <details class="cn-wrap" open><summary>Course contents</summary><nav class="course-nav" aria-label="Course contents"><a class="course-nav-title" href="../../tracks/labs/">Labs: all sections</a><details class="cn-module d-"><summary><span class="cn-sec">25</span><span class="cn-name">IAM: advanced</span><span class="cn-count">1/1</span></summary><ol><li><a href="../../posts/iam-policy-evaluation/" title="Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request"><span class="cn-no">·</span> Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</a></li></ol></details><details class="cn-module d-"><summary><span class="cn-sec">26</span><span class="cn-name">Security &amp; encryption</span><span class="cn-count">1/1</span></summary><ol><li><a href="../../posts/guardduty-finding-types/" title="Reading a GuardDuty finding from its name alone"><span class="cn-no">·</span> Reading a GuardDuty finding from its name alone</a></li></ol></details></nav></details>
+  <div class="post-body has-toc">
     
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#phase-1-enumeration">Phase 1: Enumeration</a><ol><li><a href="#port-scan">Port scan</a></li><li><a href="#ftp">FTP</a></li><li><a href="#smb">SMB</a></li></ol></li><li><a href="#phase-2-exploitation">Phase 2: Exploitation</a></li><li><a href="#post-exploitation">Post-exploitation</a></li><li><a href="#loot">Loot</a></li><li><a href="#fix">Fix</a></li><li><a href="#references">References</a></li></ol></nav>
     <div class="prose">
+
 <h2 id="overview">Overview</h2>
 <p><strong>Lame</strong> is one of HackTheBox's original machines and the easiest box on the platform, which
 makes it a good target for a first Linux writeup. It's long retired, so writing it up is fair
@@ -149,7 +150,7 @@ grabbing for a hash-cracking exercise or for password reuse checks elsewhere.</p
     </div>
   </div>
   <footer class="post-foot">
-    <p class="post-date">Published <time datetime="2026-09-20">20 September 2026</time></p>
+    
     <ul class="tags" aria-label="Tags"><li><a href="../../?filter=tag%20%3D%3D%20%22smb%22">smb</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22samba%22">samba</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22linux%22">linux</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22cve-2007-2447%22">cve-2007-2447</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22metasploit%22">metasploit</a></li><li><a href="../../?filter=tag%20%3D%3D%20%22enumeration%22">enumeration</a></li></ul>
     <nav class="pager" aria-label="More write-ups"><a class="prev" href="../nmap-port-states/"><span>Previous</span>Open, closed, filtered: reading Nmap from the packets up</a><span></span></nav>
   </footer>
@@ -160,6 +161,6 @@ grabbing for a hash-cracking exercise or for password reuse checks elsewhere.</p
   <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
   <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
 </footer>
-<script src="../../assets/site.js?v=f44727a8" defer></script>
+<script src="../../assets/site.js?v=c3e8f582" defer></script>
 </body>
 </html>

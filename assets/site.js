@@ -519,3 +519,50 @@
   addEventListener("hashchange", openHash);
   openHash();
 })();
+
+// Video walkthroughs: swap the poster for YouTube's player only when the reader asks for it.
+// Timestamp links to the same video (youtu.be/ID?t=95) seek the embedded player instead of leaving.
+(() => {
+  const fig = document.querySelector("figure.video[data-video]");
+  if (!fig) return;
+  const id = fig.dataset.video;
+  const play = (start, scroll) => {
+    const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1` +
+      (start ? `&start=${start}` : "");
+    let frame = fig.querySelector("iframe");
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.title = "Video walkthrough";
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      const link = fig.querySelector(".video-play");
+      link.replaceWith(frame);
+    }
+    frame.src = src;
+    if (scroll) fig.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  fig.querySelector(".video-play").addEventListener("click", (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+    ev.preventDefault();
+    play(0, false);
+  });
+  const seconds = (t) => {
+    if (!t) return 0;
+    if (/^\d+$/.test(t)) return +t;
+    const m = t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
+    return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
+  };
+  document.querySelectorAll(".prose a[href*='youtu']").forEach((a) => {
+    let url;
+    try { url = new URL(a.href); } catch { return; }
+    const vid = url.hostname === "youtu.be" ? url.pathname.slice(1) : url.searchParams.get("v");
+    if (vid !== id || !url.searchParams.get("t")) return;
+    a.classList.add("ts");
+    a.addEventListener("click", (ev) => {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+      ev.preventDefault();
+      play(seconds(url.searchParams.get("t")), true);
+    });
+  });
+})();
