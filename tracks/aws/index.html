@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=c3e8f582">
+<link rel="stylesheet" href="../../assets/style.css?v=4fd5816f">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
 
@@ -37,7 +37,7 @@
     <p class="crumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> Tracks</p>
     <h1>AWS Certified Solutions Architect – Associate (SAA-C03)</h1>
     <p class="summary">A hands-on course for the SAA-C03 exam. Learn to design secure, resilient, high-performing and cost-optimized architectures the way the exam actually tests it: real scenarios, the keyword triggers that decode each question, and practice questions with worked explanations. Start with the course overview.</p>
-    <p class="course-facts">215 of 230 lessons written &middot; 15 h 59 min of reading &middot; updated <time datetime="2026-12-11">11 December 2026</time></p>
+    <p class="course-facts">215 lessons (plus 15 topics linked to AWS's documentation) &middot; 15 h 59 min of reading &middot; updated <time datetime="2026-12-11">11 December 2026</time></p>
   </div>
 </header>
 <section class="capture track-capture track-course" aria-label="AWS SAA notes">
@@ -64,7 +64,7 @@
   <div class="cc d-sec">
     <p class="cc-kicker">Least covered so far</p>
     <p class="cc-title">Secure: 77% written</p>
-    <p class="cc-meta">Next up: <a href="#s4">Section 4, IAM and the AWS CLI</a></p>
+    <p class="cc-meta">The rest (Sections <a href="#s4">4</a> and <a href="#s25">25</a>) links to AWS's own documentation.</p>
   </div>
   <div class="cc cc-practice">
     <p class="cc-kicker">Drill for the exam</p>
@@ -111,9 +111,37 @@
         <span class="lesson-main"><span class="lesson-title">Multi-AZ vs multi-Region: the question the exam asks ten ways</span>
         <span class="lesson-sum">The single most repeated idea in SAA Domain 2. Learn the mental model — Region, AZ, resource — the keyword triggers that tell multi-AZ from multi-Region apart, the RDS Multi-AZ-vs-read-replica trap, and the four DR strategies, with worked practice questions.</span></span>
         <span class="lesson-len">7 min</span>
-      </a></li><li class="lesson is-planned"><div><span class="lesson-no">3.2</span>
+      </a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html" rel="noopener">
+        <span class="lesson-no">3.2</span>
         <span class="lesson-main"><span class="lesson-title">A tour of the console and the service map</span></span>
-        <span class="lesson-len">not written yet</span></div></li></ol>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li></ol>
+  </details></li><li><details class="sec d-sec" id="s4" data-sec="4">
+    <summary><span class="sec-no">4</span>
+      <span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM and the AWS CLI</span>
+      <span class="sec-bar" aria-hidden="true"><span style="width:0%"></span></span>
+      <span class="sec-meta">AWS docs</span></summary>
+    <ol class="module-lessons"><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">4.1</span>
+        <span class="lesson-main"><span class="lesson-title">Users, groups and policies</span></span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">4.2</span>
+        <span class="lesson-main"><span class="lesson-title">MFA and securing the root account</span></span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">4.3</span>
+        <span class="lesson-main"><span class="lesson-title">Access keys, the CLI and the SDKs</span></span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">4.4</span>
+        <span class="lesson-main"><span class="lesson-title">CloudShell</span></span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">4.5</span>
+        <span class="lesson-main"><span class="lesson-title">IAM roles for AWS services</span></span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">4.6</span>
+        <span class="lesson-main"><span class="lesson-title">IAM security tools: credential report and Access Advisor</span></span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">4.7</span>
+        <span class="lesson-main"><span class="lesson-title">IAM best practices</span></span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li></ol>
   </details></li><li><details class="sec d-cost" id="s5" data-sec="5">
     <summary><span class="sec-no">5</span>
       <span class="sec-title"><span class="visually-hidden">Cost-optimized domain. </span>EC2 fundamentals</span>
@@ -1163,21 +1191,28 @@
         <span class="lesson-main"><span class="lesson-title">Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</span>
         <span class="lesson-sum">Implicit deny, explicit deny, permission boundaries and SCPs, explained through the questions AWS asks about every API call, plus the CLI commands I use to test a policy before trusting it.</span></span>
         <span class="lesson-len">overview, 4 min</span>
-      </a></li><li class="lesson is-planned"><div><span class="lesson-no">25.1</span>
+      </a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">25.1</span>
         <span class="lesson-main"><span class="lesson-title">Organizations and SCPs</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">25.2</span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">25.2</span>
         <span class="lesson-main"><span class="lesson-title">Advanced policies and conditions</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">25.3</span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">25.3</span>
         <span class="lesson-main"><span class="lesson-title">Resource-based policies vs roles</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">25.4</span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">25.4</span>
         <span class="lesson-main"><span class="lesson-title">Policy evaluation logic</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">25.5</span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">25.5</span>
         <span class="lesson-main"><span class="lesson-title">IAM Identity Center</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">25.6</span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">25.6</span>
         <span class="lesson-main"><span class="lesson-title">Directory Services</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">25.7</span>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li><li class="lesson is-planned is-external"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" rel="noopener">
+        <span class="lesson-no">25.7</span>
         <span class="lesson-main"><span class="lesson-title">Control Tower</span></span>
-        <span class="lesson-len">not written yet</span></div></li></ol>
+        <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li></ol>
   </details></li><li><details class="sec d-sec" id="s26" data-sec="26">
     <summary><span class="sec-no">26</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>Security and encryption</span>
@@ -1587,7 +1622,7 @@
         <span class="lesson-len">4 min</span>
       </a></li></ol>
   </details></li></ol>
-  <details class="sec-later"><summary>Show 1 sections still being written</summary><ol class="sec-stubs"><li class="sec-stub d-sec" id="s4"><span class="sec-no">4</span><span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM and the AWS CLI</span><span class="sec-meta">7 lessons planned</span></li></ol></details>
+  
 </div>
   <nav class="other-tracks" aria-label="Other tracks"><p>Other tracks</p><ul><li><a href="../cjca/">CJCA</a></li><li><a href="../labs/">Labs</a></li><li><a href="../cwes/">CWES</a></li></ul></nav>
 </section>
@@ -1597,6 +1632,6 @@
   <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
   <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
 </footer>
-<script src="../../assets/site.js?v=c3e8f582" defer></script>
+<script src="../../assets/site.js?v=4fd5816f" defer></script>
 </body>
 </html>

@@ -894,3 +894,16 @@ details.callout[open] summary { margin-bottom: .5em; }
 .video figcaption { margin-top: .5em; font-size: .85em; color: var(--muted); }
 .prose a.ts { font-family: var(--mono); font-size: .88em; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .video-btn { transition: none; } }
+
+/* outline lessons that point to AWS's own documentation */
+.lesson.is-external > a { border: 1px dashed var(--rule); background: none; color: var(--muted); padding-block: .45rem; }
+.lesson.is-external > a:hover { border-color: var(--rule-strong); color: var(--ink); }
+.lesson.is-external .lesson-len { color: var(--link); }
+.cn-planned a { color: inherit; }
+
+/* long section names must not widen the page on phones */
+.quiz-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; max-width: 100%; min-width: 0; }
+.quiz-controls select { flex: 1 1 14rem; min-width: 0; width: 100%; text-overflow: ellipsis; }
+
+/* long API names (ApproximateNumberOfMessagesVisible…) wrap instead of widening the page */
+.prose p, .prose li, .prose blockquote, .ref, .quiz, .mock { overflow-wrap: break-word; }
