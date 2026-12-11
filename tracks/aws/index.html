@@ -37,15 +37,15 @@
     <p class="crumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> Tracks</p>
     <h1>AWS Certified Solutions Architect – Associate (SAA-C03)</h1>
     <p class="summary">A hands-on course for the SAA-C03 exam. Learn to design secure, resilient, high-performing and cost-optimized architectures the way the exam actually tests it: real scenarios, the keyword triggers that decode each question, and practice questions with worked explanations. Start with the course overview.</p>
-    <p class="course-facts">164 of 230 lessons written &middot; 13 h 36 min of reading &middot; updated <time datetime="2026-12-11">11 December 2026</time></p>
+    <p class="course-facts">181 of 230 lessons written &middot; 14 h 25 min of reading &middot; updated <time datetime="2026-12-11">11 December 2026</time></p>
   </div>
 </header>
 <section class="capture track-capture track-course" aria-label="AWS SAA notes">
   <div class="course">
   <h2 class="visually-hidden">Coverage by exam domain</h2><ol class="coverage"><li class="dom d-sec" style="flex-grow:30">
-      <span class="dom-bar" aria-hidden="true"><span style="width:50%"></span></span>
+      <span class="dom-bar" aria-hidden="true"><span style="width:77%"></span></span>
       <span class="dom-name">Secure</span>
-      <span class="dom-meta">30% of the exam &middot; 31 of 62 lessons</span></li><li class="dom d-res" style="flex-grow:26">
+      <span class="dom-meta">30% of the exam &middot; 48 of 62 lessons</span></li><li class="dom d-res" style="flex-grow:26">
       <span class="dom-bar" aria-hidden="true"><span style="width:74%"></span></span>
       <span class="dom-name">Resilient</span>
       <span class="dom-meta">26% of the exam &middot; 46 of 62 lessons</span></li><li class="dom d-perf" style="flex-grow:24">
@@ -68,17 +68,17 @@
   </div>
   <div class="cc cc-practice">
     <p class="cc-kicker">Drill for the exam</p>
-    <a class="cc-title" href="practice/">764 practice questions</a>
+    <a class="cc-title" href="practice/">821 practice questions</a>
     <p class="cc-meta">One at a time, by section, with your progress saved</p>
   </div><div class="cc cc-practice">
     <p class="cc-kicker">Revise</p>
     <a class="cc-title" href="cheatsheet/">Keyword cheat sheet</a>
-    <p class="cc-meta">227 question keywords and the service each points to.
-      <a href="traps/">131 exam traps</a> to read before the exam.</p>
+    <p class="cc-meta">238 question keywords and the service each points to.
+      <a href="traps/">147 exam traps</a> to read before the exam.</p>
   </div><div class="cc cc-practice">
     <p class="cc-kicker">Test yourself</p>
     <a class="cc-title" href="mock/">Timed mock exam</a>
-    <p class="cc-meta">65 questions in 130 minutes from a bank of 90, scored per exam domain.</p>
+    <p class="cc-meta">65 questions in 130 minutes from a bank of 102, scored per exam domain.</p>
   </div>
 </div>
   <h2 class="course-sub">Sections</h2>
@@ -86,13 +86,13 @@
     <summary><span class="sec-no">1</span>
       <span class="sec-title">Introduction</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:33%"></span></span>
-      <span class="sec-meta">1/3 &middot; 6 min</span></summary>
+      <span class="sec-meta">1/3 &middot; 7 min</span></summary>
     <ol class="module-lessons"><li class="lesson">
       <a href="../../posts/saa-c03-start-here/">
         <span class="lesson-no">&middot;</span>
         <span class="lesson-main"><span class="lesson-title">AWS Solutions Architect Associate (SAA-C03): start here</span>
         <span class="lesson-sum">What the SAA-C03 exam really tests, how it&#x27;s scored, and the full lesson roadmap — a course that teaches you to think like the exam instead of memorising a service catalogue.</span></span>
-        <span class="lesson-len">overview, 6 min</span>
+        <span class="lesson-len">overview, 7 min</span>
       </a></li><li class="lesson is-planned"><div><span class="lesson-no">1.1</span>
         <span class="lesson-main"><span class="lesson-title">How this course works and how to study it</span></span>
         <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">1.2</span>
@@ -1253,55 +1253,111 @@
   </details></li><li><details class="sec d-sec" id="s27" data-sec="27">
     <summary><span class="sec-no">27</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>Networking: VPC</span>
-      <span class="sec-bar" aria-hidden="true"><span style="width:11%"></span></span>
-      <span class="sec-meta">2/19 &middot; 13 min</span></summary>
+      <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
+      <span class="sec-meta">17/17 &middot; 61 min</span></summary>
     <ol class="module-lessons"><li class="lesson">
-      <a href="../../posts/vpc-networking-fundamentals/">
-        <span class="lesson-no">&middot;</span>
-        <span class="lesson-main"><span class="lesson-title">VPC networking: subnets, routes and the path a packet takes</span>
-        <span class="lesson-sum">Your private network inside AWS. Learn CIDR blocks, public vs private subnets, route tables, internet and NAT gateways, security groups vs network ACLs, and VPC endpoints, by following one packet out to the internet and back.</span></span>
-        <span class="lesson-len">overview, 8 min</span>
+      <a href="../../posts/cidr-and-ip-addressing/">
+        <span class="lesson-no">27.1</span>
+        <span class="lesson-main"><span class="lesson-title">CIDR and IP addressing: reading 10.0.0.0/16 without a calculator</span>
+        <span class="lesson-sum">Every VPC and subnet is a CIDR block. Learn how the prefix length sets the size, the private ranges you should use, the /16 to /28 limits AWS applies, and the quick maths the exam expects when it asks how many addresses a subnet has.</span></span>
+        <span class="lesson-len">4 min</span>
       </a></li><li class="lesson">
-      <a href="../../posts/connecting-networks/">
-        <span class="lesson-no">&middot;</span>
-        <span class="lesson-main"><span class="lesson-title">Connecting networks: peering, Transit Gateway, VPN and Direct Connect</span>
-        <span class="lesson-sum">How VPCs reach each other, on-premises data centres and partner services: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect and PrivateLink, with the latency/cost/scale trade-offs the exam asks you to weigh.</span></span>
-        <span class="lesson-len">overview, 5 min</span>
-      </a></li><li class="lesson is-planned"><div><span class="lesson-no">27.1</span>
-        <span class="lesson-main"><span class="lesson-title">CIDR and IP addressing</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.2</span>
-        <span class="lesson-main"><span class="lesson-title">The VPC and the default VPC</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.3</span>
-        <span class="lesson-main"><span class="lesson-title">Subnets</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.4</span>
-        <span class="lesson-main"><span class="lesson-title">Internet gateways and route tables</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.5</span>
-        <span class="lesson-main"><span class="lesson-title">Bastion hosts</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.6</span>
-        <span class="lesson-main"><span class="lesson-title">NAT instances and gateways</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.7</span>
-        <span class="lesson-main"><span class="lesson-title">NACLs vs security groups</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.8</span>
-        <span class="lesson-main"><span class="lesson-title">VPC peering</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.9</span>
-        <span class="lesson-main"><span class="lesson-title">VPC endpoints</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.10</span>
-        <span class="lesson-main"><span class="lesson-title">VPC Flow Logs</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.11</span>
-        <span class="lesson-main"><span class="lesson-title">Site-to-Site VPN</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.12</span>
-        <span class="lesson-main"><span class="lesson-title">Direct Connect</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.13</span>
-        <span class="lesson-main"><span class="lesson-title">Transit Gateway</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.14</span>
-        <span class="lesson-main"><span class="lesson-title">Traffic Mirroring</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.15</span>
-        <span class="lesson-main"><span class="lesson-title">IPv6 and the egress-only gateway</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.16</span>
-        <span class="lesson-main"><span class="lesson-title">Network Firewall</span></span>
-        <span class="lesson-len">not written yet</span></div></li><li class="lesson is-planned"><div><span class="lesson-no">27.17</span>
-        <span class="lesson-main"><span class="lesson-title">Networking costs</span></span>
-        <span class="lesson-len">not written yet</span></div></li></ol>
+      <a href="../../posts/the-vpc-and-the-default-vpc/">
+        <span class="lesson-no">27.2</span>
+        <span class="lesson-main"><span class="lesson-title">The VPC and the default VPC</span>
+        <span class="lesson-sum">A VPC is your own private network in one Region, spanning all its Availability Zones. See what the default VPC gives you out of the box, why production workloads get their own VPCs, the per-Region limits, and Block Public Access for VPCs.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/vpc-subnets/">
+        <span class="lesson-no">27.3</span>
+        <span class="lesson-main"><span class="lesson-title">Subnets: public, private, and the five addresses AWS keeps</span>
+        <span class="lesson-sum">Subnets slice a VPC&#x27;s range into per-AZ pieces. What makes a subnet public or private (only its route table), the five reserved addresses in every subnet, and the classic multi-AZ layout of public, private and database tiers.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/internet-gateways-and-route-tables/">
+        <span class="lesson-no">27.4</span>
+        <span class="lesson-main"><span class="lesson-title">Internet gateways and route tables: how a packet leaves the VPC</span>
+        <span class="lesson-sum">An internet gateway gives a VPC a door to the internet; route tables decide which subnets use it. Follow a packet from an instance to the internet and back, learn longest-prefix matching and the local route, and the four things a public instance needs.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/bastion-hosts/">
+        <span class="lesson-no">27.5</span>
+        <span class="lesson-main"><span class="lesson-title">Bastion hosts, and the newer ways to reach private instances</span>
+        <span class="lesson-sum">A bastion host is a hardened instance in a public subnet used to reach instances in private subnets. Learn the security group pattern the exam expects, and why Session Manager and EC2 Instance Connect Endpoint are now the preferred, port-free alternatives.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/nat-instances-and-gateways/">
+        <span class="lesson-no">27.6</span>
+        <span class="lesson-main"><span class="lesson-title">NAT instances and NAT gateways: outbound internet for private subnets</span>
+        <span class="lesson-sum">Private instances need to download patches without being reachable from the internet. Compare the old NAT instance (source/destination check, security groups, you manage it) with the managed NAT gateway, how to make NAT highly available with one gateway per AZ, and the newer regional NAT gateway.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/nacls-vs-security-groups/">
+        <span class="lesson-no">27.7</span>
+        <span class="lesson-main"><span class="lesson-title">Network ACLs vs security groups: stateless vs stateful</span>
+        <span class="lesson-sum">Two firewalls at two levels. Network ACLs sit at the subnet, are stateless, evaluate numbered allow and deny rules in order, and need ephemeral-port rules for return traffic. Security groups sit at the ENI, are stateful and allow-only. The comparison table, the ephemeral-port trap, and when to use a deny rule.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/vpc-peering/">
+        <span class="lesson-no">27.8</span>
+        <span class="lesson-main"><span class="lesson-title">VPC peering: private links between two VPCs</span>
+        <span class="lesson-sum">Peering connects two VPCs privately, across accounts and Regions, as if they were one network. The rules that decide exam questions: no overlapping CIDRs, not transitive, routes needed on both sides, and when to switch to Transit Gateway instead.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/vpc-endpoints/">
+        <span class="lesson-no">27.9</span>
+        <span class="lesson-main"><span class="lesson-title">VPC endpoints: reach AWS services without the internet</span>
+        <span class="lesson-sum">Private instances talking to S3, DynamoDB, SQS or Secrets Manager don&#x27;t need a NAT gateway. Gateway endpoints (S3 and DynamoDB, free, a route-table entry) vs interface endpoints (an ENI with a private IP, PrivateLink, hourly cost), endpoint policies, and exposing your own service with PrivateLink.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/vpc-flow-logs/">
+        <span class="lesson-no">27.10</span>
+        <span class="lesson-main"><span class="lesson-title">VPC Flow Logs: who talked to whom, and was it allowed</span>
+        <span class="lesson-sum">Flow Logs record IP traffic metadata at the VPC, subnet or network-interface level and send it to CloudWatch Logs, S3 or Firehose. Read a flow log record, use ACCEPT and REJECT to tell a security group problem from a NACL problem, and query the logs with Athena or Logs Insights.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/site-to-site-vpn/">
+        <span class="lesson-no">27.11</span>
+        <span class="lesson-main"><span class="lesson-title">Site-to-Site VPN: an encrypted tunnel from the office to the VPC</span>
+        <span class="lesson-sum">Connect an on-premises network to a VPC over IPsec across the internet in minutes. The pieces (customer gateway, virtual private gateway or Transit Gateway), two tunnels for redundancy, route propagation, VPN CloudHub for many branches, accelerated VPN, the 2025 5 Gbps tunnels, and Client VPN for individual users.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/direct-connect/">
+        <span class="lesson-no">27.12</span>
+        <span class="lesson-main"><span class="lesson-title">Direct Connect: a private, dedicated line into AWS</span>
+        <span class="lesson-sum">Direct Connect gives consistent, high-bandwidth private connectivity from a data centre to AWS. Dedicated vs hosted connections, private, public and transit virtual interfaces, Direct Connect Gateway for many VPCs and Regions, encryption with MACsec or VPN, the resiliency models, and VPN as a backup.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/transit-gateway/">
+        <span class="lesson-no">27.13</span>
+        <span class="lesson-main"><span class="lesson-title">Transit Gateway: one hub for many VPCs and on-premises networks</span>
+        <span class="lesson-sum">Transit Gateway replaces a mesh of peerings with a hub-and-spoke router: transitive routing between thousands of VPCs, VPNs and Direct Connect, route tables to segment traffic, inter-Region peering, sharing across accounts with RAM, ECMP for VPN bandwidth, and multicast.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/vpc-traffic-mirroring/">
+        <span class="lesson-no">27.14</span>
+        <span class="lesson-main"><span class="lesson-title">Traffic Mirroring: copy packets for inspection</span>
+        <span class="lesson-sum">Traffic Mirroring copies the actual packets from an ENI to a monitoring appliance, without changing the traffic path. Sources, targets (ENI, NLB, Gateway Load Balancer endpoint), filters, and when to choose it over Flow Logs or Network Firewall.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/ipv6-and-egress-only-gateway/">
+        <span class="lesson-no">27.15</span>
+        <span class="lesson-main"><span class="lesson-title">IPv6 in a VPC and the egress-only internet gateway</span>
+        <span class="lesson-sum">IPv6 addresses in AWS are all publicly routable, so private-subnet thinking changes. Dual-stack VPCs, /56 and /64 sizing, why an instance can&#x27;t launch when IPv4 runs out even with IPv6 available, and the egress-only internet gateway, the IPv6 equivalent of NAT.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-network-firewall/">
+        <span class="lesson-no">27.16</span>
+        <span class="lesson-main"><span class="lesson-title">AWS Network Firewall: inline protection for the whole VPC</span>
+        <span class="lesson-sum">Security groups and NACLs can&#x27;t filter by domain name or detect intrusion signatures. AWS Network Firewall is a managed, inline firewall for VPC traffic from layer 3 to 7: stateless and stateful rules, Suricata-compatible IPS rules, domain allow and deny lists, TLS inspection, and central management with Firewall Manager.</span></span>
+        <span class="lesson-len">3 min</span>
+      </a></li><li class="lesson">
+      <a href="../../posts/aws-networking-costs/">
+        <span class="lesson-no">27.17</span>
+        <span class="lesson-main"><span class="lesson-title">Networking costs: where the data transfer bill comes from</span>
+        <span class="lesson-sum">Inbound is free, same-AZ private traffic is free, everything else costs per GB. The data transfer rules the exam uses (same AZ, cross-AZ, cross-Region, internet egress), why NAT gateways and public IPv4 addresses surprise people, and the design choices that cut the bill: private IPs, gateway endpoints, CloudFront and Direct Connect.</span></span>
+        <span class="lesson-len">4 min</span>
+      </a></li></ol>
   </details></li><li><details class="sec d-res" id="s28" data-sec="28">
     <summary><span class="sec-no">28</span>
       <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Disaster recovery and migrations</span>

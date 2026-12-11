@@ -44,7 +44,6 @@
   <url><loc>https://iraklizurashvili.github.io/posts/cloudfront-caching-invalidation/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cloudfront-origins/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cloudfront-overview/</loc></url>
-  <url><loc>https://iraklizurashvili.github.io/posts/connecting-networks/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/connection-draining/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cost-optimization/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cross-zone-load-balancing/</loc></url>
@@ -132,7 +131,6 @@
   <url><loc>https://iraklizurashvili.github.io/posts/sns-sqs-fan-out/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-snow-family/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/third-party-domains-and-route-53/</loc></url>
-  <url><loc>https://iraklizurashvili.github.io/posts/vpc-networking-fundamentals/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/sqs-visibility-timeout-long-polling/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/weighted-routing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/big-data-ingestion-pipeline/</loc></url>
@@ -148,6 +146,7 @@
   <url><loc>https://iraklizurashvili.github.io/posts/aws-kms/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-lake-formation/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-lambda/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-network-firewall/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-secrets-manager/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-shield/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/aws-step-functions/</loc></url>
@@ -170,22 +169,38 @@
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-quicksight/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-redshift/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/amazon-timestream/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/bastion-hosts/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/cidr-and-ip-addressing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/choosing-the-right-database/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cloudtrail-vs-cloudwatch-vs-config/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cloudwatch-insights/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cloudwatch-logs-and-agent/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cloudwatch-alarms/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/cloudwatch-metrics/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/direct-connect/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/distributing-software-updates/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/dynamodb-advanced-features/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/encrypted-replication-and-ami-sharing/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/encryption-101/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/ipv6-and-egress-only-gateway/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/internet-gateways-and-route-tables/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/kms-multi-region-keys/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-snapstart/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-concurrency/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-in-a-vpc/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-limits/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/lambda-edge-cloudfront-functions/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/nat-instances-and-gateways/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/nacls-vs-security-groups/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/aws-networking-costs/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/ssm-parameter-store/</loc></url>
   <url><loc>https://iraklizurashvili.github.io/posts/serverless-introduction/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/site-to-site-vpn/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/vpc-subnets/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/the-vpc-and-the-default-vpc/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/vpc-traffic-mirroring/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/transit-gateway/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/vpc-flow-logs/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/vpc-endpoints/</loc></url>
+  <url><loc>https://iraklizurashvili.github.io/posts/vpc-peering/</loc></url>
 </urlset>

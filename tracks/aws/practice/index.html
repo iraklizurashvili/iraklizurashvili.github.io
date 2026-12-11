@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice questions: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="764 exam-style practice questions with answers, from every lesson of the course.">
+<meta name="description" content="821 exam-style practice questions with answers, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Practice questions: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="764 exam-style practice questions with answers, from every lesson of the course.">
+<meta property="og:description" content="821 exam-style practice questions with answers, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,12 +36,12 @@
   <div class="post-head-inner">
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Practice</p>
     <h1>Practice questions</h1>
-    <p class="summary">All 764 worked questions from the lessons in one place. Answer each one in your head before you open the answer, then mark whether you knew it. Your marks stay in this browser.</p>
+    <p class="summary">All 821 worked questions from the lessons in one place. Answer each one in your head before you open the answer, then mark whether you knew it. Your marks stay in this browser.</p>
   </div>
 </header>
 <section class="capture quiz" data-quiz="aws" aria-label="Practice questions">
   <div class="quiz-controls">
-    <label>Section <select class="quiz-sec"><option value="">All sections (764)</option><option value="5">Section 5: EC2 fundamentals (40)</option><option value="6">Section 6: EC2 at Solutions Architect level (24)</option><option value="7">Section 7: EC2 instance storage (53)</option><option value="8">Section 8: High availability and scalability: ELB and ASG (55)</option><option value="9">Section 9: RDS, Aurora and ElastiCache (57)</option><option value="10">Section 10: Route 53 (78)</option><option value="11">Section 11: Classic solutions architectures (22)</option><option value="12">Section 12: Amazon S3: the basics (38)</option><option value="13">Section 13: Advanced S3 (27)</option><option value="14">Section 14: S3 security (40)</option><option value="15">Section 15: CloudFront and Global Accelerator (26)</option><option value="16">Section 16: AWS storage extras (29)</option><option value="17">Section 17: Decoupling: SQS, SNS, Kinesis, MQ (48)</option><option value="18">Section 18: Containers on AWS (26)</option><option value="19">Section 19: Serverless overview (59)</option><option value="20">Section 20: Serverless solution architectures (15)</option><option value="21">Section 21: Databases in AWS (18)</option><option value="22">Section 22: Data and analytics (35)</option><option value="24">Section 24: Monitoring and audit (30)</option><option value="26">Section 26: Security and encryption (44)</option></select></label>
+    <label>Section <select class="quiz-sec"><option value="">All sections (821)</option><option value="5">Section 5: EC2 fundamentals (40)</option><option value="6">Section 6: EC2 at Solutions Architect level (24)</option><option value="7">Section 7: EC2 instance storage (53)</option><option value="8">Section 8: High availability and scalability: ELB and ASG (55)</option><option value="9">Section 9: RDS, Aurora and ElastiCache (57)</option><option value="10">Section 10: Route 53 (78)</option><option value="11">Section 11: Classic solutions architectures (22)</option><option value="12">Section 12: Amazon S3: the basics (38)</option><option value="13">Section 13: Advanced S3 (27)</option><option value="14">Section 14: S3 security (40)</option><option value="15">Section 15: CloudFront and Global Accelerator (26)</option><option value="16">Section 16: AWS storage extras (29)</option><option value="17">Section 17: Decoupling: SQS, SNS, Kinesis, MQ (48)</option><option value="18">Section 18: Containers on AWS (26)</option><option value="19">Section 19: Serverless overview (59)</option><option value="20">Section 20: Serverless solution architectures (15)</option><option value="21">Section 21: Databases in AWS (18)</option><option value="22">Section 22: Data and analytics (35)</option><option value="24">Section 24: Monitoring and audit (30)</option><option value="26">Section 26: Security and encryption (44)</option><option value="27">Section 27: Networking: VPC (57)</option></select></label>
     <label class="quiz-check"><input type="checkbox" class="quiz-hide"> Skip questions I know</label>
     <button type="button" class="quiz-shuffle">Shuffle</button>
     <button type="button" class="quiz-reset">Clear my marks</button>
@@ -3103,6 +3103,234 @@
   <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 26 &middot; <a href="../../../posts/amazon-macie/">Lesson 26.14 Macie</a></p>
   <p class="quiz-q">Security wants a notification whenever Macie finds credit card numbers. Design?</p>
   <details class="quiz-a"><summary>Show answer</summary><p>Macie findings → <strong>EventBridge rule</strong> → <strong>SNS</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="cidr-and-ip-addressing-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/cidr-and-ip-addressing/">Lesson 27.1 CIDR and IP addressing</a></p>
+  <p class="quiz-q">How many IPv4 addresses are in a /26 block?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>2^(32 − 26) = <strong>64</strong>. In an AWS subnet, <strong>59</strong> are usable.</p></details>
+</li><li class="quiz-item d-sec" data-id="cidr-and-ip-addressing-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/cidr-and-ip-addressing/">Lesson 27.1 CIDR and IP addressing</a></p>
+  <p class="quiz-q">A company plans a VPC of 10.0.0.0/16 and its office uses 10.0.0.0/8. What&#x27;s the problem?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>The ranges <strong>overlap</strong>, so a VPN or Direct Connect route between them would be ambiguous. Pick a range outside 10.0.0.0/8, such as 172.20.0.0/16.</p></details>
+</li><li class="quiz-item d-sec" data-id="cidr-and-ip-addressing-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/cidr-and-ip-addressing/">Lesson 27.1 CIDR and IP addressing</a></p>
+  <p class="quiz-q">Which CIDR in a security group rule means &quot;only this one IP&quot;?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>/32</strong>, for example 203.0.113.10/32.</p></details>
+</li><li class="quiz-item d-sec" data-id="cidr-and-ip-addressing-q4" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/cidr-and-ip-addressing/">Lesson 27.1 CIDR and IP addressing</a></p>
+  <p class="quiz-q">What does 0.0.0.0/0 mean in a route table?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>All IPv4 destinations</strong>: the default route, usually pointed at an internet or NAT gateway.</p></details>
+</li><li class="quiz-item d-sec" data-id="the-vpc-and-the-default-vpc-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/the-vpc-and-the-default-vpc/">Lesson 27.2 The VPC and the default VPC</a></p>
+  <p class="quiz-q">An instance launched in the default VPC is reachable from the internet. Why?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Default subnets are <strong>public</strong>: they route 0.0.0.0/0 to an <strong>internet gateway</strong> and auto-assign <strong>public IPs</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="the-vpc-and-the-default-vpc-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/the-vpc-and-the-default-vpc/">Lesson 27.2 The VPC and the default VPC</a></p>
+  <p class="quiz-q">Can one subnet span two Availability Zones?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>No.</strong> A subnet is in exactly one AZ; the VPC spans all AZs in the Region.</p></details>
+</li><li class="quiz-item d-sec" data-id="the-vpc-and-the-default-vpc-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/the-vpc-and-the-default-vpc/">Lesson 27.2 The VPC and the default VPC</a></p>
+  <p class="quiz-q">A company wants to stop any team from exposing VPCs to the internet, with a few approved</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>exceptions. Which feature fits? <strong>VPC Block Public Access</strong> with exclusions (or SCPs on internet gateway actions).</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-subnets-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-subnets/">Lesson 27.3 Subnets</a></p>
+  <p class="quiz-q">How many usable addresses does an AWS subnet with a /28 have?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>16 − 5 = <strong>11</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-subnets-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-subnets/">Lesson 27.3 Subnets</a></p>
+  <p class="quiz-q">What single thing makes a subnet public?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Its route table sends <strong>0.0.0.0/0 to an internet gateway</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-subnets-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-subnets/">Lesson 27.3 Subnets</a></p>
+  <p class="quiz-q">An Auto Scaling group fails to launch new instances with &quot;insufficient free addresses in</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>subnet&quot;. Fix? Add subnets with <strong>larger CIDRs</strong> (from the VPC range or a <strong>secondary CIDR</strong>) and add them to the group.</p></details>
+</li><li class="quiz-item d-sec" data-id="internet-gateways-and-route-tables-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/internet-gateways-and-route-tables/">Lesson 27.4 Internet gateways and route tables</a></p>
+  <p class="quiz-q">An instance has a public IP and an open security group but can&#x27;t be reached. The subnet&#x27;s route</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>table has only the local route. Fix? Add <strong>0.0.0.0/0 → internet gateway</strong> (attaching an IGW first if there isn&#x27;t one).</p></details>
+</li><li class="quiz-item d-sec" data-id="internet-gateways-and-route-tables-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/internet-gateways-and-route-tables/">Lesson 27.4 Internet gateways and route tables</a></p>
+  <p class="quiz-q">A route table has 10.0.0.0/16 local, 10.1.0.0/16 → peering, 0.0.0.0/0 → IGW. Where does traffic to</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>10.1.4.4 go? To the <strong>peering connection</strong>: the most specific matching route wins.</p></details>
+</li><li class="quiz-item d-sec" data-id="internet-gateways-and-route-tables-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/internet-gateways-and-route-tables/">Lesson 27.4 Internet gateways and route tables</a></p>
+  <p class="quiz-q">How many internet gateways can a VPC have?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>One.</strong></p></details>
+</li><li class="quiz-item d-sec" data-id="bastion-hosts-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/bastion-hosts/">Lesson 27.5 Bastion hosts</a></p>
+  <p class="quiz-q">A bastion host&#x27;s security group should allow inbound SSH from where?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Only the <strong>company&#x27;s public IP range</strong> (for example 203.0.113.0/28).</p></details>
+</li><li class="quiz-item d-sec" data-id="bastion-hosts-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/bastion-hosts/">Lesson 27.5 Bastion hosts</a></p>
+  <p class="quiz-q">Administrators need shell access to private instances with no inbound ports open and every</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>session recorded. Solution? <strong>AWS Systems Manager Session Manager</strong> with session logging to S3 or CloudWatch Logs.</p></details>
+</li><li class="quiz-item d-sec" data-id="bastion-hosts-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/bastion-hosts/">Lesson 27.5 Bastion hosts</a></p>
+  <p class="quiz-q">Which security group rule on private instances allows the bastion in?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Inbound SSH with source = the <strong>bastion&#x27;s security group ID</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="nat-instances-and-gateways-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/nat-instances-and-gateways/">Lesson 27.6 NAT instances and gateways</a></p>
+  <p class="quiz-q">Private EC2 instances must download OS patches from the internet but must not accept inbound</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>connections from it. Solution with least management? A <strong>NAT gateway</strong> in a public subnet, with the private route table sending 0.0.0.0/0 to it.</p></details>
+</li><li class="quiz-item d-sec" data-id="nat-instances-and-gateways-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/nat-instances-and-gateways/">Lesson 27.6 NAT instances and gateways</a></p>
+  <p class="quiz-q">An AZ outage cut internet access for private subnets in all three AZs. Why, and the fix?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>All subnets used <strong>one NAT gateway</strong> in the failed AZ. Create <strong>one NAT gateway per AZ</strong> and route each AZ&#x27;s private subnets to its own (or use a <strong>regional NAT gateway</strong>).</p></details>
+</li><li class="quiz-item d-sec" data-id="nat-instances-and-gateways-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/nat-instances-and-gateways/">Lesson 27.6 NAT instances and gateways</a></p>
+  <p class="quiz-q">A NAT instance isn&#x27;t forwarding traffic. What setting is commonly missed?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>The <strong>source/destination check</strong> must be <strong>disabled</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="nacls-vs-security-groups-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/nacls-vs-security-groups/">Lesson 27.7 NACLs vs security groups</a></p>
+  <p class="quiz-q">A web app is under attack from a handful of IP addresses. Quickest network-level block?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Network ACL deny rules</strong> for those IPs on the subnet (numbered before the allow rules). For HTTP traffic through an ALB or CloudFront, <strong>AWS WAF</strong> IP sets also work.</p></details>
+</li><li class="quiz-item d-sec" data-id="nacls-vs-security-groups-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/nacls-vs-security-groups/">Lesson 27.7 NACLs vs security groups</a></p>
+  <p class="quiz-q">After applying a new NACL allowing inbound 80, users time out. The security group allows 80.</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>What&#x27;s missing? An <strong>outbound</strong> NACL rule for the <strong>ephemeral ports</strong> (1024–65535).</p></details>
+</li><li class="quiz-item d-sec" data-id="nacls-vs-security-groups-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/nacls-vs-security-groups/">Lesson 27.7 NACLs vs security groups</a></p>
+  <p class="quiz-q">Can a security group deny traffic from one IP?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>No</strong>: security groups are allow-only.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-peering-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-peering/">Lesson 27.8 VPC peering</a></p>
+  <p class="quiz-q">VPC A (10.0.0.0/16) is peered with B, and B with C. Instances in A can&#x27;t reach C. Why?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Peering is <strong>not transitive</strong>. Create an <strong>A–C peering</strong> or use a <strong>Transit Gateway</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-peering-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-peering/">Lesson 27.8 VPC peering</a></p>
+  <p class="quiz-q">Peering was accepted but instances can&#x27;t communicate. What&#x27;s usually missing?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Route table entries</strong> on both sides pointing to the peering connection, and/or <strong>security group</strong> rules.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-peering-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-peering/">Lesson 27.8 VPC peering</a></p>
+  <p class="quiz-q">Two VPCs both use 10.0.0.0/16. Can they be peered?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>No</strong>: CIDRs must not overlap. Re-address one, or expose the needed service with <strong>PrivateLink</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-endpoints-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-endpoints/">Lesson 27.9 VPC endpoints</a></p>
+  <p class="quiz-q">Private instances upload terabytes to S3 through a NAT gateway and the bill is high. Cheapest fix?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>An <strong>S3 gateway endpoint</strong> in the private subnets&#x27; route tables.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-endpoints-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-endpoints/">Lesson 27.9 VPC endpoints</a></p>
+  <p class="quiz-q">Lambda functions in private subnets with no internet access must read secrets from Secrets</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Manager. Solution? An <strong>interface VPC endpoint</strong> for Secrets Manager with private DNS enabled.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-endpoints-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-endpoints/">Lesson 27.9 VPC endpoints</a></p>
+  <p class="quiz-q">An S3 bucket must accept requests only from one VPC endpoint. How?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>bucket policy</strong> that denies requests unless <code>aws:SourceVpce</code> equals the endpoint ID.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-endpoints-q4" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-endpoints/">Lesson 27.9 VPC endpoints</a></p>
+  <p class="quiz-q">A SaaS company wants customers in other AWS accounts to reach its API privately, some with</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>overlapping CIDRs. Solution? <strong>AWS PrivateLink</strong>: an endpoint service in front of an <strong>NLB</strong>, with customers creating interface endpoints.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-flow-logs-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-flow-logs/">Lesson 27.10 VPC Flow Logs</a></p>
+  <p class="quiz-q">Security needs a record of all IP traffic accepted and rejected in a VPC, stored cheaply for a year</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>and queried occasionally. Solution? <strong>VPC Flow Logs</strong> delivered to <strong>S3</strong>, queried with <strong>Athena</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-flow-logs-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-flow-logs/">Lesson 27.10 VPC Flow Logs</a></p>
+  <p class="quiz-q">Flow logs show the inbound request ACCEPTed but the outbound response REJECTed. Cause?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>network ACL</strong> outbound rule (stateless); security groups would allow the reply automatically.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-flow-logs-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-flow-logs/">Lesson 27.10 VPC Flow Logs</a></p>
+  <p class="quiz-q">Can Flow Logs show the HTTP request body sent to an instance?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>No</strong>: metadata only. Use <strong>Traffic Mirroring</strong> for packet contents.</p></details>
+</li><li class="quiz-item d-sec" data-id="site-to-site-vpn-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/site-to-site-vpn/">Lesson 27.11 Site-to-Site VPN</a></p>
+  <p class="quiz-q">A company needs encrypted connectivity from its data centre to a VPC within days, at low cost.</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Solution? <strong>AWS Site-to-Site VPN</strong> (customer gateway + virtual private gateway or Transit Gateway).</p></details>
+</li><li class="quiz-item d-sec" data-id="site-to-site-vpn-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/site-to-site-vpn/">Lesson 27.11 Site-to-Site VPN</a></p>
+  <p class="quiz-q">Ten branch offices with VPNs to AWS need to reach each other without new links. Solution?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>VPN CloudHub</strong> on the virtual private gateway.</p></details>
+</li><li class="quiz-item d-sec" data-id="site-to-site-vpn-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/site-to-site-vpn/">Lesson 27.11 Site-to-Site VPN</a></p>
+  <p class="quiz-q">On-premises routes aren&#x27;t appearing in the VPC route tables after the VPN came up with BGP. Fix?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Enable <strong>route propagation</strong> for the virtual private gateway on those route tables.</p></details>
+</li><li class="quiz-item d-sec" data-id="site-to-site-vpn-q4" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/site-to-site-vpn/">Lesson 27.11 Site-to-Site VPN</a></p>
+  <p class="quiz-q">A single VPN connection needs more than 1.25 Gbps. Options?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Use <strong>5 Gbps large bandwidth tunnels</strong> on a <strong>Transit Gateway</strong>, or several VPN connections with <strong>ECMP</strong> on the Transit Gateway; for consistent high bandwidth, <strong>Direct Connect</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="direct-connect-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/direct-connect/">Lesson 27.12 Direct Connect</a></p>
+  <p class="quiz-q">A company needs a dedicated, consistent-latency link to AWS for nightly 20 TB transfers. Solution?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS Direct Connect</strong> (dedicated connection).</p></details>
+</li><li class="quiz-item d-sec" data-id="direct-connect-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/direct-connect/">Lesson 27.12 Direct Connect</a></p>
+  <p class="quiz-q">One Direct Connect connection must reach VPCs in three Regions. What&#x27;s needed?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>Direct Connect Gateway</strong> with private (or transit) VIFs.</p></details>
+</li><li class="quiz-item d-sec" data-id="direct-connect-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/direct-connect/">Lesson 27.12 Direct Connect</a></p>
+  <p class="quiz-q">Compliance requires traffic over Direct Connect to be encrypted. Options?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>MACsec</strong> on a supported dedicated connection, or an <strong>IPsec VPN over Direct Connect</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="direct-connect-q4" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/direct-connect/">Lesson 27.12 Direct Connect</a></p>
+  <p class="quiz-q">Most cost-effective way to keep connectivity if the single DX link fails?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>Site-to-Site VPN</strong> as a backup connection.</p></details>
+</li><li class="quiz-item d-sec" data-id="transit-gateway-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/transit-gateway/">Lesson 27.13 Transit Gateway</a></p>
+  <p class="quiz-q">50 VPCs in multiple accounts must all reach each other and a single on-premises VPN. Least</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>operational overhead? A <strong>Transit Gateway</strong>, shared with <strong>RAM</strong>, with the VPN attached to it.</p></details>
+</li><li class="quiz-item d-sec" data-id="transit-gateway-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/transit-gateway/">Lesson 27.13 Transit Gateway</a></p>
+  <p class="quiz-q">Production and development VPCs attached to one TGW must not reach each other but both need</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>shared services. How? Separate <strong>Transit Gateway route tables</strong> (segmentation).</p></details>
+</li><li class="quiz-item d-sec" data-id="transit-gateway-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/transit-gateway/">Lesson 27.13 Transit Gateway</a></p>
+  <p class="quiz-q">An application needs IP multicast between instances in different VPCs. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>Transit Gateway</strong> multicast.</p></details>
+</li><li class="quiz-item d-sec" data-id="transit-gateway-q4" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/transit-gateway/">Lesson 27.13 Transit Gateway</a></p>
+  <p class="quiz-q">A site-to-site VPN to AWS needs more bandwidth. How does TGW help?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>ECMP</strong> across multiple VPN connections (and <strong>5 Gbps</strong> large tunnels).</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-traffic-mirroring-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-traffic-mirroring/">Lesson 27.14 Traffic Mirroring</a></p>
+  <p class="quiz-q">A company must send copies of all traffic from web servers to a fleet of IDS appliances without</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>affecting production. Solution? <strong>VPC Traffic Mirroring</strong> with an <strong>NLB</strong> as the mirror target in front of the appliances.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-traffic-mirroring-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-traffic-mirroring/">Lesson 27.14 Traffic Mirroring</a></p>
+  <p class="quiz-q">Only HTTPS traffic should be mirrored to cut volume. How?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>A <strong>mirror filter</strong> for TCP port 443.</p></details>
+</li><li class="quiz-item d-sec" data-id="vpc-traffic-mirroring-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/vpc-traffic-mirroring/">Lesson 27.14 Traffic Mirroring</a></p>
+  <p class="quiz-q">The requirement changes to &quot;drop malicious traffic before it reaches the servers&quot;. Still Traffic</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Mirroring? <strong>No</strong>: use <strong>AWS Network Firewall</strong> or a <strong>Gateway Load Balancer</strong> with inline appliances.</p></details>
+</li><li class="quiz-item d-sec" data-id="ipv6-and-egress-only-gateway-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/ipv6-and-egress-only-gateway/">Lesson 27.15 IPv6 and the egress-only gateway</a></p>
+  <p class="quiz-q">Instances in a private subnet need outbound IPv6 internet access but must not accept inbound</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>IPv6 connections. Solution? An <strong>egress-only internet gateway</strong> with a <code>::/0</code> route.</p></details>
+</li><li class="quiz-item d-sec" data-id="ipv6-and-egress-only-gateway-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/ipv6-and-egress-only-gateway/">Lesson 27.15 IPv6 and the egress-only gateway</a></p>
+  <p class="quiz-q">A dual-stack subnet fails to launch instances although it has many free IPv6 addresses. Why?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>It has <strong>run out of IPv4</strong> addresses. Add an IPv4 CIDR and create a new subnet.</p></details>
+</li><li class="quiz-item d-sec" data-id="ipv6-and-egress-only-gateway-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/ipv6-and-egress-only-gateway/">Lesson 27.15 IPv6 and the egress-only gateway</a></p>
+  <p class="quiz-q">What size IPv6 block does a VPC and a subnet get?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>/56</strong> for the VPC, <strong>/64</strong> per subnet.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-network-firewall-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/aws-network-firewall/">Lesson 27.16 Network Firewall</a></p>
+  <p class="quiz-q">Outbound traffic from private subnets must be limited to a list of approved domains. Solution?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS Network Firewall</strong> with a stateful <strong>domain list</strong> rule group, routed between the NAT and the internet.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-network-firewall-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/aws-network-firewall/">Lesson 27.16 Network Firewall</a></p>
+  <p class="quiz-q">A company wants intrusion prevention for all traffic entering its VPCs, managed by AWS. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS Network Firewall</strong> with <strong>managed threat signature</strong> rule groups.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-network-firewall-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/aws-network-firewall/">Lesson 27.16 Network Firewall</a></p>
+  <p class="quiz-q">Network Firewall policies must be applied to every VPC across 30 accounts. Service?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p><strong>AWS Firewall Manager</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-networking-costs-q1" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/aws-networking-costs/">Lesson 27.17 Networking costs</a></p>
+  <p class="quiz-q">Two EC2 instances in the same AZ exchange 10 TB a month through their Elastic IPs. How can the</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>cost be cut to zero? Communicate over <strong>private IPs</strong>: same-AZ private traffic is free.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-networking-costs-q2" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/aws-networking-costs/">Lesson 27.17 Networking costs</a></p>
+  <p class="quiz-q">Private instances download 50 TB a month from S3 through a NAT gateway. Cheapest fix?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>An <strong>S3 gateway endpoint</strong>: no NAT processing charges, and the endpoint is free.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-networking-costs-q3" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/aws-networking-costs/">Lesson 27.17 Networking costs</a></p>
+  <p class="quiz-q">A company&#x27;s AWS bill shows a growing public IPv4 charge. What reduces it?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Release unused <strong>Elastic IPs</strong>, move instances to <strong>private subnets</strong> behind a load balancer or NAT, or adopt <strong>IPv6</strong>.</p></details>
+</li><li class="quiz-item d-sec" data-id="aws-networking-costs-q4" data-sec="27">
+  <p class="quiz-meta"><span class="visually-hidden">Secure domain. </span>Section 27 &middot; <a href="../../../posts/aws-networking-costs/">Lesson 27.17 Networking costs</a></p>
+  <p class="quiz-q">A media company serves large files to users worldwide from EC2. How to cut egress cost?</p>
+  <details class="quiz-a"><summary>Show answer</summary><p>Put <strong>CloudFront</strong> in front (cheaper data transfer out, and caching reduces origin traffic).</p></details>
 </li></ol>
   <div class="quiz-nav" hidden>
     <button type="button" class="quiz-prev">Previous</button>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="131 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="description" content="147 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Exam traps: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="131 exam traps entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:description" content="147 exam traps entries for the AWS SAA exam, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Exam traps</p>
     <h1>Exam traps</h1>
     <p class="summary">Every trap and common mix-up called out in the lessons, in one place: the wrong answers that look right. Worth a read the night before the exam.</p>
-    <p class="course-facts">131 entries from 25 sections &middot; also see the
+    <p class="course-facts">147 entries from 25 sections &middot; also see the
       <a href="../cheatsheet/">keyword cheat sheet</a> and the <a href="../practice/">practice questions</a></p>
   </div>
 </header>
@@ -620,10 +620,74 @@
 </li></ol>
 </section><section class="ref-sec d-sec" aria-labelledby="ref-s27">
   <h2 id="ref-s27"><span class="sec-no">27</span> <span class="visually-hidden">Secure domain. </span>Networking: VPC</h2>
-  <ol class="ref-list"><li class="ref-item" data-text="nat gateways are zonal vpc networking: subnets, routes and the path a packet takes a nat gateway lives in **one az**. if that az fails, private subnets in the other azs that route through it lose internet access. for high availability, put **one nat gateway per az** and point each az&#x27;s private route table at its own local nat gateway. this is one of the most-tested vpc details.">
-  <p class="ref-title">NAT gateways are zonal</p>
-  <p>A NAT gateway lives in <strong>one AZ</strong>. If that AZ fails, private subnets in the other AZs that route through it lose internet access. For high availability, put <strong>one NAT gateway per AZ</strong> and point each AZ&#x27;s private route table at its own local NAT gateway. This is one of the most-tested VPC details.</p>
-  <p class="ref-src"><a href="../../../posts/vpc-networking-fundamentals/">Overview: VPC networking: subnets, routes and the path a packet takes</a></p>
+  <ol class="ref-list"><li class="ref-item" data-text="exam trap cidr and ip addressing: reading 10.0.0.0/16 without a calculator two vpcs both using **10.0.0.0/16** can&#x27;t be peered and can&#x27;t be attached with overlapping routes on a transit gateway. the fix in the answer options is usually &quot;re-address one network with a non-overlapping cidr&quot;, not a bigger instance or a different service.">
+  
+  <p>Two VPCs both using <strong>10.0.0.0/16</strong> can&#x27;t be peered and can&#x27;t be attached with overlapping routes on a Transit Gateway. The fix in the answer options is usually &quot;re-address one network with a non-overlapping CIDR&quot;, not a bigger instance or a different service.</p>
+  <p class="ref-src"><a href="../../../posts/cidr-and-ip-addressing/">Lesson 27.1: CIDR and IP addressing: reading 10.0.0.0/16 without a calculator</a></p>
+</li><li class="ref-item" data-text="exam trap the vpc and the default vpc a vpc does **not** span regions. a design that needs two regions needs two vpcs, connected with inter-region peering or transit gateway peering.">
+  
+  <p>A VPC does <strong>not</strong> span Regions. A design that needs two Regions needs two VPCs, connected with inter-Region peering or Transit Gateway peering.</p>
+  <p class="ref-src"><a href="../../../posts/the-vpc-and-the-default-vpc/">Lesson 27.2: The VPC and the default VPC</a></p>
+</li><li class="ref-item" data-text="exam trap subnets: public, private, and the five addresses aws keeps &quot;we need 29 instances; will a /27 do?&quot; a /27 has 32 addresses, minus 5 = **27 usable**. not enough; pick a **/26**. also: an instance in a public subnet without a public ip still can&#x27;t reach the internet directly.">
+  
+  <p>&quot;We need 29 instances; will a /27 do?&quot; A /27 has 32 addresses, minus 5 = <strong>27 usable</strong>. Not enough; pick a <strong>/26</strong>. Also: an instance in a public subnet without a public IP still can&#x27;t reach the internet directly.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-subnets/">Lesson 27.3: Subnets: public, private, and the five addresses AWS keeps</a></p>
+</li><li class="ref-item" data-text="exam trap internet gateways and route tables: how a packet leaves the vpc an internet gateway is **not** a nat device for private subnets: instances without a public ip can&#x27;t use it to get out. private subnets reach the internet through a **nat gateway** that sits in a public subnet.">
+  
+  <p>An internet gateway is <strong>not</strong> a NAT device for private subnets: instances without a public IP can&#x27;t use it to get out. Private subnets reach the internet through a <strong>NAT gateway</strong> that sits in a public subnet.</p>
+  <p class="ref-src"><a href="../../../posts/internet-gateways-and-route-tables/">Lesson 27.4: Internet gateways and route tables: how a packet leaves the VPC</a></p>
+</li><li class="ref-item" data-text="exam trap bastion hosts, and the newer ways to reach private instances the bastion&#x27;s security group must allow the **company&#x27;s public ip** (a /32 or small range), not the private cidr and not 0.0.0.0/0. and the private instances should reference the **bastion&#x27;s security group**, not its ip.">
+  
+  <p>The bastion&#x27;s security group must allow the <strong>company&#x27;s public IP</strong> (a /32 or small range), not the private CIDR and not 0.0.0.0/0. And the private instances should reference the <strong>bastion&#x27;s security group</strong>, not its IP.</p>
+  <p class="ref-src"><a href="../../../posts/bastion-hosts/">Lesson 27.5: Bastion hosts, and the newer ways to reach private instances</a></p>
+</li><li class="ref-item" data-text="exam trap nat instances and nat gateways: outbound internet for private subnets a single nat gateway in az a serving private subnets in azs a, b and c is a **single point of failure** and also creates **cross-az data charges**. and &quot;disable source/destination check&quot; applies only to a **nat instance**.">
+  
+  <p>A single NAT gateway in AZ a serving private subnets in AZs a, b and c is a <strong>single point of failure</strong> and also creates <strong>cross-AZ data charges</strong>. And &quot;disable source/destination check&quot; applies only to a <strong>NAT instance</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/nat-instances-and-gateways/">Lesson 27.6: NAT instances and NAT gateways: outbound internet for private subnets</a></p>
+</li><li class="ref-item" data-text="exam trap network acls vs security groups: stateless vs stateful &quot;requests reach the instance but responses never get back&quot; with a custom nacl → the **outbound ephemeral port range** isn&#x27;t allowed. and in nacls, a deny at rule 200 doesn&#x27;t help if an allow at rule 100 already matched: **order matters**.">
+  
+  <p>&quot;Requests reach the instance but responses never get back&quot; with a custom NACL → the <strong>outbound ephemeral port range</strong> isn&#x27;t allowed. And in NACLs, a DENY at rule 200 doesn&#x27;t help if an ALLOW at rule 100 already matched: <strong>order matters</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/nacls-vs-security-groups/">Lesson 27.7: Network ACLs vs security groups: stateless vs stateful</a></p>
+</li><li class="ref-item" data-text="exam trap vpc peering: private links between two vpcs a–b and b–c are peered, and a can&#x27;t reach c: the fix is an **a–c peering** (or transit gateway), not a route through b. and overlapping cidrs can&#x27;t be peered at all.">
+  
+  <p>A–B and B–C are peered, and A can&#x27;t reach C: the fix is an <strong>A–C peering</strong> (or Transit Gateway), not a route through B. And overlapping CIDRs can&#x27;t be peered at all.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-peering/">Lesson 27.8: VPC peering: private links between two VPCs</a></p>
+</li><li class="ref-item" data-text="exam trap vpc endpoints: reach aws services without the internet &quot;reduce nat gateway data charges for s3 traffic&quot; → add an s3 **gateway endpoint**, it&#x27;s free. picking an interface endpoint for s3 here costs more. but if on-premises servers need private s3 access over direct connect, only the **interface endpoint** works.">
+  
+  <p>&quot;Reduce NAT gateway data charges for S3 traffic&quot; → add an S3 <strong>gateway endpoint</strong>, it&#x27;s free. Picking an interface endpoint for S3 here costs more. But if on-premises servers need private S3 access over Direct Connect, only the <strong>interface endpoint</strong> works.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-endpoints/">Lesson 27.9: VPC endpoints: reach AWS services without the internet</a></p>
+</li><li class="ref-item" data-text="exam trap vpc flow logs: who talked to whom, and was it allowed flow logs don&#x27;t contain **packet payloads**. if the question needs to inspect the **contents** of traffic (for an ids), the answer is **traffic mirroring** (27.14), not flow logs.">
+  
+  <p>Flow Logs don&#x27;t contain <strong>packet payloads</strong>. If the question needs to inspect the <strong>contents</strong> of traffic (for an IDS), the answer is <strong>Traffic Mirroring</strong> (27.14), not Flow Logs.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-flow-logs/">Lesson 27.10: VPC Flow Logs: who talked to whom, and was it allowed</a></p>
+</li><li class="ref-item" data-text="exam trap site-to-site vpn: an encrypted tunnel from the office to the vpc vpn is **fast to set up** but runs over the **public internet**, so performance varies. &quot;consistent performance / high bandwidth / private, not over the internet&quot; points to **direct connect**; &quot;encrypted and quick, or as a **backup** for direct connect&quot; points to **vpn**.">
+  
+  <p>VPN is <strong>fast to set up</strong> but runs over the <strong>public internet</strong>, so performance varies. &quot;Consistent performance / high bandwidth / private, not over the internet&quot; points to <strong>Direct Connect</strong>; &quot;encrypted and quick, or as a <strong>backup</strong> for Direct Connect&quot; points to <strong>VPN</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/site-to-site-vpn/">Lesson 27.11: Site-to-Site VPN: an encrypted tunnel from the office to the VPC</a></p>
+</li><li class="ref-item" data-text="exam trap direct connect: a private, dedicated line into aws &quot;needed in one week&quot; rules out direct connect: use **vpn** (then add dx later). and a single dx connection is a single point of failure: &quot;maximum resiliency&quot; means **two connections at two locations**; &quot;most cost-effective backup&quot; means a **vpn** backup.">
+  
+  <p>&quot;Needed in one week&quot; rules out Direct Connect: use <strong>VPN</strong> (then add DX later). And a single DX connection is a single point of failure: &quot;maximum resiliency&quot; means <strong>two connections at two locations</strong>; &quot;most cost-effective backup&quot; means a <strong>VPN</strong> backup.</p>
+  <p class="ref-src"><a href="../../../posts/direct-connect/">Lesson 27.12: Direct Connect: a private, dedicated line into AWS</a></p>
+</li><li class="ref-item" data-text="exam trap transit gateway: one hub for many vpcs and on-premises networks for two or three vpcs that just need to talk, peering is simpler and cheaper; the exam picks tgw when the question says **many** vpcs or needs **transitive** routing or centralised on-premises access.">
+  
+  <p>For two or three VPCs that just need to talk, peering is simpler and cheaper; the exam picks TGW when the question says <strong>many</strong> VPCs or needs <strong>transitive</strong> routing or centralised on-premises access.</p>
+  <p class="ref-src"><a href="../../../posts/transit-gateway/">Lesson 27.13: Transit Gateway: one hub for many VPCs and on-premises networks</a></p>
+</li><li class="ref-item" data-text="exam trap traffic mirroring: copy packets for inspection traffic mirroring only **copies**; it can&#x27;t block anything. if the requirement is to **filter or block** traffic, the answer is **network firewall** (or third-party appliances behind a **gateway load balancer**).">
+  
+  <p>Traffic Mirroring only <strong>copies</strong>; it can&#x27;t block anything. If the requirement is to <strong>filter or block</strong> traffic, the answer is <strong>Network Firewall</strong> (or third-party appliances behind a <strong>Gateway Load Balancer</strong>).</p>
+  <p class="ref-src"><a href="../../../posts/vpc-traffic-mirroring/">Lesson 27.14: Traffic Mirroring: copy packets for inspection</a></p>
+</li><li class="ref-item" data-text="exam trap ipv6 in a vpc and the egress-only internet gateway a nat gateway is for **ipv4**; for ipv6 outbound-only traffic, the answer is the **egress-only internet gateway**. and ipv6 addresses aren&#x27;t private: pointing `::/0` at the regular igw makes instances reachable from the internet (if security groups allow it).">
+  
+  <p>A NAT gateway is for <strong>IPv4</strong>; for IPv6 outbound-only traffic, the answer is the <strong>egress-only internet gateway</strong>. And IPv6 addresses aren&#x27;t private: pointing <code>::/0</code> at the regular IGW makes instances reachable from the internet (if security groups allow it).</p>
+  <p class="ref-src"><a href="../../../posts/ipv6-and-egress-only-gateway/">Lesson 27.15: IPv6 in a VPC and the egress-only internet gateway</a></p>
+</li><li class="ref-item" data-text="exam trap aws network firewall: inline protection for the whole vpc waf only protects http(s) in front of specific services; it doesn&#x27;t inspect a vpc&#x27;s general traffic. and security groups can&#x27;t filter by **domain name**. for vpc-wide, protocol-agnostic, domain-aware filtering, it&#x27;s **network firewall**.">
+  
+  <p>WAF only protects HTTP(S) in front of specific services; it doesn&#x27;t inspect a VPC&#x27;s general traffic. And security groups can&#x27;t filter by <strong>domain name</strong>. For VPC-wide, protocol-agnostic, domain-aware filtering, it&#x27;s <strong>Network Firewall</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-network-firewall/">Lesson 27.16: AWS Network Firewall: inline protection for the whole VPC</a></p>
+</li><li class="ref-item" data-text="exam trap networking costs: where the data transfer bill comes from traffic between two instances in the **same az** is free only on **private ips**: using public or elastic ips sends it out and back, and you pay. and data **into** aws is free, so &quot;upload costs&quot; are rarely the answer.">
+  
+  <p>Traffic between two instances in the <strong>same AZ</strong> is free only on <strong>private IPs</strong>: using public or Elastic IPs sends it out and back, and you pay. And data <strong>into</strong> AWS is free, so &quot;upload costs&quot; are rarely the answer.</p>
+  <p class="ref-src"><a href="../../../posts/aws-networking-costs/">Lesson 27.17: Networking costs: where the data transfer bill comes from</a></p>
 </li></ol>
 </section><section class="ref-sec d-res" aria-labelledby="ref-s28">
   <h2 id="ref-s28"><span class="sec-no">28</span> <span class="visually-hidden">Resilient domain. </span>Disaster recovery and migrations</h2>

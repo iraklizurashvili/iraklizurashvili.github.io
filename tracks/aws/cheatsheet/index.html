@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03) | Irakli Zurashvili</title>
-<meta name="description" content="227 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta name="description" content="238 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
 <meta name="author" content="Irakli Zurashvili">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Keyword cheat sheet: AWS Certified Solutions Architect – Associate (SAA-C03)">
-<meta property="og:description" content="227 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
+<meta property="og:description" content="238 keyword cheat sheet entries for the AWS SAA exam, from every lesson of the course.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irakli Zurashvili">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@
     <p class="crumb"><a href="../../../">Home</a> <span aria-hidden="true">/</span> <a href="../">AWS SAA</a> <span aria-hidden="true">/</span> Keyword cheat sheet</p>
     <h1>Keyword cheat sheet</h1>
     <p class="summary">Every “keyword trigger” from the lessons: the wording in a question and the service or feature it points to. Read it section by section, or search for a service or a phrase.</p>
-    <p class="course-facts">227 entries from 25 sections &middot; also see the
+    <p class="course-facts">238 entries from 25 sections &middot; also see the
       <a href="../traps/">exam traps</a> and the <a href="../practice/">practice questions</a></p>
   </div>
 </header>
@@ -983,30 +983,74 @@
 </li></ol>
 </section><section class="ref-sec d-sec" aria-labelledby="ref-s27">
   <h2 id="ref-s27"><span class="sec-no">27</span> <span class="visually-hidden">Secure domain. </span>Networking: VPC</h2>
-  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger vpc networking: subnets, routes and the path a packet takes &quot;instances in a private subnet must download updates but must **not** be reachable from the internet&quot; → **nat gateway** in a public subnet, routed from the private subnet. for ipv6, the equivalent outbound-only device is the **egress-only internet gateway**.">
+  <ol class="ref-list"><li class="ref-item" data-text="keyword trigger cidr and ip addressing: reading 10.0.0.0/16 without a calculator &quot;how many ip addresses&quot; → work out 2^(32 − prefix), then **subtract 5** if it&#x27;s an aws subnet. &quot;largest vpc&quot; → **/16**. &quot;smallest&quot; → **/28**.">
   
-  <p>&quot;Instances in a private subnet must download updates but must <strong>not</strong> be reachable from the internet&quot; → <strong>NAT gateway</strong> in a public subnet, routed from the private subnet. For IPv6, the equivalent outbound-only device is the <strong>egress-only internet gateway</strong>.</p>
-  <p class="ref-src"><a href="../../../posts/vpc-networking-fundamentals/">Overview: VPC networking: subnets, routes and the path a packet takes</a></p>
-</li><li class="ref-item" data-text="keyword trigger vpc networking: subnets, routes and the path a packet takes &quot;**block** a specific malicious ip range&quot; → **network acl** (security groups can&#x27;t deny). &quot;allow only the web tier to reach the database&quot; → **security group referencing the web tier&#x27;s sg**.">
+  <p>&quot;How many IP addresses&quot; → work out 2^(32 − prefix), then <strong>subtract 5</strong> if it&#x27;s an AWS subnet. &quot;Largest VPC&quot; → <strong>/16</strong>. &quot;Smallest&quot; → <strong>/28</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/cidr-and-ip-addressing/">Lesson 27.1: CIDR and IP addressing: reading 10.0.0.0/16 without a calculator</a></p>
+</li><li class="ref-item" data-text="keyword trigger the vpc and the default vpc &quot;isolated network in aws&quot; → **vpc**. &quot;spans azs&quot; → the **vpc**; &quot;in one az&quot; → a **subnet**. &quot;instances get public ips automatically and nothing was configured&quot; → the **default vpc**.">
   
-  <p>&quot;<strong>Block</strong> a specific malicious IP range&quot; → <strong>network ACL</strong> (security groups can&#x27;t deny). &quot;Allow only the web tier to reach the database&quot; → <strong>security group referencing the web tier&#x27;s SG</strong>.</p>
-  <p class="ref-src"><a href="../../../posts/vpc-networking-fundamentals/">Overview: VPC networking: subnets, routes and the path a packet takes</a></p>
-</li><li class="ref-item" data-text="keyword trigger vpc networking: subnets, routes and the path a packet takes &quot;private instances must reach **s3 or dynamodb** without traversing the internet, at the lowest cost&quot; → **gateway vpc endpoint**. it also removes nat data-processing charges for that traffic, which makes it a cost answer as well.">
+  <p>&quot;Isolated network in AWS&quot; → <strong>VPC</strong>. &quot;Spans AZs&quot; → the <strong>VPC</strong>; &quot;in one AZ&quot; → a <strong>subnet</strong>. &quot;Instances get public IPs automatically and nothing was configured&quot; → the <strong>default VPC</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/the-vpc-and-the-default-vpc/">Lesson 27.2: The VPC and the default VPC</a></p>
+</li><li class="ref-item" data-text="keyword trigger subnets: public, private, and the five addresses aws keeps &quot;must not be reachable from the internet&quot; → **private subnet**. &quot;how many addresses usable&quot; → 2^(32 − prefix) **− 5**. &quot;public subnet&quot; → route to an **internet gateway**.">
   
-  <p>&quot;Private instances must reach <strong>S3 or DynamoDB</strong> without traversing the internet, at the lowest cost&quot; → <strong>gateway VPC endpoint</strong>. It also removes NAT data-processing charges for that traffic, which makes it a cost answer as well.</p>
-  <p class="ref-src"><a href="../../../posts/vpc-networking-fundamentals/">Overview: VPC networking: subnets, routes and the path a packet takes</a></p>
-</li><li class="ref-item" data-text="keyword trigger connecting networks: peering, transit gateway, vpn and direct connect &quot;connect **two** vpcs simply and cheaply&quot; → **vpc peering**. &quot;connect **many** vpcs and on-prem, centrally managed, transitive routing&quot; → **transit gateway**.">
+  <p>&quot;Must not be reachable from the internet&quot; → <strong>private subnet</strong>. &quot;How many addresses usable&quot; → 2^(32 − prefix) <strong>− 5</strong>. &quot;Public subnet&quot; → route to an <strong>internet gateway</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-subnets/">Lesson 27.3: Subnets: public, private, and the five addresses AWS keeps</a></p>
+</li><li class="ref-item" data-text="keyword trigger internet gateways and route tables: how a packet leaves the vpc &quot;give the vpc internet access&quot; → attach an **internet gateway** and add a **0.0.0.0/0 route**. &quot;which route is used&quot; → **longest prefix match**.">
   
-  <p>&quot;Connect <strong>two</strong> VPCs simply and cheaply&quot; → <strong>VPC peering</strong>. &quot;Connect <strong>many</strong> VPCs and on-prem, centrally managed, transitive routing&quot; → <strong>Transit Gateway</strong>.</p>
-  <p class="ref-src"><a href="../../../posts/connecting-networks/">Overview: Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></p>
-</li><li class="ref-item" data-text="keyword trigger connecting networks: peering, transit gateway, vpn and direct connect &quot;**consistent, high throughput, low latency** to on-prem / hybrid for the long term&quot; → **direct connect**. &quot;**quick, cheap, encrypted** connection&quot; or &quot;**temporary / backup** link&quot; → **site-to-site vpn**. &quot;need private bandwidth **and** encryption&quot; → **direct connect with a vpn on top**.">
+  <p>&quot;Give the VPC internet access&quot; → attach an <strong>internet gateway</strong> and add a <strong>0.0.0.0/0 route</strong>. &quot;Which route is used&quot; → <strong>longest prefix match</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/internet-gateways-and-route-tables/">Lesson 27.4: Internet gateways and route tables: how a packet leaves the VPC</a></p>
+</li><li class="ref-item" data-text="keyword trigger bastion hosts, and the newer ways to reach private instances &quot;ssh into instances in a private subnet&quot; → **bastion host** in a public subnet. &quot;without opening inbound ports / without ssh keys / with audit logs of sessions&quot; → **ssm session manager**.">
   
-  <p>&quot;<strong>Consistent, high throughput, low latency</strong> to on-prem / hybrid for the long term&quot; → <strong>Direct Connect</strong>. &quot;<strong>Quick, cheap, encrypted</strong> connection&quot; or &quot;<strong>temporary / backup</strong> link&quot; → <strong>Site-to-Site VPN</strong>. &quot;Need private bandwidth <strong>and</strong> encryption&quot; → <strong>Direct Connect with a VPN on top</strong>.</p>
-  <p class="ref-src"><a href="../../../posts/connecting-networks/">Overview: Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></p>
-</li><li class="ref-item" data-text="keyword trigger connecting networks: peering, transit gateway, vpn and direct connect &quot;expose **one application/service** to other vpcs or customers **without** peering whole networks or managing routes, and without cidr overlap concerns&quot; → **privatelink / interface endpoint**.">
+  <p>&quot;SSH into instances in a private subnet&quot; → <strong>bastion host</strong> in a public subnet. &quot;Without opening inbound ports / without SSH keys / with audit logs of sessions&quot; → <strong>SSM Session Manager</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/bastion-hosts/">Lesson 27.5: Bastion hosts, and the newer ways to reach private instances</a></p>
+</li><li class="ref-item" data-text="keyword trigger nat instances and nat gateways: outbound internet for private subnets &quot;private instances need **outbound** internet, no inbound&quot; → **nat gateway** in a public subnet. &quot;highly available nat&quot; → **one nat gateway per az** (or a regional nat gateway).">
   
-  <p>&quot;Expose <strong>one application/service</strong> to other VPCs or customers <strong>without</strong> peering whole networks or managing routes, and without CIDR overlap concerns&quot; → <strong>PrivateLink / interface endpoint</strong>.</p>
-  <p class="ref-src"><a href="../../../posts/connecting-networks/">Overview: Connecting networks: peering, Transit Gateway, VPN and Direct Connect</a></p>
+  <p>&quot;Private instances need <strong>outbound</strong> internet, no inbound&quot; → <strong>NAT gateway</strong> in a public subnet. &quot;Highly available NAT&quot; → <strong>one NAT gateway per AZ</strong> (or a regional NAT gateway).</p>
+  <p class="ref-src"><a href="../../../posts/nat-instances-and-gateways/">Lesson 27.6: NAT instances and NAT gateways: outbound internet for private subnets</a></p>
+</li><li class="ref-item" data-text="keyword trigger network acls vs security groups: stateless vs stateful &quot;**block** a specific ip / cidr&quot; → **nacl deny** rule (or aws waf for http at an alb / cloudfront). &quot;stateless&quot; → **nacl**. &quot;stateful&quot; → **security group**.">
+  
+  <p>&quot;<strong>Block</strong> a specific IP / CIDR&quot; → <strong>NACL deny</strong> rule (or AWS WAF for HTTP at an ALB / CloudFront). &quot;Stateless&quot; → <strong>NACL</strong>. &quot;Stateful&quot; → <strong>security group</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/nacls-vs-security-groups/">Lesson 27.7: Network ACLs vs security groups: stateless vs stateful</a></p>
+</li><li class="ref-item" data-text="keyword trigger vpc peering: private links between two vpcs &quot;connect two vpcs privately&quot; / &quot;across accounts&quot; → **vpc peering**. &quot;dozens of vpcs&quot; / &quot;transitive&quot; → **transit gateway**.">
+  
+  <p>&quot;Connect two VPCs privately&quot; / &quot;across accounts&quot; → <strong>VPC peering</strong>. &quot;Dozens of VPCs&quot; / &quot;transitive&quot; → <strong>Transit Gateway</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-peering/">Lesson 27.8: VPC peering: private links between two VPCs</a></p>
+</li><li class="ref-item" data-text="keyword trigger vpc endpoints: reach aws services without the internet &quot;private access to **s3 / dynamodb** at lowest cost&quot; → **gateway endpoint**. &quot;private access to sqs / kms / secrets manager&quot; or &quot;from on-premises&quot; → **interface endpoint**. &quot;expose a service to other vpcs / customers privately&quot; → **privatelink + nlb**.">
+  
+  <p>&quot;Private access to <strong>S3 / DynamoDB</strong> at lowest cost&quot; → <strong>gateway endpoint</strong>. &quot;Private access to SQS / KMS / Secrets Manager&quot; or &quot;from on-premises&quot; → <strong>interface endpoint</strong>. &quot;Expose a service to other VPCs / customers privately&quot; → <strong>PrivateLink + NLB</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-endpoints/">Lesson 27.9: VPC endpoints: reach AWS services without the internet</a></p>
+</li><li class="ref-item" data-text="keyword trigger vpc flow logs: who talked to whom, and was it allowed &quot;capture information about ip traffic&quot;, &quot;troubleshoot connectivity&quot;, &quot;which ips connected&quot; → **vpc flow logs**. &quot;analyse flow logs in s3 with sql&quot; → **athena**.">
+  
+  <p>&quot;Capture information about IP traffic&quot;, &quot;troubleshoot connectivity&quot;, &quot;which IPs connected&quot; → <strong>VPC Flow Logs</strong>. &quot;Analyse flow logs in S3 with SQL&quot; → <strong>Athena</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-flow-logs/">Lesson 27.10: VPC Flow Logs: who talked to whom, and was it allowed</a></p>
+</li><li class="ref-item" data-text="keyword trigger site-to-site vpn: an encrypted tunnel from the office to the vpc &quot;quickly&quot;, &quot;encrypted over the internet&quot;, &quot;low cost&quot; connection to on-premises → **site-to-site vpn**. &quot;multiple branch offices communicate with each other through aws&quot; → **vpn cloudhub**. &quot;remote employees&quot; → **client vpn**.">
+  
+  <p>&quot;Quickly&quot;, &quot;encrypted over the internet&quot;, &quot;low cost&quot; connection to on-premises → <strong>Site-to-Site VPN</strong>. &quot;Multiple branch offices communicate with each other through AWS&quot; → <strong>VPN CloudHub</strong>. &quot;Remote employees&quot; → <strong>Client VPN</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/site-to-site-vpn/">Lesson 27.11: Site-to-Site VPN: an encrypted tunnel from the office to the VPC</a></p>
+</li><li class="ref-item" data-text="keyword trigger direct connect: a private, dedicated line into aws &quot;consistent network performance&quot;, &quot;dedicated&quot;, &quot;not over the internet&quot;, &quot;large data transfer regularly&quot; → **direct connect**. &quot;many vpcs in multiple regions over one dx&quot; → **direct connect gateway**. &quot;encrypt direct connect&quot; → **macsec** or **vpn over dx**.">
+  
+  <p>&quot;Consistent network performance&quot;, &quot;dedicated&quot;, &quot;not over the internet&quot;, &quot;large data transfer regularly&quot; → <strong>Direct Connect</strong>. &quot;Many VPCs in multiple Regions over one DX&quot; → <strong>Direct Connect Gateway</strong>. &quot;Encrypt Direct Connect&quot; → <strong>MACsec</strong> or <strong>VPN over DX</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/direct-connect/">Lesson 27.12: Direct Connect: a private, dedicated line into AWS</a></p>
+</li><li class="ref-item" data-text="keyword trigger transit gateway: one hub for many vpcs and on-premises networks &quot;many vpcs&quot;, &quot;hub and spoke&quot;, &quot;transitive&quot;, &quot;simplify network topology&quot;, &quot;share one vpn / dx with all vpcs&quot; → **transit gateway**. &quot;multicast&quot; → **transit gateway**. &quot;share across accounts&quot; → **ram**.">
+  
+  <p>&quot;Many VPCs&quot;, &quot;hub and spoke&quot;, &quot;transitive&quot;, &quot;simplify network topology&quot;, &quot;share one VPN / DX with all VPCs&quot; → <strong>Transit Gateway</strong>. &quot;Multicast&quot; → <strong>Transit Gateway</strong>. &quot;Share across accounts&quot; → <strong>RAM</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/transit-gateway/">Lesson 27.13: Transit Gateway: one hub for many VPCs and on-premises networks</a></p>
+</li><li class="ref-item" data-text="keyword trigger traffic mirroring: copy packets for inspection &quot;inspect **packet contents**&quot;, &quot;copy traffic to a security appliance&quot;, &quot;**out-of-band** ids&quot; → **traffic mirroring**.">
+  
+  <p>&quot;Inspect <strong>packet contents</strong>&quot;, &quot;copy traffic to a security appliance&quot;, &quot;<strong>out-of-band</strong> IDS&quot; → <strong>Traffic Mirroring</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/vpc-traffic-mirroring/">Lesson 27.14: Traffic Mirroring: copy packets for inspection</a></p>
+</li><li class="ref-item" data-text="keyword trigger ipv6 in a vpc and the egress-only internet gateway &quot;ipv6, outbound only&quot;, &quot;prevent inbound ipv6 connections&quot; → **egress-only internet gateway**. &quot;can&#x27;t launch instances in a dual-stack subnet&quot; → **out of ipv4** addresses.">
+  
+  <p>&quot;IPv6, outbound only&quot;, &quot;prevent inbound IPv6 connections&quot; → <strong>egress-only internet gateway</strong>. &quot;Can&#x27;t launch instances in a dual-stack subnet&quot; → <strong>out of IPv4</strong> addresses.</p>
+  <p class="ref-src"><a href="../../../posts/ipv6-and-egress-only-gateway/">Lesson 27.15: IPv6 in a VPC and the egress-only internet gateway</a></p>
+</li><li class="ref-item" data-text="keyword trigger aws network firewall: inline protection for the whole vpc &quot;inspect / filter **all vpc traffic**&quot;, &quot;**intrusion prevention**&quot;, &quot;allow outbound only to specific **domains**&quot;, &quot;suricata rules&quot; → **aws network firewall**. &quot;protect a web app from sql injection&quot; → **waf**.">
+  
+  <p>&quot;Inspect / filter <strong>all VPC traffic</strong>&quot;, &quot;<strong>intrusion prevention</strong>&quot;, &quot;allow outbound only to specific <strong>domains</strong>&quot;, &quot;Suricata rules&quot; → <strong>AWS Network Firewall</strong>. &quot;Protect a web app from SQL injection&quot; → <strong>WAF</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-network-firewall/">Lesson 27.16: AWS Network Firewall: inline protection for the whole VPC</a></p>
+</li><li class="ref-item" data-text="keyword trigger networking costs: where the data transfer bill comes from &quot;reduce data transfer costs&quot; for s3 from private subnets → **gateway endpoint**. &quot;reduce cost of serving content globally&quot; → **cloudfront**. &quot;same az, private ip&quot; → **free**.">
+  
+  <p>&quot;Reduce data transfer costs&quot; for S3 from private subnets → <strong>gateway endpoint</strong>. &quot;Reduce cost of serving content globally&quot; → <strong>CloudFront</strong>. &quot;Same AZ, private IP&quot; → <strong>free</strong>.</p>
+  <p class="ref-src"><a href="../../../posts/aws-networking-costs/">Lesson 27.17: Networking costs: where the data transfer bill comes from</a></p>
 </li></ol>
 </section><section class="ref-sec d-res" aria-labelledby="ref-s28">
   <h2 id="ref-s28"><span class="sec-no">28</span> <span class="visually-hidden">Resilient domain. </span>Disaster recovery and migrations</h2>
