@@ -511,6 +511,142 @@
     home();
   }
 
+  // ------------------------------------------- site search: lazy index, ranked, with snippets
+  const search = document.querySelector("[data-search]");
+  if (search) {
+    const input = search.querySelector(".search-q");
+    const list = search.querySelector(".search-results");
+    const count = search.querySelector(".search-count");
+    const more = search.querySelector(".search-more");
+    const hints = search.querySelector(".search-hints");
+    const root = search.dataset.root || "/";
+    const PAGE = 25;
+    let docs = null, shownN = PAGE, timer = 0;
+
+    const norm = (t) => t.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const terms = (q) => [...new Set(norm(q).split(/[\s,]+/).filter((w) => w.length > 0))];
+
+    const load = () => docs ? Promise.resolve(docs) : fetch(root + "search.json")
+      .then((r) => r.json())
+      .then((d) => (docs = d.map((x) => ({ ...x, tl: norm(x.t), sl: norm(x.s || ""), kl: norm(x.k || ""),
+        hl: norm((x.h || []).join(" • ")), gl: norm((x.g || []).join(" ")), xl: norm(x.x || ""), cl: norm(x.c || "") }))));
+
+    // typo help: nearest indexed word within 1 edit (2 for long words)
+    let vocab = null;
+    const words = () => vocab || (vocab = [...new Set(docs.flatMap((d) =>
+      (d.tl + " " + d.hl + " " + d.gl + " " + d.sl + " " + d.xl + " " + d.cl).split(/[^a-z0-9-]+/)))].filter((w) => w.length > 2));
+    const dist = (a, b, max) => {
+      if (Math.abs(a.length - b.length) > max) return max + 1;
+      let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+      for (let i = 1; i <= a.length; i++) {
+        const cur = [i];
+        let best = i;
+        for (let j = 1; j <= b.length; j++) {
+          cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          best = Math.min(best, cur[j]);
+        }
+        if (best > max) return max + 1;
+        prev = cur;
+      }
+      return prev[b.length];
+    };
+    const correct = (w) => {
+      if (w.length < 4 || docs.some((d) => d.xl.includes(w) || d.tl.includes(w) || d.cl.includes(w))) return w;
+      const max = w.length >= 8 ? 2 : 1;
+      let best = w, bd = max + 1;
+      for (const v of words()) { const d = dist(w, v, max); if (d < bd) { bd = d; best = v; } }
+      return best;
+    };
+
+    const occurrences = (hay, w) => { let n = 0, i = 0; while ((i = hay.indexOf(w, i)) !== -1 && n < 8) { n++; i += w.length; } return n; };
+
+    const score = (d, ws, phrase) => {
+      let total = 0;
+      for (const w of ws) {
+        const inT = d.tl.includes(w), inH = d.hl.includes(w), inG = d.gl.includes(w),
+          inS = d.sl.includes(w), inK = d.kl.includes(w), nX = occurrences(d.xl, w) + occurrences(d.cl, w);
+        if (!(inT || inH || inG || inS || inK || nX)) return 0;
+        total += (inT ? 12 : 0) + (inT && new RegExp("\\b" + reEsc(w)).test(d.tl) ? 4 : 0)
+          + (inH ? 6 : 0) + (inG ? 5 : 0) + (inS ? 4 : 0) + (inK ? 8 : 0) + Math.min(nX, 8);
+      }
+      if (ws.length > 1) {
+        if (d.tl.includes(phrase)) total += 20;
+        else if (d.hl.includes(phrase) || d.sl.includes(phrase)) total += 10;
+        else if (d.xl.includes(phrase) || d.cl.includes(phrase)) total += 6;
+      }
+      return total;
+    };
+
+    const mark = (text, ws) => {
+      let out = esc(text);
+      const sorted = [...ws].sort((a, b) => b.length - a.length).map((w) => reEsc(esc(w)));
+      if (sorted.length) out = out.replace(new RegExp("(" + sorted.join("|") + ")", "gi"), "<mark>$1</mark>");
+      return out;
+    };
+
+    const snippet = (d, ws, phrase) => {
+      let at = d.xl.indexOf(phrase);
+      if (at < 0) for (const w of ws) { const i = d.xl.indexOf(w); if (i >= 0 && (at < 0 || i < at)) at = i; }
+      if (at < 0) return mark(d.s || "", ws);
+      let a = Math.max(0, at - 80), b = Math.min(d.x.length, at + 170);
+      if (a > 0) a = d.x.indexOf(" ", a) + 1;
+      if (b < d.x.length) b = d.x.lastIndexOf(" ", b);
+      return (a > 0 ? "… " : "") + mark(d.x.slice(a, b), ws) + (b < d.x.length ? " …" : "");
+    };
+
+    const render = () => {
+      const q = input.value.trim();
+      const ws = terms(q);
+      hints.hidden = ws.length > 0;
+      if (!ws.length) { list.innerHTML = ""; count.textContent = ""; more.hidden = true;
+        history.replaceState(null, "", location.pathname); return; }
+      history.replaceState(null, "", "?q=" + encodeURIComponent(q));
+      load().then((all) => {
+        const rank = (tw) => { const ph = tw.join(" ");
+          return all.map((d) => [d, score(d, tw, ph)]).filter(([, s]) => s > 0)
+            .sort((a, b) => b[1] - a[1] || a[0].t.localeCompare(b[0].t)); };
+        let hits = rank(ws), fixed = "";
+        if (!hits.length) {
+          const alt = ws.map(correct);
+          if (alt.join(" ") !== ws.join(" ")) {
+            const h2 = rank(alt);
+            if (h2.length) { hits = h2; ws.splice(0, ws.length, ...alt); fixed = alt.join(" "); }
+          }
+        }
+        const phrase = ws.join(" ");
+        const many = `${hits.length} page${hits.length === 1 ? "" : "s"}`;
+        count.innerHTML = !hits.length ? `Nothing matches “${esc(q)}”. Try fewer or shorter words.`
+          : fixed ? `No exact match. Showing ${many} for <a href="?q=${encodeURIComponent(fixed)}">${esc(fixed)}</a>.`
+          : `${many} match`;
+        list.innerHTML = hits.slice(0, shownN).map(([d]) => `<li class="search-hit">
+          <a href="${root}${d.u}"><span class="search-kicker">${esc(d.k)}</span>
+          <span class="search-title">${mark(d.t, ws)}</span></a>
+          <p class="search-snip">${snippet(d, ws, phrase)}</p></li>`).join("");
+        more.hidden = hits.length <= shownN;
+      }).catch(() => { count.textContent = "The search index didn't load. Reload the page to try again."; });
+    };
+
+    input.value = new URLSearchParams(location.search).get("q") || "";
+    input.addEventListener("input", () => { shownN = PAGE; clearTimeout(timer); timer = setTimeout(render, 120); });
+    search.querySelector(".search-form").addEventListener("submit", (ev) => { ev.preventDefault(); render(); });
+    more.addEventListener("click", () => { shownN += PAGE; render(); });
+    if (input.value) render(); else input.focus();
+  }
+
+  // "/" anywhere (outside a text field) opens search
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const t = ev.target;
+    if (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName)) return;
+    const link = document.querySelector('header nav a[href$="search/"]');
+    if (!link) return;
+    ev.preventDefault();
+    const box = document.querySelector(".search-q");
+    if (box) box.focus(); else location.href = link.href;
+  });
+
   // open a section linked by #sN
   const openHash = () => {
     const t = location.hash && document.getElementById(location.hash.slice(1));
