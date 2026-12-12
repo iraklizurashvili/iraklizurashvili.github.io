@@ -230,15 +230,92 @@
     }
   }
 
+  // ------------------------------------------- lesson ticks: "done" marks per course, and your progress
+  const doneKey = (c) => `done:${c}`;
+  if (lesson) {
+    const c = lesson.dataset.course;
+    const tickRail = () => { const m = store.get(doneKey(c)) || {};
+      document.querySelectorAll(".course-nav li[data-slug]").forEach((li) => li.classList.toggle("is-done", !!m[li.dataset.slug])); };
+    const btn = document.querySelector(".lesson-done");
+    if (btn) {
+      const slug = btn.dataset.slug;
+      const paintBtn = () => {
+        const on = !!(store.get(doneKey(c)) || {})[slug];
+        btn.setAttribute("aria-pressed", String(on));
+        btn.classList.toggle("is-on", on);
+        btn.textContent = on ? "Lesson done (press again to undo)" : "Mark this lesson as done";
+      };
+      btn.addEventListener("click", () => {
+        const m = store.get(doneKey(c)) || {};
+        if (m[slug]) delete m[slug]; else m[slug] = Date.now();
+        store.set(doneKey(c), m);
+        paintBtn(); tickRail();
+      });
+      btn.closest(".lesson-done-wrap").hidden = false;
+      paintBtn();
+    }
+    tickRail();
+  }
+
+  const mine = document.querySelector("[data-mine]");
+  if (mine) {
+    const key = doneKey(mine.dataset.mine);
+    const doms = [...document.querySelectorAll(".coverage > .dom")].map((li) => ({
+      k: [...li.classList].find((x) => x.startsWith("d-")).slice(2),
+      name: li.querySelector(".dom-name").textContent, grow: li.style.flexGrow }));
+    const draw = () => {
+      const m = store.get(key) || {};
+      const per = {};
+      let all = 0, done = 0, next = null;
+      const order = [...document.querySelectorAll(".sec[data-sec] .lesson[data-slug]:not(.is-overview)")];
+      const latest = order.reduce((best, r, i) => (m[r.dataset.slug] && (best < 0 || m[r.dataset.slug] > m[order[best].dataset.slug]) ? i : best), -1);
+      for (let j = 1; j <= order.length && latest >= 0; j++) {
+        const r = order[(latest + j) % order.length];
+        if (!m[r.dataset.slug]) { next = r; break; }
+      }
+      document.querySelectorAll(".sec[data-sec]").forEach((sec) => {
+        sec.querySelectorAll(".lesson[data-slug]").forEach((r) => r.classList.toggle("is-done", !!m[r.dataset.slug]));
+        const rows = [...sec.querySelectorAll(".lesson[data-slug]:not(.is-overview)")];
+        const d = rows.filter((r) => m[r.dataset.slug]).length;
+        let tag = sec.querySelector(".sec-mine");
+        if (!tag) { tag = document.createElement("span"); tag.className = "sec-mine"; sec.querySelector(".sec-meta").prepend(tag); }
+        tag.textContent = d ? (d === rows.length ? "\u2713 all done \u00b7 " : `\u2713 ${d} done \u00b7 `) : "";
+        sec.classList.toggle("is-complete", rows.length > 0 && d === rows.length);
+        all += rows.length; done += d;
+        const k = sec.dataset.dom;
+        if (k) { per[k] = per[k] || [0, 0]; per[k][0] += d; per[k][1] += rows.length; }
+      });
+      mine.hidden = !done;
+      if (!done) { mine.innerHTML = ""; return; }
+      const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+      const nextLink = next ? (() => { const a = next.querySelector("a");
+        return ` Up next: <a href="${a.getAttribute("href")}">${next.querySelector(".lesson-no").textContent.trim()} ${a.querySelector(".lesson-title").textContent}</a>.`; })() : " You have done every lesson.";
+      mine.innerHTML = `<h2 id="mine-title" class="course-sub">Your progress</h2>
+        <p class="mine-total"><b>${done}</b> of ${all} lessons done (${pct(done, all)}%).${nextLink}</p>
+        <ol class="coverage mine-doms">${doms.filter((d) => per[d.k]).map((d) => { const [a, b] = per[d.k];
+          return `<li class="dom d-${d.k}" style="flex-grow:${d.grow}"><span class="dom-bar" aria-hidden="true"><span style="width:${pct(a, b)}%"></span></span>
+          <span class="dom-name">${d.name}</span><span class="dom-meta">${a} of ${b} done</span></li>`; }).join("")}</ol>
+        <p class="mine-note">Your marks are saved in this browser only. <button type="button" class="mine-reset">Clear them</button></p>`;
+      mine.querySelector(".mine-reset").addEventListener("click", () => {
+        if (!confirm("Clear every \u201cdone\u201d mark in this course?")) return;
+        store.set(key, {}); draw();
+      });
+    };
+    draw();
+    addEventListener("pageshow", draw);
+  }
+
   // ------------------------------------------- practice questions: one card at a time
   // Without JavaScript the page is a plain list with folded answers; this turns it into a deck.
   const quiz = document.querySelector("[data-quiz]");
   if (quiz) {
     const key = `quiz:${quiz.dataset.quiz}`;
     const known = store.get(key) || {};
+    const missKey = `quiz-miss:${quiz.dataset.quiz}`;
+    const miss = store.get(missKey) || {};
     const all = [...quiz.querySelectorAll(".quiz-item")];
     const $ = (s) => quiz.querySelector(s);
-    const secSel = $(".quiz-sec"), hide = $(".quiz-hide"), nav = $(".quiz-nav");
+    const secSel = $(".quiz-sec"), hide = $(".quiz-hide"), nav = $(".quiz-nav"), missOnly = $(".quiz-miss");
     let deck = [], at = 0;
 
     all.forEach((li) => {
@@ -251,8 +328,9 @@
       grade.addEventListener("click", (ev) => {
         const g = ev.target.closest("[data-g]");
         if (!g) return;
-        if (g.dataset.g === "1") known[li.dataset.id] = 1; else delete known[li.dataset.id];
-        store.set(key, known);
+        if (g.dataset.g === "1") { known[li.dataset.id] = 1; delete miss[li.dataset.id]; }
+        else { delete known[li.dataset.id]; miss[li.dataset.id] = 1; }
+        store.set(key, known); store.set(missKey, miss);
         mark(li);
         progress();
         if (at < deck.length - 1) { at++; show(); }
@@ -260,14 +338,19 @@
       mark(li);
     });
 
-    function mark(li) { li.classList.toggle("is-known", !!known[li.dataset.id]); }
+    function mark(li) {
+      li.classList.toggle("is-known", !!known[li.dataset.id]);
+      li.classList.toggle("is-miss", !!miss[li.dataset.id]);
+      $(".quiz-miss-n").textContent = all.filter((x) => miss[x.dataset.id]).length;
+    }
     function progress() {
       const pool = all.filter((li) => !secSel.value || li.dataset.sec === secSel.value);
       const k = pool.filter((li) => known[li.dataset.id]).length;
       $(".quiz-progress").textContent = `You know ${k} of ${pool.length} questions${secSel.value ? " in this section" : ""}.`;
     }
     function rebuild(shuffle) {
-      deck = all.filter((li) => (!secSel.value || li.dataset.sec === secSel.value) && !(hide.checked && known[li.dataset.id]));
+      deck = all.filter((li) => (!secSel.value || li.dataset.sec === secSel.value) && !(hide.checked && known[li.dataset.id])
+        && (!missOnly.checked || miss[li.dataset.id]));
       if (shuffle) {
         for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
       }
@@ -282,7 +365,9 @@
       $(".quiz-prev").disabled = at === 0;
       $(".quiz-next").disabled = at >= deck.length - 1;
       if (!li) {
-        $(".quiz-progress").textContent = "No questions left here: you know them all. Untick “Skip questions I know” to go through them again.";
+        $(".quiz-progress").textContent = missOnly.checked
+          ? "Your review list is empty here. Questions go on it when you press \u201cReview again\u201d."
+          : "No questions left here: you know them all. Untick \u201cSkip questions I know\u201d to go through them again.";
         return;
       }
       li.hidden = false;
@@ -293,11 +378,13 @@
     nav.hidden = false;
     secSel.addEventListener("change", () => rebuild(false));
     hide.addEventListener("change", () => rebuild(false));
+    missOnly.addEventListener("change", () => rebuild(false));
     $(".quiz-shuffle").addEventListener("click", () => rebuild(true));
     $(".quiz-reset").addEventListener("click", () => {
-      if (!confirm("Clear every “I knew it” mark on this page?")) return;
+      if (!confirm("Clear every \u201cI knew it\u201d mark and your review list on this page?")) return;
       Object.keys(known).forEach((k) => delete known[k]);
-      store.set(key, known);
+      Object.keys(miss).forEach((k) => delete miss[k]);
+      store.set(key, known); store.set(missKey, miss);
       all.forEach(mark);
       rebuild(false);
     });
@@ -347,6 +434,8 @@
     const DOMS = DATA.domains;
     const RUN_KEY = `mock-run:${DATA.track}`;
     const HIST_KEY = `mock-history:${DATA.track}`;
+    const MISS_KEY = `mock-missed:${DATA.track}`;
+    const missed = () => (store.get(MISS_KEY) || []).filter((id) => byId[id]);
     const $ = (s) => mock.querySelector(s);
     const startEl = $(".mock-start"), runEl = $(".mock-run"), resEl = $(".mock-result");
     const qEl = $(".mock-q"), palette = $(".mock-palette");
@@ -365,16 +454,18 @@
       DOMS.forEach((d) => { chosen.push(...pools[d.k].splice(0, Math.round((n * d.w) / 100))); });
       const rest = shuffle(DOMS.flatMap((d) => pools[d.k]));
       while (chosen.length < n && rest.length) chosen.push(rest.pop());
-      return shuffle(chosen.slice(0, n)).map((q) => ({ id: q.id, order: shuffle(q.opts.map((_, i) => i)), ans: [], flag: false }));
+      return shuffle(chosen.slice(0, n)).map(item);
     }
+    const item = (q) => ({ id: q.id, order: shuffle(q.opts.map((_, i) => i)), ans: [], flag: false });
 
     const save = () => store.set(RUN_KEY, run);
     const isRight = (item) => { const q = byId[item.id];
       const ok = q.opts.map((o, i) => (o.ok ? i : -1)).filter((i) => i >= 0);
       return item.ans.length === ok.length && ok.every((i) => item.ans.includes(i)); };
 
-    function start(n, minutes) {
-      run = { items: pick(n), pos: 0, end: Date.now() + minutes * 60000, minutes };
+    function start(n, minutes, ids) {
+      const items = ids ? shuffle(ids.map((id) => item(byId[id]))) : pick(n);
+      run = { items, pos: 0, end: Date.now() + minutes * 60000, minutes, retry: !!ids };
       save(); show();
     }
 
@@ -440,7 +531,11 @@
       const hist = store.get(HIST_KEY) || [];
       hist.unshift({ when: new Date().toISOString(), n: run.items.length, right, pct,
         used: run.minutes * 60000 - Math.max(0, run.end - Date.now()), per });
+      if (run.retry) hist[0].retry = true;
       store.set(HIST_KEY, hist.slice(0, 20));
+      const miss = new Set(missed());
+      run.items.forEach((it) => { if (it.ok) miss.delete(it.id); else miss.add(it.id); });
+      store.set(MISS_KEY, [...miss]);
       const done = run; run = null; localStorage.removeItem(RUN_KEY);
       result(done, right, pct, per, timeUp);
     }
@@ -481,6 +576,9 @@
       const saved = store.get(RUN_KEY);
       const live = saved && saved.items && saved.items.every((i) => byId[i.id]);
       $(".mock-resume").hidden = !live;
+      const mi = missed();
+      $(".mock-retry").hidden = !mi.length;
+      $(".mock-retry-btn").textContent = `Retry the ${mi.length} question${mi.length === 1 ? "" : "s"} you missed (${mi.length * 2} minutes)`;
       if (live) {
         const left = saved.end - Date.now();
         $(".mock-resume-btn").textContent = left > 0
@@ -490,7 +588,7 @@
       const hist = store.get(HIST_KEY) || [];
       $(".mock-history").innerHTML = hist.length ? `<h2 class="section-title">Your attempts</h2><table class="mock-hist">
         <thead><tr><th>Date</th><th>Score</th>${DOMS.map((d) => `<th>${esc(d.name)}</th>`).join("")}<th>Time</th></tr></thead><tbody>
-        ${hist.map((h) => `<tr><td>${new Date(h.when).toLocaleDateString()}</td><td><b>${h.pct}%</b> (${h.right}/${h.n})</td>
+        ${hist.map((h) => `<tr><td>${new Date(h.when).toLocaleDateString()}${h.retry ? " (missed only)" : ""}</td><td><b>${h.pct}%</b> (${h.right}/${h.n})</td>
           ${DOMS.map((d) => { const p = h.per[d.k]; return `<td>${p && p[1] ? Math.round((100 * p[0]) / p[1]) + "%" : "–"}</td>`; }).join("")}
           <td>${fmt(h.used)}</td></tr>`).join("")}</tbody></table>` : "";
     }
@@ -499,6 +597,11 @@
       if (store.get(RUN_KEY) && !confirm("Start a new exam? Your unfinished one will be discarded.")) return;
       start(Number(b.dataset.n), Number(b.dataset.min));
     }));
+    $(".mock-retry-btn").addEventListener("click", () => {
+      if (store.get(RUN_KEY) && !confirm("Start a new exam? Your unfinished one will be discarded.")) return;
+      const mi = missed();
+      if (mi.length) start(mi.length, mi.length * 2, mi);
+    });
     $(".mock-resume-btn").addEventListener("click", () => {
       run = store.get(RUN_KEY);
       if (run.end - Date.now() <= 0) finish(true); else show();

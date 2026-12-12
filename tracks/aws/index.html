@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=90105198">
+<link rel="stylesheet" href="../../assets/style.css?v=4336fc19">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Irakli Zurashvili" href="../../feed.xml">
 
@@ -79,34 +79,35 @@
   </div><div class="cc cc-practice">
     <p class="cc-kicker">Test yourself</p>
     <a class="cc-title" href="mock/">Timed mock exam</a>
-    <p class="cc-meta">65 questions in 130 minutes from a bank of 117, scored per exam domain.</p>
+    <p class="cc-meta">65 questions in 130 minutes from a bank of 200, scored per exam domain.</p>
   </div>
 </div>
+  <section class="mine" data-mine="aws" hidden aria-labelledby="mine-title"></section>
   <h2 class="course-sub">Sections</h2>
-  <ol class="secs"><li><details class="sec d-" id="s1" data-sec="1">
+  <ol class="secs"><li><details class="sec d-" id="s1" data-sec="1" data-dom="">
     <summary><span class="sec-no">1</span>
       <span class="sec-title">Introduction</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">2/2 &middot; 10 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="saa-c03-start-here">
       <a href="../../posts/saa-c03-start-here/">
         <span class="lesson-no">1.1</span>
         <span class="lesson-main"><span class="lesson-title">AWS Solutions Architect Associate (SAA-C03): start here</span>
         <span class="lesson-sum">What the SAA-C03 exam really tests, how it&#x27;s scored, and the full lesson roadmap — a course that teaches you to think like the exam instead of memorising a service catalogue.</span></span>
         <span class="lesson-len">7 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-study-account-and-budget">
       <a href="../../posts/aws-study-account-and-budget/">
         <span class="lesson-no">1.2</span>
         <span class="lesson-main"><span class="lesson-title">Setting up a study account and a budget alert</span>
         <span class="lesson-sum">The labs in this course run in your own AWS account. How the current Free Tier works (credits and free plan since July 2025), why a budget alert is the first thing to create, a checklist of the resources that keep billing after a lab, and how to clean up.</span></span>
         <span class="lesson-len">3 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-res" id="s3" data-sec="3">
+  </details></li><li><details class="sec d-res" id="s3" data-sec="3" data-dom="res">
     <summary><span class="sec-no">3</span>
       <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Getting started with AWS</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:50%"></span></span>
       <span class="sec-meta">1/2 &middot; 7 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="multi-az-vs-multi-region">
       <a href="../../posts/multi-az-vs-multi-region/">
         <span class="lesson-no">3.1</span>
         <span class="lesson-main"><span class="lesson-title">Multi-AZ vs multi-Region: the question the exam asks ten ways</span>
@@ -116,7 +117,7 @@
         <span class="lesson-no">3.2</span>
         <span class="lesson-main"><span class="lesson-title">A tour of the console and the service map</span></span>
         <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li></ol>
-  </details></li><li><details class="sec d-sec" id="s4" data-sec="4">
+  </details></li><li><details class="sec d-sec" id="s4" data-sec="4" data-dom="sec">
     <summary><span class="sec-no">4</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM and the AWS CLI</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:0%"></span></span>
@@ -143,1050 +144,1050 @@
         <span class="lesson-no">4.7</span>
         <span class="lesson-main"><span class="lesson-title">IAM best practices</span></span>
         <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li></ol>
-  </details></li><li><details class="sec d-cost" id="s5" data-sec="5">
+  </details></li><li><details class="sec d-cost" id="s5" data-sec="5" data-dom="cost">
     <summary><span class="sec-no">5</span>
       <span class="sec-title"><span class="visually-hidden">Cost-optimized domain. </span>EC2 fundamentals</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">7/7 &middot; 50 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="ec2-basics-and-user-data">
       <a href="../../posts/ec2-basics-and-user-data/">
         <span class="lesson-no">5.1</span>
         <span class="lesson-main"><span class="lesson-title">EC2 basics: what you rent, how it starts and what user data does</span>
         <span class="lesson-sum">What Amazon EC2 actually is, every choice you make when launching an instance, the instance lifecycle (stop vs terminate vs reboot vs hibernate), how user data bootstraps a server on first boot, and how a running instance reads its own metadata.</span></span>
         <span class="lesson-len">8 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ec2-instance-types-and-families">
       <a href="../../posts/ec2-instance-types-and-families/">
         <span class="lesson-no">5.2</span>
         <span class="lesson-main"><span class="lesson-title">EC2 instance types: reading the names and matching families to workloads</span>
         <span class="lesson-sum">How to decode an instance name like m5.2xlarge, the five families and what each is for, burstable T instances and CPU credits, Graviton and the letter suffixes, and a quick method to pick a type from a scenario.</span></span>
         <span class="lesson-len">7 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="security-groups-and-ports">
       <a href="../../posts/security-groups-and-ports/">
         <span class="lesson-no">5.3</span>
         <span class="lesson-main"><span class="lesson-title">Security groups: the instance firewall, and the ports you must know</span>
         <span class="lesson-sum">How security groups work (allow-only, stateful, per network interface), default behaviour, referencing one group from another, diagnosing timeout vs connection refused, and the list of classic ports the exam expects you to recognise.</span></span>
         <span class="lesson-len">7 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ssh-instance-connect-and-troubleshooting">
       <a href="../../posts/ssh-instance-connect-and-troubleshooting/">
         <span class="lesson-no">5.4</span>
         <span class="lesson-main"><span class="lesson-title">Getting into an instance: SSH, EC2 Instance Connect and Session Manager</span>
         <span class="lesson-sum">The ways to log in to an EC2 instance, how key pairs work, a checklist for the five classic SSH failures (permissions, timeout, refused, publickey, wrong user), and why Session Manager is the modern answer when inbound ports should stay closed.</span></span>
         <span class="lesson-len">7 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ec2-instance-roles">
       <a href="../../posts/ec2-instance-roles/">
         <span class="lesson-no">5.5</span>
         <span class="lesson-main"><span class="lesson-title">Instance roles: giving EC2 permissions without storing keys</span>
         <span class="lesson-sum">Why you never run aws configure on a server, how an IAM role attached through an instance profile delivers temporary credentials to your code, how to inspect and test it, and the exam rule: instances get roles, not access keys.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ec2-purchasing-options">
       <a href="../../posts/ec2-purchasing-options/">
         <span class="lesson-no">5.6</span>
         <span class="lesson-main"><span class="lesson-title">EC2 purchasing options: On-Demand, Reserved, Savings Plans, Dedicated and Capacity Reservations</span>
         <span class="lesson-sum">Every way to pay for EC2 and when each wins: On-Demand, Reserved Instances (standard vs convertible, payment options), Savings Plans, Spot, Dedicated Hosts vs Dedicated Instances, and Capacity Reservations, with the decision rules the cost questions use.</span></span>
         <span class="lesson-len">8 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="spot-instances-and-fleets">
       <a href="../../posts/spot-instances-and-fleets/">
         <span class="lesson-no">5.7</span>
         <span class="lesson-main"><span class="lesson-title">Spot Instances and Spot Fleets: cheap compute you can lose</span>
         <span class="lesson-sum">How Spot pricing and interruptions work, the two-minute warning, one-time vs persistent requests and the cancel-then-terminate rule, Spot Fleets and allocation strategies, and which workloads are safe on Spot.</span></span>
         <span class="lesson-len">7 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s6" data-sec="6">
+  </details></li><li><details class="sec d-perf" id="s6" data-sec="6" data-dom="perf">
     <summary><span class="sec-no">6</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>EC2 at Solutions Architect level</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">4/4 &middot; 27 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="private-public-and-elastic-ips">
       <a href="../../posts/private-public-and-elastic-ips/">
         <span class="lesson-no">6.1</span>
         <span class="lesson-main"><span class="lesson-title">Private, public and Elastic IP addresses</span>
         <span class="lesson-sum">The three kinds of IPv4 address an instance can have, what happens to each on stop and start, why Elastic IPs are usually the wrong answer, what AWS charges for public IPv4, and the DNS-based designs that replace them.</span></span>
         <span class="lesson-len">7 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ec2-placement-groups">
       <a href="../../posts/ec2-placement-groups/">
         <span class="lesson-no">6.2</span>
         <span class="lesson-main"><span class="lesson-title">Placement groups: cluster, spread and partition</span>
         <span class="lesson-sum">How to control where your instances sit on AWS hardware: cluster for low latency, spread for maximum isolation, partition for big distributed systems. The limits, the trade-offs and the scenario keywords for each.</span></span>
         <span class="lesson-len">7 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="elastic-network-interfaces">
       <a href="../../posts/elastic-network-interfaces/">
         <span class="lesson-no">6.3</span>
         <span class="lesson-main"><span class="lesson-title">Elastic Network Interfaces: the virtual network card</span>
         <span class="lesson-sum">What an ENI is and what it carries (IPs, MAC, security groups), why it is the real attachment point for firewalls and Elastic IPs, how detaching and re-attaching one gives cheap failover, and how ENA and EFA relate to it.</span></span>
         <span class="lesson-len">7 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ec2-hibernate">
       <a href="../../posts/ec2-hibernate/">
         <span class="lesson-no">6.4</span>
         <span class="lesson-main"><span class="lesson-title">EC2 Hibernate: saving memory to disk to resume fast</span>
         <span class="lesson-sum">What hibernation does that stop does not, how RAM is written to the encrypted root volume, the requirements and limits (root EBS encrypted, RAM size, 60 days), the use cases, and how it compares with stop and terminate.</span></span>
         <span class="lesson-len">6 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s7" data-sec="7">
+  </details></li><li><details class="sec d-perf" id="s7" data-sec="7" data-dom="perf">
     <summary><span class="sec-no">7</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>EC2 instance storage</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">9/9 &middot; 51 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="ebs-volumes">
       <a href="../../posts/ebs-volumes/">
         <span class="lesson-no">7.1</span>
         <span class="lesson-main"><span class="lesson-title">EBS volumes: network drives for EC2</span>
         <span class="lesson-sum">What an Elastic Block Store volume is, why it is tied to one AZ, how attach and detach work, Delete on Termination, resizing a live volume, how billing works, and the questions the exam asks about moving data between AZs.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ebs-snapshots-and-recycle-bin">
       <a href="../../posts/ebs-snapshots-and-recycle-bin/">
         <span class="lesson-no">7.2</span>
         <span class="lesson-main"><span class="lesson-title">EBS snapshots, Fast Snapshot Restore, Archive and the Recycle Bin</span>
         <span class="lesson-sum">How EBS snapshots work (incremental, Regional, stored by AWS), copying across AZs and Regions, Snapshot Archive, Fast Snapshot Restore, Recycle Bin retention rules, and automating backups with Data Lifecycle Manager.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amis">
       <a href="../../posts/amis/">
         <span class="lesson-no">7.3</span>
         <span class="lesson-main"><span class="lesson-title">AMIs: building, copying and sharing machine images</span>
         <span class="lesson-sum">What an Amazon Machine Image contains, the three kinds (public, own, Marketplace), how to bake a custom AMI, why AMIs are Regional and how to copy them, sharing rules, and EC2 Image Builder for automated pipelines.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="instance-store">
       <a href="../../posts/instance-store/">
         <span class="lesson-no">7.4</span>
         <span class="lesson-main"><span class="lesson-title">Instance Store: very fast, very temporary local disks</span>
         <span class="lesson-sum">What instance store is, why it is the fastest storage on EC2 and also ephemeral, exactly when data is lost and when it survives, which workloads fit, and how it differs from EBS.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ebs-volume-types">
       <a href="../../posts/ebs-volume-types/">
         <span class="lesson-no">7.5</span>
         <span class="lesson-main"><span class="lesson-title">EBS volume types: gp2/gp3, io1/io2, st1 and sc1</span>
         <span class="lesson-sum">The six EBS volume types, what IOPS and throughput mean, how gp3 differs from gp2, when io1/io2 and Block Express are needed, why st1 and sc1 cannot be boot volumes, and a decision table for choosing a type.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ebs-multi-attach">
       <a href="../../posts/ebs-multi-attach/">
         <span class="lesson-no">7.6</span>
         <span class="lesson-main"><span class="lesson-title">EBS Multi-Attach: one io1/io2 volume on many instances</span>
         <span class="lesson-sum">What Multi-Attach allows, its strict limits (io1/io2 only, same AZ, up to 16 Nitro instances, cluster-aware file system required), the use cases, and why it is not a substitute for a shared file system like EFS.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ebs-encryption">
       <a href="../../posts/ebs-encryption/">
         <span class="lesson-no">7.7</span>
         <span class="lesson-main"><span class="lesson-title">EBS encryption: KMS keys, snapshots and encrypting existing volumes</span>
         <span class="lesson-sum">What EBS encryption covers (data at rest, in transit to the instance, snapshots), how KMS keys are involved, how to encrypt an existing volume, how to enforce encryption by default, and the rules for sharing encrypted snapshots and AMIs.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-efs">
       <a href="../../posts/amazon-efs/">
         <span class="lesson-no">7.8</span>
         <span class="lesson-main"><span class="lesson-title">Amazon EFS: a shared, elastic network file system</span>
         <span class="lesson-sum">What EFS is, how it differs from EBS, mount targets and security groups, performance and throughput modes, storage classes and lifecycle policies, One Zone, encryption and backups, and the keywords that point to EFS.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="efs-vs-ebs">
       <a href="../../posts/efs-vs-ebs/">
         <span class="lesson-no">7.9</span>
         <span class="lesson-main"><span class="lesson-title">EFS vs EBS (and instance store): choosing the right EC2 storage</span>
         <span class="lesson-sum">A side-by-side comparison of EBS, EFS and instance store across AZ scope, sharing, persistence, performance, cost and scaling, a decision flow for scenario questions, and the combinations that appear in real architectures.</span></span>
         <span class="lesson-len">5 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-res" id="s8" data-sec="8">
+  </details></li><li><details class="sec d-res" id="s8" data-sec="8" data-dom="res">
     <summary><span class="sec-no">8</span>
       <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>High availability and scalability: ELB and ASG</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">11/11 &middot; 79 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="scalability-and-high-availability">
       <a href="../../posts/scalability-and-high-availability/">
         <span class="lesson-no">8.1</span>
         <span class="lesson-main"><span class="lesson-title">Scalability and high availability, explained properly</span>
         <span class="lesson-sum">Vertical vs horizontal scaling, scalability vs elasticity vs agility, what &#x27;highly available&#x27; really means in numbers, and how to build a design that has both. The mental model behind every load balancer and Auto Scaling question.</span></span>
         <span class="lesson-len">10 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="elastic-load-balancing-overview">
       <a href="../../posts/elastic-load-balancing-overview/">
         <span class="lesson-no">8.2</span>
         <span class="lesson-main"><span class="lesson-title">Elastic Load Balancing: what it is and how the four types differ</span>
         <span class="lesson-sum">How a load balancer actually works on AWS: nodes in every AZ, DNS, listeners, target groups and health checks. The four load balancer types side by side, the security-group pattern the exam loves, and a hands-on lab.</span></span>
         <span class="lesson-len">9 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="application-load-balancer">
       <a href="../../posts/application-load-balancer/">
         <span class="lesson-no">8.3</span>
         <span class="lesson-main"><span class="lesson-title">Application Load Balancer: layer 7 routing, target groups and rules</span>
         <span class="lesson-sum">The ALB in depth: what layer 7 buys you, listener rules and conditions, the four target types, weighted routing, authentication, the X-Forwarded headers, and the limits (no static IP) that push you toward an NLB.</span></span>
         <span class="lesson-len">8 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="network-load-balancer">
       <a href="../../posts/network-load-balancer/">
         <span class="lesson-no">8.4</span>
         <span class="lesson-main"><span class="lesson-title">Network Load Balancer: layer 4, static IPs and raw performance</span>
         <span class="lesson-sum">The NLB in depth: TCP, UDP and TLS at layer 4, a static IP per AZ, source-IP preservation, target types, health checks, and the situations (static IP, extreme throughput, PrivateLink) where it beats the ALB.</span></span>
         <span class="lesson-len">7 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="gateway-load-balancer">
       <a href="../../posts/gateway-load-balancer/">
         <span class="lesson-no">8.5</span>
         <span class="lesson-main"><span class="lesson-title">Gateway Load Balancer: scaling third-party security appliances</span>
         <span class="lesson-sum">How the Gateway Load Balancer inserts firewalls, intrusion-detection and inspection appliances into your traffic path and scales them like any other fleet: the GENEVE protocol, endpoints, route tables and the one-sentence exam answer.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="sticky-sessions">
       <a href="../../posts/sticky-sessions/">
         <span class="lesson-no">8.6</span>
         <span class="lesson-main"><span class="lesson-title">Sticky sessions: pinning a client to one target, and why to avoid it</span>
         <span class="lesson-sum">How session stickiness works on ALB and NLB, the two cookie types (load balancer generated vs application generated), the cookie names and durations, the load-imbalance cost, and the stateless design that makes stickiness unnecessary.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="cross-zone-load-balancing">
       <a href="../../posts/cross-zone-load-balancing/">
         <span class="lesson-no">8.7</span>
         <span class="lesson-main"><span class="lesson-title">Cross-zone load balancing: the arithmetic and the bill</span>
         <span class="lesson-sum">What cross-zone load balancing changes, worked examples with uneven target counts, the defaults for ALB, NLB and GWLB, and the inter-AZ data charges that decide whether you turn it on.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="tls-certificates-and-sni">
       <a href="../../posts/tls-certificates-and-sni/">
         <span class="lesson-no">8.8</span>
         <span class="lesson-main"><span class="lesson-title">TLS certificates on the load balancer: termination, ACM and SNI</span>
         <span class="lesson-sum">What a TLS certificate does, why you terminate TLS at the load balancer, how ACM supplies and renews certificates, how Server Name Indication lets one balancer serve many domains, and which balancers support it.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="connection-draining">
       <a href="../../posts/connection-draining/">
         <span class="lesson-no">8.9</span>
         <span class="lesson-main"><span class="lesson-title">Connection draining (deregistration delay): leaving without dropping users</span>
         <span class="lesson-sum">What happens to in-flight requests when an instance is removed from a load balancer: connection draining on the Classic balancer, deregistration delay on ALB and NLB, the 300-second default, and how to tune it for short or long requests.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="auto-scaling-groups">
       <a href="../../posts/auto-scaling-groups/">
         <span class="lesson-no">8.10</span>
         <span class="lesson-main"><span class="lesson-title">Auto Scaling groups: launch templates, health, termination and lifecycle</span>
         <span class="lesson-sum">Everything an Auto Scaling group is made of: launch templates, minimum/desired/maximum capacity, AZ spread, health checks and grace periods, how instances are chosen for termination, instance refresh, warm pools, lifecycle hooks and mixed On-Demand/Spot fleets.</span></span>
         <span class="lesson-len">8 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="auto-scaling-policies">
       <a href="../../posts/auto-scaling-policies/">
         <span class="lesson-no">8.11</span>
         <span class="lesson-main"><span class="lesson-title">Auto Scaling policies: target tracking, step, scheduled, predictive and cooldowns</span>
         <span class="lesson-sum">How a group decides when to change size: target tracking, step and simple scaling, scheduled and predictive scaling, which metrics to scale on (including SQS backlog per instance), cooldowns and warm-up, and how to pick the right policy from a scenario.</span></span>
         <span class="lesson-len">8 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s9" data-sec="9">
+  </details></li><li><details class="sec d-perf" id="s9" data-sec="9" data-dom="perf">
     <summary><span class="sec-no">9</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>RDS, Aurora and ElastiCache</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">10/10 &middot; 59 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="rds-overview">
       <a href="../../posts/rds-overview/">
         <span class="lesson-no">9.1</span>
         <span class="lesson-main"><span class="lesson-title">Amazon RDS: what the managed relational database does for you</span>
         <span class="lesson-sum">What Amazon RDS is, which engines it supports, exactly which jobs AWS takes over versus what you still own, how storage auto scaling works, and how RDS compares with running a database on EC2.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="rds-read-replicas-vs-multi-az">
       <a href="../../posts/rds-read-replicas-vs-multi-az/">
         <span class="lesson-no">9.2</span>
         <span class="lesson-main"><span class="lesson-title">Read replicas vs Multi-AZ: scaling reads vs surviving failure</span>
         <span class="lesson-sum">The most-tested database distinction in SAA-C03: read replicas scale reads with asynchronous replication, Multi-AZ gives synchronous standby failover. How each works, their limits, cross-Region use, the zero-downtime Single-AZ to Multi-AZ conversion, and how to combine them.</span></span>
         <span class="lesson-len">7 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="rds-custom">
       <a href="../../posts/rds-custom/">
         <span class="lesson-no">9.3</span>
         <span class="lesson-main"><span class="lesson-title">RDS Custom: managed database with OS and database access</span>
         <span class="lesson-sum">What RDS Custom adds to RDS (access to the OS and database environment for Oracle and SQL Server), the automation-mode rule you must respect, what AWS still manages, and the exam keywords that point to it instead of plain RDS or EC2.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-aurora">
       <a href="../../posts/amazon-aurora/">
         <span class="lesson-no">9.4</span>
         <span class="lesson-main"><span class="lesson-title">Amazon Aurora: the cloud-native relational database</span>
         <span class="lesson-sum">How Aurora differs from RDS: a shared six-copy storage volume across three AZs, up to 15 replicas, writer/reader/custom endpoints, automatic storage growth and sub-30-second failover, replica auto scaling, and when it is worth the extra cost.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aurora-advanced">
       <a href="../../posts/aurora-advanced/">
         <span class="lesson-no">9.5</span>
         <span class="lesson-main"><span class="lesson-title">Aurora advanced: Global Database, Serverless v2, cloning, Backtrack and ML</span>
         <span class="lesson-sum">Aurora&#x27;s advanced features: Global Database for cross-Region replication under a second with fast promotion, Serverless v2 capacity units, copy-on-write cloning, Backtrack, and machine-learning integration, plus the scenarios each one answers.</span></span>
         <span class="lesson-len">7 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="rds-backups-snapshots-monitoring">
       <a href="../../posts/rds-backups-snapshots-monitoring/">
         <span class="lesson-no">9.6</span>
         <span class="lesson-main"><span class="lesson-title">RDS and Aurora backups, snapshots, restores and monitoring</span>
         <span class="lesson-sum">Automated backups and point-in-time recovery, manual snapshots, how restores always create a new database, the stopped-instance rule, restoring from S3, and the monitoring stack: CloudWatch, Enhanced Monitoring, Performance Insights and events.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="rds-security">
       <a href="../../posts/rds-security/">
         <span class="lesson-no">9.7</span>
         <span class="lesson-main"><span class="lesson-title">RDS security: encryption, network isolation, authentication and auditing</span>
         <span class="lesson-sum">How to secure RDS and Aurora in layers: encryption at rest with KMS (and the unencrypted-to-encrypted rules), TLS in transit, private subnets and security groups, IAM database authentication, Secrets Manager rotation, and audit logging.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="rds-proxy">
       <a href="../../posts/rds-proxy/">
         <span class="lesson-no">9.8</span>
         <span class="lesson-main"><span class="lesson-title">RDS Proxy: pooling connections and surviving failovers</span>
         <span class="lesson-sum">Why too many database connections hurt, what RDS Proxy pools and multiplexes, how it cuts failover time, why it is the standard fix for Lambda-to-database problems, and its security model and limits.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="elasticache">
       <a href="../../posts/elasticache/">
         <span class="lesson-no">9.9</span>
         <span class="lesson-main"><span class="lesson-title">ElastiCache: in-memory caching with Redis and Memcached</span>
         <span class="lesson-sum">What ElastiCache is for, how Redis and Memcached differ (HA, persistence, data structures, sharding), when a cache pays off, the security options, and the related services MemoryDB and DAX.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="elasticache-patterns-and-ports">
       <a href="../../posts/elasticache-patterns-and-ports/">
         <span class="lesson-no">9.10</span>
         <span class="lesson-main"><span class="lesson-title">ElastiCache patterns: lazy loading, write-through, sessions, and a port cheat sheet</span>
         <span class="lesson-sum">The caching strategies the exam tests (lazy loading, write-through, TTL), how to store sessions, the trade-offs of each, and the full table of database and cache ports to memorise before exam day.</span></span>
         <span class="lesson-len">6 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-res" id="s10" data-sec="10">
+  </details></li><li><details class="sec d-res" id="s10" data-sec="10" data-dom="res">
     <summary><span class="sec-no">10</span>
       <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Route 53</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">15/15 &middot; 75 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="dns-fundamentals">
       <a href="../../posts/dns-fundamentals/">
         <span class="lesson-no">10.1</span>
         <span class="lesson-main"><span class="lesson-title">DNS fundamentals: how a name becomes an address</span>
         <span class="lesson-sum">The Domain Name System from first principles: domain structure, the four roles (registrar, authoritative server, recursive resolver, client), the full resolution walk, caching, and the vocabulary Route 53 questions assume you know.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="route-53-overview-and-records">
       <a href="../../posts/route-53-overview-and-records/">
         <span class="lesson-no">10.2</span>
         <span class="lesson-main"><span class="lesson-title">Route 53: hosted zones, record types and what it offers</span>
         <span class="lesson-sum">What Amazon Route 53 is, the two kinds of hosted zone (public and private), how a record is built, the record types and routing policies on offer, pricing basics and the 100% availability SLA.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="dns-ttl">
       <a href="../../posts/dns-ttl/">
         <span class="lesson-no">10.3</span>
         <span class="lesson-main"><span class="lesson-title">TTL: how long DNS answers are cached</span>
         <span class="lesson-sum">What Time To Live means for DNS records, the trade-off between short and long TTLs, how to plan a change or migration by lowering the TTL beforehand, why alias records have no TTL setting, and the exam traps around caching.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="cname-vs-alias">
       <a href="../../posts/cname-vs-alias/">
         <span class="lesson-no">10.4</span>
         <span class="lesson-main"><span class="lesson-title">CNAME vs Alias: pointing a name at another name</span>
         <span class="lesson-sum">The difference between a CNAME and a Route 53 Alias record, why only Alias works at the zone apex, which AWS targets it supports, why it is free and health-aware, and the cases where you still need a CNAME.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="simple-routing">
       <a href="../../posts/simple-routing/">
         <span class="lesson-no">10.5</span>
         <span class="lesson-main"><span class="lesson-title">Simple routing policy: one name, one or more values, no logic</span>
         <span class="lesson-sum">The default Route 53 routing policy: a plain record with one or several values returned in random order, what it cannot do (no health checks, no alias with multiple values), and when it is enough.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="weighted-routing">
       <a href="../../posts/weighted-routing/">
         <span class="lesson-no">10.6</span>
         <span class="lesson-main"><span class="lesson-title">Weighted routing: split traffic by percentage</span>
         <span class="lesson-sum">How weighted records divide DNS answers between resources in proportion, the weight arithmetic, zero weights, health checks, and the canary and blue/green patterns where it shines.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="latency-routing">
       <a href="../../posts/latency-routing/">
         <span class="lesson-no">10.7</span>
         <span class="lesson-main"><span class="lesson-title">Latency routing: send each user to the fastest Region</span>
         <span class="lesson-sum">How latency-based routing picks the AWS Region with the lowest network latency to the user, what it actually measures, its difference from geolocation, health checks, and the multi-Region application pattern.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="route-53-health-checks">
       <a href="../../posts/route-53-health-checks/">
         <span class="lesson-no">10.8</span>
         <span class="lesson-main"><span class="lesson-title">Route 53 health checks: endpoint, calculated and CloudWatch-based</span>
         <span class="lesson-sum">How Route 53 decides an endpoint is healthy (global checkers, thresholds, intervals, protocols), the three kinds of health check including calculated and CloudWatch-alarm based for private resources, and how checks plug into routing policies.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="failover-routing">
       <a href="../../posts/failover-routing/">
         <span class="lesson-no">10.9</span>
         <span class="lesson-main"><span class="lesson-title">Failover routing: active-passive disaster recovery with DNS</span>
         <span class="lesson-sum">How primary and secondary failover records work with a health check, what triggers the switch and how fast, the S3-static-site and cross-Region DR patterns, and how failover compares with latency and multi-value routing.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="geolocation-routing">
       <a href="../../posts/geolocation-routing/">
         <span class="lesson-no">10.10</span>
         <span class="lesson-main"><span class="lesson-title">Geolocation routing: answers by the user&#x27;s country or continent</span>
         <span class="lesson-sum">How geolocation records match the user&#x27;s continent, country or US state, why a Default record is essential, the use cases (localisation, licensing, data residency), and the difference from latency and geoproximity routing.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="geoproximity-routing">
       <a href="../../posts/geoproximity-routing/">
         <span class="lesson-no">10.11</span>
         <span class="lesson-main"><span class="lesson-title">Geoproximity routing: distance with an adjustable bias</span>
         <span class="lesson-sum">How geoproximity routing sends users to the nearest resource and how the bias value expands or shrinks each resource&#x27;s catchment area, resource location types, the Traffic Flow requirement, and when to use it instead of latency or geolocation.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ip-based-routing">
       <a href="../../posts/ip-based-routing/">
         <span class="lesson-no">10.12</span>
         <span class="lesson-main"><span class="lesson-title">IP-based routing: answers chosen by the client&#x27;s CIDR</span>
         <span class="lesson-sum">How IP-based routing maps client IP ranges (CIDR blocks grouped in collections) to specific endpoints, the ISP-based optimisation use case, and how it differs from latency and geolocation routing.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="multi-value-answer-routing">
       <a href="../../posts/multi-value-answer-routing/">
         <span class="lesson-no">10.13</span>
         <span class="lesson-main"><span class="lesson-title">Multi-value answer routing: several healthy answers, client-side balancing</span>
         <span class="lesson-sum">How multi-value answer routing returns up to eight healthy records per query, how it improves on simple routing, why it is not a replacement for a load balancer, and a routing-policy cheat sheet to finish the section.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="third-party-domains-and-route-53">
       <a href="../../posts/third-party-domains-and-route-53/">
         <span class="lesson-no">10.14</span>
         <span class="lesson-main"><span class="lesson-title">Third-party domains and Route 53: registrar vs DNS host</span>
         <span class="lesson-sum">Using Route 53 as the DNS host for a domain registered elsewhere (create a hosted zone, change the registrar&#x27;s NS records), registering or transferring domains in Route 53, and why registrar and DNS host are separate roles.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="route-53-resolver-hybrid-dns">
       <a href="../../posts/route-53-resolver-hybrid-dns/">
         <span class="lesson-no">10.15</span>
         <span class="lesson-main"><span class="lesson-title">Route 53 Resolver and hybrid DNS: inbound and outbound endpoints</span>
         <span class="lesson-sum">How DNS works inside a VPC, and how Route 53 Resolver inbound and outbound endpoints with forwarding rules let on-premises networks and AWS resolve each other&#x27;s private names across VPN or Direct Connect.</span></span>
         <span class="lesson-len">6 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-res" id="s11" data-sec="11">
+  </details></li><li><details class="sec d-res" id="s11" data-sec="11" data-dom="res">
     <summary><span class="sec-no">11</span>
       <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Classic solutions architectures</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">5/5 &middot; 23 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="stateless-web-app-architecture">
       <a href="../../posts/stateless-web-app-architecture/">
         <span class="lesson-no">11.1</span>
         <span class="lesson-main"><span class="lesson-title">A stateless web app, step by step: from one EC2 instance to a multi-AZ, auto-scaled design</span>
         <span class="lesson-sum">Grow a simple stateless web app the way the exam thinks: one instance with an Elastic IP, vertical scaling, DNS across several instances, then an ALB with health checks, an Auto Scaling group across AZs, and Reserved capacity for the base load, with the trade-off at every step.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ecommerce-app-architecture">
       <a href="../../posts/ecommerce-app-architecture/">
         <span class="lesson-no">11.2</span>
         <span class="lesson-main"><span class="lesson-title">A stateful e-commerce app: shopping carts, sessions, caching and a database that scales</span>
         <span class="lesson-sum">Design a shop where users have shopping carts and accounts: why sticky sessions and cookies fall short, moving sessions to ElastiCache or DynamoDB, RDS with read replicas, caching reads, Multi-AZ for failover, and chaining security groups through the tiers.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="wordpress-architecture">
       <a href="../../posts/wordpress-architecture/">
         <span class="lesson-no">11.3</span>
         <span class="lesson-main"><span class="lesson-title">A scalable WordPress site: Aurora for the database, EFS for the shared uploads</span>
         <span class="lesson-sum">Scale a WordPress blog across several instances and AZs: move MySQL to Aurora, and solve the uploaded-images problem by replacing per-instance EBS storage with a shared EFS file system (or offloading media to S3 and CloudFront).</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="launching-applications-quickly">
       <a href="../../posts/launching-applications-quickly/">
         <span class="lesson-no">11.4</span>
         <span class="lesson-main"><span class="lesson-title">Launching applications quickly: golden AMIs, user data, and restoring from snapshots</span>
         <span class="lesson-sum">Why a slow instance start hurts Auto Scaling, and how to cut it: golden AMIs with everything pre-installed, user data only for what differs per instance, the hybrid of the two, and restoring databases and volumes from snapshots instead of rebuilding them.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="elastic-beanstalk">
       <a href="../../posts/elastic-beanstalk/">
         <span class="lesson-no">11.5</span>
         <span class="lesson-main"><span class="lesson-title">Elastic Beanstalk: upload your code, get the whole ALB + Auto Scaling + database stack</span>
         <span class="lesson-sum">What Elastic Beanstalk manages for you (EC2, ALB, Auto Scaling, monitoring) and what stays yours, applications, versions and environments, web server versus worker tiers, single-instance versus high-availability environments, and the deployment policies the exam compares.</span></span>
         <span class="lesson-len">5 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s12" data-sec="12">
+  </details></li><li><details class="sec d-perf" id="s12" data-sec="12" data-dom="perf">
     <summary><span class="sec-no">12</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Amazon S3: the basics</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">7/7 &middot; 35 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="s3-overview">
       <a href="../../posts/s3-overview/">
         <span class="lesson-no">12.1</span>
         <span class="lesson-main"><span class="lesson-title">Amazon S3 overview: buckets, objects, keys and the numbers to know</span>
         <span class="lesson-sum">What S3 really is (a key-value object store, not a file system), how buckets and keys work, the size limits and multipart upload, eleven-nines durability versus availability, and the use cases the exam expects you to recognise.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-bucket-policies">
       <a href="../../posts/s3-bucket-policies/">
         <span class="lesson-no">12.2</span>
         <span class="lesson-main"><span class="lesson-title">S3 security basics: bucket policies, IAM, Block Public Access and object ownership</span>
         <span class="lesson-sum">Who can touch an S3 object and why: identity-based versus resource-based policies, how a bucket policy is built, the patterns the exam uses (public read, cross-account, forcing HTTPS), Block Public Access, and why ACLs are now off by default.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-static-website-hosting">
       <a href="../../posts/s3-static-website-hosting/">
         <span class="lesson-no">12.3</span>
         <span class="lesson-main"><span class="lesson-title">S3 static website hosting: endpoints, index and error documents, and the 403</span>
         <span class="lesson-sum">How S3 serves a static site, the website endpoint format, why you get 403 Forbidden, why HTTPS needs CloudFront, and the production pattern of a private bucket behind CloudFront with Origin Access Control.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-versioning">
       <a href="../../posts/s3-versioning/">
         <span class="lesson-no">12.4</span>
         <span class="lesson-main"><span class="lesson-title">S3 versioning: version IDs, delete markers and recovering from mistakes</span>
         <span class="lesson-sum">How S3 versioning keeps every version of an object, what a delete marker really is, the three bucket states, the null version, how to restore, and the cost catch that lifecycle rules solve.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-replication">
       <a href="../../posts/s3-replication/">
         <span class="lesson-no">12.5</span>
         <span class="lesson-main"><span class="lesson-title">S3 replication: CRR, SRR, Batch Replication and what does not get copied</span>
         <span class="lesson-sum">Cross-Region and Same-Region Replication: the requirements, the use cases, why existing objects are not copied, how delete markers and version deletes behave, chaining, Replication Time Control, and the exam traps.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-storage-classes">
       <a href="../../posts/s3-storage-classes/">
         <span class="lesson-no">12.6</span>
         <span class="lesson-main"><span class="lesson-title">S3 storage classes: Standard, IA, Glacier tiers and Intelligent-Tiering</span>
         <span class="lesson-sum">Every S3 storage class side by side: availability, AZs, minimum duration, retrieval time and fees, and the keyword in a question that points to each one. The most reliable points on the cost domain.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-express-one-zone">
       <a href="../../posts/s3-express-one-zone/">
         <span class="lesson-no">12.7</span>
         <span class="lesson-main"><span class="lesson-title">S3 Express One Zone: directory buckets for single-digit millisecond access</span>
         <span class="lesson-sum">The high-performance S3 class: directory buckets in one Availability Zone, single-digit millisecond latency, session-based authentication, the workloads it is built for and the resilience trade-off you accept.</span></span>
         <span class="lesson-len">4 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s13" data-sec="13">
+  </details></li><li><details class="sec d-perf" id="s13" data-sec="13" data-dom="perf">
     <summary><span class="sec-no">13</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Advanced S3</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">6/6 &middot; 23 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="s3-lifecycle-rules">
       <a href="../../posts/s3-lifecycle-rules/">
         <span class="lesson-no">13.1</span>
         <span class="lesson-main"><span class="lesson-title">S3 lifecycle rules and Storage Class Analysis: moving and expiring data automatically</span>
         <span class="lesson-sum">How lifecycle rules transition objects between storage classes and expire them, rules for noncurrent versions and incomplete multipart uploads, the 30-day constraints, and how Storage Class Analysis tells you when to move data.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-requester-pays">
       <a href="../../posts/s3-requester-pays/">
         <span class="lesson-no">13.2</span>
         <span class="lesson-main"><span class="lesson-title">S3 Requester Pays: sharing large datasets without paying for everyone&#x27;s downloads</span>
         <span class="lesson-sum">Who pays for what in S3, how Requester Pays shifts request and data-transfer charges to the downloader, why anonymous access is impossible with it, and how a requester opts in.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-event-notifications">
       <a href="../../posts/s3-event-notifications/">
         <span class="lesson-no">13.3</span>
         <span class="lesson-main"><span class="lesson-title">S3 event notifications: SNS, SQS, Lambda and EventBridge</span>
         <span class="lesson-sum">How S3 reacts to uploads and deletes: event types and filters, the three native destinations and the permissions they need, why FIFO queues are out, and when to route through EventBridge instead.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-performance">
       <a href="../../posts/s3-performance/">
         <span class="lesson-no">13.4</span>
         <span class="lesson-main"><span class="lesson-title">S3 performance: prefixes, multipart, Transfer Acceleration, byte-range fetches and KMS limits</span>
         <span class="lesson-sum">The S3 request rates per prefix and how to scale past them, multipart upload and byte-range fetches for throughput, Transfer Acceleration for long-distance uploads, the KMS quota trap, and how to filter data before you download it.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-batch-operations">
       <a href="../../posts/s3-batch-operations/">
         <span class="lesson-no">13.5</span>
         <span class="lesson-main"><span class="lesson-title">S3 Batch Operations: one job across billions of objects</span>
         <span class="lesson-sum">How S3 Batch Operations runs a single action across a huge list of objects: building the manifest with S3 Inventory and Athena, the operations available, retries and completion reports, and the exam scenarios such as encrypting all unencrypted objects.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-storage-lens">
       <a href="../../posts/s3-storage-lens/">
         <span class="lesson-no">13.6</span>
         <span class="lesson-main"><span class="lesson-title">S3 Storage Lens: organisation-wide storage visibility and recommendations</span>
         <span class="lesson-sum">What S3 Storage Lens shows across accounts and Regions, free versus advanced metrics and how long each is kept, the metric categories the exam names, and how it differs from Storage Class Analysis and S3 Inventory.</span></span>
         <span class="lesson-len">3 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-sec" id="s14" data-sec="14">
+  </details></li><li><details class="sec d-sec" id="s14" data-sec="14" data-dom="sec">
     <summary><span class="sec-no">14</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>S3 security</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">9/9 &middot; 35 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="s3-encryption">
       <a href="../../posts/s3-encryption/">
         <span class="lesson-no">14.1</span>
         <span class="lesson-main"><span class="lesson-title">S3 encryption: SSE-S3, SSE-KMS, DSSE-KMS, SSE-C, client-side and in transit</span>
         <span class="lesson-sum">Every way to encrypt S3 data at rest and in transit, who manages the key in each, the headers and policies that enforce them, Bucket Keys, and how to pick the right option from a question&#x27;s wording.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-cors">
       <a href="../../posts/s3-cors/">
         <span class="lesson-no">14.2</span>
         <span class="lesson-main"><span class="lesson-title">S3 CORS: letting a website on one origin load objects from another</span>
         <span class="lesson-sum">What an origin is, why browsers block cross-origin requests, how the preflight works, where the S3 CORS rule must go, and how to read the exam&#x27;s CORS scenario.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-mfa-delete">
       <a href="../../posts/s3-mfa-delete/">
         <span class="lesson-no">14.3</span>
         <span class="lesson-main"><span class="lesson-title">S3 MFA Delete: requiring a second factor to destroy versions</span>
         <span class="lesson-sum">What MFA Delete protects, which operations require the MFA code, why only the root user can turn it on and only through the CLI or API, and how it compares with Object Lock.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-access-logs">
       <a href="../../posts/s3-access-logs/">
         <span class="lesson-no">14.4</span>
         <span class="lesson-main"><span class="lesson-title">S3 server access logs: recording every request, and the logging loop</span>
         <span class="lesson-sum">How S3 server access logging records requests to a bucket, where the logs must go and the permissions they need, why logging into the same bucket loops forever, and when to use CloudTrail data events instead.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-presigned-urls">
       <a href="../../posts/s3-presigned-urls/">
         <span class="lesson-no">14.5</span>
         <span class="lesson-main"><span class="lesson-title">S3 pre-signed URLs: temporary access to private objects</span>
         <span class="lesson-sum">How a pre-signed URL lends your permissions to anyone holding the link for a limited time, maximum lifetimes from the console and the SDK, download and upload patterns, and how it differs from CloudFront signed URLs.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-object-lock">
       <a href="../../posts/s3-object-lock/">
         <span class="lesson-no">14.6</span>
         <span class="lesson-main"><span class="lesson-title">Glacier Vault Lock and S3 Object Lock: write once, read many</span>
         <span class="lesson-sum">The WORM controls for regulated data: Glacier Vault Lock policies, S3 Object Lock retention in governance and compliance mode, retention periods, legal holds, and how to tell the modes apart in a question.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-access-points">
       <a href="../../posts/s3-access-points/">
         <span class="lesson-no">14.7</span>
         <span class="lesson-main"><span class="lesson-title">S3 Access Points: one policy per team instead of one giant bucket policy</span>
         <span class="lesson-sum">How S3 Access Points give each application or team its own endpoint and policy on a shared bucket, internet versus VPC-only network origins, delegating access control from the bucket policy, and the VPC endpoint policy that must allow both.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-multi-region-access-points">
       <a href="../../posts/s3-multi-region-access-points/">
         <span class="lesson-no">14.8</span>
         <span class="lesson-main"><span class="lesson-title">S3 Multi-Region Access Points: one global endpoint over buckets in several Regions</span>
         <span class="lesson-sum">How a Multi-Region Access Point gives applications a single global S3 endpoint, routes each request to the nearest bucket over the AWS network, works with two-way replication, and supports active-active or active-passive failover.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="s3-object-lambda">
       <a href="../../posts/s3-object-lambda/">
         <span class="lesson-no">14.9</span>
         <span class="lesson-main"><span class="lesson-title">S3 Object Lambda: transforming objects on the way out</span>
         <span class="lesson-sum">How S3 Object Lambda runs your Lambda function on GET requests so different callers see different versions of the same object, the access point chain it uses, typical use cases such as redacting PII, and its current availability.</span></span>
         <span class="lesson-len">4 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s15" data-sec="15">
+  </details></li><li><details class="sec d-perf" id="s15" data-sec="15" data-dom="perf">
     <summary><span class="sec-no">15</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>CloudFront and Global Accelerator</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">5/5 &middot; 30 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="cloudfront-overview">
       <a href="../../posts/cloudfront-overview/">
         <span class="lesson-no">15.1</span>
         <span class="lesson-main"><span class="lesson-title">CloudFront overview: a cache in front of everything, close to every user</span>
         <span class="lesson-sum">What CloudFront is (a global CDN of edge locations and regional edge caches), how a request flows from viewer to edge to origin, what it gives you besides speed (HTTPS, Shield, WAF), and how it differs from S3 Cross-Region Replication.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="cloudfront-origins">
       <a href="../../posts/cloudfront-origins/">
         <span class="lesson-no">15.2</span>
         <span class="lesson-main"><span class="lesson-title">CloudFront origins: S3 with Origin Access Control, ALB and EC2, VPC origins and failover</span>
         <span class="lesson-sum">The origins CloudFront can fetch from: a private S3 bucket locked with Origin Access Control, an S3 website endpoint, a public ALB or EC2 instance restricted to CloudFront&#x27;s prefix list, private resources through VPC origins, and origin groups for automatic failover.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="cloudfront-geo-restriction-price-classes">
       <a href="../../posts/cloudfront-geo-restriction-price-classes/">
         <span class="lesson-no">15.3</span>
         <span class="lesson-main"><span class="lesson-title">Geo restriction, price classes and signed URLs: deciding who gets content, and where it is served from</span>
         <span class="lesson-sum">Blocking or allowing countries with CloudFront geo restriction, cutting cost with price classes, and restricting premium content to paying users with CloudFront signed URLs and signed cookies, including how they differ from S3 pre-signed URLs.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="cloudfront-caching-invalidation">
       <a href="../../posts/cloudfront-caching-invalidation/">
         <span class="lesson-no">15.4</span>
         <span class="lesson-main"><span class="lesson-title">CloudFront caching and invalidation: cache keys, TTLs, policies, and getting new content out</span>
         <span class="lesson-sum">How CloudFront decides what counts as the same object (the cache key), how long it keeps it (TTLs and Cache-Control), cache policies versus origin request policies, raising the cache hit ratio, and pushing out updates with invalidations or versioned file names.</span></span>
         <span class="lesson-len">6 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-global-accelerator">
       <a href="../../posts/aws-global-accelerator/">
         <span class="lesson-no">15.5</span>
         <span class="lesson-main"><span class="lesson-title">AWS Global Accelerator: two static anycast IPs and the AWS backbone for any TCP or UDP app</span>
         <span class="lesson-sum">How Global Accelerator gives an application two static anycast IP addresses, carries traffic over the AWS global network to the nearest healthy Regional endpoint, fails over without DNS caching delays, and how it differs from CloudFront and Route 53 latency routing.</span></span>
         <span class="lesson-len">6 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s16" data-sec="16">
+  </details></li><li><details class="sec d-perf" id="s16" data-sec="16" data-dom="perf">
     <summary><span class="sec-no">16</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>AWS storage extras</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">6/6 &middot; 26 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="aws-snow-family">
       <a href="../../posts/aws-snow-family/">
         <span class="lesson-no">16.1</span>
         <span class="lesson-main"><span class="lesson-title">The Snow Family: moving data on a physical device, and computing at the edge</span>
         <span class="lesson-sum">When shipping a device beats the network, how a Snowball Edge job works, edge computing on the device, why you cannot import straight into Glacier, and what has changed: Snowcone and Snowmobile are gone and Snowball Edge is closed to new customers, with DataSync and Data Transfer Terminal as the alternatives.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-fsx">
       <a href="../../posts/amazon-fsx/">
         <span class="lesson-no">16.2</span>
         <span class="lesson-main"><span class="lesson-title">Amazon FSx: managed Windows, Lustre, NetApp ONTAP and OpenZFS file systems</span>
         <span class="lesson-sum">The four FSx file systems and the exam signal for each: FSx for Windows File Server (SMB, Active Directory), FSx for Lustre (HPC, linked to S3, scratch versus persistent), FSx for NetApp ONTAP (multi-protocol, lift-and-shift of NAS) and FSx for OpenZFS (NFS, snapshots and clones).</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-storage-gateway">
       <a href="../../posts/aws-storage-gateway/">
         <span class="lesson-no">16.3</span>
         <span class="lesson-main"><span class="lesson-title">Storage Gateway: on-premises file, block and tape storage backed by AWS</span>
         <span class="lesson-sum">How Storage Gateway lets on-premises servers keep using NFS, SMB, iSCSI and tape-backup protocols while the data lives in AWS: S3 File Gateway, the retired-for-new-customers FSx File Gateway, Volume Gateway cached versus stored volumes, and Tape Gateway.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-transfer-family">
       <a href="../../posts/aws-transfer-family/">
         <span class="lesson-no">16.4</span>
         <span class="lesson-main"><span class="lesson-title">AWS Transfer Family: managed SFTP, FTPS, FTP and AS2 into S3 or EFS</span>
         <span class="lesson-sum">How Transfer Family gives partners and legacy systems a managed SFTP, FTPS, FTP or AS2 endpoint that writes straight to S3 or EFS, the ways users authenticate, public versus VPC endpoints, and when it is the right answer.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-datasync">
       <a href="../../posts/aws-datasync/">
         <span class="lesson-no">16.5</span>
         <span class="lesson-main"><span class="lesson-title">AWS DataSync: moving and syncing large amounts of data, online, with permissions intact</span>
         <span class="lesson-sum">How DataSync migrates and synchronises data from on-premises NFS, SMB, HDFS and object storage (or other clouds) into S3, EFS and FSx, and between AWS storage services, using an agent, scheduled tasks, metadata preservation and bandwidth limits, and how it differs from Storage Gateway, Transfer Family and Snowball.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-storage-options-compared">
       <a href="../../posts/aws-storage-options-compared/">
         <span class="lesson-no">16.6</span>
         <span class="lesson-main"><span class="lesson-title">All the AWS storage options compared: picking the right one from the question&#x27;s wording</span>
         <span class="lesson-sum">One lesson to tie Sections 7, 12 to 14 and 16 together: object, block and file storage side by side, the hybrid and transfer services, a decision path from the question&#x27;s keywords, and a mixed set of practice questions.</span></span>
         <span class="lesson-len">4 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-res" id="s17" data-sec="17">
+  </details></li><li><details class="sec d-res" id="s17" data-sec="17" data-dom="res">
     <summary><span class="sec-no">17</span>
       <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Decoupling: SQS, SNS, Kinesis, MQ</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">11/11 &middot; 43 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="aws-messaging-introduction">
       <a href="../../posts/aws-messaging-introduction/">
         <span class="lesson-no">17.1</span>
         <span class="lesson-main"><span class="lesson-title">Introduction to messaging: why decouple, and the three models AWS gives you</span>
         <span class="lesson-sum">Why tightly coupled services break under load, what synchronous versus asynchronous communication means, and the three messaging models this section covers: queues (SQS), publish/subscribe (SNS) and real-time streams (Kinesis), plus Amazon MQ for existing brokers.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="sqs-standard-queues">
       <a href="../../posts/sqs-standard-queues/">
         <span class="lesson-no">17.2</span>
         <span class="lesson-main"><span class="lesson-title">SQS standard queues: unlimited throughput, at-least-once delivery, and what that means for your code</span>
         <span class="lesson-sum">How an SQS standard queue works from producer to consumer, its limits (retention, 1 MiB messages, unlimited throughput), at-least-once delivery and best-effort ordering, dead-letter queues, delay queues, the extended client for large payloads, and how queues are secured.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="sqs-visibility-timeout-long-polling">
       <a href="../../posts/sqs-visibility-timeout-long-polling/">
         <span class="lesson-no">17.3</span>
         <span class="lesson-main"><span class="lesson-title">Visibility timeout and long polling: the two SQS settings behind most exam questions</span>
         <span class="lesson-sum">What the visibility timeout does, how a too-short value causes duplicate processing and a too-long one slows retries, ChangeMessageVisibility for long jobs, and why long polling (up to 20 seconds) cuts empty responses, cost and latency compared with short polling.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="sqs-fifo-queues">
       <a href="../../posts/sqs-fifo-queues/">
         <span class="lesson-no">17.4</span>
         <span class="lesson-main"><span class="lesson-title">SQS FIFO queues: strict order and exactly-once processing, at a throughput cost</span>
         <span class="lesson-sum">When order and exactly-once processing matter: FIFO queue throughput limits and batching, deduplication by ID or content within five minutes, message group IDs for ordering per entity with parallelism across entities, and high-throughput mode.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="sqs-auto-scaling">
       <a href="../../posts/sqs-auto-scaling/">
         <span class="lesson-no">17.5</span>
         <span class="lesson-main"><span class="lesson-title">SQS with Auto Scaling: scaling consumers on the backlog, and the queue as a write buffer</span>
         <span class="lesson-sum">How to scale an Auto Scaling group of consumers on queue depth (ApproximateNumberOfMessagesVisible and backlog per instance), why CPU is the wrong signal, Lambda as a self-scaling consumer, and the classic pattern of SQS buffering writes in front of a database.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-sns">
       <a href="../../posts/amazon-sns/">
         <span class="lesson-no">17.6</span>
         <span class="lesson-main"><span class="lesson-title">Amazon SNS: publish once, deliver to every subscriber</span>
         <span class="lesson-sum">How SNS topics push one message to many subscribers (SQS, Lambda, Firehose, HTTP, email, SMS, mobile push), which AWS services publish to it, filter policies so each subscriber only gets what it wants, FIFO topics, and how topics are secured.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="sns-sqs-fan-out">
       <a href="../../posts/sns-sqs-fan-out/">
         <span class="lesson-no">17.7</span>
         <span class="lesson-main"><span class="lesson-title">The SNS + SQS fan-out pattern: one event, many durable, independent consumers</span>
         <span class="lesson-sum">Why SNS feeding several SQS queues beats both direct calls and SNS alone: durability, retries, independent scaling and easy additions; the queue access policy it needs, the S3 event notification use case, cross-Region and FIFO fan-out, and raw message delivery.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="kinesis-data-streams">
       <a href="../../posts/kinesis-data-streams/">
         <span class="lesson-no">17.8</span>
         <span class="lesson-main"><span class="lesson-title">Kinesis Data Streams: real-time, ordered, replayable streams of data</span>
         <span class="lesson-sum">How Kinesis Data Streams ingests and stores real-time data in shards, the per-shard limits, partition keys and ordering, retention up to 365 days and replay, provisioned versus on-demand capacity, consumers with shared or enhanced fan-out reads, and when to pick it over SQS.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-data-firehose">
       <a href="../../posts/amazon-data-firehose/">
         <span class="lesson-no">17.9</span>
         <span class="lesson-main"><span class="lesson-title">Amazon Data Firehose: load streaming data into S3, Redshift, OpenSearch and more with no code</span>
         <span class="lesson-sum">How Amazon Data Firehose (formerly Kinesis Data Firehose) buffers streaming records and delivers them to S3, Redshift, OpenSearch, Splunk, HTTP endpoints and more, with Lambda transformations, Parquet/ORC conversion, compression and backup of failed records, and how it differs from Kinesis Data Streams.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="sqs-vs-sns-vs-kinesis">
       <a href="../../posts/sqs-vs-sns-vs-kinesis/">
         <span class="lesson-no">17.10</span>
         <span class="lesson-main"><span class="lesson-title">SQS vs SNS vs Kinesis (and EventBridge): choosing the right messaging service</span>
         <span class="lesson-sum">A side-by-side comparison of SQS, SNS, Kinesis Data Streams and Data Firehose (with EventBridge for context): pull versus push, persistence, ordering, throughput and consumers, a decision path from the question&#x27;s wording, and mixed practice questions.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-mq">
       <a href="../../posts/amazon-mq/">
         <span class="lesson-no">17.11</span>
         <span class="lesson-main"><span class="lesson-title">Amazon MQ: managed ActiveMQ and RabbitMQ for apps that already speak broker protocols</span>
         <span class="lesson-sum">When Amazon MQ beats SQS and SNS: migrating applications that use open messaging protocols (AMQP, MQTT, STOMP, OpenWire, JMS) without rewriting them, the ActiveMQ and RabbitMQ engines, active/standby and cluster deployments for high availability, and its scaling limits.</span></span>
         <span class="lesson-len">3 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s18" data-sec="18">
+  </details></li><li><details class="sec d-perf" id="s18" data-sec="18" data-dom="perf">
     <summary><span class="sec-no">18</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Containers on AWS</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">6/6 &middot; 21 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="docker-introduction">
       <a href="../../posts/docker-introduction/">
         <span class="lesson-no">18.1</span>
         <span class="lesson-main"><span class="lesson-title">Docker introduction: images, containers and registries, and why they matter on AWS</span>
         <span class="lesson-sum">What a container is and how it differs from a virtual machine, how Dockerfiles, images, containers and registries fit together, and a map of the AWS container services this section covers: ECS, Fargate, ECR, EKS and the Anywhere options.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-ecs">
       <a href="../../posts/amazon-ecs/">
         <span class="lesson-no">18.2</span>
         <span class="lesson-main"><span class="lesson-title">Amazon ECS: clusters, tasks and services on EC2 or Fargate</span>
         <span class="lesson-sum">How ECS runs containers: clusters, task definitions, tasks and services, the EC2 and Fargate launch types, the two IAM roles (instance profile and task role), load balancing with ALB and NLB, and persistent storage with EFS.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ecs-scaling-architectures">
       <a href="../../posts/ecs-scaling-architectures/">
         <span class="lesson-no">18.3</span>
         <span class="lesson-main"><span class="lesson-title">ECS scaling and architectures: service auto scaling, capacity providers, and event-driven tasks</span>
         <span class="lesson-sum">Scaling ECS at two levels (the number of tasks with Application Auto Scaling, and the EC2 capacity underneath with capacity providers), Fargate Spot, and the event-driven patterns the exam likes: S3 or EventBridge starting tasks, scheduled tasks, and SQS-driven services.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-ecr">
       <a href="../../posts/amazon-ecr/">
         <span class="lesson-no">18.4</span>
         <span class="lesson-main"><span class="lesson-title">Amazon ECR: a private container registry with scanning, lifecycle rules and replication</span>
         <span class="lesson-sum">How ECR stores private and public container images, who can push and pull (IAM and repository policies), vulnerability scanning with basic and enhanced (Amazon Inspector) modes, tag immutability, lifecycle policies to cut storage cost, and cross-Region and cross-account replication.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-eks">
       <a href="../../posts/amazon-eks/">
         <span class="lesson-no">18.5</span>
         <span class="lesson-main"><span class="lesson-title">Amazon EKS: managed Kubernetes, node options and storage</span>
         <span class="lesson-sum">When to choose EKS over ECS, what AWS manages (the Kubernetes control plane) and what you choose (managed node groups, self-managed nodes, Fargate or Auto Mode), how pods get load balancers and storage through CSI drivers (EBS, EFS, FSx), and why Kubernetes portability matters on the exam.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ecs-anywhere-eks-anywhere">
       <a href="../../posts/ecs-anywhere-eks-anywhere/">
         <span class="lesson-no">18.6</span>
         <span class="lesson-main"><span class="lesson-title">ECS Anywhere and EKS Anywhere: AWS container tooling on your own servers</span>
         <span class="lesson-sum">How ECS Anywhere registers on-premises servers as ECS capacity managed from the AWS control plane, how EKS Anywhere runs Kubernetes clusters fully on your own infrastructure (even disconnected) using EKS Distro, how they differ from Outposts, and when the exam wants each.</span></span>
         <span class="lesson-len">3 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s19" data-sec="19">
+  </details></li><li><details class="sec d-perf" id="s19" data-sec="19" data-dom="perf">
     <summary><span class="sec-no">19</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Serverless overview</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">12/12 &middot; 50 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="serverless-introduction">
       <a href="../../posts/serverless-introduction/">
         <span class="lesson-no">19.1</span>
         <span class="lesson-main"><span class="lesson-title">Serverless introduction: what &#x27;no servers&#x27; really means, and the AWS serverless toolbox</span>
         <span class="lesson-sum">What serverless means on AWS (no servers to manage, automatic scaling, pay for use, built-in availability), which services count as serverless, and a map of the section: Lambda and its limits, edge functions, DynamoDB, API Gateway, Step Functions and Cognito.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-lambda">
       <a href="../../posts/aws-lambda/">
         <span class="lesson-no">19.2</span>
         <span class="lesson-main"><span class="lesson-title">AWS Lambda: event-driven functions, how they&#x27;re invoked, and how they&#x27;re billed</span>
         <span class="lesson-sum">How Lambda runs your code in response to events: runtimes and container images, the three invocation models (synchronous, asynchronous, event source mapping), the triggers the exam uses, memory and CPU, execution roles, pricing per request and GB-second, and Lambda versus EC2.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="lambda-limits">
       <a href="../../posts/lambda-limits/">
         <span class="lesson-no">19.3</span>
         <span class="lesson-main"><span class="lesson-title">Lambda limits: the numbers that decide whether Lambda fits</span>
         <span class="lesson-sum">The Lambda quotas the exam uses to rule it in or out: 15-minute timeout, 10 GB memory and ephemeral storage, 1,000 concurrent executions per Region by default, deployment package and container image sizes, environment variable size, and request payload limits, with what to use instead when a limit is hit.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="lambda-concurrency">
       <a href="../../posts/lambda-concurrency/">
         <span class="lesson-no">19.4</span>
         <span class="lesson-main"><span class="lesson-title">Lambda concurrency: throttling, reserved and provisioned concurrency, and cold starts</span>
         <span class="lesson-sum">How Lambda concurrency works, why one busy function can throttle all the others in a Region, what happens to throttled synchronous and asynchronous calls, reserved concurrency to cap or protect a function, and provisioned concurrency to remove cold starts.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="lambda-snapstart">
       <a href="../../posts/lambda-snapstart/">
         <span class="lesson-no">19.5</span>
         <span class="lesson-main"><span class="lesson-title">Lambda SnapStart: start from a snapshot instead of initializing from scratch</span>
         <span class="lesson-sum">How SnapStart cuts cold starts by snapshotting an initialized execution environment when you publish a version and restoring it on demand, which runtimes support it (Java, Python, .NET), its costs and restrictions, and how it compares with provisioned concurrency.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="lambda-edge-cloudfront-functions">
       <a href="../../posts/lambda-edge-cloudfront-functions/">
         <span class="lesson-no">19.6</span>
         <span class="lesson-main"><span class="lesson-title">Lambda@Edge and CloudFront Functions: running code at the edge</span>
         <span class="lesson-sum">Customizing CloudFront requests and responses with code: the four trigger points, lightweight CloudFront Functions for viewer request/response rewrites, heavier Lambda@Edge for origin events and network calls, their limits side by side, and the use cases the exam pairs with each.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="lambda-in-a-vpc">
       <a href="../../posts/lambda-in-a-vpc/">
         <span class="lesson-no">19.7</span>
         <span class="lesson-main"><span class="lesson-title">Lambda in a VPC: reaching private resources, internet access, and RDS Proxy</span>
         <span class="lesson-sum">Why Lambda can&#x27;t reach private resources by default, how attaching it to your VPC works (subnets, security groups, Hyperplane ENIs, the execution role), why it then loses internet access unless you add a NAT gateway or VPC endpoints, and how RDS Proxy keeps Lambda from exhausting database connections.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-dynamodb">
       <a href="../../posts/amazon-dynamodb/">
         <span class="lesson-no">19.8</span>
         <span class="lesson-main"><span class="lesson-title">Amazon DynamoDB: serverless NoSQL, keys, capacity modes and consistency</span>
         <span class="lesson-sum">What DynamoDB is and when the exam wants it, tables, items and the 400 KB item limit, partition and sort keys, on-demand versus provisioned capacity (RCU and WCU with auto scaling), eventually versus strongly consistent reads, and the Standard-IA table class.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="dynamodb-advanced-features">
       <a href="../../posts/dynamodb-advanced-features/">
         <span class="lesson-no">19.9</span>
         <span class="lesson-main"><span class="lesson-title">DynamoDB advanced features: DAX, Streams, Global Tables, TTL, backups and S3 export</span>
         <span class="lesson-sum">The DynamoDB features the exam asks about: DAX for microsecond cached reads, DynamoDB Streams versus Kinesis Data Streams for change data capture, Global Tables for multi-Region active-active, TTL to expire items, point-in-time recovery and on-demand backups, and export to and import from S3.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-api-gateway">
       <a href="../../posts/amazon-api-gateway/">
         <span class="lesson-no">19.10</span>
         <span class="lesson-main"><span class="lesson-title">Amazon API Gateway: managed front doors for APIs, with auth, throttling and caching</span>
         <span class="lesson-sum">What API Gateway adds in front of Lambda and other backends: REST, HTTP and WebSocket APIs, integrations, edge-optimized versus Regional versus private endpoints, stages and deployments, authentication with IAM, Cognito and Lambda authorizers, throttling, usage plans, caching and its timeout limit.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-step-functions">
       <a href="../../posts/aws-step-functions/">
         <span class="lesson-no">19.11</span>
         <span class="lesson-main"><span class="lesson-title">AWS Step Functions: visual workflows that orchestrate Lambda and AWS services</span>
         <span class="lesson-sum">How Step Functions coordinates multi-step workflows as state machines: task, choice, parallel, map and wait states, built-in retries and error handling, direct integrations with AWS services, Standard versus Express workflows, and waiting for human approval with task tokens.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-cognito">
       <a href="../../posts/amazon-cognito/">
         <span class="lesson-no">19.12</span>
         <span class="lesson-main"><span class="lesson-title">Amazon Cognito: user pools for sign-in, identity pools for AWS credentials</span>
         <span class="lesson-sum">The two halves of Cognito and when to use each: user pools as a managed user directory with sign-up, sign-in, MFA, social and SAML federation that issue JWTs for API Gateway and ALB, and identity pools that exchange identities for temporary AWS credentials so apps can call S3 or DynamoDB directly, with fine-grained per-user access.</span></span>
         <span class="lesson-len">4 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-res" id="s20" data-sec="20">
+  </details></li><li><details class="sec d-res" id="s20" data-sec="20" data-dom="res">
     <summary><span class="sec-no">20</span>
       <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Serverless solution architectures</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">4/4 &middot; 16 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="serverless-mobile-app-backend">
       <a href="../../posts/serverless-mobile-app-backend/">
         <span class="lesson-no">20.1</span>
         <span class="lesson-main"><span class="lesson-title">A serverless mobile app backend: API Gateway, Cognito, Lambda, DynamoDB and direct S3 uploads</span>
         <span class="lesson-sum">Design the backend for a to-do list mobile app step by step: a REST API with API Gateway, Lambda and DynamoDB, sign-in with Cognito, users uploading files straight to their own S3 prefix with temporary credentials, then scaling reads with DAX and API Gateway caching.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="serverless-website-architecture">
       <a href="../../posts/serverless-website-architecture/">
         <span class="lesson-no">20.2</span>
         <span class="lesson-main"><span class="lesson-title">A fully serverless website: static content at the edge, a global API, and event-driven extras</span>
         <span class="lesson-sum">Design MyBlog.com without a single server: S3 and CloudFront with OAC for global static content, a public API on API Gateway, Lambda and DynamoDB Global Tables with DAX, welcome emails through DynamoDB Streams, Lambda and SES, and thumbnails generated by S3 events.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="microservices-architecture">
       <a href="../../posts/microservices-architecture/">
         <span class="lesson-no">20.3</span>
         <span class="lesson-main"><span class="lesson-title">A microservices architecture: synchronous and asynchronous patterns, and the right compute per service</span>
         <span class="lesson-sum">How to split an application into independently deployed services on AWS: front doors (API Gateway, ALB), synchronous versus asynchronous communication (SQS, SNS, EventBridge, Kinesis), choosing Lambda, ECS/Fargate or EC2 per service, one database per service, and the trade-offs the exam hints at.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="distributing-software-updates">
       <a href="../../posts/distributing-software-updates/">
         <span class="lesson-no">20.4</span>
         <span class="lesson-main"><span class="lesson-title">Distributing software updates: putting CloudFront in front of an existing app instead of redesigning it</span>
         <span class="lesson-sum">A company&#x27;s EC2 application serves large update files and buckles every release day. The cheapest, quickest fix is not a rewrite: CloudFront in front of the existing ALB caches the static files at the edge, cuts origin load and data transfer cost, and needs no application changes.</span></span>
         <span class="lesson-len">4 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s21" data-sec="21">
+  </details></li><li><details class="sec d-perf" id="s21" data-sec="21" data-dom="perf">
     <summary><span class="sec-no">21</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Databases in AWS</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">5/5 &middot; 15 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="choosing-the-right-database">
       <a href="../../posts/choosing-the-right-database/">
         <span class="lesson-no">21.1</span>
         <span class="lesson-main"><span class="lesson-title">Choosing the right database: matching the workload to AWS&#x27;s purpose-built databases</span>
         <span class="lesson-sum">The questions to ask about a workload (data model, access pattern, scale, latency, consistency, operations) and the AWS database that answers each: RDS, Aurora, DynamoDB, ElastiCache, DocumentDB, Neptune, Keyspaces, Timestream, OpenSearch, Redshift and S3, with a decision table and the retired options to recognise.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-documentdb">
       <a href="../../posts/amazon-documentdb/">
         <span class="lesson-no">21.2</span>
         <span class="lesson-main"><span class="lesson-title">Amazon DocumentDB: a managed, MongoDB-compatible document database</span>
         <span class="lesson-sum">When DocumentDB is the answer: JSON documents and MongoDB workloads moved to a managed service. Its Aurora-like architecture (storage replicated six ways across three AZs, up to 15 read replicas), automatic storage growth, backups, elastic clusters for sharding, and how it compares with DynamoDB.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-neptune">
       <a href="../../posts/amazon-neptune/">
         <span class="lesson-no">21.3</span>
         <span class="lesson-main"><span class="lesson-title">Amazon Neptune: a managed graph database for highly connected data</span>
         <span class="lesson-sum">Why graph data breaks relational databases, how Neptune stores nodes and edges and queries them with Gremlin, openCypher or SPARQL, its availability (six copies across three AZs, up to 15 replicas), Neptune Streams, and the use cases that signal it: social networks, recommendations, fraud rings, knowledge graphs.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-keyspaces">
       <a href="../../posts/amazon-keyspaces/">
         <span class="lesson-no">21.4</span>
         <span class="lesson-main"><span class="lesson-title">Amazon Keyspaces: serverless, Apache Cassandra-compatible tables</span>
         <span class="lesson-sum">When Keyspaces is the answer: Apache Cassandra workloads moved to a serverless managed service. CQL compatibility, tables replicated across three AZs, on-demand and provisioned capacity, point-in-time recovery, multi-Region replication, and the use cases (IoT data, device logs, high-volume writes).</span></span>
         <span class="lesson-len">2 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-timestream">
       <a href="../../posts/amazon-timestream/">
         <span class="lesson-no">21.5</span>
         <span class="lesson-main"><span class="lesson-title">Amazon Timestream: a database built for time-series data</span>
         <span class="lesson-sum">What makes time-series data special, how Timestream stores recent data in memory and older data in cheaper storage with time-based queries and functions, the two flavours today (Timestream for InfluxDB, and LiveAnalytics, closed to new customers since June 2025), and the IoT and monitoring use cases that signal it.</span></span>
         <span class="lesson-len">3 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s22" data-sec="22">
+  </details></li><li><details class="sec d-perf" id="s22" data-sec="22" data-dom="perf">
     <summary><span class="sec-no">22</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Data and analytics</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">10/10 &middot; 33 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="amazon-athena">
       <a href="../../posts/amazon-athena/">
         <span class="lesson-no">22.1</span>
         <span class="lesson-main"><span class="lesson-title">Amazon Athena: serverless SQL straight on files in S3</span>
         <span class="lesson-sum">Query CSV, JSON, Parquet and ORC files in S3 with standard SQL and no servers: how Athena is billed (data scanned), the four ways to make it faster and cheaper (columnar formats, compression, partitions, bigger files), federated queries to other data sources, and when the exam wants Athena rather than Redshift.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-redshift">
       <a href="../../posts/amazon-redshift/">
         <span class="lesson-no">22.2</span>
         <span class="lesson-main"><span class="lesson-title">Amazon Redshift: the data warehouse for analytics and BI</span>
         <span class="lesson-sum">What makes Redshift fast for analytics (columnar storage, massively parallel processing), provisioned clusters versus Redshift Serverless, loading data, snapshots and cross-Region copies for disaster recovery, Redshift Spectrum for querying S3, and how it compares with Athena and RDS.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-opensearch">
       <a href="../../posts/amazon-opensearch/">
         <span class="lesson-no">22.3</span>
         <span class="lesson-main"><span class="lesson-title">Amazon OpenSearch Service: search any field, and analyse logs</span>
         <span class="lesson-sum">Why OpenSearch is the answer for full-text search and partial matches that databases can&#x27;t do well, managed clusters versus OpenSearch Serverless, the common patterns (DynamoDB or app data indexed for search, logs streamed for analysis with OpenSearch Dashboards), and how it pairs with a primary database.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-emr">
       <a href="../../posts/amazon-emr/">
         <span class="lesson-no">22.4</span>
         <span class="lesson-main"><span class="lesson-title">Amazon EMR: managed Hadoop and Spark clusters for big data processing</span>
         <span class="lesson-sum">When the exam wants EMR: big data processing with Hadoop, Spark, Hive or Presto on clusters AWS sets up for you. Node types (primary, core, task), which ones suit Spot Instances, purchasing options, transient versus long-running clusters, EMR Serverless, and storage on S3 with EMRFS.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-quicksight">
       <a href="../../posts/amazon-quicksight/">
         <span class="lesson-no">22.5</span>
         <span class="lesson-main"><span class="lesson-title">Amazon QuickSight: serverless BI dashboards (now AWS Quick Sight)</span>
         <span class="lesson-sum">QuickSight, the serverless business intelligence service, under its new name: data sources (Athena, Redshift, RDS, S3, SaaS apps), the SPICE in-memory engine, dashboards versus analyses, users and groups with row- and column-level security, embedding, and per-user pricing.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-glue">
       <a href="../../posts/aws-glue/">
         <span class="lesson-no">22.6</span>
         <span class="lesson-main"><span class="lesson-title">AWS Glue: serverless ETL, crawlers and the Data Catalog</span>
         <span class="lesson-sum">Glue as the glue of AWS analytics: serverless Spark ETL jobs (for example CSV to Parquet), crawlers that discover schemas into the Glue Data Catalog used by Athena, Redshift Spectrum and EMR, job bookmarks for incremental runs, and the related tools (DataBrew, Glue Studio, Data Quality).</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-lake-formation">
       <a href="../../posts/aws-lake-formation/">
         <span class="lesson-no">22.7</span>
         <span class="lesson-main"><span class="lesson-title">AWS Lake Formation: build a data lake and control access in one place</span>
         <span class="lesson-sum">What a data lake is and why securing it service by service gets out of hand. Lake Formation sets up an S3 data lake on top of Glue, ingests data with blueprints, and gives one place for fine-grained permissions (database, table, column, row and cell level) that Athena, Redshift Spectrum, EMR and QuickSight all respect.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="managed-service-for-apache-flink">
       <a href="../../posts/managed-service-for-apache-flink/">
         <span class="lesson-no">22.8</span>
         <span class="lesson-main"><span class="lesson-title">Amazon Managed Service for Apache Flink: real-time analytics on streams</span>
         <span class="lesson-sum">Process streaming data as it arrives with Apache Flink applications that AWS runs for you: sources (Kinesis Data Streams, MSK), windowed aggregations and anomaly detection, sinks, Studio notebooks, the old Kinesis Data Analytics name, and why Flink can&#x27;t read from Firehose.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-msk">
       <a href="../../posts/amazon-msk/">
         <span class="lesson-no">22.9</span>
         <span class="lesson-main"><span class="lesson-title">Amazon MSK: managed Apache Kafka, and how it compares with Kinesis</span>
         <span class="lesson-sum">When a streaming question says Kafka: Amazon MSK runs Apache Kafka brokers across AZs for you (provisioned with Standard or Express brokers, or MSK Serverless). Producers and consumers, MSK Connect, message size and retention, and the Kinesis Data Streams versus MSK comparison the exam likes.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="big-data-ingestion-pipeline">
       <a href="../../posts/big-data-ingestion-pipeline/">
         <span class="lesson-no">22.10</span>
         <span class="lesson-main"><span class="lesson-title">A big-data ingestion pipeline: from IoT devices to dashboards, all serverless</span>
         <span class="lesson-sum">Put Section 22 together: IoT devices stream into Kinesis Data Streams, Firehose batches and converts the data into S3, Lambda or Glue process it, Athena queries it, results feed QuickSight dashboards or Redshift, and a separate real-time branch alerts within seconds. Each choice explained, and the variations the exam asks about.</span></span>
         <span class="lesson-len">4 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-perf" id="s23" data-sec="23">
+  </details></li><li><details class="sec d-perf" id="s23" data-sec="23" data-dom="perf">
     <summary><span class="sec-no">23</span>
       <span class="sec-title"><span class="visually-hidden">High-performing domain. </span>Machine learning services</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">3/3 &middot; 10 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="rekognition-transcribe-polly">
       <a href="../../posts/rekognition-transcribe-polly/">
         <span class="lesson-no">23.1</span>
         <span class="lesson-main"><span class="lesson-title">Vision and speech: Rekognition, Transcribe and Polly</span>
         <span class="lesson-sum">Three pre-trained AI services you call with an API, no ML expertise needed. Rekognition analyses images and video (labels, faces, text, content moderation), Transcribe turns speech into text (with PII redaction and call analytics), and Polly turns text into lifelike speech (SSML, lexicons, neural voices). What each is for and the keywords that point to it.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="translate-comprehend-lex">
       <a href="../../posts/translate-comprehend-lex/">
         <span class="lesson-no">23.2</span>
         <span class="lesson-main"><span class="lesson-title">Language services: Translate, Comprehend and Lex</span>
         <span class="lesson-sum">Pre-trained services for text and conversation. Amazon Translate localises content between languages, Comprehend finds sentiment, entities, key phrases, PII and topics in text (Comprehend Medical for clinical notes), and Lex builds chatbots and voice bots with intents and slots, often connected to Amazon Connect for contact centres.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="sagemaker-kendra-personalize-textract">
       <a href="../../posts/sagemaker-kendra-personalize-textract/">
         <span class="lesson-no">23.3</span>
         <span class="lesson-main"><span class="lesson-title">SageMaker, Kendra, Personalize and Textract (and where Bedrock fits)</span>
         <span class="lesson-sum">The rest of the ML lineup: SageMaker AI to build, train and deploy your own models, Kendra for intelligent enterprise search, Personalize for real-time recommendations, Textract for text, forms and tables from documents, plus Bedrock for generative AI with foundation models. A one-table summary of every ML service in this section.</span></span>
         <span class="lesson-len">4 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-sec" id="s24" data-sec="24">
+  </details></li><li><details class="sec d-sec" id="s24" data-sec="24" data-dom="sec">
     <summary><span class="sec-no">24</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>Monitoring and audit</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">8/8 &middot; 28 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="cloudwatch-metrics">
       <a href="../../posts/cloudwatch-metrics/">
         <span class="lesson-no">24.1</span>
         <span class="lesson-main"><span class="lesson-title">CloudWatch metrics: what AWS measures for you, and what it doesn&#x27;t</span>
         <span class="lesson-sum">How CloudWatch metrics work: namespaces, dimensions and timestamps, the EC2 metrics you get by default (and the memory metric you don&#x27;t), basic versus detailed monitoring, custom and high-resolution metrics with PutMetricData, and metric streams to Firehose for near real-time export to S3 or third-party tools.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="cloudwatch-logs-and-agent">
       <a href="../../posts/cloudwatch-logs-and-agent/">
         <span class="lesson-no">24.2</span>
         <span class="lesson-main"><span class="lesson-title">CloudWatch Logs and the CloudWatch agent: collecting, keeping and shipping logs</span>
         <span class="lesson-sum">Where logs come from (Lambda, API Gateway, VPC Flow Logs, the CloudWatch agent on EC2 and on-premises), log groups, streams and retention, encryption with KMS, metric filters that turn log lines into metrics, export to S3 versus real-time subscription filters to Kinesis, Firehose, Lambda or OpenSearch, cross-account aggregation, and Logs Insights queries.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="cloudwatch-alarms">
       <a href="../../posts/cloudwatch-alarms/">
         <span class="lesson-no">24.3</span>
         <span class="lesson-main"><span class="lesson-title">CloudWatch alarms: states, actions, composite alarms and EC2 recovery</span>
         <span class="lesson-sum">How alarms watch a metric and act: the OK, ALARM and INSUFFICIENT_DATA states, periods and evaluation, the three action targets (EC2 stop/terminate/reboot/recover, Auto Scaling, SNS), composite alarms to cut alert noise, EC2 instance recovery on status check failure, and testing alarms with set-alarm-state.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-eventbridge">
       <a href="../../posts/amazon-eventbridge/">
         <span class="lesson-no">24.4</span>
         <span class="lesson-main"><span class="lesson-title">Amazon EventBridge: reacting to events and running things on a schedule</span>
         <span class="lesson-sum">EventBridge as the nervous system of an AWS account: the default bus with events from AWS services, custom and partner (SaaS) buses, rules with event patterns and targets, schedules with EventBridge Scheduler, archive and replay, the schema registry, and resource policies for receiving events from other accounts.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="cloudwatch-insights">
       <a href="../../posts/cloudwatch-insights/">
         <span class="lesson-no">24.5</span>
         <span class="lesson-main"><span class="lesson-title">CloudWatch Insights: Container, Lambda, Contributor and Application Insights, and Logs Insights</span>
         <span class="lesson-sum">The CloudWatch features that turn raw metrics and logs into answers: Logs Insights queries, Container Insights for ECS, EKS and Kubernetes, Lambda Insights for function-level system metrics, Contributor Insights for top-N talkers, Application Insights for automatic dashboards on .NET, SQL Server and Java apps, and where X-Ray tracing fits.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-cloudtrail">
       <a href="../../posts/aws-cloudtrail/">
         <span class="lesson-no">24.6</span>
         <span class="lesson-main"><span class="lesson-title">AWS CloudTrail: who did what, when, from where</span>
         <span class="lesson-sum">CloudTrail records API activity in an account: the 90-day event history, trails to S3 and CloudWatch Logs for long-term retention and organization-wide logging, management versus data versus Insights events, log file integrity validation, CloudTrail Lake for SQL queries, and reacting to API calls with EventBridge.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-config">
       <a href="../../posts/aws-config/">
         <span class="lesson-no">24.7</span>
         <span class="lesson-main"><span class="lesson-title">AWS Config: resource configuration history and compliance rules</span>
         <span class="lesson-sum">Config records how every resource is configured and how that changes over time, then evaluates it against rules (managed or custom Lambda/Guard rules): which buckets are public, which volumes unencrypted, which security groups open SSH. Remediation with SSM Automation, notifications via EventBridge and SNS, conformance packs, multi-account aggregators, and what Config can&#x27;t do (prevent changes).</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="cloudtrail-vs-cloudwatch-vs-config">
       <a href="../../posts/cloudtrail-vs-cloudwatch-vs-config/">
         <span class="lesson-no">24.8</span>
         <span class="lesson-main"><span class="lesson-title">CloudTrail vs CloudWatch vs Config: three services, three questions</span>
         <span class="lesson-sum">The comparison the exam loves: CloudWatch answers how the system is performing, CloudTrail answers who called which API, Config answers what a resource looks like and whether it complies. Worked through one example, an ELB, then a decision table with the wording that points to each, and how they work together.</span></span>
         <span class="lesson-len">3 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-sec" id="s25" data-sec="25">
+  </details></li><li><details class="sec d-sec" id="s25" data-sec="25" data-dom="sec">
     <summary><span class="sec-no">25</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>IAM: advanced</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:12%"></span></span>
       <span class="sec-meta">1/8 &middot; 4 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson is-overview" data-slug="iam-policy-evaluation">
       <a href="../../posts/iam-policy-evaluation/">
         <span class="lesson-no">&middot;</span>
         <span class="lesson-main"><span class="lesson-title">Why your IAM Allow isn&#x27;t enough: how AWS evaluates a request</span>
@@ -1214,408 +1215,408 @@
         <span class="lesson-no">25.7</span>
         <span class="lesson-main"><span class="lesson-title">Control Tower</span></span>
         <span class="lesson-len">AWS docs <span aria-hidden="true">&#8599;</span></span></a></li></ol>
-  </details></li><li><details class="sec d-sec" id="s26" data-sec="26">
+  </details></li><li><details class="sec d-sec" id="s26" data-sec="26" data-dom="sec">
     <summary><span class="sec-no">26</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>Security and encryption</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">15/15 &middot; 52 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson is-overview" data-slug="guardduty-finding-types">
       <a href="../../posts/guardduty-finding-types/">
         <span class="lesson-no">&middot;</span>
         <span class="lesson-main"><span class="lesson-title">Reading a GuardDuty finding from its name alone</span>
         <span class="lesson-sum">GuardDuty finding types look like noise until you learn their five-part grammar. How to decode them, what GuardDuty watches, and the settings that quietly stop findings from appearing.</span></span>
         <span class="lesson-len">overview, 4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="encryption-101">
       <a href="../../posts/encryption-101/">
         <span class="lesson-no">26.1</span>
         <span class="lesson-main"><span class="lesson-title">Encryption 101: in transit, at rest on the server side, and on the client side</span>
         <span class="lesson-sum">The three places encryption happens and who holds the key in each: TLS for data in flight, server-side encryption where AWS encrypts data it receives, and client-side encryption where AWS never sees plaintext. Plus envelope encryption, the idea behind how KMS encrypts large data.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-kms">
       <a href="../../posts/aws-kms/">
         <span class="lesson-no">26.2</span>
         <span class="lesson-main"><span class="lesson-title">AWS KMS: key types, key policies, rotation, and what the exam asks about them</span>
         <span class="lesson-sum">How AWS Key Management Service works: AWS owned, AWS managed and customer managed keys, symmetric versus asymmetric keys, key policies (the one control every key must have), automatic and on-demand rotation, scheduled deletion, Regional scope and copying encrypted snapshots across Regions, API quotas, and auditing with CloudTrail.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="kms-multi-region-keys">
       <a href="../../posts/kms-multi-region-keys/">
         <span class="lesson-no">26.3</span>
         <span class="lesson-main"><span class="lesson-title">KMS multi-Region keys: the same key in several Regions</span>
         <span class="lesson-sum">Why normal KMS keys stop at the Region boundary, how multi-Region keys replicate the same key ID and key material into other Regions so data encrypted in one Region decrypts in another without a KMS call across Regions, how they&#x27;re managed independently, and the client-side encryption use cases the exam pairs them with.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="encrypted-replication-and-ami-sharing">
       <a href="../../posts/encrypted-replication-and-ami-sharing/">
         <span class="lesson-no">26.4</span>
         <span class="lesson-main"><span class="lesson-title">Encrypted S3 replication and sharing encrypted AMIs across accounts</span>
         <span class="lesson-sum">Two scenarios where KMS permissions make or break a copy: S3 replication of SSE-KMS objects (opt in, name the destination key, give the replication role decrypt and encrypt rights) and sharing an AMI backed by encrypted EBS snapshots with another account (customer managed key, key policy for the other account, launch permission).</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ssm-parameter-store">
       <a href="../../posts/ssm-parameter-store/">
         <span class="lesson-no">26.5</span>
         <span class="lesson-main"><span class="lesson-title">SSM Parameter Store: configuration and secrets in one hierarchy</span>
         <span class="lesson-sum">Store configuration values and secrets centrally: plain String and encrypted SecureString parameters, path hierarchies like /app/prod/db-url, versioning, IAM access by path, standard versus advanced tiers (size, count, parameter policies like expiration), and how it differs from Secrets Manager.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-secrets-manager">
       <a href="../../posts/aws-secrets-manager/">
         <span class="lesson-no">26.6</span>
         <span class="lesson-main"><span class="lesson-title">AWS Secrets Manager: store, rotate and replicate secrets</span>
         <span class="lesson-sum">When the exam wants Secrets Manager: secrets encrypted with KMS, automatic rotation on a schedule (native for RDS, Aurora, Redshift and DocumentDB, Lambda for anything else), managed master passwords for RDS, replication of secrets to other Regions for disaster recovery, and the comparison with Parameter Store.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-certificate-manager">
       <a href="../../posts/aws-certificate-manager/">
         <span class="lesson-no">26.7</span>
         <span class="lesson-main"><span class="lesson-title">AWS Certificate Manager: free TLS certificates that renew themselves</span>
         <span class="lesson-sum">How ACM provides public TLS certificates for HTTPS on load balancers, CloudFront and API Gateway: DNS versus email validation, automatic renewal, imported certificates and their expiry alerts, the us-east-1 rule for CloudFront and edge-optimized APIs, and exportable public certificates for workloads like EC2.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-cloudhsm">
       <a href="../../posts/aws-cloudhsm/">
         <span class="lesson-no">26.8</span>
         <span class="lesson-main"><span class="lesson-title">AWS CloudHSM: your own dedicated hardware security modules</span>
         <span class="lesson-sum">When KMS isn&#x27;t enough: CloudHSM gives you single-tenant HSMs in your VPC where you alone manage the keys and users (AWS can&#x27;t see or recover them), FIPS-validated hardware, clusters across AZs for availability, use cases like SSL offload and Oracle TDE, the KMS custom key store link, and the KMS comparison.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-waf">
       <a href="../../posts/aws-waf/">
         <span class="lesson-no">26.9</span>
         <span class="lesson-main"><span class="lesson-title">AWS WAF: filtering web requests at layer 7</span>
         <span class="lesson-sum">Protect web applications from common exploits with AWS WAF: where it attaches (ALB, CloudFront, API Gateway, AppSync, Cognito, not NLB), web ACLs and rules (IP sets, geo match, SQL injection and XSS, size limits, rate-based rules), AWS managed rule groups and Bot Control, and the fixed-IP pattern with Global Accelerator.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-shield">
       <a href="../../posts/aws-shield/">
         <span class="lesson-no">26.10</span>
         <span class="lesson-main"><span class="lesson-title">AWS Shield: DDoS protection, Standard and Advanced</span>
         <span class="lesson-sum">How AWS protects against distributed denial-of-service attacks: Shield Standard (free, automatic, layer 3 and 4) and Shield Advanced (paid, more protected resource types, the Shield Response Team, cost protection for scaling during attacks, automatic layer 7 mitigation with WAF), plus the DDoS-resilient architecture the exam describes.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-firewall-manager">
       <a href="../../posts/aws-firewall-manager/">
         <span class="lesson-no">26.11</span>
         <span class="lesson-main"><span class="lesson-title">AWS Firewall Manager: security rules across every account in an organization</span>
         <span class="lesson-sum">Manage WAF rules, Shield Advanced protections, security groups, Network Firewall and DNS Firewall policies centrally for all accounts in AWS Organizations, with new accounts and resources covered automatically, and how it relates to WAF and Shield themselves.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-guardduty">
       <a href="../../posts/amazon-guardduty/">
         <span class="lesson-no">26.12</span>
         <span class="lesson-main"><span class="lesson-title">Amazon GuardDuty: intelligent threat detection from your logs</span>
         <span class="lesson-sum">What GuardDuty watches (CloudTrail management and S3 data events, VPC Flow Logs and DNS logs as foundational sources, plus optional protection for EKS, RDS, Lambda, S3 malware and runtime), how it finds threats with machine learning and threat intelligence, sending findings to EventBridge for automated response, and multi-account setup.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-inspector">
       <a href="../../posts/amazon-inspector/">
         <span class="lesson-no">26.13</span>
         <span class="lesson-main"><span class="lesson-title">Amazon Inspector: automated vulnerability scanning for EC2, container images and Lambda</span>
         <span class="lesson-sum">What Inspector scans and how: EC2 instances (through the SSM agent or agentless snapshots) for software vulnerabilities and unintended network exposure, ECR container images on push and continuously, and Lambda function code and dependencies, with risk scores, findings in Security Hub and EventBridge, and how it differs from GuardDuty and Macie.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="amazon-macie">
       <a href="../../posts/amazon-macie/">
         <span class="lesson-no">26.14</span>
         <span class="lesson-main"><span class="lesson-title">Amazon Macie: finding sensitive data in S3</span>
         <span class="lesson-sum">Macie uses machine learning and pattern matching to discover personally identifiable and other sensitive data in S3, reports bucket security posture (public, unencrypted, shared), runs automated discovery and targeted jobs with custom data identifiers, and sends findings to EventBridge and Security Hub. Plus a recap of all of Section 26.</span></span>
         <span class="lesson-len">3 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-sec" id="s27" data-sec="27">
+  </details></li><li><details class="sec d-sec" id="s27" data-sec="27" data-dom="sec">
     <summary><span class="sec-no">27</span>
       <span class="sec-title"><span class="visually-hidden">Secure domain. </span>Networking: VPC</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">17/17 &middot; 61 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="cidr-and-ip-addressing">
       <a href="../../posts/cidr-and-ip-addressing/">
         <span class="lesson-no">27.1</span>
         <span class="lesson-main"><span class="lesson-title">CIDR and IP addressing: reading 10.0.0.0/16 without a calculator</span>
         <span class="lesson-sum">Every VPC and subnet is a CIDR block. Learn how the prefix length sets the size, the private ranges you should use, the /16 to /28 limits AWS applies, and the quick maths the exam expects when it asks how many addresses a subnet has.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="the-vpc-and-the-default-vpc">
       <a href="../../posts/the-vpc-and-the-default-vpc/">
         <span class="lesson-no">27.2</span>
         <span class="lesson-main"><span class="lesson-title">The VPC and the default VPC</span>
         <span class="lesson-sum">A VPC is your own private network in one Region, spanning all its Availability Zones. See what the default VPC gives you out of the box, why production workloads get their own VPCs, the per-Region limits, and Block Public Access for VPCs.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="vpc-subnets">
       <a href="../../posts/vpc-subnets/">
         <span class="lesson-no">27.3</span>
         <span class="lesson-main"><span class="lesson-title">Subnets: public, private, and the five addresses AWS keeps</span>
         <span class="lesson-sum">Subnets slice a VPC&#x27;s range into per-AZ pieces. What makes a subnet public or private (only its route table), the five reserved addresses in every subnet, and the classic multi-AZ layout of public, private and database tiers.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="internet-gateways-and-route-tables">
       <a href="../../posts/internet-gateways-and-route-tables/">
         <span class="lesson-no">27.4</span>
         <span class="lesson-main"><span class="lesson-title">Internet gateways and route tables: how a packet leaves the VPC</span>
         <span class="lesson-sum">An internet gateway gives a VPC a door to the internet; route tables decide which subnets use it. Follow a packet from an instance to the internet and back, learn longest-prefix matching and the local route, and the four things a public instance needs.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="bastion-hosts">
       <a href="../../posts/bastion-hosts/">
         <span class="lesson-no">27.5</span>
         <span class="lesson-main"><span class="lesson-title">Bastion hosts, and the newer ways to reach private instances</span>
         <span class="lesson-sum">A bastion host is a hardened instance in a public subnet used to reach instances in private subnets. Learn the security group pattern the exam expects, and why Session Manager and EC2 Instance Connect Endpoint are now the preferred, port-free alternatives.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="nat-instances-and-gateways">
       <a href="../../posts/nat-instances-and-gateways/">
         <span class="lesson-no">27.6</span>
         <span class="lesson-main"><span class="lesson-title">NAT instances and NAT gateways: outbound internet for private subnets</span>
         <span class="lesson-sum">Private instances need to download patches without being reachable from the internet. Compare the old NAT instance (source/destination check, security groups, you manage it) with the managed NAT gateway, how to make NAT highly available with one gateway per AZ, and the newer regional NAT gateway.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="nacls-vs-security-groups">
       <a href="../../posts/nacls-vs-security-groups/">
         <span class="lesson-no">27.7</span>
         <span class="lesson-main"><span class="lesson-title">Network ACLs vs security groups: stateless vs stateful</span>
         <span class="lesson-sum">Two firewalls at two levels. Network ACLs sit at the subnet, are stateless, evaluate numbered allow and deny rules in order, and need ephemeral-port rules for return traffic. Security groups sit at the ENI, are stateful and allow-only. The comparison table, the ephemeral-port trap, and when to use a deny rule.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="vpc-peering">
       <a href="../../posts/vpc-peering/">
         <span class="lesson-no">27.8</span>
         <span class="lesson-main"><span class="lesson-title">VPC peering: private links between two VPCs</span>
         <span class="lesson-sum">Peering connects two VPCs privately, across accounts and Regions, as if they were one network. The rules that decide exam questions: no overlapping CIDRs, not transitive, routes needed on both sides, and when to switch to Transit Gateway instead.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="vpc-endpoints">
       <a href="../../posts/vpc-endpoints/">
         <span class="lesson-no">27.9</span>
         <span class="lesson-main"><span class="lesson-title">VPC endpoints: reach AWS services without the internet</span>
         <span class="lesson-sum">Private instances talking to S3, DynamoDB, SQS or Secrets Manager don&#x27;t need a NAT gateway. Gateway endpoints (S3 and DynamoDB, free, a route-table entry) vs interface endpoints (an ENI with a private IP, PrivateLink, hourly cost), endpoint policies, and exposing your own service with PrivateLink.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="vpc-flow-logs">
       <a href="../../posts/vpc-flow-logs/">
         <span class="lesson-no">27.10</span>
         <span class="lesson-main"><span class="lesson-title">VPC Flow Logs: who talked to whom, and was it allowed</span>
         <span class="lesson-sum">Flow Logs record IP traffic metadata at the VPC, subnet or network-interface level and send it to CloudWatch Logs, S3 or Firehose. Read a flow log record, use ACCEPT and REJECT to tell a security group problem from a NACL problem, and query the logs with Athena or Logs Insights.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="site-to-site-vpn">
       <a href="../../posts/site-to-site-vpn/">
         <span class="lesson-no">27.11</span>
         <span class="lesson-main"><span class="lesson-title">Site-to-Site VPN: an encrypted tunnel from the office to the VPC</span>
         <span class="lesson-sum">Connect an on-premises network to a VPC over IPsec across the internet in minutes. The pieces (customer gateway, virtual private gateway or Transit Gateway), two tunnels for redundancy, route propagation, VPN CloudHub for many branches, accelerated VPN, the 2025 5 Gbps tunnels, and Client VPN for individual users.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="direct-connect">
       <a href="../../posts/direct-connect/">
         <span class="lesson-no">27.12</span>
         <span class="lesson-main"><span class="lesson-title">Direct Connect: a private, dedicated line into AWS</span>
         <span class="lesson-sum">Direct Connect gives consistent, high-bandwidth private connectivity from a data centre to AWS. Dedicated vs hosted connections, private, public and transit virtual interfaces, Direct Connect Gateway for many VPCs and Regions, encryption with MACsec or VPN, the resiliency models, and VPN as a backup.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="transit-gateway">
       <a href="../../posts/transit-gateway/">
         <span class="lesson-no">27.13</span>
         <span class="lesson-main"><span class="lesson-title">Transit Gateway: one hub for many VPCs and on-premises networks</span>
         <span class="lesson-sum">Transit Gateway replaces a mesh of peerings with a hub-and-spoke router: transitive routing between thousands of VPCs, VPNs and Direct Connect, route tables to segment traffic, inter-Region peering, sharing across accounts with RAM, ECMP for VPN bandwidth, and multicast.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="vpc-traffic-mirroring">
       <a href="../../posts/vpc-traffic-mirroring/">
         <span class="lesson-no">27.14</span>
         <span class="lesson-main"><span class="lesson-title">Traffic Mirroring: copy packets for inspection</span>
         <span class="lesson-sum">Traffic Mirroring copies the actual packets from an ENI to a monitoring appliance, without changing the traffic path. Sources, targets (ENI, NLB, Gateway Load Balancer endpoint), filters, and when to choose it over Flow Logs or Network Firewall.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ipv6-and-egress-only-gateway">
       <a href="../../posts/ipv6-and-egress-only-gateway/">
         <span class="lesson-no">27.15</span>
         <span class="lesson-main"><span class="lesson-title">IPv6 in a VPC and the egress-only internet gateway</span>
         <span class="lesson-sum">IPv6 addresses in AWS are all publicly routable, so private-subnet thinking changes. Dual-stack VPCs, /56 and /64 sizing, why an instance can&#x27;t launch when IPv4 runs out even with IPv6 available, and the egress-only internet gateway, the IPv6 equivalent of NAT.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-network-firewall">
       <a href="../../posts/aws-network-firewall/">
         <span class="lesson-no">27.16</span>
         <span class="lesson-main"><span class="lesson-title">AWS Network Firewall: inline protection for the whole VPC</span>
         <span class="lesson-sum">Security groups and NACLs can&#x27;t filter by domain name or detect intrusion signatures. AWS Network Firewall is a managed, inline firewall for VPC traffic from layer 3 to 7: stateless and stateful rules, Suricata-compatible IPS rules, domain allow and deny lists, TLS inspection, and central management with Firewall Manager.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-networking-costs">
       <a href="../../posts/aws-networking-costs/">
         <span class="lesson-no">27.17</span>
         <span class="lesson-main"><span class="lesson-title">Networking costs: where the data transfer bill comes from</span>
         <span class="lesson-sum">Inbound is free, same-AZ private traffic is free, everything else costs per GB. The data transfer rules the exam uses (same AZ, cross-AZ, cross-Region, internet egress), why NAT gateways and public IPv4 addresses surprise people, and the design choices that cut the bill: private IPs, gateway endpoints, CloudFront and Direct Connect.</span></span>
         <span class="lesson-len">4 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-res" id="s28" data-sec="28">
+  </details></li><li><details class="sec d-res" id="s28" data-sec="28" data-dom="res">
     <summary><span class="sec-no">28</span>
       <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>Disaster recovery and migrations</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">9/9 &middot; 29 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="disaster-recovery-strategies">
       <a href="../../posts/disaster-recovery-strategies/">
         <span class="lesson-no">28.1</span>
         <span class="lesson-main"><span class="lesson-title">Disaster recovery: RPO, RTO and the four strategies</span>
         <span class="lesson-sum">How to recover from a Region-level disaster, and how to pick a strategy from cost against speed. Learn RPO and RTO, the four DR patterns — backup &amp; restore, pilot light, warm standby, multi-site active-active — and the exam&#x27;s cost/recovery trade-off.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-elastic-disaster-recovery">
       <a href="../../posts/aws-elastic-disaster-recovery/">
         <span class="lesson-no">28.2</span>
         <span class="lesson-main"><span class="lesson-title">AWS Elastic Disaster Recovery: servers that fail over to AWS in minutes</span>
         <span class="lesson-sum">Elastic Disaster Recovery (DRS, formerly CloudEndure Disaster Recovery) continuously replicates physical, virtual or cloud servers at block level into a cheap staging area in AWS, then launches full recovery instances on demand. RPO of seconds, RTO of minutes, low standby cost, plus failback and non-disruptive drills.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-database-migration-service">
       <a href="../../posts/aws-database-migration-service/">
         <span class="lesson-no">28.3</span>
         <span class="lesson-main"><span class="lesson-title">AWS Database Migration Service: move databases with minimal downtime</span>
         <span class="lesson-sum">DMS copies data from a source database to a target while the source stays online, then keeps them in sync with change data capture until you cut over. Homogeneous vs heterogeneous migrations, schema conversion with DMS Schema Conversion or the SCT, replication instances vs DMS Serverless, and Multi-AZ for the replication.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="rds-and-aurora-migrations">
       <a href="../../posts/rds-and-aurora-migrations/">
         <span class="lesson-no">28.4</span>
         <span class="lesson-main"><span class="lesson-title">RDS and Aurora migrations: snapshots, read replicas, S3 and DMS</span>
         <span class="lesson-sum">Four ways to get MySQL or PostgreSQL into Aurora: restore an RDS snapshot, create an Aurora read replica of an RDS instance and promote it, load a backup from S3 (Percona XtraBackup for MySQL), or replicate with DMS when the source must stay live. Which one each question wants.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="on-premises-migration-strategies">
       <a href="../../posts/on-premises-migration-strategies/">
         <span class="lesson-no">28.5</span>
         <span class="lesson-main"><span class="lesson-title">On-premises strategies: the 7 Rs, discovery, and hybrid tools</span>
         <span class="lesson-sum">Before moving anything, decide what to do with each application: the 7 Rs from retire to refactor. Then discover what you have with Application Discovery Service, estimate cost with Migration Evaluator, plan in AWS Transform, and know the hybrid helpers: VM Import/Export, Storage Gateway, Outposts and SSM for on-premises servers.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-backup">
       <a href="../../posts/aws-backup/">
         <span class="lesson-no">28.6</span>
         <span class="lesson-main"><span class="lesson-title">AWS Backup: one place to back up everything, with locks</span>
         <span class="lesson-sum">AWS Backup centralises backups for EC2, EBS, RDS, Aurora, DynamoDB, EFS, FSx, S3, Storage Gateway and more. Backup plans with schedules, retention and lifecycle to cold storage, cross-Region and cross-account copies, Organizations-wide policies, Vault Lock for WORM backups that even root can&#x27;t delete, and logically air-gapped vaults.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-application-migration-service">
       <a href="../../posts/aws-application-migration-service/">
         <span class="lesson-no">28.7</span>
         <span class="lesson-main"><span class="lesson-title">AWS Application Migration Service: lift-and-shift servers to EC2</span>
         <span class="lesson-sum">Application Migration Service (MGN) is the recommended way to rehost servers on AWS: an agent replicates each server&#x27;s disks continuously into a staging area, you launch test instances, then cut over with minutes of downtime. How the flow works and how it differs from Elastic Disaster Recovery and VM Import/Export.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="transferring-large-datasets">
       <a href="../../posts/transferring-large-datasets/">
         <span class="lesson-no">28.8</span>
         <span class="lesson-main"><span class="lesson-title">Transferring large datasets into AWS: do the maths first</span>
         <span class="lesson-sum">Moving 200 TB over a 100 Mbps link takes about half a year. Work out transfer time, then choose between the internet or VPN, Direct Connect, offline devices, and DataSync for one-time and ongoing transfers. Includes the 2025 changes to the Snow Family.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="vmware-cloud-on-aws">
       <a href="../../posts/vmware-cloud-on-aws/">
         <span class="lesson-no">28.9</span>
         <span class="lesson-main"><span class="lesson-title">VMware on AWS: VMware Cloud on AWS and Amazon EVS</span>
         <span class="lesson-sum">Companies with large VMware estates can run the same vSphere platform on AWS hardware: Broadcom&#x27;s VMware Cloud on AWS, or since 2025 Amazon Elastic VMware Service (EVS) inside your own VPC. Use cases (relocate, DR, burst capacity), how they reach native AWS services, and when to rehost to EC2 instead.</span></span>
         <span class="lesson-len">3 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-res" id="s29" data-sec="29">
+  </details></li><li><details class="sec d-res" id="s29" data-sec="29" data-dom="res">
     <summary><span class="sec-no">29</span>
       <span class="sec-title"><span class="visually-hidden">Resilient domain. </span>More solutions architectures</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">5/5 &middot; 17 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="event-processing-architectures">
       <a href="../../posts/event-processing-architectures/">
         <span class="lesson-no">29.1</span>
         <span class="lesson-main"><span class="lesson-title">Event processing architectures: SQS, SNS, EventBridge, Kinesis, and how to pick</span>
         <span class="lesson-sum">Five event patterns the exam builds questions on: Lambda with SQS and a dead-letter queue, SNS fan-out to SQS, S3 event notifications, EventBridge rules (including API calls via CloudTrail), and streaming with Kinesis. How failures and retries behave in each, and a table to pick quickly.</span></span>
         <span class="lesson-len">4 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="caching-strategies">
       <a href="../../posts/caching-strategies/">
         <span class="lesson-no">29.2</span>
         <span class="lesson-main"><span class="lesson-title">Caching strategies: every layer where AWS can cache</span>
         <span class="lesson-sum">A request can be served from cache at five layers: CloudFront at the edge, API Gateway, the application with ElastiCache, DAX in front of DynamoDB, and the database&#x27;s own replicas. What each layer caches, the trade-off between freshness and speed, and which one each question is pointing at.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="blocking-an-ip-address">
       <a href="../../posts/blocking-an-ip-address/">
         <span class="lesson-no">29.3</span>
         <span class="lesson-main"><span class="lesson-title">Blocking an IP address: where it works, and where it doesn&#x27;t</span>
         <span class="lesson-sum">A classic exam scenario: block one abusive IP. The answer changes with the architecture. A NACL works when the client connects directly, fails behind CloudFront, and WAF on the ALB or CloudFront is the flexible choice. Walk through four layouts and see what the network actually sees.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="high-performance-computing">
       <a href="../../posts/high-performance-computing/">
         <span class="lesson-no">29.4</span>
         <span class="lesson-main"><span class="lesson-title">High performance computing on AWS</span>
         <span class="lesson-sum">Tightly coupled simulations need fast networking, fast shared storage and lots of cores on demand. The HPC toolkit for the exam: cluster placement groups, enhanced networking with ENA and EFA, FSx for Lustre linked to S3, instance types, AWS Batch, ParallelCluster and Parallel Computing Service.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ec2-instance-high-availability">
       <a href="../../posts/ec2-instance-high-availability/">
         <span class="lesson-no">29.5</span>
         <span class="lesson-main"><span class="lesson-title">Making a single EC2 instance highly available</span>
         <span class="lesson-sum">Some software can only run on one server at a time. Ways to make that one instance survive failure: CloudWatch alarm recovery, an Auto Scaling group of one that re-attaches an Elastic IP and an EBS volume through user data or lifecycle hooks, a standby with a moving Elastic IP, and when a load balancer is the better answer.</span></span>
         <span class="lesson-len">4 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-cost" id="s30" data-sec="30">
+  </details></li><li><details class="sec d-cost" id="s30" data-sec="30" data-dom="cost">
     <summary><span class="sec-no">30</span>
       <span class="sec-title"><span class="visually-hidden">Cost-optimized domain. </span>Other services</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">9/9 &middot; 29 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson is-overview" data-slug="cost-optimization">
       <a href="../../posts/cost-optimization/">
         <span class="lesson-no">&middot;</span>
         <span class="lesson-main"><span class="lesson-title">Cost optimization: pricing models and the cheapest right answer</span>
         <span class="lesson-sum">Domain 4 is 20% of the exam and often the tiebreaker on every other question. Learn EC2 purchasing options, storage and data-transfer cost levers, and the cost-management tools, so you can spot the cheapest option that still meets the requirements.</span></span>
         <span class="lesson-len">overview, 5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-cloudformation">
       <a href="../../posts/aws-cloudformation/">
         <span class="lesson-no">30.1</span>
         <span class="lesson-main"><span class="lesson-title">CloudFormation: infrastructure as code, the AWS way</span>
         <span class="lesson-sum">Describe your infrastructure in a YAML or JSON template and CloudFormation builds, updates and deletes it as a stack. Templates, parameters and outputs, change sets, drift detection, rollback, DeletionPolicy, StackSets for many accounts and Regions, service roles, and where CDK and Service Catalog fit.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="ses-and-pinpoint">
       <a href="../../posts/ses-and-pinpoint/">
         <span class="lesson-no">30.2</span>
         <span class="lesson-main"><span class="lesson-title">SES and Pinpoint: sending email and messages at scale</span>
         <span class="lesson-sum">Amazon SES sends and receives email (transactional and marketing) with DKIM, SPF and DMARC, reputation dashboards and configuration sets. Amazon Pinpoint was the multichannel marketing service; its support ended on 30 October 2026, with messaging moved to AWS End User Messaging and engagement to Amazon Connect. What the exam expects from each.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="systems-manager-session-manager">
       <a href="../../posts/systems-manager-session-manager/">
         <span class="lesson-no">30.3</span>
         <span class="lesson-main"><span class="lesson-title">Systems Manager: Session Manager, Run Command, Patch Manager and friends</span>
         <span class="lesson-sum">AWS Systems Manager operates fleets of EC2 and on-premises servers through an agent. Session Manager for shell access with no inbound ports or SSH keys, Run Command for scripts across hundreds of instances, Patch Manager and maintenance windows, Automation runbooks, and Parameter Store.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="cost-explorer-and-anomaly-detection">
       <a href="../../posts/cost-explorer-and-anomaly-detection/">
         <span class="lesson-no">30.4</span>
         <span class="lesson-main"><span class="lesson-title">Cost tools: Cost Explorer, Budgets, Anomaly Detection and Compute Optimizer</span>
         <span class="lesson-sum">Seeing and controlling spend: Cost Explorer for history, forecasts and Savings Plans recommendations, AWS Budgets for alerts and actions, Cost Anomaly Detection for machine-learning spotted spikes, Cost and Usage Reports for detail, cost allocation tags, and Compute Optimizer for right-sizing.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-outposts">
       <a href="../../posts/aws-outposts/">
         <span class="lesson-no">30.5</span>
         <span class="lesson-main"><span class="lesson-title">AWS Outposts: AWS infrastructure in your own data centre</span>
         <span class="lesson-sum">Outposts racks and servers bring AWS hardware, APIs and services (EC2, EBS, ECS, EKS, RDS, S3 on Outposts) on-premises for low latency, local data processing and data residency. How they connect back to a Region, who is responsible for what, and how they compare with Local Zones and Wavelength.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="aws-batch">
       <a href="../../posts/aws-batch/">
         <span class="lesson-no">30.6</span>
         <span class="lesson-main"><span class="lesson-title">AWS Batch: run batch jobs at any scale without managing a cluster</span>
         <span class="lesson-sum">AWS Batch queues containerised jobs and provisions the right EC2, Spot or Fargate capacity to run them, then scales it back to zero. Job definitions, queues and compute environments, array and multi-node parallel jobs, and the classic Batch vs Lambda comparison.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="appflow-and-amplify">
       <a href="../../posts/appflow-and-amplify/">
         <span class="lesson-no">30.7</span>
         <span class="lesson-main"><span class="lesson-title">AppFlow and Amplify: SaaS data in, web and mobile apps out</span>
         <span class="lesson-sum">Two services the exam names in single questions. Amazon AppFlow moves data between SaaS apps (Salesforce, SAP, Slack, ServiceNow, Zendesk…) and AWS without code, on a schedule or event. AWS Amplify builds, hosts and connects full-stack web and mobile apps with auth, data and storage on AWS.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="instance-scheduler">
       <a href="../../posts/instance-scheduler/">
         <span class="lesson-no">30.8</span>
         <span class="lesson-main"><span class="lesson-title">Instance Scheduler: stop paying for servers nobody is using</span>
         <span class="lesson-sum">Development and test environments run 168 hours a week but are used for about 50. Instance Scheduler on AWS starts and stops EC2 and RDS instances on schedules defined by tags, across accounts and Regions. How it works, the savings maths, and the alternatives: EventBridge Scheduler, Systems Manager and ASG scheduled actions.</span></span>
         <span class="lesson-len">3 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-" id="s31" data-sec="31">
+  </details></li><li><details class="sec d-" id="s31" data-sec="31" data-dom="">
     <summary><span class="sec-no">31</span>
       <span class="sec-title">Well-Architected and whitepapers</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">3/3 &middot; 9 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="well-architected-framework">
       <a href="../../posts/well-architected-framework/">
         <span class="lesson-no">31.1</span>
         <span class="lesson-main"><span class="lesson-title">The Well-Architected Framework: six pillars behind every exam answer</span>
         <span class="lesson-sum">The exam&#x27;s four domains come from the Well-Architected Framework&#x27;s pillars. The six pillars (operational excellence, security, reliability, performance efficiency, cost optimization, sustainability), the design principles behind each, the Well-Architected Tool and lenses, and how to use the pillars to eliminate wrong answers.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="trusted-advisor">
       <a href="../../posts/trusted-advisor/">
         <span class="lesson-no">31.2</span>
         <span class="lesson-main"><span class="lesson-title">Trusted Advisor: automated best-practice checks for your account</span>
         <span class="lesson-sum">Trusted Advisor scans your account and flags issues in six categories: cost optimization, performance, security, fault tolerance, service limits and operational excellence. Which checks every account gets, what Business, Enterprise On-Ramp and Enterprise Support unlock, and how to act on the results automatically.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="reference-architectures">
       <a href="../../posts/reference-architectures/">
         <span class="lesson-no">31.3</span>
         <span class="lesson-main"><span class="lesson-title">Reference architectures: five designs to know by heart</span>
         <span class="lesson-sum">A compact gallery of the architectures behind most exam scenarios: the highly available three-tier web app, the serverless API, the static website, the data lake and analytics pipeline, and the hybrid network. For each, the pieces, the resilience choices, and the course lessons that explain them. Plus where AWS publishes official reference architectures.</span></span>
         <span class="lesson-len">3 min</span>
       </a></li></ol>
-  </details></li><li><details class="sec d-" id="s32" data-sec="32">
+  </details></li><li><details class="sec d-" id="s32" data-sec="32" data-dom="">
     <summary><span class="sec-no">32</span>
       <span class="sec-title">Preparing for the exam</span>
       <span class="sec-bar" aria-hidden="true"><span style="width:100%"></span></span>
       <span class="sec-meta">3/3 &middot; 12 min</span></summary>
-    <ol class="module-lessons"><li class="lesson">
+    <ol class="module-lessons"><li class="lesson" data-slug="how-the-saa-c03-exam-works">
       <a href="../../posts/how-the-saa-c03-exam-works/">
         <span class="lesson-no">32.1</span>
         <span class="lesson-main"><span class="lesson-title">How the SAA-C03 exam works</span>
         <span class="lesson-sum">The facts about the exam before you book it: 65 questions in 130 minutes, 15 of them unscored, a scaled pass mark of 720, multiple choice and multiple response, the four domains and their weights, online or test centre delivery, the extra 30 minutes for non-native English speakers, and what to do in the last week.</span></span>
         <span class="lesson-len">3 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="exam-day-strategy">
       <a href="../../posts/exam-day-strategy/">
         <span class="lesson-no">32.2</span>
         <span class="lesson-main"><span class="lesson-title">Exam-day strategy and the keyword cheat sheet</span>
         <span class="lesson-sum">How to read SAA-C03 questions, eliminate wrong answers, manage 130 minutes, and the single-page keyword-to-service cheat sheet pulled from the whole course. Read this last, and again the night before.</span></span>
         <span class="lesson-len">5 min</span>
-      </a></li><li class="lesson">
+      </a></li><li class="lesson" data-slug="practice-questions-walkthrough">
       <a href="../../posts/practice-questions-walkthrough/">
         <span class="lesson-no">32.3</span>
         <span class="lesson-main"><span class="lesson-title">Practice questions walkthrough: solving five questions out loud</span>
@@ -1633,6 +1634,6 @@
   <p>Written from my own lab notes. Everything here was done on training platforms or systems I own.</p>
   <ul class="foot-links"><li><a href="https://github.com/iraklizurashvili" rel="me noopener">GitHub</a></li></ul>
 </footer>
-<script src="../../assets/site.js?v=90105198" defer></script>
+<script src="../../assets/site.js?v=4336fc19" defer></script>
 </body>
 </html>

@@ -936,3 +936,23 @@ details.callout[open] summary { margin-bottom: .5em; }
   text-decoration: none; color: var(--ink); font-size: .88rem; }
 .search-hints a:hover { border-color: var(--select); }
 .search-hints[hidden] { display: none; }
+
+/* ---- lesson ticks, your progress, review lists */
+.lesson.is-done > a { background: color-mix(in srgb, var(--d, var(--select)) 7%, var(--panel)); }
+.lesson.is-done .lesson-no::after { content: " \2713"; color: var(--d, var(--link)); }
+.lesson.is-done .lesson-len::before { content: "done \00b7  "; }
+.sec-mine { color: var(--d, var(--link)); font-weight: 600; }
+.sec.is-complete .sec-no { background: color-mix(in srgb, var(--d) 14%, transparent); }
+.cn-module li.is-done > a .cn-no::after { content: " \2713"; color: var(--d, var(--link)); }
+.mine { margin: 2rem 0 0; }
+.mine .course-sub { margin-top: 0; }
+.mine-total { margin: .25rem 0 1rem; }
+.mine-note { font-size: .85rem; color: var(--muted); margin: .8rem 0 0; }
+.mine-reset { font: inherit; background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; }
+.lesson-done-wrap { margin: 0 0 1.5rem; }
+.lesson-done[aria-pressed="true"] { background: color-mix(in srgb, var(--select) 14%, var(--panel)); border-color: var(--select); }
+.lesson-done[aria-pressed="false"]::before { content: "\2713  "; opacity: .5; }
+.quiz-item.is-miss .quiz-meta::after { content: " \00b7  on your review list"; }
+.mock-retry { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.mock-retry-note { font-size: .88rem; color: var(--muted); flex: 1 1 18rem; }
+@media (max-width: 560px) { .mine-doms { flex-direction: column; } }
