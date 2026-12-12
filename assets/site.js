@@ -614,6 +614,128 @@
     home();
   }
 
+  // ------------------------------------------- flashcards: spaced repetition in boxes, saved per course
+  const fc = document.querySelector("[data-fc]");
+  if (fc) {
+    const DATA = JSON.parse(fc.querySelector(".fc-data").textContent);
+    const CARDS = DATA.cards;
+    const KEY = `fc:${DATA.track}`, NEW_KEY = `fc-new:${DATA.track}`, PREF_KEY = `fc-prefs:${DATA.track}`;
+    const DAYS = [0, 1, 3, 7, 14, 30, 60]; // wait after a "Good" answer, by box
+    const $ = (sel) => fc.querySelector(sel);
+    const deckSel = $(".fc-deck"), secSel = $(".fc-sec"), limSel = $(".fc-limit");
+    const cardEl = $(".fc-card"), front = $(".fc-front"), back = $(".fc-back"), flip = $(".fc-flip"),
+      grades = $(".fc-grades"), stats = $(".fc-stats"), doneEl = $(".fc-done"), meta = $(".fc-meta");
+    const root = "../../../";
+    let state = store.get(KEY) || {};
+    let queue = [], cur = null, shown = false;
+
+    const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 60000) / 86400000); };
+    const newToday = () => { const n = store.get(NEW_KEY); return n && n.day === today() ? n : { day: today(), n: 0, extra: 0 }; };
+    const pool = () => CARDS.filter((c) => (!deckSel.value || c.k === deckSel.value) && (!secSel.value || String(c.sec) === secSel.value));
+    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+    const prefs = store.get(PREF_KEY) || {};
+    if (prefs.deck != null) deckSel.value = prefs.deck;
+    if (prefs.sec != null) secSel.value = prefs.sec;
+    if (prefs.lim != null) limSel.value = prefs.lim;
+
+    function build() {
+      const t = today(), p = pool();
+      const due = p.filter((c) => state[c.id] && state[c.id].d <= t)
+        .sort((a, b) => state[a.id].d - state[b.id].d || Math.random() - 0.5);
+      const nt = newToday();
+      const room = Math.max(0, Number(limSel.value) + nt.extra - nt.n);
+      const fresh = p.filter((c) => !state[c.id]).slice(0, room);
+      // mix new cards in among the reviews so a long review pile doesn't hide them
+      queue = [];
+      const step = fresh.length ? Math.max(1, Math.floor(due.length / fresh.length)) : 0;
+      let fi = 0;
+      due.forEach((c, i) => { queue.push(c); if (step && (i + 1) % step === 0 && fi < fresh.length) queue.push(fresh[fi++]); });
+      while (fi < fresh.length) queue.push(fresh[fi++]);
+      next();
+    }
+
+    function paintStats() {
+      const t = today(), p = pool();
+      const seen = p.filter((c) => state[c.id]);
+      const learned = seen.filter((c) => state[c.id].b >= 3).length;
+      const left = queue.length + (cur ? 1 : 0);
+      const unseen = p.length - seen.length;
+      stats.innerHTML = `<b>${left}</b> to study now &middot; ${learned} of ${p.length} learned &middot; ${unseen} not seen yet`;
+    }
+
+    function next() {
+      cur = queue.shift() || null;
+      shown = false;
+      paintStats();
+      if (!cur) return finish();
+      doneEl.hidden = true; cardEl.hidden = false;
+      const st = state[cur.id];
+      meta.innerHTML = `<span class="fc-kind fc-kind-${cur.k}">${cur.k === "trigger" ? "Keyword trigger" : "Exam trap"}</span>
+        ${st ? "" : '<span class="fc-new">new</span>'}
+        <a href="${root}${cur.u}">${cur.l ? `Lesson ${cur.l}` : "Overview"}: ${cur.t}</a>`;
+      cardEl.className = `fc-card d-${cur.dom}`;
+      const ask = cur.f.includes("fc-blank") ? "Fill in the blanks" : "What is the trap here?";
+      front.innerHTML = cur.k === "trigger" ? `<p class="fc-ask">The question says</p><p class="fc-cue">${cur.f}</p>`
+        : `<p class="fc-ask">${ask}</p>${cur.f}`;
+      back.innerHTML = cur.k === "trigger" ? `<p class="fc-ask">Answer</p><p class="fc-ans">${cur.b}</p>`
+        : `<p class="fc-ask">Answer</p>${cur.b}`;
+      back.hidden = true; grades.hidden = true; flip.hidden = false;
+      if (cur.k === "trap") front.hidden = false;
+      const b = st ? st.b : 0;
+      $(".fc-good-when").textContent = `in ${plural(DAYS[Math.min(6, b + 1)], "day")}`;
+      flip.focus({ preventScroll: true });
+    }
+
+    function reveal() {
+      if (!cur || shown) return;
+      shown = true;
+      if (cur.k === "trap") front.hidden = true;
+      back.hidden = false; flip.hidden = true; grades.hidden = false;
+      grades.querySelector('[data-g="2"]').focus({ preventScroll: true });
+    }
+
+    function grade(g) {
+      if (!cur || !shown) return;
+      const t = today(), st = state[cur.id];
+      if (!st) { const nt = newToday(); nt.n++; store.set(NEW_KEY, nt); }
+      const b = st ? st.b : 0;
+      if (g === 0) { state[cur.id] = { b: 1, d: t }; queue.splice(Math.min(queue.length, 4), 0, cur); }
+      else if (g === 1) state[cur.id] = { b: Math.max(1, b), d: t + 1 };
+      else { const nb = Math.min(6, b + 1); state[cur.id] = { b: nb, d: t + DAYS[nb] }; }
+      store.set(KEY, state);
+      next();
+    }
+
+    function finish() {
+      cardEl.hidden = true; doneEl.hidden = false;
+      const t = today(), p = pool();
+      const tomorrow = p.filter((c) => state[c.id] && state[c.id].d === t + 1).length;
+      const unseen = p.filter((c) => !state[c.id]).length;
+      doneEl.innerHTML = `<p class="fc-done-title">${Object.keys(state).length ? "Done for today." : "Nothing to study with these settings."}</p>
+        <p>${tomorrow ? `${plural(tomorrow, "card")} will be due tomorrow.` : "No cards are due tomorrow."}
+        ${unseen ? `${plural(unseen, "card")} you haven't seen yet.` : "You have seen every card here."}</p>
+        ${unseen ? '<p><button type="button" class="btn btn-main fc-more">Learn 10 more new cards</button></p>' : ""}`;
+      const more = doneEl.querySelector(".fc-more");
+      if (more) more.addEventListener("click", () => { const nt = newToday(); nt.extra += 10; store.set(NEW_KEY, nt); build(); });
+    }
+
+    const savePrefs = () => store.set(PREF_KEY, { deck: deckSel.value, sec: secSel.value, lim: limSel.value });
+    [deckSel, secSel, limSel].forEach((el) => el.addEventListener("change", () => { savePrefs(); build(); }));
+    flip.addEventListener("click", reveal);
+    grades.addEventListener("click", (ev) => { const b = ev.target.closest("[data-g]"); if (b) grade(Number(b.dataset.g)); });
+    $(".fc-reset").addEventListener("click", () => {
+      if (!confirm("Reset every flashcard to unseen? This clears your progress on this page.")) return;
+      state = {}; store.set(KEY, state); localStorage.removeItem(NEW_KEY); build();
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest("input, select, textarea")) return;
+      if (!shown && (ev.key === " " || ev.key === "Enter") && cur) { ev.preventDefault(); reveal(); }
+      else if (shown && ["1", "2", "3"].includes(ev.key)) { ev.preventDefault(); grade(Number(ev.key) - 1); }
+    });
+    build();
+  }
+
   // ------------------------------------------- site search: lazy index, ranked, with snippets
   const search = document.querySelector("[data-search]");
   if (search) {
